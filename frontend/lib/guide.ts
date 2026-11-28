@@ -17,6 +17,8 @@ export const GUIDE_RUBRICS = [
   { name: 'Hors norme', anchor: 'hors-norme', intro: 'Ateliers de peintres, maisons de célébrités, biens extravagants : les ventes dont on parle.' },
   // « À l’étranger » : ce qui se fait hors de France. Synthèses, sources citées, chiffres dans leur unité et leur monnaie d'origine.
   { name: 'À l’étranger', anchor: 'etranger', intro: 'Reconversions, habitat sur l’eau, ventes publiques : ce qui se fait ailleurs, sources à l’appui.' },
+  // « Architecture » : maisons signées, villas modernistes, immeubles remarquables à vendre ou en débat. Synthèses, sources citées, sans avis.
+  { name: 'Architecture', anchor: 'architecture', intro: 'Maisons signées, villas modernistes, immeubles remarquables : ce qui se vend, et ce que cela implique.' },
 ] as const;
 export type GuideRubric = (typeof GUIDE_RUBRICS)[number]['name'];
 
@@ -46,6 +48,514 @@ export interface GuideArticle {
 }
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
+  {
+    slug: 'villa-zilveli-butte-bergeyre-terrain-a-vendre',
+    art: 'architecte',
+    title: 'Butte Bergeyre : la villa Zilveli n’existe plus, son terrain et son permis sont à vendre',
+    description: 'La villa moderniste de Jean Welz, à Paris 19e, a été démolie en 2022. Le terrain est proposé avec un permis de reconstruction, pour 2,5 millions d’euros.',
+    category: 'Architecture',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 5,
+    intro: 'Sur la Butte Bergeyre, près des Buttes-Chaumont, une maison de 1933 a fait couler beaucoup d’encre. La villa Zilveli, dessinée par l’architecte Jean Welz, a été démolie à l’été 2022. Ce qui est à vendre aujourd’hui, c’est son terrain, avec le permis de la reconstruire.',
+    takeaways: [
+      'La villa, construite en 1933 par Jean Welz, élève d’Adolf Loos, n’était pas protégée au titre des monuments historiques.',
+      'Elle a été démolie à l’été 2022, après deux arrêtés de péril.',
+      'Le terrain d’environ 210 m² est vendu avec un permis de construire, pour un projet de 216 m².',
+      'Prix demandé : 2,5 millions d’euros, selon l’agence Architecture de Collection.',
+    ],
+    sections: [
+      {
+        title: 'De quelle maison parle-t-on ?',
+        paragraphs: [
+          'D’une petite maison en béton armé sur pilotis, construite en 1933 pour un ingénieur, Athanase Zilveli. Son architecte, Jean Welz, né en Autriche en 1900 et formé à Vienne auprès d’Adolf Loos, est parti pour l’Afrique du Sud en 1937. La maison a longtemps été attribuée à un autre architecte.',
+          'Elle n’a jamais été protégée au titre des monuments historiques. Seul le plan local d’urbanisme de Paris la signalait comme représentative du Mouvement moderne, rappelle Le Journal des Arts.',
+        ],
+      },
+      {
+        title: 'Pourquoi a-t-elle été démolie ?',
+        paragraphs: [
+          'La maison était à l’abandon. Un arrêté de péril a été pris en 2006, puis un second en 2019, année où elle a été vendue aux enchères pour 2,2 millions d’euros au photographe Jean-Paul Goude, selon Le Journal des Arts. Un premier projet de restauration a été abandonné après un diagnostic concluant à une dégradation trop avancée.',
+          'D’après la fiche de l’agence, l’architecte des Bâtiments de France a donné son accord en 2020, les permis de démolir et de construire ont été accordés en 2021, et la maison a été démontée en 2022.',
+        ],
+      },
+      {
+        title: 'Pourquoi cela a-t-il fait débat ?',
+        paragraphs: [
+          'Parce que des spécialistes de l’architecture moderne estimaient la maison restaurable. Des associations britanniques et internationales de défense du patrimoine du XXe siècle ont demandé un sursis, et la Commission du Vieux Paris jugeait la restauration possible, rapporte Le Journal des Arts. Les opposants reprochaient aussi au projet d’ajouter un sous-sol et de ne pas reprendre le balcon en bois d’origine.',
+          'Les porteurs du projet parlent, eux, d’une déconstruction documentée, étape par étape, en vue d’une reconstruction à l’identique. Nous n’avons trouvé aucune trace d’un recours en justice.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce qui est à vendre ?',
+        paragraphs: [
+          'Un terrain nu d’environ 210 m², avec le permis de construire et le projet de reconstruction, signé par l’agence Lankry Architectes. La villa projetée ferait 216 m², avec un volume vertical côté rue, un volume allongé sur pilotis et un niveau en sous-sol.',
+          'Le prix demandé est de 2,5 millions d’euros, d’après la fiche d’Architecture de Collection. Le bien apparaît aussi sur le site d’une agence du réseau Sotheby’s International Realty. La mise en vente remonte à 2023 ou 2024 selon les sources.',
+        ],
+      },
+      {
+        title: 'Ce que nous n’avons pas pu vérifier',
+        paragraphs: [
+          'Nous ne savons pas si le terrain est toujours disponible à la fin de 2026, ni si le permis accordé en 2021 est encore valable. Un permis de construire a une durée de validité limitée : c’est un point à vérifier avant tout achat d’un terrain vendu avec un permis.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Peut-on reconstruire à l’identique une maison démolie ?', a: 'C’est ce que prévoit le permis accordé ici. La reconstruction reste soumise aux règles d’urbanisme et à la validité du permis.' },
+      { q: 'Une maison signalée au plan local d’urbanisme est-elle protégée ?', a: 'Pas comme un monument historique. Le signalement oriente l’instruction des permis, il n’interdit pas à lui seul une démolition.' },
+    ],
+    sources: [
+      { label: 'Le Journal des Arts, 29 juin 2021', url: 'https://www.lejournaldesarts.fr/patrimoine/la-villa-zilveli-la-croisee-des-chemins-155087' },
+      { label: 'Le Journal des Arts, 23 juillet 2021', url: 'https://www.lejournaldesarts.fr/patrimoine/villa-zilveli-proteger-ou-reconstruire-155143' },
+      { label: 'Architecture de Collection, fiche du bien', url: 'https://www.architecturedecollection.fr/en/product/zilveli-house-copie/' },
+      { label: 'Paris Ouest Sotheby’s International Realty, fiche du bien', url: 'https://www.parisouest-sothebysrealty.com/en/print/details/5556/' },
+      { label: 'Paris Promeneurs, « La maison Zilveli »', url: 'https://paris-promeneurs.com/la-maison-zilveli/' },
+      { label: 'Twentieth Century Society, 22 avril 2021', url: 'https://c20society.org.uk/2021/04/22/modernist-maison-zilveli-in-paris-at-risk' },
+      { label: 'Iconic Houses, « Icons at risk »', url: 'https://iconichouses.org/icons-at-risk/maison-zilveli' },
+      { label: 'Wikipédia, « Villa Zilveli »', url: 'https://en.wikipedia.org/wiki/Villa_Zilveli' },
+    ],
+  },
+  {
+    slug: 'vaucresson-replique-de-mount-vernon',
+    art: 'monument',
+    title: 'À Vaucresson, la maison de George Washington venue en kit de l’Exposition coloniale de 1931',
+    description: 'La réplique de Mount Vernon, à Vaucresson, a été construite pour l’Exposition coloniale de 1931 par Sears, puis remontée dans les Hauts-de-Seine. Son histoire.',
+    category: 'Hors norme',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 5,
+    intro: 'Au bord du golf de Saint-Cloud, à Vaucresson, se dresse une grande maison blanche à colonnes : la copie de Mount Vernon, la demeure de George Washington en Virginie. Elle n’a pas été bâtie là. Elle a traversé l’Atlantique en pièces détachées en 1931, pour l’Exposition coloniale de Paris. Le magazine AD la présente de nouveau comme à vendre.',
+    takeaways: [
+      'La maison a été construite en 1931 comme pavillon des États-Unis à l’Exposition coloniale, au bois de Vincennes.',
+      'Elle a été fabriquée par Sears, Roebuck & Co., vendeur américain de maisons en kit, et montée en deux semaines environ.',
+      'Démontée après l’exposition, elle a été remontée à Vaucresson.',
+      'Sur la vente en cours, nous n’avons pu lire ni annonce ni prix.',
+    ],
+    sections: [
+      {
+        title: 'D’où vient cette maison ?',
+        paragraphs: [
+          'De l’Exposition coloniale internationale de 1931. Les États-Unis y avaient choisi pour pavillon une réplique de Mount Vernon, dessinée par l’architecte Charles K. Bryant, de Richmond, qui avait déjà signé une copie de la demeure pour une exposition de 1915.',
+          'La construction a été confiée à Sears, Roebuck & Co., connu pour ses maisons vendues sur catalogue. Le bois a été expédié du New Jersey, les pièces numérotées comme celles d’une maison en kit, et le montage a pris environ deux semaines, racontent Lapham’s Quarterly et un site consacré aux maisons Sears.',
+        ],
+      },
+      {
+        title: 'Comment est-elle arrivée à Vaucresson ?',
+        paragraphs: [
+          'Après l’exposition, la maison a été rachetée par un médecin américain, démontée, puis remontée à Vaucresson. Un site spécialisé date ce remontage de 1936. Les deux ailes reliées par des colonnades, qui abritaient des expositions à Vincennes, n’ont pas suivi.',
+          'Selon le magazine du domaine de Mount Vernon, six répliques de la demeure ont été construites pour des expositions entre 1893 et 1934. Celle de Paris est la seule qui n’ait pas été démolie.',
+        ],
+      },
+      {
+        title: 'Qu’est-elle devenue ensuite ?',
+        paragraphs: [
+          'Elle a servi de résidence de réception à un industriel à partir de la fin des années 1950, puis a été divisée en bureaux, avant de rester vide une dizaine d’années. Elle a été rachetée et réaménagée vers 2000 : le rez-de-chaussée, qui comptait plus d’une douzaine de pièces, n’en compte plus que quatre, rapporte Lapham’s Quarterly. La maison se voit de la rue, mais ne se visite pas.',
+        ],
+      },
+      {
+        title: 'Est-elle à vendre ?',
+        paragraphs: [
+          'Elle l’a été plusieurs fois. Un site américain la signalait en vente en 2012 autour de 27 millions de dollars ; Lapham’s Quarterly en 2017, à un prix communiqué sur demande ; Untapped Cities évoque encore 2013 et 2019. En 2026, le magazine AD l’annonce de nouveau à vendre. Nous n’avons pu lire ni l’annonce ni son prix : les pages des agences refusent la lecture ou ne sont plus en ligne.',
+        ],
+      },
+      {
+        title: 'Est-elle protégée ?',
+        paragraphs: [
+          'Deux articles de presse indiquent que ses façades sont protégées au titre des monuments historiques. Nous n’avons pas trouvé la notice correspondante dans la base du ministère de la Culture. Ce point reste donc à confirmer, et il compte : une protection encadre les travaux que l’on peut faire.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Est-ce une copie exacte de Mount Vernon ?', a: 'Elle a été présentée comme telle en 1931. L’intérieur a été largement remanié depuis, et les ailes d’origine ont disparu.' },
+      { q: 'Peut-on démonter et remonter une maison ailleurs ?', a: 'Celle-ci l’a été parce qu’elle était faite de pièces de bois numérotées. Un tel déplacement suppose aujourd’hui un permis sur le terrain d’arrivée.' },
+    ],
+    sources: [
+      { label: 'Lapham’s Quarterly, « Mount Vernon on the Seine », 13 mars 2017', url: 'https://www.laphamsquarterly.org/roundtable/mount-vernon-seine' },
+      { label: 'Untapped Cities, 10 août 2020', url: 'https://www.untappedcities.com/theres-a-replica-of-mount-vernon-in-paris/' },
+      { label: 'Sears Homes of Chicagoland, 28 septembre 2012', url: 'https://www.sears-homes.com/2012/09/the-house-that-sears-built-in-paris.html' },
+      { label: 'Mount Vernon Magazine, automne 2021', url: 'https://magazine.mountvernon.org/2021/Fall/featured-photo.html' },
+      { label: 'Wikipédia, « Mount Vernon Mansion replicas »', url: 'https://en.wikipedia.org/wiki/Mount_Vernon_Mansion_replicas' },
+      { label: 'Ville de Vaucresson, journal municipal n° 24', url: 'https://vaucresson.fr/app/uploads/2024/05/VF-14955-MEP-Vaucresson-N24.pdf' },
+    ],
+  },
+  {
+    slug: 'david-lynch-maison-lloyd-wright-vendue-13-millions-de-dollars',
+    art: 'vue',
+    title: 'La propriété de David Lynch à Los Angeles, avec sa maison de Lloyd Wright, s’est vendue 13 millions de dollars',
+    description: 'Mise en vente 15 millions de dollars en septembre 2025, la propriété du cinéaste David Lynch, dans les collines d’Hollywood, a trouvé preneur à 13 millions en mars 2026.',
+    category: 'Hors norme',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 4,
+    intro: 'Trois maisons, un studio, une piscine, le tout accroché à une colline d’Hollywood : la propriété où le cinéaste David Lynch a vécu et travaillé pendant près de quarante ans a été mise en vente en septembre 2025. Elle a été vendue début mars 2026, deux millions de dollars sous le prix demandé.',
+    takeaways: [
+      'Prix demandé en septembre 2025 : 15 millions de dollars.',
+      'Vente annoncée le 3 mars 2026, à 13 millions de dollars.',
+      'La pièce maîtresse est une maison de Lloyd Wright, fils de Frank Lloyd Wright, dessinée en 1963.',
+      'Un des bâtiments a servi de décor au film Lost Highway.',
+    ],
+    sections: [
+      {
+        title: 'De quoi se compose la propriété ?',
+        paragraphs: [
+          'D’un ensemble constitué peu à peu sur cinq parcelles voisines, dans les collines d’Hollywood, près de Mulholland Drive. Le terrain fait environ 2,3 acres, un peu moins d’un hectare, pour environ 1 000 m² bâtis, d’après Wallpaper et CBS News.',
+          'Le cinéaste a acheté la première maison en 1987, la maison voisine en 1989, fait construire une piscine en 1991 et un studio en 1995. Les sources comptent entre cinq et huit bâtiments selon leur façon de compter : trois maisons et plusieurs annexes.',
+        ],
+      },
+      {
+        title: 'Qu’a-t-elle de remarquable ?',
+        paragraphs: [
+          'Sa première maison, d’abord. La Beverly Johnson House a été dessinée en 1963 par Lloyd Wright, le fils de Frank Lloyd Wright : environ 185 m², un enduit rose, une façade à motifs de chevrons en ciment. La Ville de Los Angeles la recense dans son inventaire du patrimoine. La piscine et son pavillon ont été dessinés en 1991 par Eric Lloyd Wright, le petit-fils.',
+          'Son usage, ensuite. Une maison abritait la société de production du cinéaste. Une autre, de style brutaliste, réunissait studio, bibliothèque, salle de projection et salle de montage ; elle a servi de décor dans Lost Highway, sorti en 1997.',
+        ],
+      },
+      {
+        title: 'Comment s’est passée la vente ?',
+        paragraphs: [
+          'La propriété a été mise sur le marché en septembre 2025, à 15 millions de dollars, par l’agence The Agency. La vente a été annoncée le 3 mars 2026, à 13 millions de dollars, rapportent Galerie Magazine et Cottages & Gardens. Les sources lues ne disent rien de l’acquéreur, et ne font état d’aucune baisse de prix affichée entre-temps.',
+        ],
+      },
+      {
+        title: 'Ce que cela apprend à un acheteur',
+        paragraphs: [
+          'Qu’un bien très singulier, même célèbre, peut se vendre sous son prix affiché. Un prix demandé n’est pas un prix de vente : ici, l’écart est de deux millions de dollars en six mois.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'La maison de Lloyd Wright est-elle protégée ?', a: 'Elle figure à l’inventaire du patrimoine de la Ville de Los Angeles. Les sources lues ne précisent pas ce que ce recensement impose.' },
+      { q: 'Sait-on ce que deviendra la propriété ?', a: 'Non. Les sources lues ne disent rien des projets de l’acquéreur.' },
+    ],
+    sources: [
+      { label: 'CBS News Los Angeles, 12 septembre 2025', url: 'https://www.cbsnews.com/losangeles/news/david-lynch-hollywood-hills-complex-for-sale' },
+      { label: 'Wallpaper, 14 septembre 2025', url: 'https://www.wallpaper.com/design-interiors/david-lynch-house-los-angeles-for-sale' },
+      { label: 'Euronews Culture, 16 septembre 2025', url: 'https://www.euronews.com/culture/2025/09/16/room-to-dream-david-lynchs-hollywood-home-and-workspace-is-up-for-sale' },
+      { label: 'Galerie Magazine, mis à jour le 11 mars 2026', url: 'https://galeriemagazine.com/david-lynch-hollywood-hills-home-partly-designed-by-frank-lloyd-wrights-son-is-on-the-market/' },
+      { label: 'Cottages & Gardens, 16 mars 2026', url: 'https://cottagesgardens.com/late-hollywood-icon-david-lynch-architectural-l-a-estate-sells-following-his-passing/' },
+      { label: 'Wikipédia, « David Lynch Compound »', url: 'https://en.wikipedia.org/wiki/David_Lynch_Compound' },
+    ],
+  },
+  {
+    slug: 'saint-prix-ancien-atelier-du-peintre-albert-maignan-a-vendre',
+    art: 'atelier',
+    title: 'À Saint-Prix, l’ancien atelier du peintre Albert Maignan est à vendre 890 000 euros',
+    description: 'Construit en 1894 pour le peintre Albert Maignan, au pied de la forêt de Montmorency, cet atelier devenu maison de 196 m² est proposé à 890 000 euros.',
+    category: 'Hors norme',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 4,
+    intro: 'Dans le vieux village de Saint-Prix, dans le Val-d’Oise, une maison de brique à tourelle garde le souvenir d’un peintre. Albert Maignan, à qui l’on doit une partie des décors du Train Bleu, y avait son atelier. La maison, rénovée, est à vendre 890 000 euros.',
+    takeaways: [
+      'L’atelier a été construit en 1894, à Saint-Prix, adossé à la forêt de Montmorency.',
+      'La maison compte 196 m² habitables sur trois niveaux et 63 m² d’annexes.',
+      'Prix affiché : 890 000 euros, honoraires à la charge du vendeur.',
+      'Deux agences sont citées selon les sources ; nous n’avons trouvé aucune protection au titre des monuments historiques.',
+    ],
+    sections: [
+      {
+        title: 'Qui était Albert Maignan ?',
+        paragraphs: [
+          'Un peintre d’histoire et décorateur, né en 1845 dans la Sarthe et mort à Saint-Prix en 1908. Il a signé de grands décors parisiens autour de 1900, dont ceux du Train Bleu. Son fonds d’atelier a rejoint le musée de Picardie, à Amiens.',
+          'À Saint-Prix, il partageait son temps entre son atelier parisien et la propriété de sa belle-famille, raconte le journal municipal. Il y avait fait construire une maison pour loger ses élèves et un atelier pour eux.',
+        ],
+      },
+      {
+        title: 'À quoi ressemble le bien ?',
+        paragraphs: [
+          'À une maison de 196 m² habitables sur trois niveaux, avec 63 m² d’annexes : buanderie, cave, atelier. Les annonces décrivent sept pièces dont quatre chambres, un séjour d’environ 50 m² ouvert sur le jardin, de grandes baies, une cheminée d’époque et une pièce sous les toits avec vue sur l’église du village.',
+          'La maison a été rénovée ; le cabinet d’architectes Bartoloni & Ventalon la présente parmi ses réalisations. Les annonces indiquent un DPE classé D.',
+        ],
+      },
+      {
+        title: 'Qui la vend, et à quel prix ?',
+        paragraphs: [
+          'Le prix est le même partout : 890 000 euros. L’agence, elle, varie selon les sources. Les annonces que nous avons lues, relayées par des portails spécialisés, sont celles d’Espaces Atypiques Val-d’Oise ; la maison y figurait dès octobre 2025. Le magazine AD l’attribue au Groupe Patrice Besse, dont nous n’avons pas pu lire l’annonce. Il peut s’agir de deux mandats, ou d’un changement d’agence.',
+        ],
+      },
+      {
+        title: 'Est-elle protégée ?',
+        paragraphs: [
+          'Nous n’avons trouvé aucune protection au titre des monuments historiques. La maison et l’atelier font l’objet d’un dossier à l’Inventaire du patrimoine d’Île-de-France, ce qui ne vaut pas protection. Nous n’avons pas trouvé non plus le nom de l’architecte d’origine.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Un atelier d’artiste se chauffe-t-il facilement ?', a: 'Les grands volumes et les grandes baies pèsent sur la facture. Notre guide consacre un article au DPE des ateliers et des lofts.' },
+      { q: 'Le prix comprend-il les honoraires ?', a: 'Oui : les annonces lues indiquent des honoraires à la charge du vendeur.' },
+    ],
+    sources: [
+      { label: 'Belles Demeures, annonce du bien', url: 'https://www.bellesdemeures.com/en/listings/sale/tt-2-tb-2-pl-48095/256518313/' },
+      { label: 'Luxury Portfolio, annonce du bien', url: 'https://www.luxuryportfolio.com/property/saint-prix-properties-unique-19th-century-studio-with-artistic-legacy/xona' },
+      { label: 'Planète Déco, 29 octobre 2025', url: 'https://planete-deco.fr/2025/10/29/une-charmante-maison-dans-un-ancien-atelier-dartiste-pres-de-la-foret/' },
+      { label: 'Bartoloni & Ventalon Architectes, « Maison Maignan »', url: 'https://beva.fr/Vente-Maison' },
+      { label: 'Ville de Saint-Prix, Le Petit Saint-Prissien, août 2017', url: 'https://www.saintprix.fr/wp-content/uploads/2018/02/2017-08-Le-Petit-Saint-Prissien-rdc.pdf' },
+      { label: 'Wikipédia, « Albert Maignan »', url: 'https://en.wikipedia.org/wiki/Albert_Maignan' },
+    ],
+  },
+  {
+    slug: 'villa-vent-d-aval-pierre-chareau-grimaud-a-vendre',
+    art: 'architecte',
+    title: 'À Grimaud, la villa Vent d’Aval, dessinée par Pierre Chareau en 1928, est à vendre 3,9 millions d’euros',
+    description: 'Conçue en 1928 par Pierre Chareau dans le domaine de Beauvallon, achevée en 1950, la villa Vent d’Aval est inscrite aux monuments historiques. Elle est à vendre.',
+    category: 'Architecture',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 4,
+    intro: 'Pierre Chareau, l’architecte de la Maison de verre, a très peu construit. À Grimaud, au-dessus du golfe de Saint-Tropez, la villa Vent d’Aval est l’une de ses rares maisons. Dessinée en 1928, terminée après la guerre par un autre, elle est inscrite au titre des monuments historiques. Elle est à vendre.',
+    takeaways: [
+      'La villa a été commandée à Pierre Chareau en 1928, dans le domaine de Beauvallon, à Grimaud.',
+      'Le chantier, interrompu, a été achevé en 1950 par l’architecte André Barbier-Bouvet, selon le ministère de la Culture.',
+      'Elle est inscrite au titre des monuments historiques depuis le 16 décembre 1993.',
+      'Prix demandé : 3,9 millions d’euros, pour environ 330 m² sur un terrain de 7 145 m².',
+    ],
+    sections: [
+      {
+        title: 'Quelle est l’histoire de cette maison ?',
+        paragraphs: [
+          'Le domaine de Beauvallon a été créé vers 1925 autour d’un golf. Chareau y dessine d’abord le club-house, puis, en 1928, cette maison de vacances, pensée pour trois générations d’une même famille. Le chantier commence, s’interrompt, et Chareau part pour les États-Unis en 1940.',
+          'La maison est achevée en 1950 par un architecte local, André Barbier-Bouvet, indique la notice du ministère de la Culture. Elle n’est donc pas entièrement de la main de Chareau. L’agence qui la vend associe aussi à sa conception l’architecte Bernard Bijvoet, que la notice officielle ne cite pas.',
+        ],
+      },
+      {
+        title: 'Est-ce « la première maison de Chareau » ?',
+        paragraphs: [
+          'La formule circule. Il faut la nuancer : son premier bâtiment sur le domaine est le club-house du golf. La villa vient ensuite.',
+        ],
+      },
+      {
+        title: 'Que comprend le bien ?',
+        paragraphs: [
+          'Environ 330 m² sur deux niveaux, selon la fiche de l’agence, qui indique aussi 343 m² en tête d’annonce. L’étage accueille les pièces de réception et une terrasse couverte ; le rez-de-jardin, les sept chambres. Un escalier circulaire relie les deux. Le terrain boisé fait 7 145 m², avec une piscine.',
+        ],
+      },
+      {
+        title: 'Qu’implique l’inscription aux monuments historiques ?',
+        paragraphs: [
+          'La villa est inscrite depuis 1993 et porte le label aujourd’hui appelé Architecture contemporaine remarquable. Pour un acheteur, cela veut dire que les travaux sont encadrés et soumis à l’accord des services de l’État. Notre guide consacre un article à l’achat d’un bien protégé.',
+        ],
+      },
+      {
+        title: 'Qui la vend, et à quel prix ?',
+        paragraphs: [
+          'L’agence Architecture de Collection, pour 3,9 millions d’euros, honoraires à la charge du vendeur. L’annonce était en ligne le 28 novembre 2026. Sa date de mise en vente n’est pas indiquée.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Peut-on modifier une maison inscrite ?', a: 'Oui, mais pas librement : les travaux doivent être autorisés. L’inscription est moins contraignante que le classement.' },
+      { q: 'Pourquoi la maison a-t-elle mis vingt ans à être finie ?', a: 'Le chantier lancé en 1928 a été interrompu, puis repris après la guerre par un autre architecte. Les sources lues n’en disent pas plus.' },
+    ],
+    sources: [
+      { label: 'Ministère de la Culture, DRAC Provence-Alpes-Côte d’Azur, notice de la villa Vent d’Aval', url: 'https://www.culture.gouv.fr/switchToLanguage/43552/fre-FR' },
+      { label: 'Architecture de Collection, fiche du bien', url: 'https://www.architecturedecollection.fr/en/product/villa-vent-d-aval-pierre-chareau-architect-beauvallon-grimaud/' },
+    ],
+  },
+  {
+    slug: 'villeneuve-les-avignon-bastide-rudy-ricciotti-a-vendre',
+    art: 'architecte',
+    title: 'Face au Palais des Papes, une bastide transformée par Rudy Ricciotti est à vendre 4,39 millions d’euros',
+    description: 'À Villeneuve-lès-Avignon, une bastide du XIXe siècle rénovée et agrandie par l’architecte Rudy Ricciotti en 2014 est proposée à 4,39 millions d’euros.',
+    category: 'Architecture',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 3,
+    intro: 'Une bastide du XIXe siècle, une extension de béton noir, une piscine de trente mètres et, en face, le Palais des Papes. À Villeneuve-lès-Avignon, dans le Gard, une maison transformée par l’architecte Rudy Ricciotti est à vendre.',
+    takeaways: [
+      'Le bien se trouve à Villeneuve-lès-Avignon, dans le Gard, et non dans les Alpilles, qu’on aperçoit seulement à l’horizon.',
+      'Rudy Ricciotti a rénové la bastide et lui a ajouté une extension contemporaine, datée de 2014 par l’agence.',
+      'Environ 600 m² sur trois niveaux, sur un terrain de 2 557 m².',
+      'Prix demandé : 4,39 millions d’euros, chez deux agences.',
+    ],
+    sections: [
+      {
+        title: 'Qu’a fait l’architecte ?',
+        paragraphs: [
+          'Il a rénové la bastide et l’a prolongée par une extension contemporaine. La fiche de l’agence décrit un béton noir dense, du noyer dans les chambres, des plans d’eau et de grandes baies qui cadrent Avignon. Elle date l’ensemble de 2014. Nous n’avons trouvé aucune autre source, presse ou site de l’architecte, sur ce projet.',
+        ],
+      },
+      {
+        title: 'Que comprend le bien ?',
+        paragraphs: [
+          'Environ 600 m² sur trois niveaux, dont 550 m² habitables selon l’une des annonces. Une réception d’environ 200 m², une suite de 85 m² dans la partie ancienne et un appartement indépendant. Le terrain, en terrasses, fait 2 557 m². Le nombre de chambres varie d’une annonce à l’autre, de cinq à sept.',
+        ],
+      },
+      {
+        title: 'Qui la vend ?',
+        paragraphs: [
+          'Deux agences, au même prix de 4,39 millions d’euros, honoraires à la charge du vendeur : Architecture de Collection et Sotheby’s International Realty. Les deux annonces étaient en ligne le 28 novembre 2026.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Une maison signée par un architecte connu est-elle protégée ?', a: 'Non, pas pour cette raison. Une maison récente n’est protégée que si elle a reçu un label ou une protection, ce que les annonces ne mentionnent pas ici.' },
+      { q: 'Pourquoi deux agences ?', a: 'Le vendeur peut confier son bien à plusieurs agences. Le prix affiché est ici le même chez les deux.' },
+    ],
+    sources: [
+      { label: 'Architecture de Collection, fiche du bien', url: 'https://www.architecturedecollection.fr/en/product/villa-contemporaine-jardin-rudy-ricciotti-villeneuve-les-avignon/' },
+      { label: 'Sotheby’s International Realty France, fiche du bien', url: 'https://www.sothebysrealty-france.com/en/luxury-real-estate-france/ref-vp8-1193/sale-architect-s-house-villeneuve-les-avignon-10-rooms-7-bedrooms-30400/' },
+    ],
+  },
+  {
+    slug: 'castel-beranger-guimard-appartement-a-vendre',
+    art: 'monument',
+    title: 'Au Castel Béranger d’Hector Guimard, un trois-pièces de 58 m² est à vendre 1,198 million d’euros',
+    description: 'Dans l’immeuble Art nouveau d’Hector Guimard, classé monument historique à Paris 16e, un appartement de 58 m² est proposé à 1 198 000 euros.',
+    category: 'Architecture',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 4,
+    intro: 'Avant les entrées du métro, il y eut un immeuble. Le Castel Béranger, achevé en 1898 dans le 16e arrondissement de Paris, a fait connaître Hector Guimard. Il est classé monument historique, et l’on y vit toujours : un appartement de 58 m² y est à vendre.',
+    takeaways: [
+      'Le Castel Béranger, achevé en 1898, compte 36 appartements.',
+      'L’immeuble est classé monument historique depuis le 31 juillet 1992.',
+      'L’appartement à vendre fait 58 m², en étage élevé, avec deux balcons.',
+      'Prix demandé : 1 198 000 euros, selon l’agence.',
+    ],
+    sections: [
+      {
+        title: 'Pourquoi cet immeuble est-il célèbre ?',
+        paragraphs: [
+          'Parce que Guimard y a tout dessiné, de la façade aux poignées de porte. Le projet, commandé pour un immeuble de rapport classique, a changé de cap après le voyage de l’architecte à Bruxelles en 1895 et sa rencontre avec Victor Horta, raconte la Cité de l’architecture. Les céramiques de l’entrée sont d’Alexandre Bigot. L’immeuble abritait à l’origine des appartements de trois et quatre pièces et des ateliers d’artistes.',
+        ],
+      },
+      {
+        title: 'Comment est-il protégé ?',
+        paragraphs: [
+          'Il est classé au titre des monuments historiques par décret du 31 juillet 1992, indique la base du ministère de la Culture. Le classement est la protection la plus forte.',
+        ],
+      },
+      {
+        title: 'À quoi ressemble l’appartement ?',
+        paragraphs: [
+          'À un trois-pièces traversant de 58 m², en étage élevé avec ascenseur. Une double réception d’environ 25 m² ouvre sur deux balcons. L’annonce cite une cheminée ancienne, des moulures, des boiseries et des poignées en laiton, dans un décor restauré. Les charges annuelles sont de 5 076 euros.',
+        ],
+      },
+      {
+        title: 'Qui le vend ?',
+        paragraphs: [
+          'L’agence Paris Ouest Sotheby’s International Realty, pour 1 198 000 euros, honoraires à la charge du vendeur. Le bien a été signalé dans la presse dès avril 2026 ; l’annonce était encore en ligne le 28 novembre 2026, sans mention de vente.',
+        ],
+      },
+      {
+        title: 'Que change le classement pour un copropriétaire ?',
+        paragraphs: [
+          'Les travaux touchant aux parties protégées sont soumis à autorisation, et la copropriété entretient un édifice classé. Ce sont des questions à poser avant d’acheter : notre guide y consacre un article.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Peut-on visiter le Castel Béranger ?', a: 'C’est une propriété privée. La façade et le portail se voient de la rue.' },
+      { q: 'Un appartement dans un immeuble classé coûte-t-il plus cher à entretenir ?', a: 'Cela dépend des travaux votés par la copropriété. Demandez les procès-verbaux d’assemblée générale et le carnet d’entretien.' },
+    ],
+    sources: [
+      { label: 'Ministère de la Culture, base Mérimée, notice du Castel Béranger', url: 'https://pop.culture.gouv.fr/notice/merimee/PA00086687' },
+      { label: 'Cité de l’architecture et du patrimoine, notice du Castel Béranger', url: 'https://citedelarchitecture.fr/fr/node/13091' },
+      { label: 'Sotheby’s International Realty France, fiche du bien', url: 'https://www.sothebysrealty-france.com/en/luxury-real-estate-france/ref-po7-1301/sale-luxury-apartment-paris-3-rooms-1-bedroom-75016/' },
+      { label: 'Wikipédia, « Castel Béranger »', url: 'https://en.wikipedia.org/wiki/Castel_B%C3%A9ranger' },
+    ],
+  },
+  {
+    slug: 'manoir-du-mee-ancienne-maison-de-karl-lagerfeld-a-vendre',
+    art: 'chateau',
+    title: 'Le manoir du Mée, ancienne maison de campagne de Karl Lagerfeld, est à vendre',
+    description: 'Construit en 1749 au Mée-sur-Seine, le manoir que Karl Lagerfeld a possédé de 1986 à 1998 est à vendre. Annoncé à 2,7 millions d’euros, il est affiché à 1,89 million.',
+    category: 'Hors norme',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 4,
+    intro: 'À une cinquantaine de kilomètres de Paris, au Mée-sur-Seine, un manoir du XVIIIe siècle a été pendant douze ans la maison de campagne de Karl Lagerfeld. Il est à vendre depuis le printemps 2026, et son prix affiché a nettement changé depuis.',
+    takeaways: [
+      'Le manoir date de 1749. Karl Lagerfeld l’a acheté en 1986 et revendu en 1998.',
+      'Environ 500 m² pour la maison principale, 184 m² pour la maison d’amis, sur un parc de 5 000 m².',
+      'La presse du printemps 2026 annonçait 2,7 millions d’euros.',
+      'La fiche de l’agence affichait 1 890 000 euros le 28 novembre 2026.',
+    ],
+    sections: [
+      {
+        title: 'Quelle est l’histoire du manoir ?',
+        paragraphs: [
+          'Il a été construit en 1749 pour une famille de notables locaux, qui l’aurait gardé jusqu’au début du XXe siècle, rapporte le magazine Country & Town House. Il a ensuite appartenu à une actrice, qui en faisait une maison de week-end, puis à Karl Lagerfeld, de 1986 à 1998.',
+          'Le couturier en a refait la décoration et s’en est servi comme décor : plusieurs séances de photos de mode ont été réalisées dans ses jardins, d’après la presse. Revendu en 1998, le manoir a été acquis par son propriétaire actuel en 2014.',
+        ],
+      },
+      {
+        title: 'Que comprend le bien ?',
+        paragraphs: [
+          'Une maison principale d’environ 500 m², avec sept chambres, des salons de réception et une bibliothèque, et une maison d’amis indépendante d’environ 184 m², selon la fiche de l’agence. Le parc fait environ 5 000 m². Les parquets, les moulures et les cheminées ont été conservés, indique la presse.',
+        ],
+      },
+      {
+        title: 'Quel est le prix ?',
+        paragraphs: [
+          'Les articles parus entre mars et mai 2026 donnent 2,7 millions d’euros. La fiche de l’agence Pyla Paris, que nous avons lue le 28 novembre 2026, affiche 1 890 000 euros. Nous n’avons pas trouvé d’explication publiée à cet écart.',
+        ],
+      },
+      {
+        title: 'Est-il protégé ?',
+        paragraphs: [
+          'Aucune des sources lues ne mentionne de protection au titre des monuments historiques.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Le nom d’un ancien propriétaire célèbre fait-il le prix ?', a: 'Nous ne donnons pas d’avis sur un prix. Ici, le prix affiché a baissé en quelques mois, malgré une large couverture de presse.' },
+      { q: 'Le manoir se visite-t-il ?', a: 'Non, c’est une propriété privée.' },
+    ],
+    sources: [
+      { label: 'Pyla Paris, fiche du manoir du Mée', url: 'https://www.pylaparis.fr/annonce/manoir-du-mee' },
+      { label: 'Country & Town House, 27 mars 2026', url: 'https://www.countryandtownhouse.com/cth-life/properties/karl-lagerfeld-home/' },
+      { label: 'Galerie Magazine, 11 mai 2026', url: 'https://galeriemagazine.com/karl-lagerfelds-former-french-country-house-lists-for-3-2-million/' },
+      { label: 'AOL, reprise d’un article de CNN', url: 'https://www.aol.com/articles/mansion-once-belonging-karl-lagerfeld-151255775.html' },
+    ],
+  },
+  {
+    slug: 'bures-sur-dives-manoir-xvie-siecle-inscrit-a-vendre',
+    art: 'chateau',
+    title: 'Près de Cabourg, un manoir du XVIe siècle inscrit aux monuments historiques est à vendre',
+    description: 'Au bord de la Dives, à un quart d’heure de Cabourg, un manoir du XVIe siècle inscrit aux monuments historiques est à vendre, sur un terrain de 8 168 m².',
+    category: 'Hors norme',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 3,
+    intro: 'À un quart d’heure de Cabourg, au bord de la Dives, un manoir du XVIe siècle cherche preneur. Il est inscrit au titre des monuments historiques, proposé par deux agences, et les annonces ne s’accordent ni sur sa surface ni tout à fait sur son prix.',
+    takeaways: [
+      'Le manoir se trouve à Bures-sur-Dives, commune rattachée à Troarn, selon l’une des annonces.',
+      'Il est inscrit, et non classé, au titre des monuments historiques.',
+      'Le terrain fait 8 168 m², soit environ 0,8 hectare, avec un parc et un verger.',
+      'Annoncé à 1 260 000 euros en juillet 2026 ; le site de l’une des agences affichait 1 155 000 euros fin novembre.',
+    ],
+    sections: [
+      {
+        title: 'Que sait-on du manoir ?',
+        paragraphs: [
+          'Les annonces décrivent un manoir du XVIe siècle, remanié au XVIIIe, avec un parc paysager et un verger au bord de la Dives. La base du ministère de la Culture recense à Bures-sur-Dives un manoir du XVIe siècle inscrit en 1928 pour ses façades et ses toitures. Il s’agit très probablement du même, mais les annonces ne donnent pas son nom.',
+        ],
+      },
+      {
+        title: 'Quelle surface, quel prix ?',
+        paragraphs: [
+          'C’est là que les annonces divergent. La surface habitable est de 380 m², de 396 m² ou de 305 m² selon l’annonce, pour quatre ou cinq chambres. Le terrain, lui, fait 8 168 m² partout.',
+          'Le prix publié en juillet 2026 était de 1 260 000 euros, honoraires de 5 % à la charge de l’acquéreur compris. Fin novembre, le site de Barnes affichait 1 155 000 euros pour la même référence. Le bien est aussi proposé par une agence du réseau Sotheby’s International Realty.',
+        ],
+      },
+      {
+        title: 'Que retenir pour un acheteur ?',
+        paragraphs: [
+          'Deux choses. Quand un bien est confié à plusieurs agences, il faut comparer les annonces : ici, la surface varie de près de 100 m². Et « inscrit » n’est pas « classé » : l’inscription porte ici sur les façades et les toitures, et encadre les travaux qui les touchent.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Pourquoi la surface change-t-elle d’une annonce à l’autre ?', a: 'Les agences ne comptent pas toujours les mêmes pièces. La surface à retenir est celle qui figure dans les documents remis avant la vente.' },
+      { q: 'Qui paie les honoraires ?', a: 'Ici, l’annonce de juillet 2026 les met à la charge de l’acquéreur : ils sont compris dans le prix affiché.' },
+    ],
+    sources: [
+      { label: 'Belles Pierres, annonce de Barnes, 20 juillet 2026', url: 'https://www.bellespierres.com/en/sale/luxury-house/cabourg-14390/exceptionnal-property-1462326/' },
+      { label: 'Belles Pierres, annonce de Sotheby’s International Realty, 18 juillet 2026', url: 'https://www.bellespierres.com/en/sale/luxury-house/bures-sur-dives-14670/exceptionnal-property-1462012/' },
+      { label: 'Ministère de la Culture, base Mérimée, notice PA00111768', url: 'https://pop.culture.gouv.fr/notice/merimee/PA00111768' },
+      { label: 'Barnes, biens à vendre autour de Cabourg', url: 'https://www.barnes-international.com/en/for-sale/france/cabourg-14390/85538790' },
+    ],
+  },
   {
     slug: 'qui-vend-les-biens-atypiques-en-france',
     art: 'atypique',
