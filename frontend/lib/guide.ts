@@ -144,7 +144,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       {
         title: 'Qui paie les honoraires ?',
         paragraphs: [
-          'L’acquéreur, ce qui est moins fréquent. Ils représentent environ 3,67 % et sont compris dans le prix affiché : hors honoraires, le prix est de 19 099 060 euros. La différence compte, car les frais de notaire se calculent sur le prix hors honoraires quand ceux-ci sont à la charge de l’acquéreur.',
+          'L’acquéreur, ce qui est moins fréquent. Ils représentent environ 3,67 % et sont compris dans le prix affiché : hors honoraires, le prix est de 19 099 060 euros.',
         ],
       },
     ],
