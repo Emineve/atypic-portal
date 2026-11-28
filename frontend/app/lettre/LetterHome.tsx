@@ -120,10 +120,10 @@ export default async function LetterHome() {
             intro={
               <>
                 <h1 className="font-serif text-[2.2rem] md:text-6xl lg:text-[3.9rem] tracking-tight leading-[1.03] text-stone-900">
-                  Chaque mois, <span className="italic text-stone-500">nos experts vous ouvrent les portes d’un bien atypique.</span>
+                  Chaque mois, <span className="italic text-stone-500">nous vous ouvrons les portes d’un bien atypique.</span>
                 </h1>
                 <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-stone-700 md:mt-8 md:text-xl md:leading-relaxed">
-                  Nous cherchons, nous visitons, nous faisons les comptes. Vous n’avez plus qu’à oser.
+                  Un bien à la une, ce qu’il coûte vraiment, et les questions à poser avant de signer.
                 </p>
               </>
             }
