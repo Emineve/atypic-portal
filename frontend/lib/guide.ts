@@ -49,6 +49,117 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'paris-ternes-duplex-terrasses-hotel-particulier-voie-privee',
+    art: 'terrasse',
+    title: 'Aux Ternes, un duplex avec 51 m² de terrasse au sommet d’un hôtel particulier, dans une voie privée',
+    description: 'À Paris 17e, les deux derniers étages d’un hôtel particulier présenté comme Art nouveau sont à vendre : 190 m², deux terrasses, 3,75 millions d’euros.',
+    category: 'Hors norme',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 3,
+    intro: 'Les deux derniers étages d’un hôtel particulier, un ascenseur qui arrive dans l’appartement, deux terrasses, le tout dans une voie privée fermée du quartier des Ternes. Ce duplex de 190 m² est à vendre 3,75 millions d’euros.',
+    takeaways: [
+      '190 m² en loi Carrez, six pièces, trois chambres, sur les deux derniers étages.',
+      'Deux terrasses ouvrant sur la réception, dont une de 51 m².',
+      'Prix demandé : 3 750 000 euros, honoraires à la charge du vendeur.',
+      'Ni l’architecte ni la date de l’immeuble ne sont publiés ; aucune protection trouvée.',
+    ],
+    sections: [
+      {
+        title: 'Que comprend le bien ?',
+        paragraphs: [
+          'Un duplex de 190 m² en loi Carrez, avec une réception d’environ 90 m² et trois chambres climatisées, chacune avec sa salle d’eau ou de bains. L’ascenseur dessert directement l’appartement. Deux terrasses prolongent la réception, la plus grande de 51 m², selon l’annonce relayée par Belles Demeures et l’article de MySweetImmo.',
+        ],
+      },
+      {
+        title: 'Où se trouve-t-il ?',
+        paragraphs: [
+          'Dans une voie privée fermée du secteur Ternes-Maillot ; l’adresse n’est pas publiée. Le quartier compte une voie de ce type, la villa des Ternes, lotie à partir de 1822 sur l’ancien parc du château des Ternes, avec un règlement qui protège les arbres et interdit les commerces. Aucune des pages lues ne dit que le duplex s’y trouve : c’est une déduction.',
+        ],
+      },
+      {
+        title: 'Que sait-on de l’immeuble ?',
+        paragraphs: [
+          'Peu de choses. L’annonce le présente comme un hôtel particulier de style Art nouveau. Nous n’avons trouvé ni son architecte, ni sa date, ni de protection au titre des monuments historiques.',
+        ],
+      },
+      {
+        title: 'Qui le vend ?',
+        paragraphs: [
+          'L’agence Varenne, pour 3 750 000 euros, honoraires à la charge du vendeur. MySweetImmo en a parlé le 19 juin 2026 ; l’annonce était encore en ligne sur un portail le 28 novembre 2026.',
+        ],
+      },
+      {
+        title: 'Ce qu’il faut regarder dans un bien de ce type',
+        paragraphs: [
+          'Deux points propres aux derniers étages et aux voies privées : l’étanchéité des terrasses et qui en paie l’entretien, et les charges de la voie, qui s’ajoutent à celles de l’immeuble. Notre guide consacre un article à chacun de ces sujets.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Une voie privée, qu’est-ce que cela change ?', a: 'Les riverains en sont propriétaires et en paient l’entretien. Un règlement peut y limiter certains usages.' },
+      { q: 'La terrasse appartient-elle à l’appartement ?', a: 'Pas toujours : elle peut être une partie commune à usage privatif. Le règlement de copropriété le précise.' },
+    ],
+    sources: [
+      { label: 'MySweetImmo, 19 juin 2026', url: 'https://www.mysweetimmo.com/2026/06/19/a-vendre-a-paris-17e-duplex-avec-terrasses-dans-un-hotel-particulier/' },
+      { label: 'Belles Demeures, annonce de l’agence Varenne', url: 'https://www.bellesdemeures.com/en/listings/sale/tt-2-tb-1-pl-48267/271157463/' },
+      { label: 'Wikipédia, « Villa des Ternes »', url: 'https://fr.wikipedia.org/wiki/Villa_des_Ternes' },
+    ],
+  },
+  {
+    slug: 'paris-luxembourg-duplex-jardin-hotel-particulier-prix-en-baisse',
+    art: 'hotel',
+    title: 'Près du Luxembourg, un duplex de 370 m² avec jardin dans un hôtel particulier : de 22 à 19,8 millions d’euros',
+    description: 'À Paris 6e, un duplex de 371 m² avec 225 m² de jardin privatif, dans un ancien hôtel particulier, est passé de 22 millions à 19,8 millions d’euros.',
+    category: 'Hors norme',
+    published: '2026-11-28',
+    updated: '2026-11-28',
+    readMinutes: 3,
+    intro: 'Un appartement qui se vit comme une maison, avec un jardin de 225 m², à deux pas du jardin du Luxembourg. Ce duplex installé dans un ancien hôtel particulier du 6e arrondissement est à vendre depuis le début de 2026. Son prix affiché a baissé de plus de deux millions d’euros.',
+    takeaways: [
+      'Environ 371 m², dont 364 m² en loi Carrez, huit pièces, six chambres, sur deux niveaux.',
+      'Un jardin privatif de 225 m² et deux terrasses.',
+      'Prix affiché : 19 800 000 euros, après 22 000 000 euros.',
+      'Les honoraires, d’environ 3,67 %, sont à la charge de l’acquéreur et compris dans ces prix.',
+    ],
+    sections: [
+      {
+        title: 'Que comprend le bien ?',
+        paragraphs: [
+          'Un niveau de réception et un rez-de-jardin où se trouvent les chambres : une suite et cinq autres. S’y ajoutent un bureau, une cuisine où l’on dîne, un studio indépendant, une cave et deux places de stationnement dans la cour. Le jardin privatif fait 225 m² ; deux terrasses le complètent.',
+        ],
+      },
+      {
+        title: 'Que sait-on de l’hôtel particulier ?',
+        paragraphs: [
+          'Les annonces le disent d’époque ou de style Directoire, et le présentent comme l’ancienne demeure de Madame de Chateaubriand. Nous n’avons pu vérifier ni le nom de l’hôtel, ni sa date, ni ce lien : il ne repose que sur le texte des agences. Nous n’avons trouvé aucune protection au titre des monuments historiques.',
+        ],
+      },
+      {
+        title: 'Comment le prix a-t-il évolué ?',
+        paragraphs: [
+          'Le bien a d’abord été affiché à 22 millions d’euros, chez deux agences. L’annonce la plus récente, celle de Propriétés Parisiennes Sotheby’s International Realty, indique 19 800 000 euros. Les deux annonces figuraient encore sur un portail le 28 novembre 2026.',
+        ],
+      },
+      {
+        title: 'Qui paie les honoraires ?',
+        paragraphs: [
+          'L’acquéreur, ce qui est moins fréquent. Ils représentent environ 3,67 % et sont compris dans le prix affiché : hors honoraires, le prix est de 19 099 060 euros. La différence compte, car les frais de notaire se calculent sur le prix hors honoraires quand ceux-ci sont à la charge de l’acquéreur.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Un rez-de-jardin dans un hôtel particulier, est-ce un appartement ou une maison ?', a: 'Juridiquement, c’est un lot de copropriété. L’annonce indique ici une copropriété de 26 lots.' },
+      { q: 'Le lien avec un personnage historique est-il vérifié ?', a: 'Non. Il est avancé par les agences ; nous n’avons trouvé aucune source qui le confirme.' },
+    ],
+    sources: [
+      { label: 'Belles Demeures, annonce à 19 800 000 euros', url: 'https://www.bellesdemeures.com/en/listings/sale/tt-2-tb-1-pl-48289/270563333/' },
+      { label: 'Belles Demeures, annonce à 22 000 000 euros', url: 'https://www.bellesdemeures.com/en/listings/sale/tt-2-tb-1-pl-48289/258480991' },
+      { label: 'Belles Demeures, annonce d’une seconde agence', url: 'https://www.bellesdemeures.com/en/listings/sale/tt-2-tb-1-pl-48289/258435391' },
+      { label: 'Paris Ouest Sotheby’s International Realty, rubrique presse', url: 'https://www.parisouest-sothebysrealty.com/en/articles-presse/details/2517/an-island-in-the-city-near-the-luxembourg-gardens' },
+    ],
+  },
+  {
     slug: 'villa-zilveli-butte-bergeyre-terrain-a-vendre',
     art: 'architecte',
     title: 'Butte Bergeyre : la villa Zilveli n’existe plus, son terrain et son permis sont à vendre',
