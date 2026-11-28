@@ -89,7 +89,7 @@ export default function Famille({ extrait, intro, articles }: { extrait?: React.
   return (
     <div>
       {/* 1. La promesse à gauche, la carte d'inscription à droite : une seule action dès l'ouverture */}
-      <div className="grid items-center gap-x-14 gap-y-6 lg:grid-cols-[1.25fr_1fr] lg:gap-y-10">
+      <div className="grid items-center gap-x-14 gap-y-5 lg:grid-cols-[1.25fr_1fr] lg:gap-y-10">
         <div>{intro}</div>
         <div id="recevoir" className="scroll-mt-28 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#3A2E2A] md:p-8">
           {abonne ? (
