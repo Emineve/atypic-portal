@@ -56,7 +56,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     category: 'Actu réseau',
     published: '2026-11-29',
     updated: '2026-11-29',
-    readMinutes: 2,
+    readMinutes: 3,
     intro: 'Le site MySweetImmo indique, dans un article du 28 novembre 2026, qu’une agence installée depuis plus de vingt ans dans le 6e arrondissement de Paris, près du jardin du Luxembourg, devient la première adresse parisienne de Laforêt Collection, la marque du réseau Laforêt consacrée aux biens de famille et de caractère. Ce résumé reprend les faits de cet article, seule source que nous ayons lue.',
     takeaways: [
       'L’agence, située dans le 6e arrondissement, passe sous l’enseigne Laforêt Collection.',
@@ -75,6 +75,13 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         title: 'Où en est Laforêt Collection ?',
         paragraphs: [
           'D’après l’article, le réseau a ouvert une agence pilote au Touquet fin 2025, a retenu 74 villes et territoires, et compte quinze projets en cours, dont Biarritz, Saint-Cloud et Paris. L’objectif affiché par le réseau est de 20 à 25 implantations en deux ans. Ces chiffres sont ceux du réseau.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce que cela change pour un acheteur ?',
+        paragraphs: [
+          'Pour qui cherche un bien de caractère sur la rive gauche, c’est une adresse de plus à inscrire dans sa recherche, à côté des agences spécialisées que nous recensons dans notre tour de France des agences de l’atypique. L’article ne dit pas quels biens l’agence propose aujourd’hui, ni combien relèvent de l’atypique.',
+          'Une enseigne ne dit rien d’un bien en particulier. Devant un atelier, un dernier étage ou un rez-de-chaussée sur cour, les vérifications restent les mêmes, quelle que soit l’agence : la surface réellement comptée, les autorisations des travaux passés, le règlement de copropriété, le diagnostic de performance énergétique. Nos articles des rubriques « Types de biens » et « Visite et négociation » les détaillent.',
         ],
       },
     ],
@@ -122,6 +129,13 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         paragraphs: [
           'Un seul appartement est proposé pour l’instant, le numéro deux : trois chambres, deux salles de bains et un cabinet de toilette, 2 235 pieds carrés, une terrasse privative. Il est chauffé et rafraîchi par des pompes à chaleur. Deux places de stationnement lui sont attachées, comme à chacun des trois autres. Le prix demandé est de 1,1 million de dollars, et les charges de copropriété de 350 dollars par mois.',
           'Deux des quatre appartements, présentés comme des lofts, sont plus petits et donnent sur la baie d’Ipswich. L’article ne donne pas leur prix, ni la surface et le prix du quatrième, et ne signale aucune vente conclue. Pour les photographies et le détail, il faut se reporter à l’article de Boston.com.',
+        ],
+      },
+      {
+        title: 'Que regarder si l’on vise un bien de ce genre en France ?',
+        paragraphs: [
+          'Cette vente américaine pose les questions que rencontre tout acheteur d’un appartement taillé dans une ancienne église. Ce qui fait le charme du bien, la charpente, les grandes fenêtres, le toit d’ardoise, est aussi ce qui coûte à entretenir : il faut savoir ce qui appartient à chacun et ce qui est commun, et qui paie quoi.',
+          'Trois points se demandent dès la première visite : le montant des charges et ce qu’elles couvrent ; la façon dont un grand volume est chauffé, et ce que cela consomme ; le stationnement et les accès, rarement prévus à l’origine. En France s’y ajoutent le changement de destination du bâtiment et, parfois, une protection au titre du patrimoine. Notre article « Église, école, usine : habiter un lieu qui a eu une autre vie » en fait le tour.',
         ],
       },
     ],
