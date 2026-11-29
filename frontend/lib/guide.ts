@@ -49,6 +49,53 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'gloucester-massachusetts-eglise-de-1870-divisee-en-quatre-appartements',
+    art: 'eglise',
+    title: 'Dans le Massachusetts, une église de 1870 divisée en quatre appartements : le premier est à vendre',
+    description: 'À Gloucester, une église méthodiste de 1870 est devenue quatre appartements. Le premier est proposé à 1,1 million de dollars, d’après Boston.com (26 novembre).',
+    category: 'À l’étranger',
+    published: '2026-11-29',
+    updated: '2026-11-29',
+    readMinutes: 3,
+    intro: 'Le site Boston.com rapporte, dans un article du 26 novembre 2026, qu’une ancienne église méthodiste de Gloucester, sur la côte du Massachusetts, a été transformée en quatre appartements en copropriété. Le premier vient d’être mis en vente. Ce résumé reprend les faits de cet article, seule source que nous ayons lue.',
+    takeaways: [
+      'L’église date de 1870 ; elle n’accueille plus de culte depuis 1969 et a été vendue une première fois en 1971.',
+      'Rachetée en 2024 par un constructeur, elle compte désormais quatre appartements.',
+      'Le premier mis en vente fait 2 235 pieds carrés ; son prix demandé est de 1,1 million de dollars.',
+      'La charpente apparente, la forme des fenêtres, le toit d’ardoise et la cloche ont été conservés, selon l’article.',
+    ],
+    sections: [
+      {
+        title: 'De quel bien s’agit-il ?',
+        paragraphs: [
+          'L’église a été construite en 1870 à Bay View, un village de Gloucester, au nord-est du cap Ann, à l’époque où l’extraction du granit faisait vivre la côte. En 1969, la communauté, moins nombreuse, a rejoint une autre paroisse méthodiste. Le bâtiment a été vendu en 1971 à une famille de la ville, qui a aménagé un logement à l’arrière. Le reste n’a jamais été transformé, et l’édifice s’est dégradé.',
+          'En 2024, un constructeur de la région l’a racheté et a mené les travaux à leur terme. Boston.com ne donne ni le prix de cet achat, ni le nom d’un architecte, et ne dit pas si l’église est protégée au titre du patrimoine.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce qui a été gardé de l’église ?',
+        paragraphs: [
+          'D’après l’article, l’intérieur n’a pas été entièrement vidé. Chacun des quatre appartements conserve au moins une des pièces courbes de la charpente d’origine. Les fenêtres sont neuves, mais à leur emplacement et dans leur forme d’origine. Le toit d’ardoise a été réparé plutôt que remplacé.',
+          'La cloche de bronze est restée dans le clocher. Elle porte en relief le nom de l’église et celui de son premier pasteur. L’extérieur, repeint en bleu foncé, garde pour le reste son allure d’origine, à l’exception d’une rangée de petites fenêtres de toit, visible sur une photographie des années 1880 et disparue avant le rachat.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce qui est à vendre, et à quel prix ?',
+        paragraphs: [
+          'Un seul appartement est proposé pour l’instant, le numéro deux : trois chambres, deux salles de bains et un cabinet de toilette, 2 235 pieds carrés, une terrasse privative. Il est chauffé et rafraîchi par des pompes à chaleur. Deux places de stationnement lui sont attachées, comme à chacun des trois autres. Le prix demandé est de 1,1 million de dollars, et les charges de copropriété de 350 dollars par mois.',
+          'Deux des quatre appartements, présentés comme des lofts, sont plus petits et donnent sur la baie d’Ipswich. L’article ne donne pas leur prix, ni la surface et le prix du quatrième, et ne signale aucune vente conclue. Pour les photographies et le détail, il faut se reporter à l’article de Boston.com.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Le prix indiqué est-il un prix de vente ?', a: 'Non. C’est le prix demandé pour le premier appartement mis sur le marché. L’article ne fait état d’aucune vente.' },
+      { q: 'Et en France, peut-on habiter une ancienne église ?', a: 'Oui, sous conditions. Notre article sur les biens qui ont eu une autre vie détaille ce qu’il faut vérifier avant d’acheter.' },
+    ],
+    sources: [
+      { label: 'Boston.com, 26 novembre 2026', url: 'https://www.boston.com/real-estate/on-the-market/2026/11/26/bay-view-methodist-church-gloucester/' },
+    ],
+  },
+  {
     slug: 'paris-ternes-duplex-terrasses-hotel-particulier-voie-privee',
     art: 'terrasse',
     title: 'Aux Ternes, un duplex avec 51 m² de terrasse au sommet d’un hôtel particulier, dans une voie privée',
