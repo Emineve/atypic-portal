@@ -49,6 +49,44 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'laforet-collection-premiere-adresse-a-paris-luxembourg',
+    art: 'hotel',
+    title: 'Laforêt Collection prend sa première adresse à Paris, près du Luxembourg',
+    description: 'Une agence du 6e arrondissement, près du Luxembourg, devient la première adresse parisienne de Laforêt Collection, d’après MySweetImmo (28 novembre 2026).',
+    category: 'Actu réseau',
+    published: '2026-11-29',
+    updated: '2026-11-29',
+    readMinutes: 2,
+    intro: 'Le site MySweetImmo indique, dans un article du 28 novembre 2026, qu’une agence installée depuis plus de vingt ans dans le 6e arrondissement de Paris, près du jardin du Luxembourg, devient la première adresse parisienne de Laforêt Collection, la marque du réseau Laforêt consacrée aux biens de famille et de caractère. Ce résumé reprend les faits de cet article, seule source que nous ayons lue.',
+    takeaways: [
+      'L’agence, située dans le 6e arrondissement, passe sous l’enseigne Laforêt Collection.',
+      'Elle annonce plus de 450 ventes, et exerce aussi la location, la gestion locative et le syndic.',
+      'Le réseau dit avoir ouvert une agence pilote au Touquet fin 2025 et compter quinze projets en cours.',
+      'L’article ne donne ni la date du changement d’enseigne, ni ses conditions.',
+    ],
+    sections: [
+      {
+        title: 'Que s’est-il passé ?',
+        paragraphs: [
+          'Une agence du quartier du Luxembourg rejoint Laforêt Collection et en devient, selon l’article, la première implantation à Paris. Elle est codirigée par deux associés, dont l’un vient de la construction et de la rénovation. L’agence annonce plus de 450 ventes ; ce chiffre est le sien.',
+        ],
+      },
+      {
+        title: 'Où en est Laforêt Collection ?',
+        paragraphs: [
+          'D’après l’article, le réseau a ouvert une agence pilote au Touquet fin 2025, a retenu 74 villes et territoires, et compte quinze projets en cours, dont Biarritz, Saint-Cloud et Paris. L’objectif affiché par le réseau est de 20 à 25 implantations en deux ans. Ces chiffres sont ceux du réseau.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'La date d’ouverture est-elle connue ?', a: 'Non. L’article ne dit pas quand l’agence a changé d’enseigne.' },
+      { q: 'Qu’est-ce que Laforêt Collection ?', a: 'La marque du réseau Laforêt pour les biens de famille et de caractère. Notre article du 26 novembre en présente le lancement.' },
+    ],
+    sources: [
+      { label: 'MySweetImmo, 28 novembre 2026', url: 'https://www.mysweetimmo.com/2026/11/28/immobilier-paris-gregoire-parcollet-des-chantiers-aux-biens-de-caractere/' },
+    ],
+  },
+  {
     slug: 'gloucester-massachusetts-eglise-de-1870-divisee-en-quatre-appartements',
     art: 'eglise',
     title: 'Dans le Massachusetts, une église de 1870 divisée en quatre appartements : le premier est à vendre',
