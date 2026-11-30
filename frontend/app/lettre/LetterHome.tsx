@@ -1,18 +1,20 @@
+import Link from 'next/link';
 import SiteHeader from '../SiteHeader';
 import { publishedArticles } from '../../lib/guide';
 import { typo } from '../../lib/typo';
-import { NEWSLETTERS } from '../../lib/newsletters';
-import { ARTICLES_DU_THEME } from '../../lib/themeArticles';
-import Famille from './Famille';
+import { MOIS, NEWSLETTERS, themeDe } from '../../lib/newsletters';
+import { ARTICLES_DU_THEME, sujetCourt } from '../../lib/themeArticles';
+import { getAnnonces, type AnnonceReperee } from '../../lib/themeAnnonces';
+import { peauDe, photoDe, slugDuMoment } from '../../lib/peaux';
+import Ouverture from './Ouverture';
 import Mesure from './Mesure';
-import { BIENS_EXEMPLE, EXEMPLES_ACTIFS } from '../../lib/lettreExemples';
-import { Verriere } from './Beton';
+import { EXEMPLES_ACTIFS } from '../../lib/lettreExemples';
 import type { LetterItem } from './LetterView';
 import { getIssue, getIssues } from '../../lib/lettre';
 
-// L'accueil du mode lettre, de haut en bas : la promesse et l'abonnement à la newsletter, le premier numéro, le calendrier des douze thèmes,
-// puis les biens parus dans la newsletter. Rien d'autre pour le moment.
-// Tant qu'aucun numéro n'est paru, les numéros et les biens affichés sont ceux de lib/lettreExemples.ts.
+// L'accueil du mode lettre est le générique de la série. De haut en bas : l'ouverture dans la peau du thème du mois
+// (sa photo quand il en a une, sinon son mur), les douze matières en mosaïque, les annonces du moment tous thèmes confondus,
+// quelques articles, les biens parus dans la newsletter quand il y en a, les questions, et l'abonnement sur fond jaune.
 
 // Les questions de l'accueil : ce qu'est le site, ce qu'est sa newsletter, ce qu'on fait de l'adresse e-mail
 const QUESTIONS: [string, string][] = [
@@ -25,8 +27,13 @@ const QUESTIONS: [string, string][] = [
   ['Que faites-vous de mon adresse e-mail ?', 'Elle sert à vous envoyer la newsletter, rien d’autre. Elle n’est ni vendue ni transmise, et chaque numéro contient un lien pour se désinscrire en un clic.'],
 ];
 
-// Le titre de la newsletter s'écrit en italique dans le texte courant, comme tout titre de publication
-const titreEnItalique = (t: string) => t.split('Béton ciré').flatMap((part, i) => (i === 0 ? [part] : [<em key={i}>Béton ciré</em>, part]));
+// Les grands titres : la même police étroite et très grasse que sur les pages thème
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const H2 = 'text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl';
+const BLOC = 'px-6 py-16 md:py-24';
+const LARGEUR = 'mx-auto max-w-6xl';
+const Maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const euros = (n: number | null) => (n == null ? '' : n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' €');
 
@@ -65,54 +72,47 @@ function BienCard({ b }: { b: LetterItem }) {
   );
 }
 
-// Quatre articles à la une sur l'accueil, qui tournent tout seuls : le dernier article publié,
-// puis trois articles du thème en cours (Béton ciré jusqu'au premier numéro), qui changent chaque jour.
-function ArticlesUne() {
+// Les articles de l'accueil tournent tout seuls : le dernier article publié, puis deux articles du thème du moment, qui changent chaque jour.
+function articlesUne(slug: string) {
   const tous = publishedArticles();
   const maintenant = new Date();
-  const enCours = maintenant.getFullYear() < 2027 ? undefined : NEWSLETTERS.find((n) => n.mois === maintenant.getMonth() + 1);
-  const slugs = ARTICLES_DU_THEME[enCours?.slug ?? 'beton-cire'] ?? [];
-  const dernier = [...tous].sort((a, b) => b.published.localeCompare(a.published))[0];
-  const duTheme = slugs.map((s) => tous.find((a) => a.slug === s)).filter((a): a is NonNullable<typeof a> => !!a && a.slug !== dernier?.slug);
+  const slugs = ARTICLES_DU_THEME[slug] ?? [];
+  const dernier = tous[0];
+  const duTheme = slugs.map((x) => tous.find((a) => a.slug === x)).filter((a): a is NonNullable<typeof a> => !!a && a.slug !== dernier?.slug);
   // le jour sert de compteur : la liste avance d'un cran par jour et revient au début
   const jour = Math.floor((maintenant.getTime() + 3600000) / 86400000);
-  const tournants = duTheme.length <= 3 ? duTheme : [0, 1, 2].map((k) => duTheme[(jour + k) % duTheme.length]);
-  const liste = [dernier, ...tournants].filter((a): a is NonNullable<typeof a> => !!a);
-  if (liste.length === 0) return null;
-  return (
-    <section className="mt-16 md:mt-24" aria-labelledby="articles-une">
-      <h2 id="articles-une" className="font-serif text-3xl leading-[1.1] text-stone-900 md:text-4xl">
-        Nos articles <span className="italic text-stone-500">à la une.</span>
-      </h2>
-      {/* une liste calme : la rubrique en petit, le titre en serif, un filet entre chaque */}
-      <ul className="mt-6 max-w-3xl border-b border-stone-200 md:mt-8">
-        {liste.map((a) => (
-          <li key={a.slug} className="border-t border-stone-200">
-            <a href={`/guide/${a.slug}`} className="group block py-5 md:py-6">
-              <span className="block text-[15px] text-stone-500">{a.category} · {a.readMinutes} min de lecture</span>
-              <span className="mt-1 block font-serif text-[1.4rem] leading-snug text-stone-900 underline-offset-4 group-hover:underline md:text-[1.6rem]">{typo(a.title)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6">
-        <a href="/guide" className="text-[15px] font-medium text-stone-900 underline underline-offset-4 decoration-stone-400">Découvrir tous les articles</a>
-      </p>
-    </section>
-  );
+  const tournants = duTheme.length <= 2 ? duTheme : [0, 1].map((k) => duTheme[(jour + k) % duTheme.length]);
+  return [dernier, ...tournants].filter((a): a is NonNullable<typeof a> => !!a);
 }
 
 export default async function LetterHome() {
   const parus = (await getIssues()).filter((i) => i.paru);
-  // Tant qu'aucun numéro n'est paru, l'accueil montre des numéros d'exemple, sans lien
+  // Les biens parus dans la newsletter : rien tant qu'aucun numéro n'est paru
   const exemples = parus.length === 0 && EXEMPLES_ACTIFS;
   const full = exemples ? [] : await Promise.all(parus.slice(0, 2).map((i) => getIssue(i.numero)));
-  const biens: { b: LetterItem; numero: number; une: boolean }[] = exemples
-    ? BIENS_EXEMPLE
-    : full.flatMap((d) => (d ? [...d.items].sort((x, y) => Number(y.id === (d.issue.content as { une_id?: string }).une_id) - Number(x.id === (d.issue.content as { une_id?: string }).une_id)).map((b, k) => ({ b, numero: d.issue.numero, une: k === 0 })) : []));
+  const biens: LetterItem[] = full.flatMap((d) => (d ? d.items : []));
+
+  const slug = slugDuMoment();
+  const theme = themeDe(slug);
+  const peau = peauDe(slug);
+  const mois = MOIS[theme.mois - 1];
+  const deMois = /^[aeiouéèh]/i.test(mois) ? `d’${mois}` : `de ${mois}`;
+  const filet = { borderColor: peau.encre };
+
+  // Les annonces du moment, tous thèmes confondus : on en prend une par thème à tour de rôle, en commençant par le thème du mois
+  const parTheme = await Promise.all(NEWSLETTERS.map(async (n) => ({ n, liste: await getAnnonces(n.slug) })));
+  parTheme.sort((a, b) => Number(b.n.slug === slug) - Number(a.n.slug === slug));
+  const annonces: { a: AnnonceReperee; nom: string }[] = [];
+  for (let rang = 0; rang < 3 && annonces.length < 6; rang++) {
+    for (const { n, liste } of parTheme) {
+      if (liste[rang] && annonces.length < 6 && !annonces.some((x) => x.a.url === liste[rang].url)) annonces.push({ a: liste[rang], nom: n.nom });
+    }
+  }
+  const total = parTheme.reduce((t, x) => t + x.liste.length, 0);
+  const articles = articlesUne(slug);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#FCFBF8] text-[#3A2E2A] font-sans">
+    <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: peau.papier, color: peau.encre }}>
       <SiteHeader />
       {/* le filtre qui donne aux croquis des vignettes leur trait à main levée */}
       <svg aria-hidden width="0" height="0" className="absolute">
@@ -122,62 +122,141 @@ export default async function LetterHome() {
         </filter>
       </svg>
 
-      <main className="max-w-6xl mx-auto px-6 pt-1 md:pt-20 pb-24">
-        <section className="mb-16 md:mb-24">
-          <Famille
-            articles={<ArticlesUne />}
-            intro={
-              <>
-                <h1 className="font-serif text-[2.2rem] md:text-6xl lg:text-[3.9rem] tracking-tight leading-[1.03] text-stone-900">
-                  Chaque mois, <span className="italic text-stone-500">nous vous ouvrons les portes d’un bien atypique.</span>
-                </h1>
-                <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-stone-700 md:mt-8 md:text-xl md:leading-relaxed">
-                  Un bien à la une, ce qu’il coûte vraiment, et les questions à poser avant de signer.
-                </p>
-              </>
-            }
-              extrait={
-                <span className="block">
-                  <span className="block overflow-hidden rounded-[10px]">
-                    <Verriere label="La visite filmée du premier numéro" />
-                  </span>
-                  <span className="mt-2 block text-sm text-stone-500">Dans chaque numéro, la visite en vidéo</span>
-                </span>
-              }
-          />
-        </section>
+      <Ouverture peau={peau} photo={photoDe(slug)}>
+        <p className="text-lg font-semibold md:text-xl">Le média de l’immobilier atypique</p>
+        <h1 className="mt-3 text-[19vw] leading-[0.84] md:text-[10.5rem] lg:text-[14.5rem]" style={{ ...TITRE, fontStretch: '68%', letterSpacing: '-0.03em' }}>loftissime.</h1>
+        <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">
+          Une newsletter, douze thèmes, un par mois. En {mois} : {theme.nom}, {sujetCourt(slug).toLowerCase()}.
+        </p>
+        <div className="mt-10 flex flex-wrap gap-3 md:mt-12">
+          <Link href="/recevoir" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
+            Recevoir la newsletter
+          </Link>
+          <Link href={`/theme/${slug}`} className="px-7 py-5 text-xl font-extrabold" style={{ backgroundColor: peau.encre, color: peau.papier }}>
+            Voir le numéro {deMois}
+          </Link>
+        </div>
+      </Ouverture>
 
-        {biens.length > 0 && (
-          <section>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-stone-900 pt-4">
-              <h2 className="font-serif text-3xl leading-tight text-stone-900 md:text-4xl">Nos biens à la une</h2>
-              <p className="text-sm text-stone-500">Parus dans la newsletter</p>
-            </div>
-            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {biens.map(({ b }) => (
+      {/* les douze matières : le calendrier de l'année, en grands pavés bord à bord */}
+      <section aria-labelledby="douze-matieres">
+        <div className="px-6 pb-10 pt-16 md:pb-12 md:pt-24">
+          <h2 id="douze-matieres" className={`${LARGEUR} ${H2}`} style={TITRE}>Douze matières, douze mois</h2>
+        </div>
+        <ul className="grid grid-cols-2 lg:grid-cols-3">
+          {NEWSLETTERS.map((n) => {
+            const p = peauDe(n.slug);
+            return (
+              <li key={n.slug}>
+                <Link href={`/theme/${n.slug}`} className="group flex min-h-[11rem] flex-col justify-end p-4 sm:min-h-[15rem] sm:p-7 md:min-h-[19rem]" style={{ ...p.mur, color: p.surMur }}>
+                  <span className="text-[15px] font-bold sm:text-[17px]">{Maj(MOIS[n.mois - 1])}</span>
+                  <span className="mt-1 text-[1.85rem] leading-[0.92] underline-offset-8 group-hover:underline sm:text-[3.2rem] md:text-[4rem]" style={TITRE}>{n.nom}</span>
+                  <span className="mt-2 text-sm font-semibold leading-snug sm:mt-3 sm:text-[17px]">{sujetCourt(n.slug)}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {annonces.length > 0 && (
+        <section className={BLOC} aria-labelledby="annonces-moment">
+          <div className={LARGEUR}>
+            <h2 id="annonces-moment" className={H2} style={TITRE}>Les annonces du moment</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: peau.gris }}>
+              Des biens repérés chez les agences, que nous n’avons pas visités. {total > annonces.length ? `${total} annonces en ce moment, classées par thème.` : 'Tous thèmes confondus.'}
+            </p>
+            <ul className="mt-10 border-y-[3px] md:mt-14" style={filet}>
+              {annonces.map(({ a, nom }, i) => (
+                <li key={a.url} className={i === 0 ? '' : 'border-t'} style={filet}>
+                  <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-7 md:py-8">
+                    <span className="min-w-0 flex-[1_1_26rem]">
+                      <span className="block text-base font-bold">{nom}</span>
+                      <span className="mt-1 block text-[1.75rem] leading-[1.05] md:text-[2.4rem]" style={GRAS}>{a.lieu}</span>
+                      <span className="mt-2 block text-lg leading-snug" style={{ color: peau.gris }}>
+                        {[`${a.type}${a.travaux ? `, ${a.travaux}` : ''}`, a.surface].filter(Boolean).join(' · ')}
+                      </span>
+                    </span>
+                    <span className="flex flex-col items-start gap-3">
+                      {a.prix && <span className="text-[1.75rem] leading-none md:text-[2.4rem]" style={TITRE}>{a.prix}</span>}
+                      <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
+                        {a.agence.toLowerCase() === 'particulier' ? 'Vendu par son propriétaire' : `Voir chez ${a.agence}`} <span aria-hidden>↗</span>
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {articles.length > 0 && (
+        <section className={BLOC} aria-labelledby="a-lire" style={{ backgroundColor: peau.encre, color: peau.papier }}>
+          <div className={LARGEUR}>
+            <h2 id="a-lire" className={H2} style={TITRE}>À lire</h2>
+            <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
+              {articles.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/guide/${a.slug}`} className="group block border-t-[3px] border-[#F6CF4E] pt-5">
+                    <span className="block text-[1.6rem] leading-[1.12] underline-offset-4 group-hover:underline" style={GRAS}>{typo(a.title)}</span>
+                    <span className="mt-3 block text-base" style={{ color: peau.moyen }}>{a.category} · {a.readMinutes} min de lecture</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10">
+              <Link href="/guide" className="inline-block border-2 px-5 py-3 text-base font-bold" style={{ borderColor: peau.papier }}>Tous les articles</Link>
+            </p>
+          </div>
+        </section>
+      )}
+
+      {biens.length > 0 && (
+        <section className={BLOC} aria-labelledby="biens-une" style={{ backgroundColor: peau.moyen }}>
+          <div className={LARGEUR}>
+            <h2 id="biens-une" className={H2} style={TITRE}>Nos biens à la une</h2>
+            <p className="mt-5 text-lg" style={{ color: peau.gris }}>Parus dans la newsletter.</p>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {biens.map((b) => (
                 <li key={b.id}>
                   <BienCard b={b} />
                 </li>
               ))}
             </ul>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        <section className="mt-16 md:mt-24 border-t border-stone-900 pt-4">
-          <h2 className="font-serif text-3xl leading-[1.1] text-stone-900 md:text-4xl">Vos questions, <span className="italic text-stone-500">nos réponses.</span></h2>
-          <div className="mt-2 max-w-3xl">
+      <section className={BLOC} aria-labelledby="questions">
+        <div className={LARGEUR}>
+          <h2 id="questions" className={H2} style={TITRE}>Vos questions, nos réponses</h2>
+          <div className="mt-8 max-w-3xl border-t-[3px]" style={filet}>
             {QUESTIONS.map(([q, r], i) => (
-              <details key={q} open={i === 0} className="group border-b border-stone-200">
-                <summary className="flex cursor-pointer outline-none focus-visible:underline decoration-stone-900 underline-offset-4 list-none items-baseline justify-between gap-6 py-5 font-serif text-xl md:text-2xl leading-snug text-stone-900 [&::-webkit-details-marker]:hidden">
-                  <span>{titreEnItalique(q)}</span>
-                  <span aria-hidden className="font-sans text-xl text-stone-500 transition-transform group-open:rotate-45">+</span>
+              <details key={q} open={i === 0} className="group border-b" style={filet}>
+                <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 text-[1.4rem] leading-snug outline-none focus-visible:underline md:text-[1.6rem] [&::-webkit-details-marker]:hidden" style={GRAS}>
+                  <span>{q}</span>
+                  <span aria-hidden className="text-2xl transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <p className="pb-6 text-lg leading-relaxed text-stone-700">{titreEnItalique(r)}</p>
+                <p className="pb-6 text-lg leading-relaxed" style={{ color: peau.gris }}>{r}</p>
               </details>
             ))}
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      {/* l'abonnement : le seul endroit où le jaune prend toute la place */}
+      <section className="bg-[#F6CF4E] px-6 py-20 text-[#1f1e1c] md:py-28" aria-labelledby="choisir">
+        <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-10`}>
+          <div className="min-w-0 flex-[1_1_30rem]">
+            <h2 id="choisir" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Choisissez vos thèmes</h2>
+            <p className="mt-6 max-w-xl text-xl leading-snug">Vous recevez les numéros qui vous intéressent. Un numéro par mois, gratuit.</p>
+          </div>
+          <Link href="/recevoir" className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
+            Je m’abonne
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

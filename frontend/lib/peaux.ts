@@ -113,3 +113,17 @@ export const PEAUX: Record<string, Peau> = {
 };
 
 export const peauDe = (slug: string): Peau => PEAUX[slug] || PEAUX['beton-cire'];
+
+// La photo d'ouverture d'un thème : une image forte, plein écran, sur laquelle se pose le titre.
+// Tant qu'un thème n'a pas sa photo, c'est le mur dessiné qui ouvre la page. Une photo n'entre ici qu'avec ses droits :
+// une image libre de droits ou une image à nous, jamais la photo d'une annonce. Le crédit s'affiche sous l'image.
+export type PhotoOuverture = { src: string; alt: string; credit?: string; position?: string };
+export const PHOTOS: Record<string, PhotoOuverture> = {};
+export const photoDe = (slug: string): PhotoOuverture | undefined => PHOTOS[slug];
+
+// Le thème du moment : celui du mois en cours, et Béton ciré tant que le premier numéro n'est pas paru (janvier 2027)
+export function slugDuMoment(maintenant = new Date()): string {
+  if (maintenant.getFullYear() < 2027) return 'beton-cire';
+  const ordre = ['beton-cire', 'brique', 'verriere', 'cour-pavee', 'zinc', 'a-flot', 'pierre-seche', 'seconde-vie', 'etabli', 'pilotis', 'parpaing', 'laiton'];
+  return ordre[maintenant.getMonth()];
+}

@@ -8,7 +8,8 @@ import { agencesDe, jourEnClair, type AnnonceReperee } from '../../lib/themeAnno
 import { typo } from '../../lib/typo';
 import type { IssueRow } from '../../lib/lettre';
 import { MOIS, NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
-import { peauDe } from '../../lib/peaux';
+import { peauDe, photoDe } from '../../lib/peaux';
+import Ouverture from './Ouverture';
 
 
 
@@ -62,9 +63,8 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
     <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: peau.papier, color: peau.encre }} data-source={source}>
       <SiteHeader />
 
-      {/* le mur : la matière du thème, et son nom en très grand */}
-      <header className="px-6 pb-14 pt-16 md:pb-20 md:pt-28" style={{ ...peau.mur, color: peau.surMur }}>
-        <div className={LARGEUR}>
+      {/* l'ouverture : la photo du thème quand il en a une, sinon le mur de sa matière ; le nom en très grand */}
+      <Ouverture peau={peau} photo={photoDe(theme.slug)}>
           <p className="text-lg font-semibold md:text-xl">Le numéro {deMois}</p>
           <h1 className="mt-3 text-[20vw] leading-[0.86] md:text-[9.5rem] lg:text-[13rem]" style={TITRE}>{theme.nom}</h1>
           <p className="mt-7 max-w-2xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2rem]">{theme.sujet}</p>
@@ -83,8 +83,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
               </a>
             )}
           </div>
-        </div>
-      </header>
+      </Ouverture>
 
       {annonces.length > 0 && (
         <section id="annonces" className={`${BLOC} scroll-mt-20`} aria-labelledby="titre-annonces">
