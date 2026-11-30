@@ -34,7 +34,7 @@ export interface GuideArticle {
   title: string;
   description: string; // résumé pour Google et les réseaux (150 à 160 caractères)
   category: GuideRubric;
-  tags?: string[]; // étiquettes libres, en plus de la rubrique : un arrondissement de Paris (« Paris 18e »), un lieu. Servent de filtre sur la page du guide.
+  tags?: string[]; // étiquettes, en plus de la rubrique : un lieu (« Paris 18e ») et, s'il y a lieu, un ou deux thèmes des lettres (le nom exact dans newsletters.ts : « Verrière », « Brique »…). Servent de filtres sur la page du guide.
   published: string; // AAAA-MM-JJ : date de mise en ligne
   updated: string; // AAAA-MM-JJ : dernière vérification des informations
   readMinutes: number;
@@ -55,7 +55,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Plaine-Monceau : la Ville de Paris vend un hôtel particulier de 1880, après une enchère sans preneur',
     description: 'Dans le 17e arrondissement, la Ville de Paris propose à 3,3 millions d’euros un hôtel particulier de 611 m² bâti en 1880. Il ne peut pas devenir des bureaux.',
     category: 'Hors norme',
-    tags: ['Paris 17e'],
+    tags: ['Paris 17e', 'Laiton'],
     published: '2026-11-30',
     updated: '2026-11-30',
     readMinutes: 3,
@@ -105,7 +105,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Faubourg Saint-Germain : un hôtel particulier de 470 m² dans d’anciennes dépendances du XVIIIe siècle',
     description: 'Dans le 7e arrondissement, un hôtel particulier de 470 m² sur cinq niveaux, réhabilité en 2019, était proposé à 18,9 millions d’euros en juillet 2026.',
     category: 'Hors norme',
-    tags: ['Paris 7e'],
+    tags: ['Paris 7e', 'Laiton'],
     published: '2026-11-30',
     updated: '2026-11-30',
     readMinutes: 3,
@@ -152,7 +152,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Près du canal Saint-Martin, un garage de 1935 devient seize logements',
     description: 'Dans le 10e arrondissement, un ancien garage de 1935, incendié en 2020, est transformé en seize logements sociaux et un commerce. Livraison : fin 2027.',
     category: 'Surfaces et travaux',
-    tags: ['Paris 10e'],
+    tags: ['Paris 10e', 'Seconde vie'],
     published: '2026-11-30',
     updated: '2026-11-30',
     readMinutes: 3,
@@ -200,7 +200,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'À Paris, près d’un acheteur sur trois au-delà de 3 millions d’euros ne vit pas en France',
     description: 'Une étude commandée par le réseau Engel & Völkers, fondée sur les données des notaires, décrit qui sont les acheteurs parisiens au-delà de 3 millions d’euros.',
     category: 'Marché',
-    tags: ['Paris'],
+    tags: ['Paris', 'Laiton'],
     published: '2026-11-30',
     updated: '2026-11-30',
     readMinutes: 3,
@@ -248,7 +248,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'À Montmartre, l’atelier que Toulouse-Lautrec aurait occupé est à vendre',
     description: 'À Montmartre, un atelier sous verrière présenté comme celui de Toulouse-Lautrec est à vendre 1 150 000 euros. Des experts le situeraient à une autre adresse.',
     category: 'Hors norme',
-    tags: ['Paris 18e'],
+    tags: ['Paris 18e', 'Verrière'],
     published: '2026-11-30',
     updated: '2026-11-30',
     readMinutes: 4,
@@ -306,6 +306,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'En Loire-Atlantique, la commune d’Oudon met en vente son ancien presbytère de 1903',
     description: 'À Oudon, en Loire-Atlantique, la commune met en vente l’ancien presbytère du bourg, construit en 1903 et acheté fin 2024. Deux agences sont chargées de la vente.',
     category: 'Hors norme',
+    tags: ['Seconde vie', 'Pierre sèche'],
     published: '2026-11-30',
     updated: '2026-11-30',
     readMinutes: 3,
@@ -355,6 +356,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Le projet de loi logement a été voté à l’Assemblée le 24 novembre 2026. DPE, confort d’été, bureaux en logements : ce qui est voté et ce qui reste à trancher.',
     category: 'Surfaces et travaux',
+    tags: ['Béton ciré'],
     published: '2026-11-30',
     updated: '2026-11-30',
     readMinutes: 5,
@@ -428,6 +430,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Laforêt Collection prend sa première adresse à Paris, près du Luxembourg',
     description: 'Une agence du 6e arrondissement, près du Luxembourg, devient la première adresse parisienne de Laforêt Collection, d’après MySweetImmo (28 novembre 2026).',
     category: 'Actu réseau',
+    tags: ['Laiton'],
     published: '2026-11-29',
     updated: '2026-11-29',
     readMinutes: 3,
@@ -473,6 +476,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Dans le Massachusetts, une église de 1870 divisée en quatre appartements : le premier est à vendre',
     description: 'À Gloucester, une église méthodiste de 1870 est devenue quatre appartements. Le premier est proposé à 1,1 million de dollars, d’après Boston.com (26 novembre).',
     category: 'À l’étranger',
+    tags: ['Seconde vie'],
     published: '2026-11-29',
     updated: '2026-11-29',
     readMinutes: 3,
@@ -527,7 +531,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Aux Ternes, un duplex avec 51 m² de terrasse au sommet d’un hôtel particulier, dans une voie privée',
     description: 'À Paris 17e, les deux derniers étages d’un hôtel particulier présenté comme Art nouveau sont à vendre : 190 m², deux terrasses, 3,75 millions d’euros.',
     category: 'Hors norme',
-    tags: ['Paris 17e'],
+    tags: ['Paris 17e', 'Zinc', 'Laiton'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 3,
@@ -586,6 +590,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Près du Luxembourg, un duplex de 370 m² avec jardin dans un hôtel particulier : de 22 à 19,8 millions d’euros',
     description: 'À Paris 6e, un duplex de 371 m² avec 225 m² de jardin privatif, dans un ancien hôtel particulier, est passé de 22 millions à 19,8 millions d’euros.',
     category: 'Hors norme',
+    tags: ['Laiton'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 3,
@@ -639,7 +644,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Butte Bergeyre : la villa Zilveli n’existe plus, son terrain et son permis sont à vendre',
     description: 'La villa moderniste de Jean Welz, à Paris 19e, a été démolie en 2022. Le terrain est proposé avec un permis de reconstruction, pour 2,5 millions d’euros.',
     category: 'Architecture',
-    tags: ['Paris 19e'],
+    tags: ['Paris 19e', 'Pilotis'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -707,6 +712,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'À Vaucresson, la maison de George Washington venue en kit de l’Exposition coloniale de 1931',
     description: 'La réplique de Mount Vernon, à Vaucresson, a été construite pour l’Exposition coloniale de 1931 par Sears, puis remontée dans les Hauts-de-Seine. Son histoire.',
     category: 'Hors norme',
+    tags: ['Laiton'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -770,6 +776,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'La propriété de David Lynch à Los Angeles, avec sa maison de Lloyd Wright, s’est vendue 13 millions de dollars',
     description: 'Mise en vente 15 millions de dollars en septembre 2025, la propriété du cinéaste David Lynch, dans les collines d’Hollywood, a trouvé preneur à 13 millions en mars 2026.',
     category: 'Hors norme',
+    tags: ['Pilotis'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -827,6 +834,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'À Saint-Prix, l’ancien atelier du peintre Albert Maignan est à vendre 890 000 euros',
     description: 'Construit en 1894 pour le peintre Albert Maignan, au pied de la forêt de Montmorency, cet atelier devenu maison de 196 m² est proposé à 890 000 euros.',
     category: 'Hors norme',
+    tags: ['Verrière'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -884,6 +892,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'À Grimaud, la villa Vent d’Aval, dessinée par Pierre Chareau en 1928, est à vendre 3,9 millions d’euros',
     description: 'Conçue en 1928 par Pierre Chareau dans le domaine de Beauvallon, achevée en 1950, la villa Vent d’Aval est inscrite aux monuments historiques. Elle est à vendre.',
     category: 'Architecture',
+    tags: ['Pilotis'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -942,6 +951,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Face au Palais des Papes, une bastide transformée par Rudy Ricciotti est à vendre 4,39 millions d’euros',
     description: 'À Villeneuve-lès-Avignon, une bastide du XIXe siècle rénovée et agrandie par l’architecte Rudy Ricciotti en 2014 est proposée à 4,39 millions d’euros.',
     category: 'Architecture',
+    tags: ['Pilotis'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 3,
@@ -987,7 +997,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Au Castel Béranger d’Hector Guimard, un trois-pièces de 58 m² est à vendre 1,198 million d’euros',
     description: 'Dans l’immeuble Art nouveau d’Hector Guimard, classé monument historique à Paris 16e, un appartement de 58 m² est proposé à 1 198 000 euros.',
     category: 'Architecture',
-    tags: ['Paris 16e'],
+    tags: ['Paris 16e', 'Pilotis'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -1047,6 +1057,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Le manoir du Mée, ancienne maison de campagne de Karl Lagerfeld, est à vendre',
     description: 'Construit en 1749 au Mée-sur-Seine, le manoir que Karl Lagerfeld a possédé de 1986 à 1998 est à vendre. Annoncé à 2,7 millions d’euros, il est affiché à 1,89 million.',
     category: 'Hors norme',
+    tags: ['Pierre sèche'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -1101,6 +1112,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Près de Cabourg, un manoir du XVIe siècle inscrit aux monuments historiques est à vendre',
     description: 'Au bord de la Dives, à un quart d’heure de Cabourg, un manoir du XVIe siècle inscrit aux monuments historiques est à vendre, sur un terrain de 8 168 m².',
     category: 'Hors norme',
+    tags: ['Pierre sèche'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 3,
@@ -1362,6 +1374,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Acheter ou vendre une péniche : les agences spécialisées de l’habitat fluvial',
     description: 'Cinq agences et cabinets se consacrent aux péniches et aux maisons flottantes, presque tous sur la Seine. Qui sont-ils, et que font-ils de plus qu’une agence classique ?',
     category: 'Actu réseau',
+    tags: ['À flot'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -1429,6 +1442,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Lofts et anciens locaux transformés : les agences qui en ont fait leur spécialité',
     description: 'De Tourcoing à Bordeaux, de Pantin à Montpellier, tour d’horizon des agences spécialisées dans les lofts, les anciennes usines et les ateliers convertis.',
     category: 'Actu réseau',
+    tags: ['Brique'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -1500,6 +1514,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Maisons d’architecte : les agences qui vendent une signature',
     description: 'Deux agences se consacrent à l’architecture des XXe et XXIe siècles, d’autres en font une ligne à part. Qui vend les maisons d’architecte en France ?',
     category: 'Actu réseau',
+    tags: ['Pilotis'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -1565,6 +1580,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Moulins, granges, presbytères : les agences des biens de caractère, région par région',
     description: 'Seize agences et réseaux spécialisés dans les moulins, les manoirs, les longères et les maisons de caractère, de la Normandie au Luberon.',
     category: 'Actu réseau',
+    tags: ['Pierre sèche'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 6,
@@ -1655,6 +1671,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Caractère, collection, prestige : ce que les grandes enseignes proposent pour les biens hors norme',
     description: 'Laforêt, Century 21, L’Adresse, iad, Safti, Barnes, Junot, Féau : tour d’horizon des marques, départements et services dédiés aux biens de caractère et de prestige.',
     category: 'Actu réseau',
+    tags: ['Laiton'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -2040,6 +2057,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Aux Pays-Bas, les bureaux transformés en logements reculent pour la quatrième année',
     description: 'En 2025, environ 6 400 logements sont nés de la transformation de bureaux, commerces ou ateliers aux Pays-Bas, 19 % de moins qu’en 2024. Les chiffres de l’office statistique.',
     category: 'À l’étranger',
+    tags: ['Seconde vie'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -2107,6 +2125,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'À New York, les bureaux deviennent des logements à un rythme record, sous l’œil des inspecteurs',
     description: 'New York est la première ville américaine pour les logements prévus dans d’anciens bureaux. Après un incident de chantier en juillet 2026, la ville a inspecté 180 sites.',
     category: 'À l’étranger',
+    tags: ['Seconde vie'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -2174,6 +2193,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'À Calgary, la Ville paie pour que 21 immeubles de bureaux deviennent des logements',
     description: 'Calgary, au Canada, subventionne la conversion de bureaux du centre-ville : 21 projets, 2 667 logements, jusqu’à 75 dollars par pied carré. Ce que dit la Ville.',
     category: 'À l’étranger',
+    tags: ['Seconde vie'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -2224,6 +2244,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'En Angleterre, vivre sur un bateau sans amarrage fixe : la règle des 14 jours remise à plat',
     description: 'Le gestionnaire des canaux anglais et gallois augmente ses licences et prépare une réforme des règles pour les bateaux habités sans amarrage attitré. Le calendrier.',
     category: 'À l’étranger',
+    tags: ['À flot'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -2293,6 +2314,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Aux États-Unis, l’État donne ses phares, et vend aux enchères ceux dont personne ne veut',
     description: 'Une loi américaine de 2000 organise la cession gratuite des phares à des organismes publics ou associatifs, puis leur vente aux enchères. Deux exemples en 2026.',
     category: 'À l’étranger',
+    tags: ['Seconde vie'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -2354,6 +2376,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'En Angleterre, comment l’Église anglicane vend une église fermée',
     description: 'L’Église d’Angleterre ferme 20 à 25 églises par an. Chaque cession passe par une consultation publique. La procédure, et un exemple à Sheffield à l’été 2026.',
     category: 'À l’étranger',
+    tags: ['Seconde vie'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -2411,6 +2434,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'En Irlande, jusqu’à 70 000 euros d’aide pour remettre en état un logement vacant',
     description: 'L’Irlande subventionne la remise en état des logements vides depuis 2022 : 3 066 aides versées en 2025, deux fois plus qu’en 2024. Les conditions et le débat.',
     category: 'À l’étranger',
+    tags: ['Béton ciré'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -2471,6 +2495,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Le château de Bellefontaine, 3 117 m² sur neuf hectares en Seine-et-Marne, a été mis aux enchères par la Ville de Paris pour 450 000 euros. Trois ventes ont déjà échoué. Ce que l’on sait.',
     category: 'Hors norme',
+    tags: ['Pierre sèche'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -2628,6 +2653,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'L’État vend des biens dont il n’a plus l’usage, parfois très atypiques. Enchères en ligne de 48 heures, visite obligatoire, priorité des communes : le déroulé, d’après la presse.',
     category: 'Marché',
+    tags: ['Seconde vie'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -2825,6 +2851,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Une ancienne remise à calèches de Greenwich Village, où Jackson Pollock et Lee Krasner ont travaillé vers 1950, est en vente pour près de 8 millions de dollars. Ce que l’on sait du bien.',
     category: 'Hors norme',
+    tags: ['Verrière'],
     published: '2026-11-27',
     updated: '2026-11-27',
     readMinutes: 4,
@@ -2906,6 +2933,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Une étude publiée par la Banque des Territoires compte les logements nés d’un local transformé : 241 800 entre 2013 et 2023, dont 40 % créés par des particuliers. Les chiffres, et les limites.',
     category: 'Marché',
+    tags: ['Seconde vie'],
     published: '2026-11-27',
     updated: '2026-11-27',
     readMinutes: 5,
@@ -3018,6 +3046,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Au 1er janvier 2027, l’électricité pèse moins dans le calcul du DPE. Ce que deviennent les diagnostics déjà faits, ce qui a changé pour MaPrimeRénov’, et ce qu’un acheteur doit vérifier.',
     category: 'Surfaces et travaux',
+    tags: ['Béton ciré'],
     published: '2026-11-27',
     updated: '2026-11-27',
     readMinutes: 5,
@@ -3118,6 +3147,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Laforêt a lancé en octobre 2026 une enseigne à part pour les maisons de famille et les biens de caractère. Ce qu’elle vise, où elle ouvre, et ce que cela change pour un acheteur.',
     category: 'Actu réseau',
+    tags: ['Laiton'],
     published: '2026-11-26',
     updated: '2026-11-26',
     readMinutes: 4,
@@ -3245,6 +3275,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Engel & Völkers passe à la franchise en France, Kretz ouvre à Bruxelles et à l’île Maurice, Junot rachète une agence en Provence. Le point sur une année d’ouvertures, sources à l’appui.',
     category: 'Actu réseau',
+    tags: ['Laiton'],
     published: '2026-11-26',
     updated: '2026-11-26',
     readMinutes: 4,
@@ -3454,6 +3485,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Bon, moyen ou insuffisant : le DPE note aussi le confort d’été, à part de la lettre. Ce que mesure cet indicateur, pourquoi verrières et fenêtres de toit le dégradent, quoi vérifier en visite.',
     category: 'Surfaces et travaux',
+    tags: ['Verrière', 'Zinc'],
     published: '2026-11-23',
     updated: '2026-11-23',
     readMinutes: 5,
@@ -4058,6 +4090,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Vente par la copropriété, vote en assemblée générale, création du lot, charges, lumière et passage : ce qu’il faut vérifier avant d’acheter une ancienne loge de gardien transformée en logement.',
     category: 'Types de biens',
+    tags: ['Parpaing'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -4148,6 +4181,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Poids, étanchéité, accord de la copropriété, autorisation d’urbanisme : ce qu’il faut vérifier quand une terrasse est vendue avec un spa ou une piscine, et avant d’en installer un.',
     category: 'Copropriété',
+    tags: ['Zinc'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -4240,6 +4274,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Entre amis, en famille ou à deux sans être mariés : comment acheter ensemble un loft ou une grande maison, ce que prévoient l’indivision et la société civile immobilière, et comment en sortir.',
     category: 'Financement',
+    tags: ['Brique'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -4422,6 +4457,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Lumière, humidité, sécurité, intimité, usage de la cour : ce qu’il faut regarder avant d’acheter un rez-de-chaussée ou un ancien atelier en fond de cour, et ce que cela change pour le prix.',
     category: 'Types de biens',
+    tags: ['Cour pavée'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -4511,6 +4547,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Surface réelle sous les pentes, couloir commun à racheter, eau et évacuations, accès par l’escalier de service : ce qu’il faut vérifier avant d’acheter des chambres de bonne réunies, ou de les réunir.',
     category: 'Types de biens',
+    tags: ['Zinc'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -4602,6 +4639,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Planchers légers, volumes qui résonnent, cour partagée, parquet sans isolant : comment juger l’acoustique d’un loft ou d’un atelier pendant la visite, et ce que dit le règlement de copropriété.',
     category: 'Surfaces et travaux',
+    tags: ['Brique'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -4789,6 +4827,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Droit d’eau, règlement d’eau, entretien des vannes et du bief, continuité écologique, risque d’inondation : ce qu’il faut comprendre et demander avant d’acheter un moulin.',
     category: 'Types de biens',
+    tags: ['Pierre sèche'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -4980,6 +5019,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Vue sur les toits, sur un monument, sur un jardin : ce que la loi protège, ce qu’elle ne protège pas, et les vérifications à faire avant de payer une vue qui peut disparaître.',
     category: 'Visite et négociation',
+    tags: ['Zinc'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -5072,6 +5112,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       '1,80 mètre pour la surface, 2,20 mètres pour louer : les hauteurs que la loi retient, ce qu’elles changent pour le prix, pour la location et pour vos projets de mezzanine.',
     category: 'Surfaces et travaux',
+    tags: ['Verrière', 'Brique'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -5150,6 +5191,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Changement de destination, déclaration préalable ou permis de construire, règlement de copropriété, raccordements : les étapes pour transformer un local en habitation, et ce qu’il faut vérifier avant d’acheter.',
     category: 'Surfaces et travaux',
+    tags: ['Seconde vie'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -5337,6 +5379,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Derrière une grille, une impasse pavée et des maisons d’artistes : à qui appartient la voie, qui l’entretient, quelles règles s’y appliquent, et les documents à demander avant d’acheter.',
     category: 'Copropriété',
+    tags: ['Cour pavée'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -5424,6 +5467,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Vote en assemblée générale, répartition des frais selon l’étage, faisabilité technique : ce qu’il faut savoir avant d’acheter un étage élevé sans ascenseur, et ce que cela change pour le prix.',
     category: 'Copropriété',
+    tags: ['Zinc'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -6159,6 +6203,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Au dernier étage, on lève les yeux : et si l’on montait ? À qui appartient le droit de surélever, comment racheter des combles, quels votes sont nécessaires.',
     category: 'Copropriété',
+    tags: ['Zinc'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -6352,6 +6397,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Atelier, cabinet, studio photo chez soi : le loft s’y prête. Règlement de copropriété, clause d’habitation bourgeoise, changement d’usage : ce qu’il faut vérifier avant d’acheter.',
     category: 'Copropriété',
+    tags: ['Établi'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -6455,6 +6501,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Lofts, ateliers, anciennes usines : des bâtiments où l’amiante et le plomb sont fréquents. Quels diagnostics exiger, comment les lire, et que prévoir avant des travaux.',
     category: 'Surfaces et travaux',
+    tags: ['Brique'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -6558,6 +6605,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Cinq mètres sous plafond font rêver en visite et réfléchir en janvier. Ce qui se passe dans un grand volume, les solutions qui existent, et les questions à poser avant d’acheter.',
     category: 'Surfaces et travaux',
+    tags: ['Brique', 'Verrière'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 4,
@@ -6645,6 +6693,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Faire tomber un mur pour créer un grand séjour est le projet le plus courant, et le plus encadré. Qui autorise, quel dossier présenter, que risque-t-on sans accord ?',
     category: 'Surfaces et travaux',
+    tags: ['Béton ciré'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -6751,6 +6800,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Une belle hauteur sous plafond donne envie d’ajouter un niveau. Mairie, copropriété, seuils de surface, hauteur de 1,80 m : les règles à connaître avant d’acheter pour transformer.',
     category: 'Surfaces et travaux',
+    tags: ['Brique', 'Béton ciré'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -6853,6 +6903,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Elle fait la lumière et le charme d’un atelier ou d’un loft. À qui appartient-elle, qui l’entretient, peut-on la remplacer ? Les questions à poser avant d’acheter.',
     category: 'Surfaces et travaux',
+    tags: ['Verrière'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -6949,6 +7000,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Classé, inscrit, aux abords : trois niveaux de protection, trois régimes de travaux. Ce que le propriétaire doit, ce qu’il peut demander, et ce qu’il faut savoir avant d’acheter.',
     category: 'Types de biens',
+    tags: ['Pierre sèche'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -7057,6 +7109,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Chapelle, école, gare, atelier d’usine devenus logements : ces lieux reconvertis font rêver. Destination, conformité, financement, travaux : ce qu’il faut vérifier avant d’acheter.',
     category: 'Types de biens',
+    tags: ['Seconde vie'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -7167,6 +7220,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Une maison au cœur de la ville, sans voisin au-dessus : le bien le plus rare. Protection du patrimoine, entretien à sa seule charge, usage des lieux : ce qu’il faut vérifier.',
     category: 'Types de biens',
+    tags: ['Laiton'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 5,
@@ -7258,6 +7312,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Pas de voisin au-dessus, de la lumière, parfois une terrasse : le dernier étage se paie plus cher. Toiture, chaleur d’été, ascenseur, combles : ce qu’il faut vérifier avant d’acheter.',
     category: 'Types de biens',
+    tags: ['Zinc'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -7364,6 +7419,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Une maison signée se choisit pour son dessin. Avant d’acheter : les droits de l’architecte sur son œuvre, les garanties encore en cours et les documents à réclamer.',
     category: 'Types de biens',
+    tags: ['Pilotis'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -7465,6 +7521,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Verrière, grande hauteur, fond de cour : l’atelier d’artiste fait rêver. Avant d’acheter, vérifiez qu’il est bien un logement aux yeux de la mairie, de la copropriété et de la banque.',
     category: 'Types de biens',
+    tags: ['Verrière'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -8424,6 +8481,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Souplex : habitabilité du sous-sol, surface Carrez, copropriété, urbanisme, humidité. Les vérifications à faire avant d’acheter, avec les textes à connaître.',
     category: 'Types de biens',
+    tags: ['Cour pavée'],
     published: '2026-11-18',
     updated: '2026-11-18',
     readMinutes: 7,
@@ -8533,6 +8591,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Ancienne boutique, atelier ou bureau devenu loft : changement de destination, copropriété, impôts. Ce qu’il faut vérifier avant d’acheter, document par document.',
     category: 'Types de biens',
+    tags: ['Brique', 'Seconde vie'],
     published: '2026-11-18',
     updated: '2026-11-18',
     readMinutes: 6,
@@ -8642,6 +8701,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Mur abattu, mezzanine, véranda ou pièce créée sans autorisation : ce que l’acheteur reprend à son compte, les délais à connaître et comment se protéger avant de signer.',
     category: 'Surfaces et travaux',
+    tags: ['Béton ciré'],
     published: '2026-11-18',
     updated: '2026-11-18',
     readMinutes: 7,
@@ -8731,6 +8791,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Péniche-logement : un bien meuble, un emplacement à part, une coque à entretenir. Ce qu’il faut savoir et vérifier avant d’acheter un bateau pour y vivre.',
     category: 'Types de biens',
+    tags: ['À flot'],
     published: '2026-11-18',
     updated: '2026-11-18',
     readMinutes: 6,
@@ -8838,6 +8899,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Surface Carrez, surface habitable, surface au sol : ce qui compte et ce qui ne compte pas dans un bien sous les toits ou à mezzanine, et vos recours en cas d’erreur.',
     category: 'Surfaces et travaux',
+    tags: ['Brique'],
     published: '2026-11-18',
     updated: '2026-11-18',
     readMinutes: 6,
@@ -9037,6 +9099,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Dans une copropriété, une terrasse ou un jardin « privatif » est souvent une partie commune dont vous avez seulement l’usage. Ce que cela change pour l’entretien, les travaux et le prix.',
     category: 'Copropriété',
+    tags: ['Zinc'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -9128,6 +9191,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Validité, classes, calendrier des interdictions de louer, audit énergétique : ce que le DPE dit d’un bien atypique, ce qu’il ne dit pas, et ce qu’il change pour l’acheteur.',
     category: 'Surfaces et travaux',
+    tags: ['Béton ciré'],
     published: '2026-11-19',
     updated: '2026-11-19',
     readMinutes: 6,
@@ -9824,6 +9888,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'En Dordogne, une chapelle de 1860 réduite à trois murs est devenue une maison. Le budget, les délais et les surprises, d’après The Connexion, et ce qu’il faut vérifier avant d’acheter un édifice religieux.',
     category: 'Insolite',
+    tags: ['Pierre sèche'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 4,
@@ -9883,6 +9948,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Dans l’État de New York, un architecte australien a acheté un silo de la guerre froide et l’a rendu habitable. Ce qu’en raconte Houzz : le prix, les travaux, et la vie sans fenêtre.',
     category: 'Insolite',
+    tags: ['Seconde vie'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 4,
@@ -10228,6 +10294,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'En Belgique, deux anciens châteaux d’eau sont devenus des logements. Trente mètres de haut, une pièce par étage, le séjour au sommet : ce qu’en disent New Atlas et la RTBF.',
     category: 'Insolite',
+    tags: ['Seconde vie'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 3,
@@ -10505,6 +10572,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'L’ancienne maison d’arrêt de Grasse, fermée en 1992, devait devenir une résidence étudiante de 77 logements. Le projet, d’après The Connexion, et ce qu’il faut regarder quand on achète dans un bâtiment reconverti.',
     category: 'Insolite',
+    tags: ['Seconde vie'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 3,
@@ -10614,6 +10682,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'En Isère, à 1 200 mètres d’altitude, un couple restaure une maison bulle des années 1960. Ce que raconte The Connexion sur le béton, le froid et les erreurs des précédents propriétaires.',
     category: 'Insolite',
+    tags: ['Pilotis'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 4,
@@ -10673,6 +10742,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Dans le Lot et le Lot-et-Garonne, deux couples habitent d’anciens moulins à eau. Le charme, le chauffage, le niveau de la rivière : ce qu’en rapporte The Connexion.',
     category: 'Insolite',
+    tags: ['Pierre sèche'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 4,
@@ -10735,6 +10805,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Environ 250 péniches servent de logement à Paris. Une famille face à la gare d’Austerlitz, une locataire à Neuilly : ce que racontent la Ville de Paris et The Connexion.',
     category: 'Insolite',
+    tags: ['À flot'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 3,
@@ -10840,6 +10911,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'À Amsterdam, un groupe d’amis a mis plus de dix ans à bâtir un quartier flottant de trente maisons. L’énergie partagée, la vie collective et les limites du modèle, d’après Positive News et Dwell.',
     category: 'Insolite',
+    tags: ['À flot'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 3,
@@ -10897,6 +10969,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'En Bretagne, une école de 1892 fermée en 2008 est devenue une maison et des chambres d’hôtes. Ce que raconte The Connexion, et ce qu’une ancienne école a de particulier pour un acheteur.',
     category: 'Insolite',
+    tags: ['Seconde vie'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 3,
@@ -10950,6 +11023,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'Dans la Manche, un couple a acheté un hameau abandonné : six maisons, deux granges, un four à pain. Le prix, l’état des lieux et la suite, d’après The Connexion.',
     category: 'Insolite',
+    tags: ['Pierre sèche'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 3,
@@ -11008,6 +11082,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'En Ariège, une famille australienne restaure depuis 2013 le château de Gudanes, classé monument historique. Le chantier et son financement, d’après The Connexion.',
     category: 'Insolite',
+    tags: ['Pierre sèche'],
     published: '2026-11-22',
     updated: '2026-11-22',
     readMinutes: 3,

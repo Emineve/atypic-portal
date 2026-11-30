@@ -13,9 +13,10 @@ export type ArticleCard = { slug: string; art: GuideArtKey; title: string; descr
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const PAS = 12;
 
-export default function Articles({ articles, rubriques }: { articles: ArticleCard[]; rubriques: { name: string; anchor: string }[] }) {
+export default function Articles({ articles, rubriques, themes = [] }: { articles: ArticleCard[]; rubriques: { name: string; anchor: string }[]; themes?: string[] }) {
   const [rubrique, setRubrique] = useState('');
   const [tag, setTag] = useState('');
+  const [theme, setTheme] = useState('');
   const [q, setQ] = useState('');
   const [max, setMax] = useState(PAS);
 
@@ -26,19 +27,20 @@ export default function Articles({ articles, rubriques }: { articles: ArticleCar
     if (hit) setRubrique(hit.name);
     // Une étiquette aussi : /guide?tag=Paris%2018e
     const t = new URLSearchParams(window.location.search).get('tag');
-    if (t && articles.some((a) => a.tags?.includes(t))) setTag(t);
-  }, [rubriques, articles]);
+    if (t && articles.some((a) => a.tags?.includes(t))) (themes.includes(t) ? setTheme : setTag)(t);
+  }, [rubriques, articles, themes]);
 
-  // Les étiquettes présentes, les arrondissements dans l'ordre (Paris, Paris 6e, Paris 7e… Paris 19e).
+  // Les étiquettes de lieu présentes, les arrondissements dans l'ordre (Paris, Paris 6e, Paris 7e… Paris 19e). Les thèmes des lettres ont leur propre ligne.
   const etiquettes = useMemo(() => {
     const rang = (t: string) => parseInt(t.replace(/\D/g, ''), 10) || 0;
-    return Array.from(new Set(articles.flatMap((a) => a.tags ?? []))).sort((x, y) => rang(x) - rang(y) || x.localeCompare(y, 'fr'));
-  }, [articles]);
+    return Array.from(new Set(articles.flatMap((a) => a.tags ?? []))).filter((t) => !themes.includes(t)).sort((x, y) => rang(x) - rang(y) || x.localeCompare(y, 'fr'));
+  }, [articles, themes]);
+  const themesPresents = useMemo(() => themes.filter((t) => articles.some((a) => a.tags?.includes(t))), [articles, themes]);
 
   const liste = useMemo(() => {
     const mots = plain(q).split(/\s+/).filter((m) => m.length >= 2);
-    return articles.filter((a) => (!rubrique || a.category === rubrique) && (!tag || !!a.tags?.includes(tag)) && mots.every((m) => plain(`${a.title} ${a.description} ${(a.tags ?? []).join(' ')}`).includes(m)));
-  }, [articles, rubrique, tag, q]);
+    return articles.filter((a) => (!rubrique || a.category === rubrique) && (!tag || !!a.tags?.includes(tag)) && (!theme || !!a.tags?.includes(theme)) && mots.every((m) => plain(`${a.title} ${a.description} ${(a.tags ?? []).join(' ')}`).includes(m)));
+  }, [articles, rubrique, tag, theme, q]);
 
   const choisir = (name: string) => {
     setRubrique(name);
@@ -58,8 +60,28 @@ export default function Articles({ articles, rubriques }: { articles: ArticleCar
         ))}
       </div>
 
+      {themesPresents.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Thèmes des lettres">
+          <span className="mr-1 text-sm text-stone-500">Par thème</span>
+          {themesPresents.map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={theme === t}
+              onClick={() => {
+                setTheme(theme === t ? '' : t);
+                setMax(PAS);
+              }}
+              className={`inline-flex h-8 items-center rounded-full border px-3 text-sm transition-colors ${theme === t ? 'border-stone-900 bg-stone-900 font-medium text-white' : 'border-stone-300 bg-white text-stone-700 [@media(hover:hover)]:hover:border-stone-900'}`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      )}
+
       {etiquettes.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Lieux">
+        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Lieux">
           <span className="mr-1 text-sm text-stone-500">Par lieu</span>
           {etiquettes.map((t) => (
             <button

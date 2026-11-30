@@ -3,6 +3,7 @@ import Articles from './Articles';
 import SpecialistVideoCard from './SpecialistVideoCard';
 import { publishedVideos } from '../../lib/specialists';
 import { publishedArticles, formatGuideDate, GUIDE_RUBRICS } from '../../lib/guide';
+import { NEWSLETTERS } from '../../lib/newsletters';
 
 // La liste se recalcule toutes les heures : un article daté du jour apparaît sans nouvelle mise en ligne
 export const revalidate = 3600;
@@ -31,6 +32,7 @@ export default function GuideIndex() {
         <div className="mt-10">
           <Articles
             rubriques={rubriques}
+            themes={NEWSLETTERS.map((n) => n.nom)}
             articles={articles.map((a) => ({ slug: a.slug, art: a.art, title: a.title, description: a.description, category: a.category, tags: a.tags, date: formatGuideDate(a.published), minutes: a.readMinutes }))}
           />
         </div>
