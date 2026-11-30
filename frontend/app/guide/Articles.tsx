@@ -8,13 +8,14 @@ import { typo } from '../../lib/typo';
 
 // La page « Articles » : on choisit une rubrique, on tape un mot, la liste se réduit. Tout se passe sur la page.
 
-export type ArticleCard = { slug: string; art: GuideArtKey; title: string; description: string; category: string; date: string; minutes: number };
+export type ArticleCard = { slug: string; art: GuideArtKey; title: string; description: string; category: string; tags?: string[]; date: string; minutes: number };
 
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const PAS = 12;
 
 export default function Articles({ articles, rubriques }: { articles: ArticleCard[]; rubriques: { name: string; anchor: string }[] }) {
   const [rubrique, setRubrique] = useState('');
+  const [tag, setTag] = useState('');
   const [q, setQ] = useState('');
   const [max, setMax] = useState(PAS);
 
@@ -23,12 +24,21 @@ export default function Articles({ articles, rubriques }: { articles: ArticleCar
     const r = new URLSearchParams(window.location.search).get('rubrique');
     const hit = rubriques.find((x) => x.anchor === r);
     if (hit) setRubrique(hit.name);
-  }, [rubriques]);
+    // Une étiquette aussi : /guide?tag=Paris%2018e
+    const t = new URLSearchParams(window.location.search).get('tag');
+    if (t && articles.some((a) => a.tags?.includes(t))) setTag(t);
+  }, [rubriques, articles]);
+
+  // Les étiquettes présentes, les arrondissements dans l'ordre (Paris, Paris 6e, Paris 7e… Paris 19e).
+  const etiquettes = useMemo(() => {
+    const rang = (t: string) => parseInt(t.replace(/\D/g, ''), 10) || 0;
+    return Array.from(new Set(articles.flatMap((a) => a.tags ?? []))).sort((x, y) => rang(x) - rang(y) || x.localeCompare(y, 'fr'));
+  }, [articles]);
 
   const liste = useMemo(() => {
     const mots = plain(q).split(/\s+/).filter((m) => m.length >= 2);
-    return articles.filter((a) => (!rubrique || a.category === rubrique) && mots.every((m) => plain(`${a.title} ${a.description}`).includes(m)));
-  }, [articles, rubrique, q]);
+    return articles.filter((a) => (!rubrique || a.category === rubrique) && (!tag || !!a.tags?.includes(tag)) && mots.every((m) => plain(`${a.title} ${a.description} ${(a.tags ?? []).join(' ')}`).includes(m)));
+  }, [articles, rubrique, tag, q]);
 
   const choisir = (name: string) => {
     setRubrique(name);
@@ -47,6 +57,26 @@ export default function Articles({ articles, rubriques }: { articles: ArticleCar
           </button>
         ))}
       </div>
+
+      {etiquettes.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Lieux">
+          <span className="mr-1 text-sm text-stone-500">Par lieu</span>
+          {etiquettes.map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={tag === t}
+              onClick={() => {
+                setTag(tag === t ? '' : t);
+                setMax(PAS);
+              }}
+              className={`inline-flex h-8 items-center rounded-full border px-3 text-sm transition-colors ${tag === t ? 'border-stone-900 bg-stone-900 font-medium text-white' : 'border-stone-300 bg-white text-stone-700 [@media(hover:hover)]:hover:border-stone-900'}`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      )}
 
       <label className="mt-6 flex h-14 max-w-xl items-center gap-3 rounded-full border border-stone-300 bg-white px-5 focus-within:border-stone-900">
         <Search aria-hidden className="h-5 w-5 shrink-0 text-stone-500" strokeWidth={1.75} />
@@ -76,7 +106,7 @@ export default function Articles({ articles, rubriques }: { articles: ArticleCar
                 <GuideArt art={a.art} className="block h-full w-full aspect-[12/5] sm:aspect-auto sm:min-h-[190px]" />
               </span>
               <span className="flex flex-col p-5 md:p-7">
-                <span className="text-sm text-stone-500">{a.category}</span>
+                <span className="text-sm text-stone-500">{a.category}{a.tags?.length ? ` · ${a.tags.join(' · ')}` : ''}</span>
                 <span className="mt-2 font-serif text-2xl leading-snug text-stone-900 underline-offset-4 group-hover:underline md:text-[1.7rem]">{typo(a.title)}</span>
                 <span className="mt-2 text-[17px] leading-relaxed text-stone-700">{typo(a.description)}</span>
                 <span className="mt-auto flex items-baseline justify-between gap-4 pt-5 text-sm">

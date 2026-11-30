@@ -34,6 +34,7 @@ export interface GuideArticle {
   title: string;
   description: string; // résumé pour Google et les réseaux (150 à 160 caractères)
   category: GuideRubric;
+  tags?: string[]; // étiquettes libres, en plus de la rubrique : un arrondissement de Paris (« Paris 18e »), un lieu. Servent de filtre sur la page du guide.
   published: string; // AAAA-MM-JJ : date de mise en ligne
   updated: string; // AAAA-MM-JJ : dernière vérification des informations
   readMinutes: number;
@@ -49,11 +50,205 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'paris-plaine-monceau-hotel-haviland-vendu-par-la-ville',
+    art: 'hotel',
+    title: 'Plaine-Monceau : la Ville de Paris vend un hôtel particulier de 1880, après une enchère sans preneur',
+    description: 'Dans le 17e arrondissement, la Ville de Paris propose à 3,3 millions d’euros un hôtel particulier de 611 m² bâti en 1880. Il ne peut pas devenir des bureaux.',
+    category: 'Hors norme',
+    tags: ['Paris 17e'],
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    readMinutes: 3,
+    intro: 'Un hôtel particulier de 611 m², construit en 1880 dans le quartier de la Plaine-Monceau, mis en vente par une mairie sur un site de petites annonces : l’histoire a fait le tour de la presse au début du mois d’août 2026. Capital, Affiches Parisiennes et Économie Matin l’ont racontée le 3 août. Nous n’avons trouvé aucun article plus récent : nous ne savons pas si le bien a trouvé preneur depuis.',
+    takeaways: [
+      'Le bien est l’hôtel Haviland, bâti en 1880 par l’architecte Jules Février pour une maison de porcelaine de Limoges.',
+      'La Ville de Paris en est propriétaire depuis 1978. Une vente aux enchères, en octobre 2025, n’a pas abouti ; la mise à prix était de 4,5 millions d’euros.',
+      'Le 1er août 2026, la Ville l’a proposé par annonce à 3,3 millions d’euros.',
+      'Le bâtiment est réservé aux équipements d’intérêt collectif et aux services publics : il ne peut pas être transformé en bureaux, selon les trois journaux.',
+    ],
+    sections: [
+      {
+        title: 'Que sait-on de l’hôtel ?',
+        paragraphs: [
+          'Il compte 611 m², avec un sous-sol et des combles, autour d’une cour de 56 m². La presse, qui reprend l’annonce, décrit un escalier monumental en bois sculpté, des boiseries, un parquet Versailles, des cheminées et environ quatre mètres sous plafond au rez-de-chaussée.',
+          'La Ville l’a acheté en 1978 ; il abritait alors une ambassade. Il a ensuite accueilli un conservatoire de musique jusqu’en 2013, puis la Maison de l’Europe de 2017 à 2024. Aucun des trois articles ne décrit son état, ni ne mentionne de protection au titre des monuments historiques.',
+        ],
+      },
+      {
+        title: 'Comment se passe la vente ?',
+        paragraphs: [
+          'En deux temps. Une première vente aux enchères a eu lieu en octobre 2025, avec une mise à prix de 4,5 millions d’euros. Elle n’a pas trouvé d’acquéreur : Affiches Parisiennes écrit qu’aucune offre n’a été faite, Capital que quelques acheteurs s’étaient montrés intéressés.',
+          'Le 1er août 2026, la Ville a publié une annonce sur un site de petites annonces, au prix de 3,3 millions d’euros. C’est un prix demandé, pas un prix de vente. Les articles ne nomment aucun intermédiaire et ne citent ni communiqué de la Ville ni délibération du Conseil de Paris.',
+        ],
+      },
+      {
+        title: 'Pourquoi un tel bien est-il difficile à vendre ?',
+        paragraphs: [
+          'Capital et Économie Matin l’expliquent par la règle d’urbanisme qui s’y applique : le bâtiment est réservé aux équipements d’intérêt collectif et aux services publics, ce qui exclut les bureaux. Aucun des trois articles ne dit s’il peut devenir un logement.',
+          'C’est le point à retenir pour tout acheteur d’un bien qui a eu un autre usage : avant le prix et la surface, ce que le plan local d’urbanisme permet d’en faire. La réponse se demande par écrit à la mairie, avant toute offre.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'L’hôtel Haviland est-il vendu ?', a: 'Nous ne le savons pas. Les articles lus datent du 3 août 2026 et ne rapportent aucune vente ; nous n’en avons pas trouvé de plus récents.' },
+      { q: 'Peut-on en faire des bureaux ?', a: 'Non, d’après les trois journaux : le bâtiment est réservé aux équipements d’intérêt collectif et aux services publics.' },
+    ],
+    sources: [
+      { label: 'Capital, repris par Yahoo Finance, 3 août 2026, « Invendable aux enchères, cet hôtel particulier de la Ville de Paris atterrit sur Leboncoin »', url: 'https://fr.finance.yahoo.com/actualites/invendable-ench%C3%A8res-h%C3%B4tel-particulier-ville-101739589.html' },
+      { label: 'Affiches Parisiennes, 3 août 2026, « Un hôtel particulier de la Ville de Paris mis en vente sur Leboncoin »', url: 'https://mesinfos.fr/75000-paris/un-hotel-particulier-de-la-ville-de-paris-mis-en-vente-sur-leboncoin-336545.html' },
+      { label: 'Économie Matin, 3 août 2026, article sur la mise en vente de l’hôtel particulier', url: 'https://www.economiematin.fr/encheres-ratees-paris-hotel-particulier' },
+    ],
+  },
+  {
+    slug: 'paris-faubourg-saint-germain-hotel-particulier-anciennes-dependances',
+    art: 'hotel',
+    title: 'Faubourg Saint-Germain : un hôtel particulier de 470 m² dans d’anciennes dépendances du XVIIIe siècle',
+    description: 'Dans le 7e arrondissement, un hôtel particulier de 470 m² sur cinq niveaux, réhabilité en 2019, était proposé à 18,9 millions d’euros en juillet 2026.',
+    category: 'Hors norme',
+    tags: ['Paris 7e'],
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    readMinutes: 3,
+    intro: 'Près des Invalides, dans le faubourg Saint-Germain, un hôtel particulier de 470 m² était proposé à 18,9 millions d’euros en juillet 2026. C’est ce que rapportait le site MySweetImmo le 10 juillet, à partir des informations de l’agence chargée de la vente. Nous n’avons pas trouvé d’autre source, et nous ne savons pas si le bien est toujours à vendre.',
+    takeaways: [
+      'Le bien occupe les anciennes dépendances d’un hôtel construit entre 1721 et 1724 par l’architecte Jean Courtonne.',
+      'Il compte 470 m² sur cinq niveaux, avec un jardin-terrasse de 53 m², un ascenseur et un garage pouvant recevoir jusqu’à quatre voitures.',
+      'La réhabilitation s’est achevée en 2019.',
+      'Prix demandé en juillet 2026 : 18,9 millions d’euros, par l’agence Varenne.',
+    ],
+    sections: [
+      {
+        title: 'Que sait-on du bien ?',
+        paragraphs: [
+          'D’après MySweetImmo, il s’agit des anciennes dépendances de l’hôtel de Noirmoutier, bâti au début du XVIIIe siècle. Elles ont été réhabilitées en un hôtel particulier de cinq niveaux, livré en 2019 : 470 m², un jardin-terrasse privatif de 53 m², un ascenseur, une salle de sport, une cave à vin et un garage.',
+          'Le bien fait partie d’un ensemble privé, avec gardiennage et conciergerie. L’article ne donne ni le diagnostic de performance énergétique, ni les charges, ni la date de mise en vente, et ne précise pas si le bâtiment est lui-même protégé.',
+        ],
+      },
+      {
+        title: 'Que dit-on de la vente ?',
+        paragraphs: [
+          'Le prix demandé était de 18,9 millions d’euros en juillet 2026. C’est un prix d’annonce, pas un prix de vente.',
+          'L’agence présente l’opération comme presque impossible à refaire aujourd’hui dans ce quartier, à cause des contraintes patrimoniales. C’est son argument de vente : l’article ne cite aucune autre source sur ce point.',
+        ],
+      },
+      {
+        title: 'Que retenir pour un acheteur ?',
+        paragraphs: [
+          'Que des dépendances peuvent devenir un bien à part entière : d’anciennes écuries, remises ou communs d’un hôtel plus grand, transformés en logement. Dans ce cas, deux questions se posent avant de visiter : ce qui est privatif et ce qui est partagé avec le reste de l’ensemble, et ce que coûtent chaque année les services communs.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Le bien est-il toujours à vendre ?', a: 'Nous ne le savons pas. La seule source lue date du 10 juillet 2026.' },
+      { q: 'Le bâtiment est-il classé ?', a: 'L’article ne le dit pas. Il évoque seulement les contraintes patrimoniales du quartier.' },
+    ],
+    sources: [
+      { label: 'MySweetImmo, 10 juillet 2026, « Immobilier Paris 7e : Cet hôtel particulier à vendre 18,9 millions d’euros que l’on ne pourrait plus construire »', url: 'https://www.mysweetimmo.com/2026/07/10/immobilier-paris-7e-cet-hotel-particulier-a-vendre-189-millions-deuros-que-lon-ne-pourrait-plus-construire/' },
+    ],
+  },
+  {
+    slug: 'paris-canal-saint-martin-ancien-garage-de-1935-transforme-en-logements',
+    art: 'garage',
+    title: 'Près du canal Saint-Martin, un garage de 1935 devient seize logements',
+    description: 'Dans le 10e arrondissement, un ancien garage de 1935, incendié en 2020, est transformé en seize logements sociaux et un commerce. Livraison : fin 2027.',
+    category: 'Surfaces et travaux',
+    tags: ['Paris 10e'],
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    readMinutes: 3,
+    intro: 'À deux pas du canal Saint-Martin, un ancien garage automobile construit en 1935 change d’usage. La mairie du 10e arrondissement en détaille le projet sur son site, dans une page mise à jour le 11 février 2026 : seize logements sociaux et un commerce, pour une livraison annoncée fin 2027. Rien n’y est à vendre, mais le chantier montre ce que demande la transformation d’un garage en logements.',
+    takeaways: [
+      'Le bâtiment est un garage automobile de 1935, endommagé par un incendie le 11 octobre 2020.',
+      'Le bailleur Paris Habitat y aménage seize logements sociaux, du studio au quatre-pièces, et un commerce de 300 m² au rez-de-chaussée.',
+      'Budget annoncé : 6,67 millions d’euros. Chantier estimé à quinze mois.',
+      'Début des travaux annoncé pour le troisième trimestre 2026, livraison fin 2027. La page ne dit pas si le chantier a commencé.',
+    ],
+    sections: [
+      {
+        title: 'Quel est le projet ?',
+        paragraphs: [
+          'Une réhabilitation, d’après la mairie : le garage est transformé par Paris Habitat, avec l’agence UR Architecture Urbanisme. Il accueillera seize logements sociaux et un commerce de 300 m² au rez-de-chaussée.',
+          'Le projet prévoit une cour plantée de 30 m² et une toiture végétalisée de plus de 180 m². Une réunion publique l’a présenté aux habitants le 15 septembre 2025.',
+        ],
+      },
+      {
+        title: 'Combien cela coûte-t-il, et en combien de temps ?',
+        paragraphs: [
+          'Le budget annoncé est de 6,67 millions d’euros, financé à 95 % par Paris Habitat et la Ville. La mairie estime le chantier à quinze mois : début au troisième trimestre 2026, livraison fin 2027.',
+          'La page ne donne ni la surface du bâtiment ni celle des logements. Elle ne dit pas non plus où en sont les travaux aujourd’hui.',
+        ],
+      },
+      {
+        title: 'Que retenir si l’on rêve d’un garage à transformer ?',
+        paragraphs: [
+          'Trois ordres de grandeur. Sept ans séparent ici l’incendie de la livraison annoncée. Le chantier seul dure plus d’un an. Et l’opération est menée par un bailleur, avec un architecte et un financement public.',
+          'Pour un particulier, les étapes sont décrites dans notre article « Garage, entrepôt, grange : peut-on en faire un logement ? ».',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Peut-on acheter l’un de ces logements ?', a: 'Non. Ce sont des logements sociaux, loués par Paris Habitat.' },
+      { q: 'Le garage est-il protégé ?', a: 'La page de la mairie ne mentionne aucune protection.' },
+    ],
+    sources: [
+      { label: 'Mairie du 10e arrondissement de Paris, « Logement : une nouvelle vie pour l’ancien garage Sampaix », mise à jour le 11 février 2026', url: 'https://mairie10.paris.fr/pages/logement-une-nouvelle-vie-pour-l-ancien-garage-sampaix-33703' },
+    ],
+  },
+  {
+    slug: 'paris-qui-achete-au-dela-de-3-millions-d-euros-etude-novembre-2026',
+    art: 'marche',
+    title: 'À Paris, près d’un acheteur sur trois au-delà de 3 millions d’euros ne vit pas en France',
+    description: 'Une étude commandée par le réseau Engel & Völkers, fondée sur les données des notaires, décrit qui sont les acheteurs parisiens au-delà de 3 millions d’euros.',
+    category: 'Marché',
+    tags: ['Paris'],
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    readMinutes: 3,
+    intro: 'Qui achète les hôtels particuliers, les grands duplex et les derniers étages les plus chers de Paris ? Une étude du cabinet Wüest Partner, réalisée pour le réseau Engel & Völkers France à partir des données des notaires, apporte des éléments de réponse. Le site MySweetImmo en a rendu compte le 25 novembre 2026. Les chiffres qui suivent sont ceux de cette étude, commandée par un réseau d’agences.',
+    takeaways: [
+      'Au-delà de 3 millions d’euros, près d’une vente parisienne sur trois se fait avec un acheteur qui ne réside pas en France, selon l’étude.',
+      'Près de 44 % de ces non-résidents sont des Français installés à l’étranger.',
+      'Les États-Unis sont la première nationalité étrangère citée : 414 achats en 2024 et 2025.',
+      'Entre 2016-2017 et 2024-2025, le nombre de ventes à Paris a reculé de 31 % ; de 13 % seulement chez les non-résidents.',
+    ],
+    sections: [
+      {
+        title: 'Que mesure l’étude ?',
+        paragraphs: [
+          'Elle porte sur les ventes enregistrées par les notaires à Paris et en petite couronne, de 2016 à 2025, et s’intéresse au lieu de résidence de l’acheteur au moment de la vente. Un non-résident n’est donc pas forcément étranger : près de 44 % sont des Français expatriés.',
+          'Leur poids grandit avec le prix. Ils représentent 6,6 % des achats en dessous de 750 000 euros, et près d’un tiers au-delà de 3 millions d’euros.',
+        ],
+      },
+      {
+        title: 'D’où viennent ces acheteurs ?',
+        paragraphs: [
+          'D’abord des États-Unis : 414 achats en 2024 et 2025, devant le Liban (162) et l’Italie (151). La part des Américains parmi les non-résidents est passée de 4,5 % à 11,5 % sur la période, et elle atteindrait 23 % au-delà de 3 millions d’euros. Leur âge moyen est de 59 ans.',
+          'Entre 2016-2017 et 2024-2025, le nombre de ventes à Paris a baissé de 31 %. La baisse est de 32 % chez les acheteurs qui résident en France et de 13 % chez les non-résidents, dont la part est passée de 6,3 % à 7,9 %.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce que cela change pour un bien atypique ?',
+        paragraphs: [
+          'L’étude ne distingue pas les types de biens : elle ne dit rien des hôtels particuliers, des ateliers ou des lofts en tant que tels. Elle indique seulement qu’en haut du marché, un vendeur parisien s’adresse pour une part à des acheteurs qui ne vivent pas sur place.',
+          'L’article ne précise ni la taille de l’échantillon, ni la période exacte du chiffre « près d’un sur trois ».',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Qui a réalisé cette étude ?', a: 'Le cabinet Wüest Partner, pour le réseau Engel & Völkers France, à partir des données des notaires. Elle a été communiquée le 17 novembre 2026, d’après MySweetImmo.' },
+      { q: 'Un non-résident est-il un acheteur étranger ?', a: 'Pas forcément. L’étude classe ainsi tout acheteur domicilié hors de France au moment de la vente ; près de 44 % sont des Français expatriés.' },
+    ],
+    sources: [
+      { label: 'MySweetImmo, 25 novembre 2026, « Immobilier : Qui sont ces acheteurs qui dépensent plus de 3 millions à Paris ? »', url: 'https://www.mysweetimmo.com/2026/11/25/immobilier-paris-qui-achete-les-biens-a-plus-de-3-millions-deuros/' },
+    ],
+  },
+  {
     slug: 'montmartre-atelier-que-toulouse-lautrec-aurait-occupe-a-vendre',
     art: 'verriere',
     title: 'À Montmartre, l’atelier que Toulouse-Lautrec aurait occupé est à vendre',
     description: 'À Montmartre, un atelier sous verrière présenté comme celui de Toulouse-Lautrec est à vendre 1 150 000 euros. Des experts le situeraient à une autre adresse.',
     category: 'Hors norme',
+    tags: ['Paris 18e'],
     published: '2026-11-30',
     updated: '2026-11-30',
     readMinutes: 4,
@@ -332,6 +527,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Aux Ternes, un duplex avec 51 m² de terrasse au sommet d’un hôtel particulier, dans une voie privée',
     description: 'À Paris 17e, les deux derniers étages d’un hôtel particulier présenté comme Art nouveau sont à vendre : 190 m², deux terrasses, 3,75 millions d’euros.',
     category: 'Hors norme',
+    tags: ['Paris 17e'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 3,
@@ -443,6 +639,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Butte Bergeyre : la villa Zilveli n’existe plus, son terrain et son permis sont à vendre',
     description: 'La villa moderniste de Jean Welz, à Paris 19e, a été démolie en 2022. Le terrain est proposé avec un permis de reconstruction, pour 2,5 millions d’euros.',
     category: 'Architecture',
+    tags: ['Paris 19e'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 5,
@@ -790,6 +987,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     title: 'Au Castel Béranger d’Hector Guimard, un trois-pièces de 58 m² est à vendre 1,198 million d’euros',
     description: 'Dans l’immeuble Art nouveau d’Hector Guimard, classé monument historique à Paris 16e, un appartement de 58 m² est proposé à 1 198 000 euros.',
     category: 'Architecture',
+    tags: ['Paris 16e'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,
@@ -2541,6 +2739,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       'À Saint-Germain-des-Prés, l’appartement où Dora Maar a vécu de 1946 à 1997 est en vente pour 2,85 millions d’euros. Sur un mur du salon, une quinzaine de dessins attribués à Picasso.',
     category: 'Hors norme',
+    tags: ['Paris 6e'],
     published: '2026-11-28',
     updated: '2026-11-28',
     readMinutes: 4,

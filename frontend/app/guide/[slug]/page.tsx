@@ -95,7 +95,15 @@ export default function GuideArticlePage({ params }: { params: { slug: string } 
           {' › '}
           <Link href="/guide" className="hover:text-stone-900">Ressources</Link>
         </nav>
-        <p className="mt-8 text-sm text-stone-500">{a.category}</p>
+        <p className="mt-8 text-sm text-stone-500">
+          {a.category}
+          {(a.tags ?? []).map((t) => (
+            <span key={t}>
+              {' · '}
+              <Link href={`/guide?tag=${encodeURIComponent(t)}`} className="underline decoration-stone-300 underline-offset-4 hover:text-stone-900">{t}</Link>
+            </span>
+          ))}
+        </p>
         <h1 className="mt-3 max-w-4xl font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight text-stone-900">{typo(a.title)}</h1>
         <p className="mt-5 text-sm text-stone-500">
           Mis à jour le <time dateTime={a.updated}>{formatGuideDate(a.updated)}</time> · {a.readMinutes} min de lecture

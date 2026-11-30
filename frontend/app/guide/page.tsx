@@ -31,7 +31,7 @@ export default function GuideIndex() {
         <div className="mt-10">
           <Articles
             rubriques={rubriques}
-            articles={articles.map((a) => ({ slug: a.slug, art: a.art, title: a.title, description: a.description, category: a.category, date: formatGuideDate(a.published), minutes: a.readMinutes }))}
+            articles={articles.map((a) => ({ slug: a.slug, art: a.art, title: a.title, description: a.description, category: a.category, tags: a.tags, date: formatGuideDate(a.published), minutes: a.readMinutes }))}
           />
         </div>
 
