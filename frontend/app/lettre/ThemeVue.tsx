@@ -93,7 +93,15 @@ export default function ThemeVue({ theme, parus = [], source }: { theme: Newslet
           <section className="mt-20 md:mt-28" aria-labelledby="a-lire">
             <div className="grid gap-x-12 gap-y-3 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
               <h2 id="a-lire" className="font-serif text-3xl leading-[1.1] md:text-4xl">
-                Nos articles <span className="italic text-stone-500">sur le thème {SUJET_DU_THEME[theme.slug] || 'du mois'}.</span>
+                Nos articles{' '}
+                <span className="italic text-stone-500">
+                  {(() => {
+                    const s = SUJET_DU_THEME[theme.slug] || '';
+                    if (!s) return 'sur le thème du mois.';
+                    const nom = s.replace(/^(des|du)\s+/, '').replace(/,? (et )?des /g, (m) => (m.includes('et') ? ' et ' : ', '));
+                    return `sur ${s.startsWith('du ') ? 'le' : 'les'} «\u00a0${nom}\u00a0»`;
+                  })()}
+                </span>
               </h2>
               <ul className="border-b border-stone-200">
                 {articles.map((a, i) => (
