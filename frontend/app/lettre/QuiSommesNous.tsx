@@ -3,13 +3,11 @@ import Fusain, { type FusainKind } from '../equipe/Fusain';
 import { NEWSLETTERS } from '../../lib/newsletters';
 
 // « Pourquoi Loftissime ? », version du site tant qu'il vit par sa newsletter.
-// La page se lit de haut en bas : le constat (des lieux éparpillés, montrés par les douze matières),
+// La page se lit de haut en bas : la newsletter vue comme une série (une saison, douze épisodes, montrés par les douze matières),
 // ce que nous faisons (trois verbes, puis les gens de métier), le nom, notre rôle, la conviction.
 // Le ton : on accompagne l'acheteur, on ne lui fait jamais peur et on n'oppose Loftissime à personne.
 
-// Les douze matières des thèmes, posées de travers : des lieux éparpillés
-const PENCHE = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2', 'rotate-1', 'rotate-2', '-rotate-3', 'rotate-1', '-rotate-2', 'rotate-3', '-rotate-1'];
-const DECALE = ['translate-y-1', '-translate-y-2', 'translate-y-3', '-translate-y-1', 'translate-y-2', '-translate-y-3', '-translate-y-1', 'translate-y-2', '-translate-y-2', 'translate-y-3', '-translate-y-1', 'translate-y-1'];
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
 // Trois verbes, dans l'ordre où les choses se font
 const GESTES: [string, string][] = [
@@ -35,26 +33,30 @@ export default function QuiSommesNous() {
           Pourquoi <span className="italic text-stone-500">Loftissime ?</span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone-700 md:mt-8 md:text-2xl md:leading-relaxed">
-          Parce que les lieux qui ne ressemblent à aucun autre existent, et que l’on passe à côté.
+          Parce qu’un bien qui sort de l’ordinaire, ça se raconte.
         </p>
 
-        {/* le constat : douze matières, douze lieux, éparpillés */}
-        <section className="mt-12 md:mt-20" aria-labelledby="constat">
-          <ul aria-hidden className="grid grid-cols-4 gap-x-3 gap-y-6 px-1 sm:grid-cols-6 md:gap-5 lg:grid-cols-12">
-            {NEWSLETTERS.map((n, i) => (
-              <li key={n.slug} className={`${PENCHE[i % 12]} ${DECALE[i % 12]}`}>
-                <span className="block aspect-[4/5] rounded-[10px] border-2 border-stone-900 shadow-[3px_3px_0_#3A2E2A]" style={n.matiere} />
-              </li>
-            ))}
-          </ul>
-          <div className="mt-12 grid gap-x-12 gap-y-4 md:mt-16 md:grid-cols-[1fr_1.2fr]">
-            <h2 id="constat" className="font-serif text-3xl leading-[1.1] tracking-tight text-stone-900 md:text-5xl">
-              Ces lieux existent. <span className="italic text-stone-500">Ils sont éparpillés.</span>
+        {/* la série : une saison, douze épisodes, rangés dans l'ordre */}
+        <section className="mt-12 md:mt-20" aria-labelledby="serie">
+          <div className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1.2fr]">
+            <h2 id="serie" className="font-serif text-3xl leading-[1.1] tracking-tight text-stone-900 md:text-5xl">
+              Une saison, <span className="italic text-stone-500">douze épisodes.</span>
             </h2>
             <p className="text-lg leading-relaxed text-stone-800 md:text-xl md:leading-relaxed">
-              Un atelier sous verrière, une ancienne imprimerie, une péniche, un dernier étage ouvert sur les toits. Quand on en trouve un, on hésite : est-ce le bon, à quoi faut-il penser, par où commencer ?
+              Notre newsletter se suit comme une série. Chaque mois, un thème, un bien à la une et la même équipe pour vous le faire visiter. Premier épisode en janvier : <span className="italic">Béton ciré</span>, les biens à rénover.
             </p>
           </div>
+          <ol className="mt-10 grid grid-cols-4 gap-x-3 gap-y-6 sm:grid-cols-6 md:mt-14 md:gap-x-4 lg:grid-cols-12">
+            {NEWSLETTERS.map((n) => (
+              <li key={n.slug}>
+                <a href={`/theme/${n.slug}`} className="group block">
+                  <span className="block aspect-[4/5] rounded-[10px] border-2 border-stone-900 shadow-[3px_3px_0_#3A2E2A]" style={n.matiere} />
+                  <span className="mt-3 block text-[13px] capitalize text-stone-500">{MOIS[n.mois - 1]}</span>
+                  <span className="block font-serif text-[15px] italic leading-tight text-stone-900 underline-offset-4 group-hover:underline">{n.nom}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* ce que nous faisons : trois verbes, puis les gens de métier */}
@@ -83,7 +85,7 @@ export default function QuiSommesNous() {
             ))}
           </ul>
           <p className="mt-10 max-w-3xl text-lg leading-relaxed text-stone-800 md:text-xl md:leading-relaxed">
-            Puis nous vous le racontons dans notre newsletter : douze numéros par an, un thème par mois.{' '}
+            Les mêmes experts d’un épisode à l’autre. Seul le négociateur change : c’est l’invité du mois.{' '}
             <a href="/equipe" className="font-medium text-stone-900 underline underline-offset-4 decoration-stone-400">Découvrir l’équipe</a>
           </p>
         </section>
