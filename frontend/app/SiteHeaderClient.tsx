@@ -46,7 +46,8 @@ export default function SiteHeaderClient({
   // là, il n'apparaît qu'une fois la page défilée, pour ne pas proposer deux fois la même chose.
   const [defile, setDefile] = useState(false);
   useEffect(() => {
-    const voir = () => setDefile(!document.getElementById('recevoir') || window.scrollY > 480);
+    // sur la page d'abonnement elle-même, le lien ne s'affiche jamais
+    const voir = () => setDefile(window.location.pathname !== '/recevoir' && (!document.getElementById('recevoir') || window.scrollY > 480));
     voir();
     window.addEventListener('scroll', voir, { passive: true });
     return () => window.removeEventListener('scroll', voir);
@@ -97,7 +98,7 @@ export default function SiteHeaderClient({
                   <Link key={l.href} href={l.href} className={LETTER_LINK}>{l.label}</Link>
                 ))}
               </div>
-            <a href="/#recevoir" aria-hidden={!defile} tabIndex={defile ? 0 : -1} className={`${defile ? 'opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300 inline-flex items-center gap-2 whitespace-nowrap max-sm:text-sm ${LETTER_LINK}`}>
+            <a href="/recevoir" aria-hidden={!defile} tabIndex={defile ? 0 : -1} className={`${defile ? 'opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300 inline-flex items-center gap-2 whitespace-nowrap max-sm:text-sm ${LETTER_LINK}`}>
               <span aria-hidden className="hidden text-lg leading-none text-[#F6CF4E] sm:inline">✦</span>
               Recevoir la newsletter
               <span aria-hidden className="hidden text-lg leading-none text-[#F6CF4E] sm:inline">✦</span>
