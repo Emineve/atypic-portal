@@ -3,6 +3,9 @@ import SiteHeader from '../SiteHeader';
 import Recevoir from './Recevoir';
 import { Verriere } from './Beton';
 import { dateLettre } from './LetterView';
+import { GUIDE_ARTICLES } from '../../lib/guide';
+import { ARTICLES_DU_THEME } from '../../lib/themeArticles';
+import { typo } from '../../lib/typo';
 import type { IssueRow } from '../../lib/lettre';
 import { MOIS, NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
 
@@ -30,6 +33,10 @@ const PROPOS: Record<string, { pour: string; nom: string }> = {
 export default function ThemeVue({ theme, parus = [], source }: { theme: Newsletter; parus?: IssueRow[]; source: string }) {
   const mois = MOIS[theme.mois - 1];
   const propos = PROPOS[theme.slug];
+  // les articles du site qui touchent ce thème, dans l'ordre choisi
+  const articles = (ARTICLES_DU_THEME[theme.slug] || [])
+    .map((slug) => GUIDE_ARTICLES.find((x) => x.slug === slug))
+    .filter((x): x is (typeof GUIDE_ARTICLES)[number] => Boolean(x));
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#FCFBF8] font-sans text-stone-900">
@@ -82,6 +89,26 @@ export default function ThemeVue({ theme, parus = [], source }: { theme: Newslet
           </div>
         </section>
 
+        {articles.length > 0 && (
+          <section className="mt-20 md:mt-28" aria-labelledby="a-lire">
+            <div className="grid gap-x-12 gap-y-3 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
+              <h2 id="a-lire" className="font-serif text-3xl leading-[1.1] md:text-4xl">
+                À lire sur ce thème, <span className="italic text-stone-500">nos articles.</span>
+              </h2>
+              <ul className="border-b border-stone-200">
+                {articles.map((a, i) => (
+                  <li key={a.slug} className={i === 0 ? '' : 'border-t border-stone-200'}>
+                    <Link href={`/guide/${a.slug}`} className="group block py-4 md:py-5">
+                      <span className="block text-[15px] text-stone-500">{a.category} · {a.readMinutes} min de lecture</span>
+                      <span className="mt-1 block font-serif text-[1.3rem] leading-snug text-stone-900 underline-offset-4 group-hover:underline md:text-[1.5rem]">{typo(a.title)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
         {parus.length > 0 && (
           <section className="mt-20 md:mt-28" aria-labelledby="parus">
             <h2 id="parus" className="border-t border-stone-900 pt-4 font-serif text-3xl leading-[1.1] md:text-4xl">
@@ -105,10 +132,6 @@ export default function ThemeVue({ theme, parus = [], source }: { theme: Newslet
             </ul>
           </section>
         )}
-
-        <p className="mt-16 md:mt-20">
-          <a href="/#nl-annee" className="text-lg font-medium underline underline-offset-4 decoration-stone-400">Voir les douze thèmes de l’année</a>
-        </p>
       </main>
     </div>
   );
