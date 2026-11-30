@@ -49,6 +49,63 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'montmartre-atelier-que-toulouse-lautrec-aurait-occupe-a-vendre',
+    art: 'verriere',
+    title: 'À Montmartre, l’atelier que Toulouse-Lautrec aurait occupé est à vendre',
+    description: 'À Montmartre, un atelier sous verrière présenté comme celui de Toulouse-Lautrec est à vendre 1 150 000 euros. Des experts le situeraient à une autre adresse.',
+    category: 'Hors norme',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    readMinutes: 4,
+    intro: 'Un atelier d’artiste sous verrière, au troisième étage d’un immeuble du vieux Montmartre, est proposé à la vente à 1 150 000 euros. L’annonce le rattache à Henri de Toulouse-Lautrec. La presse, elle, en parle au conditionnel : Boursorama, d’après Le Parisien, le 26 octobre 2026, puis le site spécialisé econique.art le 5 novembre. Car les sources ne s’accordent ni sur l’adresse exacte de l’atelier du peintre, ni sur les années où il l’aurait occupé. Un second atelier est à vendre dans la même copropriété.',
+    takeaways: [
+      'L’atelier est au troisième étage sans ascenseur : 65,85 m² en loi Carrez, 85,48 m² au sol, 4,05 m sous la verrière, d’après l’annonce.',
+      'Prix demandé : 1 150 000 euros. La vente est confiée à une agence du réseau Sotheby’s International Realty.',
+      'Le lien avec Toulouse-Lautrec n’est pas établi : une carte postale et une lettre l’appuieraient, mais le comité d’experts du peintre situerait son atelier à une autre adresse.',
+      'Un étage plus haut, un second atelier transformé en loft serait proposé à 1 190 000 euros, selon Boursorama.',
+    ],
+    sections: [
+      {
+        title: 'Que sait-on de l’atelier ?',
+        paragraphs: [
+          'L’annonce de l’agence décrit un deux-pièces au troisième étage, accessible par l’escalier. La pièce principale est éclairée par une verrière, avec 4,05 m de hauteur sous plafond. Une mezzanine abrite une chambre et un bureau. La surface est de 65,85 m² en loi Carrez et de 85,48 m² au sol ; l’en-tête de la même annonce affiche 83 m², et Boursorama arrondit à 85 m² au sol et 66 m² en loi Carrez.',
+          'Le diagnostic de performance énergétique classe le bien E. Les parties communes ont été rénovées récemment, toujours d’après l’annonce, qui ne donne ni les charges ni l’orientation. Selon econique.art, la verrière regarderait le nord. D’après Boursorama, le bien sert encore d’atelier de peinture.',
+        ],
+      },
+      {
+        title: 'Toulouse-Lautrec y a-t-il vraiment travaillé ?',
+        paragraphs: [
+          'C’est possible, mais ce n’est pas prouvé. L’annonce écrit que le bien aurait appartenu au peintre, sans date ni document. Boursorama parle de l’atelier qu’il aurait eu dans les années 1880 et signale une carte postale du peintre portant l’adresse de l’immeuble, exposée à l’entrée.',
+          'Le site econique.art est plus prudent. Le peintre aurait loué, à partir de 1884, un atelier à l’angle de deux rues de Montmartre ; une carte postale signée et une lettre à cette adresse iraient dans ce sens. Mais le comité d’experts de l’artiste situerait l’atelier dans la rue voisine, à un numéro qui a changé depuis. Un guide de promenade consacré aux ateliers de Montmartre retient lui aussi cette seconde adresse et avance d’autres dates, de 1886 à 1897 ou 1898.',
+          'Aucune des sources lues ne cite d’acte, de bail ou de travail d’historien qui trancherait. Les deux adresses désignent le même angle de rues : il se peut qu’elles renvoient au même immeuble, mais les sources lues ne le disent pas. Et rien n’indique que le peintre ait été propriétaire : les sources autres que l’annonce parlent d’une location.',
+        ],
+      },
+      {
+        title: 'Et le second atelier ?',
+        paragraphs: [
+          'Selon Boursorama, un autre atelier est à vendre un étage plus haut, dans la même copropriété : 88 m² au sol, 77,5 m² en loi Carrez, 5 m sous plafond, transformé en loft, avec sa grande verrière conservée. Le prix demandé serait de 1 190 000 euros. Nous n’avons pas trouvé son annonce, et aucune autre source lue ne le décrit ; econique.art confirme seulement que les deux biens relèvent de la même copropriété.',
+        ],
+      },
+      {
+        title: 'Que retenir pour un acheteur ?',
+        paragraphs: [
+          'Trois points, valables pour tout atelier d’artiste. D’abord l’écart entre les surfaces : ici, près de 20 m² séparent la surface au sol de la surface en loi Carrez. L’essentiel de l’écart vient de la mezzanine, que l’annonce compte pour 10,5 m² en loi Carrez sur 26,99 m² au sol.',
+          'Ensuite le volume : une verrière et quatre mètres de hauteur se chauffent, et l’étiquette E le rappelle. Enfin l’histoire : un nom célèbre dans une annonce n’est pas une preuve. Si elle compte pour vous, demandez sur quels documents elle repose.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Est-il certain que Toulouse-Lautrec a occupé cet atelier ?', a: 'Non. L’annonce l’affirme, la presse l’écrit au conditionnel, et le comité d’experts du peintre situerait son atelier à une adresse voisine, d’après econique.art.' },
+      { q: 'Pourquoi deux surfaces pour le même bien ?', a: 'Ici, l’écart vient surtout de la mezzanine : l’annonce la compte pour 10,5 m² en loi Carrez, sur 26,99 m² au sol. Notre article sur les mezzanines et la surface Carrez explique comment se fait ce calcul.' },
+    ],
+    sources: [
+      { label: 'Boursorama, 26 octobre 2026, « Paris : dans le vieux Montmartre, cet atelier ayant appartenu à Toulouse-Lautrec est à vendre à plus d’un million d’euros » (d’après Le Parisien)', url: 'https://www.boursorama.com/immobilier/actualites/paris-dans-le-vieux-montmartre-cet-atelier-ayant-appartenu-a-toulouse-lautrec-est-a-vendre-a-plus-d-un-million-d-euros-1be9fbddc7d00c77fa45123150cecc60' },
+      { label: 'econique.art, 5 novembre 2026, article sur la mise en vente de l’atelier', url: 'https://econique.art/en/sothebys-is-putting-up-for-sale-for-1-15-million-a-studio-that-could-be-toulouse-lautrecs-in-montmartre/' },
+      { label: 'Belles Pierres, annonce de Propriétés Parisiennes Sotheby’s International Realty', url: 'https://www.bellespierres.com/en/sale/apartment/paris-18e-75018/exceptionnal-property-1456851/' },
+      { label: 'Montmartre Footsteps, page sur l’atelier de Toulouse-Lautrec', url: 'https://montmartrefootsteps.com/toulouse-lautrecs-studio/' },
+    ],
+  },
+  {
     slug: 'oudon-ancien-presbytere-de-1903-mis-en-vente-par-la-commune',
     art: 'eglise',
     title: 'En Loire-Atlantique, la commune d’Oudon met en vente son ancien presbytère de 1903',
