@@ -1,6 +1,8 @@
 import SiteHeader from '../SiteHeader';
 import { publishedArticles } from '../../lib/guide';
 import { typo } from '../../lib/typo';
+import { NEWSLETTERS } from '../../lib/newsletters';
+import { ARTICLES_DU_THEME } from '../../lib/themeArticles';
 import Famille from './Famille';
 import Mesure from './Mesure';
 import { BIENS_EXEMPLE, EXEMPLES_ACTIFS } from '../../lib/lettreExemples';
@@ -63,12 +65,19 @@ function BienCard({ b }: { b: LetterItem }) {
   );
 }
 
-// Quatre articles à la une sur l'accueil : ceux du guide « Dix questions » qui touchent à la rénovation
-const UNE = ['loft-ancien-local-commercial', 'travaux-non-declares', 'verriere-ce-qu-il-faut-verifier', 'dpe-loft-atelier-dernier-etage'];
-
+// Quatre articles à la une sur l'accueil, qui tournent tout seuls : le dernier article publié,
+// puis trois articles du thème en cours (Béton ciré jusqu'au premier numéro), qui changent chaque jour.
 function ArticlesUne() {
   const tous = publishedArticles();
-  const liste = UNE.map((s) => tous.find((a) => a.slug === s)).filter((a): a is NonNullable<typeof a> => !!a);
+  const maintenant = new Date();
+  const enCours = maintenant.getFullYear() < 2027 ? undefined : NEWSLETTERS.find((n) => n.mois === maintenant.getMonth() + 1);
+  const slugs = ARTICLES_DU_THEME[enCours?.slug ?? 'beton-cire'] ?? [];
+  const dernier = [...tous].sort((a, b) => b.published.localeCompare(a.published))[0];
+  const duTheme = slugs.map((s) => tous.find((a) => a.slug === s)).filter((a): a is NonNullable<typeof a> => !!a && a.slug !== dernier?.slug);
+  // le jour sert de compteur : la liste avance d'un cran par jour et revient au début
+  const jour = Math.floor((maintenant.getTime() + 3600000) / 86400000);
+  const tournants = duTheme.length <= 3 ? duTheme : [0, 1, 2].map((k) => duTheme[(jour + k) % duTheme.length]);
+  const liste = [dernier, ...tournants].filter((a): a is NonNullable<typeof a> => !!a);
   if (liste.length === 0) return null;
   return (
     <section className="mt-16 md:mt-24" aria-labelledby="articles-une">
