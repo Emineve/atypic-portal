@@ -4,7 +4,8 @@ import { NEWSLETTERS } from '../../lib/newsletters';
 
 // « Pourquoi Loftissime ? », version du site tant qu'il vit par sa newsletter.
 // La page se lit de haut en bas : le constat (des lieux éparpillés, montrés par les douze matières),
-// ce que nous faisons (trois verbes, puis les gens de métier), le nom, ce que nous ne faisons pas, la conviction.
+// ce que nous faisons (trois verbes, puis les gens de métier), le nom, notre rôle, la conviction.
+// Le ton : on accompagne l'acheteur, on ne lui fait jamais peur et on n'oppose Loftissime à personne.
 
 // Les douze matières des thèmes, posées de travers : des lieux éparpillés
 const PENCHE = ['-rotate-3', 'rotate-2', '-rotate-1', 'rotate-3', '-rotate-2', 'rotate-1', 'rotate-2', '-rotate-3', 'rotate-1', '-rotate-2', 'rotate-3', '-rotate-1'];
@@ -24,8 +25,6 @@ const METIERS: [string, FusainKind][] = [
   ['Le notaire', 'notaire'],
   ['Le négociateur', 'negociateur'],
 ];
-
-const REFUS = ['Nous ne vendons rien.', 'Nous ne sommes pas une agence.', 'Votre adresse ne sert qu’à vous écrire.'];
 
 export default function QuiSommesNous() {
   return (
@@ -103,21 +102,19 @@ export default function QuiSommesNous() {
           </p>
         </section>
 
-        {/* ce que nous ne faisons pas : trois phrases nettes */}
-        <section className="mt-20 border-t border-stone-900 pt-4 md:mt-28" aria-labelledby="pas">
-          <h2 id="pas" className="font-serif text-3xl leading-[1.1] md:text-4xl">
-            Ce que <span className="italic text-stone-500">nous ne faisons pas.</span>
-          </h2>
-          <ul className="mt-6 md:mt-10">
-            {REFUS.map((r, i) => (
-              <li key={r} className={`py-4 font-serif text-[1.7rem] leading-[1.15] tracking-tight text-stone-900 md:py-6 md:text-5xl ${i === 0 ? '' : 'border-t border-stone-200'}`}>
-                {r}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700">
-            Chaque bien est vendu en direct par son propriétaire ou par l’intermédiaire d’une agence.
-          </p>
+        {/* notre rôle : dit simplement, sans rien opposer à personne */}
+        <section className="mt-20 border-t border-stone-900 pt-4 md:mt-28" aria-labelledby="role">
+          <div className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1.2fr]">
+            <h2 id="role" className="font-serif text-3xl leading-[1.1] tracking-tight text-stone-900 md:text-5xl">
+              Notre rôle : <span className="italic text-stone-500">raconter et accompagner.</span>
+            </h2>
+            <div className="text-lg leading-relaxed text-stone-800 md:text-xl md:leading-relaxed">
+              <p>
+                Loftissime est un média. Chaque bien reste vendu par son propriétaire ou par son agence : nous, nous le racontons, et nous vous aidons à vous poser les bonnes questions.
+              </p>
+              <p className="mt-4">Votre adresse ne sert qu’à vous écrire.</p>
+            </div>
+          </div>
         </section>
 
         {/* la conviction, seule et en grand : c'est la phrase qu'on retient */}
