@@ -99,3 +99,19 @@ export const ARTICLES_DU_THEME: Record<string, string[]> = {
     'transformer-garage-entrepot-grange-en-logement',
   ],
 };
+
+// La fin du titre « Nos articles sur le thème … », pour chaque thème
+export const SUJET_DU_THEME: Record<string, string> = {
+  'beton-cire': 'des biens à rénover',
+  laiton: 'du haut de gamme',
+  verriere: 'des ateliers d’artistes',
+  brique: 'des lofts',
+  parpaing: 'des petits budgets',
+  'seconde-vie': 'des lieux reconvertis',
+  zinc: 'des derniers étages',
+  'a-flot': 'des péniches',
+  pilotis: 'des maisons d’architecte',
+  'cour-pavee': 'des fonds de cour',
+  'pierre-seche': 'des granges, des moulins et des chapelles',
+  etabli: 'des lieux où travailler',
+};
