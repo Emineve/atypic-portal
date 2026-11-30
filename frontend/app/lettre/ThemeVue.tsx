@@ -37,6 +37,8 @@ const LIEN = 'font-medium text-stone-900 underline underline-offset-4 decoration
 // La page d'un thème : habillée de sa matière, elle dit à qui il s'adresse, ce qu'on y trouve, et propose l'inscription.
 export default function ThemeVue({ theme, parus = [], annonces = [], source }: { theme: Newsletter; parus?: IssueRow[]; annonces?: AnnonceReperee[]; source: string }) {
   const mois = MOIS[theme.mois - 1];
+  // « de janvier », mais « d’avril », « d’août », « d’octobre »
+  const deMois = /^[aeiouéèh]/i.test(mois) ? `d’${mois}` : `de ${mois}`;
   const propos = PROPOS[theme.slug];
   // les articles du site qui touchent ce thème, dans l'ordre choisi
   const articles = (ARTICLES_DU_THEME[theme.slug] || [])
@@ -54,7 +56,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
       <div className="relative -mt-7 overflow-hidden rounded-t-[28px] md:-mt-9 md:rounded-t-[36px]" style={theme.matiere}>
         <section className="mx-auto grid max-w-6xl items-stretch gap-x-10 gap-y-8 px-6 py-10 md:py-16 lg:grid-cols-[1.1fr_1fr]">
           <div className="rounded-[18px] border-2 border-stone-900 bg-[#FCFBF8] p-7 shadow-[6px_6px_0_#3A2E2A] md:p-10">
-            <p className="text-sm text-stone-500">Le numéro de {mois}</p>
+            <p className="text-sm text-stone-500">Le numéro {deMois}</p>
             <h1 className="mt-3 font-serif text-6xl italic leading-[0.95] tracking-tight md:text-7xl lg:text-[5.5rem]">{theme.nom}</h1>
             <p className="mt-6 font-serif text-3xl leading-tight md:text-4xl">{theme.sujet}</p>
             {propos && (
@@ -76,7 +78,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
           {annonces.length > 0 && <a href="#annonces" className={LIEN}>{annonces.length} {annonces.length > 1 ? 'annonces' : 'annonce'}</a>}
           {articles.length > 0 && <a href="#articles" className={LIEN}>{articles.length} {articles.length > 1 ? 'articles' : 'article'}</a>}
           {agences.length > 0 && <a href="#agences" className={LIEN}>{agences.length} {agences.length > 1 ? 'agences' : 'agence'}</a>}
-          <a href="#numero" className={LIEN}>Le numéro de {mois}</a>
+          <a href="#numero" className={LIEN}>Le numéro {deMois}</a>
         </nav>
 
         {annonces.length > 0 && (

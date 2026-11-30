@@ -7,6 +7,8 @@ import { getAnnonces } from '../../../lib/themeAnnonces';
 // les annonces viennent de la base : la page se rafraîchit toutes les dix minutes
 export const revalidate = 600;
 
+const deMois = (m: number) => (/^[aeiouéèh]/i.test(MOIS[m - 1]) ? `d’${MOIS[m - 1]}` : `de ${MOIS[m - 1]}`);
+
 // La page d'un thème de l'année, ouverte depuis le calendrier de l'accueil.
 export function generateStaticParams() {
   return NEWSLETTERS.map((n) => ({ slug: n.slug }));
@@ -16,10 +18,10 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   const theme = NEWSLETTERS.find((n) => n.slug === params.slug);
   if (!theme) return {};
   return {
-    title: `${theme.nom}, le numéro de ${MOIS[theme.mois - 1]} · Loftissime`,
-    description: `${theme.nom}, le thème de ${MOIS[theme.mois - 1]} de la newsletter de Loftissime. ${theme.sujet}`,
+    title: `${theme.nom}, le numéro ${deMois(theme.mois)} · Loftissime`,
+    description: `${theme.nom}, le thème ${deMois(theme.mois)} de la newsletter de Loftissime. ${theme.sujet}`,
     alternates: { canonical: `/theme/${theme.slug}` },
-    ...partage(`${theme.nom}, le numéro de ${MOIS[theme.mois - 1]} · Loftissime`, theme.sujet, `/og/theme-${theme.slug}.png`),
+    ...partage(`${theme.nom}, le numéro ${deMois(theme.mois)} · Loftissime`, theme.sujet, `/og/theme-${theme.slug}.png`),
   };
 }
 
