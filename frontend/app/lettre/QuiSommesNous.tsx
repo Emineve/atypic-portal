@@ -13,8 +13,8 @@ const DECALE = ['translate-y-1', '-translate-y-2', 'translate-y-3', '-translate-
 // Trois verbes, dans l'ordre où les choses se font
 const GESTES: [string, string][] = [
   ['Nous cherchons.', 'Un atelier, une ancienne imprimerie, une péniche : nous repérons les biens qui sortent de l’ordinaire.'],
-  ['Nous visitons.', 'Sur place, avec ceux dont c’est le métier, pour voir ce que les photos ne montrent pas.'],
-  ['Nous faisons les comptes.', 'Le prix, les frais, les travaux, puis ce que cela coûte chaque mois. Jusqu’au bout.'],
+  ['Nous visitons.', 'Sur place, avec ceux dont c’est le métier, pour comprendre le lieu et imaginer ce qu’on peut en faire.'],
+  ['Nous faisons les comptes.', 'Le prix, les frais, les travaux, puis ce que cela représente chaque mois. Pour décider sereinement.'],
 ];
 
 const METIERS: [string, FusainKind][] = [
@@ -53,7 +53,7 @@ export default function QuiSommesNous() {
               Ces lieux existent. <span className="italic text-stone-500">Ils sont éparpillés.</span>
             </h2>
             <p className="text-lg leading-relaxed text-stone-800 md:text-xl md:leading-relaxed">
-              Un atelier sous verrière, une ancienne imprimerie, une péniche, un dernier étage ouvert sur les toits. Quand on en trouve un, on hésite : on ne sait pas ce qu’il vaut vraiment, ni ce qu’il coûtera d’y vivre.
+              Un atelier sous verrière, une ancienne imprimerie, une péniche, un dernier étage ouvert sur les toits. Quand on en trouve un, on hésite : est-ce le bon, à quoi faut-il penser, par où commencer ?
             </p>
           </div>
         </section>
