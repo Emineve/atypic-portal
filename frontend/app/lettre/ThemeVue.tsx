@@ -5,6 +5,7 @@ import { Verriere } from './Beton';
 import { dateLettre } from './LetterView';
 import { GUIDE_ARTICLES } from '../../lib/guide';
 import { ARTICLES_DU_THEME, SUJET_DU_THEME } from '../../lib/themeArticles';
+import { ANNONCES_DU_THEME, SEMAINE_DES_ANNONCES } from '../../lib/themeAnnonces';
 import { typo } from '../../lib/typo';
 import type { IssueRow } from '../../lib/lettre';
 import { MOIS, NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
@@ -110,6 +111,35 @@ export default function ThemeVue({ theme, parus = [], source }: { theme: Newslet
                       <span className="block text-[15px] text-stone-500">{a.category} · {a.readMinutes} min de lecture</span>
                       <span className="mt-1 block font-serif text-[1.3rem] leading-snug text-stone-900 underline-offset-4 group-hover:underline md:text-[1.5rem]">{typo(a.title)}</span>
                     </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {(ANNONCES_DU_THEME[theme.slug] ?? []).length > 0 && (
+          <section className="mt-20 md:mt-28" aria-labelledby="repere">
+            <div className="grid gap-x-12 gap-y-3 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
+              <div>
+                <h2 id="repere" className="font-serif text-3xl leading-[1.1] md:text-4xl">
+                  Repéré <span className="italic text-stone-500">cette semaine.</span>
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-stone-500">
+                  Des annonces publiées ailleurs, que nous n’avons pas visitées.
+                  {SEMAINE_DES_ANNONCES[theme.slug] ? ` Sélection du ${SEMAINE_DES_ANNONCES[theme.slug]}.` : ''}
+                </p>
+              </div>
+              <ul className="border-b border-stone-200">
+                {(ANNONCES_DU_THEME[theme.slug] ?? []).map((a, i) => (
+                  <li key={a.url} className={i === 0 ? '' : 'border-t border-stone-200'}>
+                    <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group block py-4 md:py-5">
+                      <span className="block text-[15px] text-stone-500">{[a.lieu, a.surface, a.prix].filter(Boolean).join(' · ')}</span>
+                      <span className="mt-1 block font-serif text-[1.3rem] leading-snug text-stone-900 underline-offset-4 group-hover:underline md:text-[1.5rem]">
+                        {a.type}{a.travaux ? `, ${a.travaux}` : ''}
+                      </span>
+                      <span className="mt-1 block text-[15px] text-stone-700">Voir l’annonce sur {a.source}</span>
+                    </a>
                   </li>
                 ))}
               </ul>
