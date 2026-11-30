@@ -1,42 +1,35 @@
 // Les annonces repérées pour un thème, affichées sur la page du thème avec les agences qui les vendent.
 // Règles : une ligne écrite par nous (des faits, aucun jugement), pas de photo, pas de texte recopié,
-// un lien vers l'annonce sur le site de l'agence qui vend. Chaque annonce est validée à la main avant publication
-// (tableau « Veille Béton ciré – annonces et agences », statut « Publié »). Les blocs ne s'affichent que s'il y a au moins une annonce.
+// un lien vers l'annonce sur le site de l'agence qui vend. Chaque annonce est validée à la main avant publication :
+// elle vient du tableau « Veille Béton ciré – annonces et agences » (statut « Publié »), recopié dans la table
+// theme_listings de la base. Les blocs de la page ne s'affichent que s'il y a au moins une annonce.
 export type AnnonceReperee = {
   type: string; // « Ancien atelier », « Local commercial ou habitation »…
   lieu: string; // « Paris 11e »
-  surface?: string; // « 82 m² »
-  prix?: string; // « 640 000 € »
-  travaux?: string; // ce que l'annonce dit des travaux, avec nos mots
+  surface?: string | null; // « 82 m² »
+  prix?: string | null; // « 640 000 € »
+  travaux?: string | null; // ce que l'annonce dit des travaux, avec nos mots
   agence: string; // le nom de l'agence qui vend, ou « Particulier »
-  agenceSite?: string; // la page de l'agence, pour la liste des agences
+  agenceSite?: string | null; // la page de l'agence, pour la liste des agences
   url: string; // l'annonce sur le site de l'agence
+  maj?: string | null; // jour de la dernière mise à jour (AAAA-MM-JJ)
 };
 
-// La date de la dernière mise à jour, écrite en clair (« 30 novembre »)
-export const MAJ_DES_ANNONCES: Record<string, string> = {
-  'seconde-vie': '30 novembre',
-};
+// Les annonces publiées d'un thème, lues dans la base. Si la base ne répond pas, la page s'affiche sans ce bloc.
+export async function getAnnonces(slug: string): Promise<AnnonceReperee[]> {
+  try {
+    const { getSupabase } = await import('./supabase');
+    const { data } = await getSupabase().rpc('theme_listings_public', { p_theme: slug });
+    return Array.isArray(data) ? (data as AnnonceReperee[]).filter((a) => a && typeof a.url === 'string' && a.url.startsWith('https://')) : [];
+  } catch {
+    return [];
+  }
+}
 
-export const ANNONCES_DU_THEME: Record<string, AnnonceReperee[]> = {
-  'beton-cire': [],
-  'seconde-vie': [
-    {
-      type: 'Local commercial ou habitation',
-      lieu: 'Paris 15e, Commerce',
-      surface: '70 m²',
-      prix: '750 000 €',
-      agence: 'Saint Ferdinand',
-      agenceSite: 'https://www.agencessaintferdinand.com/agency/agence-immobiliere-paris15/',
-      url: 'https://www.agencessaintferdinand.com/property/paris-15-commerce-local-commercial-habitation-prof-liberales/',
-    },
-  ],
-};
-
-// Les agences d'un thème, avec le nombre d'annonces repérées chez chacune, de la plus présente à la moins présente
-export function agencesDuTheme(slug: string): { nom: string; site?: string; biens: number }[] {
-  const liste: { nom: string; site?: string; biens: number }[] = [];
-  for (const a of ANNONCES_DU_THEME[slug] ?? []) {
+// Les agences d'une liste d'annonces, avec le nombre d'annonces repérées chez chacune, de la plus présente à la moins présente
+export function agencesDe(annonces: AnnonceReperee[]): { nom: string; site?: string | null; biens: number }[] {
+  const liste: { nom: string; site?: string | null; biens: number }[] = [];
+  for (const a of annonces) {
     if (a.agence.toLowerCase() === 'particulier') continue;
     const deja = liste.find((x) => x.nom === a.agence);
     if (deja) {
@@ -45,4 +38,12 @@ export function agencesDuTheme(slug: string): { nom: string; site?: string; bien
     } else liste.push({ nom: a.agence, site: a.agenceSite, biens: 1 });
   }
   return liste.sort((x, y) => y.biens - x.biens || x.nom.localeCompare(y.nom));
+}
+
+// « 2026-11-30 » → « 30 novembre »
+export function jourEnClair(iso?: string | null): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return '';
+  const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][Number(m[2]) - 1];
+  return `${Number(m[3]) === 1 ? '1er' : Number(m[3])} ${mois}`;
 }

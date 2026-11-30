@@ -2,6 +2,10 @@ import { notFound } from 'next/navigation';
 import ThemeVue from '../../lettre/ThemeVue';
 import { MOIS, NEWSLETTERS } from '../../../lib/newsletters';
 import { partage } from '../../../lib/partage';
+import { getAnnonces } from '../../../lib/themeAnnonces';
+
+// les annonces viennent de la base : la page se rafraîchit toutes les dix minutes
+export const revalidate = 600;
 
 // La page d'un thème de l'année, ouverte depuis le calendrier de l'accueil.
 export function generateStaticParams() {
@@ -19,8 +23,9 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
-export default function ThemePage({ params }: { params: { slug: string } }) {
+export default async function ThemePage({ params }: { params: { slug: string } }) {
   const theme = NEWSLETTERS.find((n) => n.slug === params.slug);
   if (!theme) notFound();
-  return <ThemeVue theme={theme} source="numeros" />;
+  const annonces = await getAnnonces(theme.slug);
+  return <ThemeVue theme={theme} annonces={annonces} source="numeros" />;
 }

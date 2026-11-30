@@ -5,7 +5,7 @@ import { Verriere } from './Beton';
 import { dateLettre } from './LetterView';
 import { GUIDE_ARTICLES } from '../../lib/guide';
 import { ARTICLES_DU_THEME, SUJET_DU_THEME } from '../../lib/themeArticles';
-import { ANNONCES_DU_THEME, MAJ_DES_ANNONCES, agencesDuTheme } from '../../lib/themeAnnonces';
+import { agencesDe, jourEnClair, type AnnonceReperee } from '../../lib/themeAnnonces';
 import { typo } from '../../lib/typo';
 import type { IssueRow } from '../../lib/lettre';
 import { MOIS, NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
@@ -35,7 +35,7 @@ const LIEN = 'font-medium text-stone-900 underline underline-offset-4 decoration
 // La page d'un thème, de haut en bas : la matière et l'inscription, un sommaire, les annonces du moment,
 // les articles, les agences qui vendent ces biens, puis ce que contient le numéro.
 // La page d'un thème : habillée de sa matière, elle dit à qui il s'adresse, ce qu'on y trouve, et propose l'inscription.
-export default function ThemeVue({ theme, parus = [], source }: { theme: Newsletter; parus?: IssueRow[]; source: string }) {
+export default function ThemeVue({ theme, parus = [], annonces = [], source }: { theme: Newsletter; parus?: IssueRow[]; annonces?: AnnonceReperee[]; source: string }) {
   const mois = MOIS[theme.mois - 1];
   const propos = PROPOS[theme.slug];
   // les articles du site qui touchent ce thème, dans l'ordre choisi
@@ -43,8 +43,9 @@ export default function ThemeVue({ theme, parus = [], source }: { theme: Newslet
     .map((slug) => GUIDE_ARTICLES.find((x) => x.slug === slug))
     .filter((x): x is (typeof GUIDE_ARTICLES)[number] => Boolean(x));
 
-  const annonces = ANNONCES_DU_THEME[theme.slug] ?? [];
-  const agences = agencesDuTheme(theme.slug);
+  const agences = agencesDe(annonces);
+  // la mise à jour la plus récente parmi les annonces affichées
+  const maj = jourEnClair(annonces.map((a) => a.maj || '').sort().pop());
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#FCFBF8] font-sans text-stone-900">
@@ -87,7 +88,7 @@ export default function ThemeVue({ theme, parus = [], source }: { theme: Newslet
                 </h2>
                 <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-stone-500">
                   Des biens repérés pour ce thème, que nous n’avons pas visités. Chaque lien mène à l’annonce, chez l’agence qui le vend.
-                  {MAJ_DES_ANNONCES[theme.slug] ? ` Mise à jour du ${MAJ_DES_ANNONCES[theme.slug]}.` : ''}
+                  {maj ? ` Mise à jour du ${maj}.` : ''}
                 </p>
               </div>
               <ul className="border-b border-stone-200">

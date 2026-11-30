@@ -1,6 +1,7 @@
 import ThemeVue from './ThemeVue';
 import { getIssues } from '../../lib/lettre';
 import { NEWSLETTERS } from '../../lib/newsletters';
+import { getAnnonces } from '../../lib/themeAnnonces';
 
 export const revalidate = 60;
 
@@ -15,5 +16,6 @@ export default async function LettreIndex() {
   const prochain = (parus[0]?.numero || 0) + 1;
   // le numéro 1 est celui de janvier, le 2 celui de février, et ainsi de suite
   const theme = NEWSLETTERS[(prochain - 1) % NEWSLETTERS.length];
-  return <ThemeVue theme={theme} parus={parus} source="numeros" />;
+  const annonces = await getAnnonces(theme.slug);
+  return <ThemeVue theme={theme} parus={parus} annonces={annonces} source="numeros" />;
 }
