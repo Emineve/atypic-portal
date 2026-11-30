@@ -49,6 +49,54 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'oudon-ancien-presbytere-de-1903-mis-en-vente-par-la-commune',
+    art: 'eglise',
+    title: 'En Loire-Atlantique, la commune d’Oudon met en vente son ancien presbytère de 1903',
+    description: 'À Oudon, en Loire-Atlantique, la commune met en vente l’ancien presbytère du bourg, construit en 1903 et acheté fin 2024. Deux agences sont chargées de la vente.',
+    category: 'Hors norme',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    readMinutes: 3,
+    intro: 'Un presbytère de bourg, bâti en 1903 pour loger le curé, racheté par la commune il y a deux ans et déjà remis sur le marché : c’est ce qu’annonce la mairie d’Oudon, en Loire-Atlantique, sur son site le 20 novembre 2026. Le site d’information locale Infos Média Nantes a complété l’annonce le 26 novembre, avec une surface et un prix tirés de l’annonce d’une agence.',
+    takeaways: [
+      'Le bien est l’ancien presbytère d’Oudon, dans le bourg, construit en 1903.',
+      'La commune l’a acquis en décembre 2024, sur proposition du diocèse, et son conseil municipal a validé sa mise en vente.',
+      'Deux agences immobilières le proposent. La mairie ne donne ni prix, ni surface, ni calendrier.',
+      'Une annonce d’agence, relevée par Infos Média Nantes, affiche 430 000 euros pour environ 200 m² sur un terrain d’un peu plus de 2 200 m².',
+    ],
+    sections: [
+      {
+        title: 'Que sait-on du presbytère ?',
+        paragraphs: [
+          'D’après la mairie, il a été construit en 1903 pour loger le curé de la paroisse, et il compte parmi le patrimoine de la commune. Il a été ouvert au public pour la première fois lors des Journées européennes du patrimoine, en septembre 2026.',
+          'Ni la mairie ni Infos Média Nantes ne décrivent l’état du bâtiment, le nombre de niveaux ou les travaux à prévoir. Aucune des deux sources ne mentionne de protection au titre des monuments historiques. La surface d’environ 200 m² et le terrain d’un peu plus de 2 200 m² viennent de l’annonce d’une agence, citée par le site local.',
+        ],
+      },
+      {
+        title: 'Comment se passe la vente ?',
+        paragraphs: [
+          'La commune a acheté le presbytère en décembre 2024, à la suite d’une proposition du diocèse. Selon Infos Média Nantes, qui cite un document budgétaire de la commune, 415 000 euros avaient été prévus au budget 2024 pour cette acquisition.',
+          'Le conseil municipal a ensuite validé la mise en vente ; la mairie ne précise pas la date de cette séance. Deux agences immobilières sont chargées de trouver un acquéreur. Il ne s’agit ni d’une enchère ni d’un appel à projets : le bien est vendu comme une maison, par des agences.',
+          'Le prix de 430 000 euros est celui d’une annonce, pas un prix de vente. La mairie n’a annoncé aucune vente conclue, ni condition particulière imposée à l’acheteur, ni projet attendu pour le bâtiment.',
+        ],
+      },
+      {
+        title: 'Que demander avant de visiter ?',
+        paragraphs: [
+          'Ce que les sources ne disent pas. L’état de la toiture, du chauffage et de l’assainissement, les diagnostics, et la surface exacte. Et, puisque le bâtiment a servi de logement au curé puis appartenu à la commune, l’usage que le plan local d’urbanisme autorise aujourd’hui sur la parcelle : la mairie, qui vend, est aussi celle qui renseigne sur ce point.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Le presbytère d’Oudon est-il vendu aux enchères ?', a: 'Non. D’après la mairie, deux agences immobilières le proposent à la vente. La mairie ne publie pas de prix.' },
+      { q: 'Le bâtiment est-il protégé au titre des monuments historiques ?', a: 'Les deux sources lues n’en disent rien. C’est une question à poser à la mairie avant de faire une offre.' },
+    ],
+    sources: [
+      { label: 'Mairie d’Oudon, « Mise en vente du Presbytère », 20 novembre 2026 (mis à jour le 30 novembre)', url: 'https://www.oudon.fr/actualites/vue-detaillee?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=5911&cHash=575e3a977182200bec9c5dbaeff4cdfc3f551f0839bf0449428cec91a2c8ef99' },
+      { label: 'Infos Média Nantes, 26 novembre 2026, « Oudon met en vente l’ancien presbytère, un bâtiment communal de 1903 »', url: 'https://infos-media-nantes.fr/oudon-ancien-presbytere-mise-en-vente-2026/' },
+    ],
+  },
+  {
     slug: 'loi-logement-vote-du-24-novembre-2026-dpe-confort-d-ete-bureaux',
     art: 'dpe',
     title: 'Loi logement : ce que le vote du 24 novembre change, ou pas encore, pour un bien atypique',
