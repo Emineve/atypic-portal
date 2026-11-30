@@ -5,8 +5,11 @@ import Link from 'next/link';
 import { Search } from 'lucide-react';
 import GuideArt, { type GuideArtKey } from './GuideArt';
 import { typo } from '../../lib/typo';
+import { NEWSLETTERS } from '../../lib/newsletters';
+import { SUJET_DU_THEME } from '../../lib/themeArticles';
 
-// La page « Articles » : on choisit une rubrique, on tape un mot, la liste se réduit. Tout se passe sur la page.
+// La page « Ressources » : une ligne de rubriques, puis la recherche avec deux menus (thème, lieu).
+// Un choix qui ne donnerait aucun article n'est jamais proposé.
 
 export type ArticleCard = { slug: string; art: GuideArtKey; title: string; description: string; category: string; tags?: string[]; date: string; minutes: number };
 
@@ -37,10 +40,26 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
   }, [articles, themes]);
   const themesPresents = useMemo(() => themes.filter((t) => articles.some((a) => a.tags?.includes(t))), [articles, themes]);
 
-  const liste = useMemo(() => {
-    const mots = plain(q).split(/\s+/).filter((m) => m.length >= 2);
-    return articles.filter((a) => (!rubrique || a.category === rubrique) && (!tag || !!a.tags?.includes(tag)) && (!theme || !!a.tags?.includes(theme)) && mots.every((m) => plain(`${a.title} ${a.description} ${(a.tags ?? []).join(' ')}`).includes(m)));
-  }, [articles, rubrique, tag, theme, q]);
+  // Un article passe-t-il les filtres ? On peut en ignorer un, pour compter ce que donnerait chaque autre choix.
+  const mots = useMemo(() => plain(q).split(/\s+/).filter((m) => m.length >= 2), [q]);
+  const passe = (a: ArticleCard, sauf?: 'rubrique' | 'tag' | 'theme') =>
+    (sauf === 'rubrique' || !rubrique || a.category === rubrique) &&
+    (sauf === 'tag' || !tag || !!a.tags?.includes(tag)) &&
+    (sauf === 'theme' || !theme || !!a.tags?.includes(theme)) &&
+    mots.every((m) => plain(`${a.title} ${a.description} ${(a.tags ?? []).join(' ')}`).includes(m));
+  const liste = articles.filter((a) => passe(a));
+  // Ce que chaque choix donnerait, compte tenu des autres filtres : on ne montre que ce qui mène à au moins un article
+  const parRubrique = (name: string) => articles.filter((a) => passe(a, 'rubrique') && a.category === name).length;
+  const parTheme = (t: string) => articles.filter((a) => passe(a, 'theme') && !!a.tags?.includes(t)).length;
+  const parLieu = (t: string) => articles.filter((a) => passe(a, 'tag') && !!a.tags?.includes(t)).length;
+  // « Béton ciré » ne dit rien à qui arrive : on ajoute le sujet du thème
+  const libelleTheme = (t: string) => {
+    const n = NEWSLETTERS.find((x) => x.nom === t);
+    const sujet = n ? (SUJET_DU_THEME[n.slug] || '').replace(/^(des|du|de la|de l’|d’)\s*/, '') : '';
+    return sujet ? `${t} : ${sujet}` : t;
+  };
+  const filtres = Boolean(rubrique || tag || theme || q);
+  const menu = 'h-12 w-full truncate rounded-full border border-stone-300 bg-white pl-4 pr-9 text-[15px] text-stone-900 focus:border-stone-900 focus:outline-none focus:ring-0';
 
   const choisir = (name: string) => {
     setRubrique(name);
@@ -51,74 +70,72 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2.5" role="group" aria-label="Rubriques">
+      <div className="hidden flex-wrap gap-2.5 sm:flex" role="group" aria-label="Rubriques">
         <button type="button" aria-pressed={!rubrique} onClick={() => choisir('')} className={pastille(!rubrique)}>Tous</button>
-        {rubriques.map((r) => (
+        {rubriques.filter((r) => rubrique === r.name || parRubrique(r.name) > 0).map((r) => (
           <button key={r.anchor} type="button" aria-pressed={rubrique === r.name} onClick={() => choisir(r.name)} className={pastille(rubrique === r.name)}>
             {r.name}
           </button>
         ))}
       </div>
 
-      {themesPresents.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Thèmes des lettres">
-          <span className="mr-1 text-sm text-stone-500">Par thème</span>
-          {themesPresents.map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={theme === t}
-              onClick={() => {
-                setTheme(theme === t ? '' : t);
-                setMax(PAS);
-              }}
-              className={`inline-flex h-8 items-center rounded-full border px-3 text-sm transition-colors ${theme === t ? 'border-stone-900 bg-stone-900 font-medium text-white' : 'border-stone-300 bg-white text-stone-700 [@media(hover:hover)]:hover:border-stone-900'}`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {etiquettes.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Lieux">
-          <span className="mr-1 text-sm text-stone-500">Par lieu</span>
-          {etiquettes.map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={tag === t}
-              onClick={() => {
-                setTag(tag === t ? '' : t);
-                setMax(PAS);
-              }}
-              className={`inline-flex h-8 items-center rounded-full border px-3 text-sm transition-colors ${tag === t ? 'border-stone-900 bg-stone-900 font-medium text-white' : 'border-stone-300 bg-white text-stone-700 [@media(hover:hover)]:hover:border-stone-900'}`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <label className="mt-6 flex h-14 max-w-xl items-center gap-3 rounded-full border border-stone-300 bg-white px-5 focus-within:border-stone-900">
-        <Search aria-hidden className="h-5 w-5 shrink-0 text-stone-500" strokeWidth={1.75} />
-        <span className="sr-only">Chercher un article</span>
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setMax(PAS);
-          }}
-          placeholder="Chercher un article"
-          className="h-full w-full min-w-0 border-0 bg-transparent p-0 text-base text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-0"
-        />
-      </label>
+      <div className="flex flex-wrap items-center gap-3 sm:mt-6">
+        <label className="flex h-12 w-full max-w-md items-center gap-3 rounded-full border border-stone-300 bg-white px-5 focus-within:border-stone-900 sm:w-auto sm:flex-1">
+          <Search aria-hidden className="h-5 w-5 shrink-0 text-stone-500" strokeWidth={1.75} />
+          <span className="sr-only">Chercher un article</span>
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setMax(PAS);
+            }}
+            placeholder="Chercher un article"
+            className="h-full w-full min-w-0 border-0 bg-transparent p-0 text-base text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-0"
+          />
+        </label>
+        <label className="w-full sm:hidden">
+          <span className="sr-only">Rubrique</span>
+          <select value={rubrique} onChange={(e) => choisir(e.target.value)} className={menu}>
+            <option value="">Toutes les rubriques</option>
+            {rubriques.filter((r) => rubrique === r.name || parRubrique(r.name) > 0).map((r) => (
+              <option key={r.anchor} value={r.name}>{r.name} ({parRubrique(r.name)})</option>
+            ))}
+          </select>
+        </label>
+        {themesPresents.length > 0 && (
+          <label className="w-full sm:w-72">
+            <span className="sr-only">Thème de la newsletter</span>
+            <select value={theme} onChange={(e) => { setTheme(e.target.value); setMax(PAS); }} className={menu}>
+              <option value="">Tous les thèmes</option>
+              {themesPresents.filter((t) => theme === t || parTheme(t) > 0).map((t) => (
+                <option key={t} value={t}>{libelleTheme(t)} ({parTheme(t)})</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {etiquettes.length > 0 && (
+          <label className="w-full sm:w-48">
+            <span className="sr-only">Lieu</span>
+            <select value={tag} onChange={(e) => { setTag(e.target.value); setMax(PAS); }} className={menu}>
+              <option value="">Tous les lieux</option>
+              {etiquettes.filter((t) => tag === t || parLieu(t) > 0).map((t) => (
+                <option key={t} value={t}>{t} ({parLieu(t)})</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {filtres && (
+          <button type="button" onClick={() => { setRubrique(''); setTag(''); setTheme(''); setQ(''); setMax(PAS); }} className="text-[15px] font-medium text-stone-900 underline underline-offset-4 decoration-stone-400">
+            Tout afficher
+          </button>
+        )}
+      </div>
 
       <p className="mt-10 font-serif text-3xl text-stone-900" aria-live="polite">
         {liste.length === 0 ? 'Aucun article' : liste.length === 1 ? '1 article' : `${liste.length} articles`}
       </p>
-      {liste.length === 0 && <p className="mt-3 text-lg text-stone-700">Essayez un autre mot, ou une autre rubrique.</p>}
+      {liste.length === 0 && <p className="mt-3 text-lg text-stone-700">Essayez un autre mot, ou revenez à tous les articles.</p>}
 
       <ul className="mt-6 space-y-6">
         {liste.slice(0, max).map((a) => (
