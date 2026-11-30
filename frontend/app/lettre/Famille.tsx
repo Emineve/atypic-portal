@@ -2,10 +2,11 @@
 
 import { useRef, useState } from 'react';
 import { useFocusRecevoir } from '../../lib/useFocusRecevoir';
-import { ArrowRight, Check, Plus } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { getSupabase } from '../../lib/supabase';
 import { FIELD, LABEL } from '../../lib/form';
 import { MOIS, NEWSLETTERS, type Newsletter } from '../../lib/newsletters';
+import { sujetCourt } from '../../lib/themeArticles';
 
 // L'accueil de la newsletter de Loftissime : une seule newsletter, douze numéros par an, un thème par mois.
 // 1. on laisse son e-mail, une fois : on recevra tous les numéros ;
@@ -56,33 +57,36 @@ export default function Famille({ extrait, intro, articles }: { extrait?: React.
 
   const premier = NEWSLETTERS[0];
 
+  // Une vignette du calendrier : la matière, le nom, le sujet en deux mots, le mois. Rien de plus : le détail est sur la page du thème.
+  // Avant l'inscription, c'est un lien vers cette page ; une fois inscrit, on la touche pour dire « celui-ci m'intéresse ».
   const tuile = (n: Newsletter) => {
     const on = prefs.includes(n.slug);
+    const contenu = (
+      <>
+        <span aria-hidden className="block h-16 w-14 flex-none rounded-[8px] border-2 border-stone-900" style={n.matiere} />
+        <span className="min-w-0 flex-1">
+          <span className="block font-serif text-xl italic leading-tight text-stone-900">{n.nom}</span>
+          <span className="mt-0.5 block text-[15px] leading-snug text-stone-700">{sujetCourt(n.slug)}</span>
+          <span className="mt-0.5 block text-sm text-stone-500">{Maj(MOIS[n.mois - 1])}</span>
+        </span>
+      </>
+    );
+    const cadre = 'flex w-full items-center gap-4 rounded-[14px] border-2 p-3 text-left transition';
     return (
-      <article key={n.slug} className={`flex overflow-hidden rounded-[14px] bg-white sm:flex-col ${on ? 'shadow-[0_0_0_2px_#3A2E2A]' : 'shadow-[0_0_0_1px_#e7e0d3]'}`}>
-        {/* sur téléphone la matière est une bande à droite : le texte se lit d’abord, le calendrier reste court */}
-        <a href={`/theme/${n.slug}`} aria-hidden tabIndex={-1} className="order-last block w-16 shrink-0 self-stretch sm:order-none sm:h-28 sm:w-full sm:self-auto" style={n.matiere} />
-        <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
-          {/* le mois, en tête de carte : c'est lui qui fait lire la grille comme un calendrier */}
-          <p className="text-[15px] font-semibold text-stone-900">{Maj(MOIS[n.mois - 1])}</p>
-          <h3 className="mt-1.5 font-serif text-[1.75rem] italic leading-none text-stone-900"><a href={`/theme/${n.slug}`} className="underline-offset-4 [@media(hover:hover)]:hover:underline">{n.nom}</a></h3>
-          <p className="mt-2.5 text-[15px] leading-snug text-stone-700">{n.sujet}</p>
-          {abonne && (
-            <div className="mt-3 sm:mt-auto sm:pt-5">
-              <button
-                type="button"
-                onClick={() => preferer(n.slug)}
-                aria-pressed={on}
-                disabled={on}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-900 bg-white text-stone-900 [@media(hover:hover)]:hover:bg-stone-900 [@media(hover:hover)]:hover:text-white active:bg-stone-100'}`}
-              >
-                {on ? <Check aria-hidden className="h-4 w-4" strokeWidth={2.5} /> : <Plus aria-hidden className="h-4 w-4" strokeWidth={2.5} />}
-                {on ? 'C’est noté' : busy === n.slug ? 'Un instant…' : 'Ça m’intéresse'}
-              </button>
-            </div>
-          )}
-        </div>
-      </article>
+      <li key={n.slug}>
+        {abonne ? (
+          <button type="button" aria-pressed={on} disabled={on || busy === n.slug} onClick={() => preferer(n.slug)} className={`${cadre} ${on ? 'border-stone-900 bg-[#F6CF4E] shadow-[4px_4px_0_#3A2E2A]' : 'border-stone-200 bg-white [@media(hover:hover)]:hover:border-stone-900'}`}>
+            {contenu}
+            <span aria-hidden className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border-2 ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 text-transparent'}`}>
+              <Check className="h-4 w-4" strokeWidth={2.5} />
+            </span>
+          </button>
+        ) : (
+          <a href={`/theme/${n.slug}`} className={`${cadre} border-stone-200 bg-white [@media(hover:hover)]:hover:border-stone-900`}>
+            {contenu}
+          </a>
+        )}
+      </li>
     );
   };
 
@@ -147,9 +151,9 @@ export default function Famille({ extrait, intro, articles }: { extrait?: React.
           <h2 id="nl-annee" className="font-serif text-3xl leading-[1.1] text-stone-900 md:text-4xl">
             Le calendrier : <span className="italic text-stone-500">douze mois, douze façons d’habiter autrement.</span>
           </h2>
-          {abonne && <p className="mt-3 text-lg leading-relaxed text-stone-700">Dites-nous les thèmes qui vous intéressent le plus.</p>}
+          {abonne && <p className="mt-3 text-lg leading-relaxed text-stone-700">Touchez les thèmes qui vous intéressent le plus.</p>}
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-12">{NEWSLETTERS.map(tuile)}</div>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{NEWSLETTERS.map(tuile)}</ul>
       </section>
     </div>
   );

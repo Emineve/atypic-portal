@@ -5,15 +5,10 @@ import { ArrowRight, Check } from 'lucide-react';
 import { getSupabase } from '../../lib/supabase';
 import { FIELD, LABEL } from '../../lib/form';
 import { MOIS, NEWSLETTERS } from '../../lib/newsletters';
-import { SUJET_DU_THEME } from '../../lib/themeArticles';
+import { sujetCourt } from '../../lib/themeArticles';
 
 // La page d'abonnement : un e-mail, puis les thèmes qui intéressent le plus. On reçoit les douze numéros dans tous les cas ;
 // les thèmes cochés nous disent quoi creuser. Un seul envoi, un seul bouton.
-
-const sujet = (slug: string) => {
-  const s = (SUJET_DU_THEME[slug] || '').replace(/^(des|du)\s+/, '').replace(/,? (et )?des /g, (m) => (m.includes('et') ? ' et ' : ', '));
-  return s.charAt(0).toUpperCase() + s.slice(1);
-};
 
 export default function Abonnement() {
   const [email, setEmail] = useState('');
@@ -83,7 +78,7 @@ export default function Abonnement() {
                   <span aria-hidden className="block h-16 w-14 flex-none rounded-[8px] border-2 border-stone-900" style={n.matiere} />
                   <span className="min-w-0 flex-1">
                     <span className="block font-serif text-xl italic leading-tight text-stone-900">{n.nom}</span>
-                    <span className="mt-0.5 block text-[15px] leading-snug text-stone-700">{sujet(n.slug)}</span>
+                    <span className="mt-0.5 block text-[15px] leading-snug text-stone-700">{sujetCourt(n.slug)}</span>
                     <span className="mt-0.5 block text-sm capitalize text-stone-500">{MOIS[n.mois - 1]}</span>
                   </span>
                   <span aria-hidden className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border-2 ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 text-transparent'}`}>

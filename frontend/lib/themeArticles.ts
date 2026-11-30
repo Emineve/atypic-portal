@@ -115,3 +115,9 @@ export const SUJET_DU_THEME: Record<string, string> = {
   'pierre-seche': 'des granges, des moulins et des chapelles',
   etabli: 'des lieux où travailler',
 };
+
+// Le sujet d'un thème en deux ou trois mots, pour une vignette : « Biens à rénover », « Péniches »
+export function sujetCourt(slug: string): string {
+  const s = (SUJET_DU_THEME[slug] || '').replace(/^(des|du)\s+/, '').replace(/,? (et )?des /g, (m) => (m.includes('et') ? ' et ' : ', '));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
