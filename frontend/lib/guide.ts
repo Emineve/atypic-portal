@@ -49,6 +49,80 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'loi-logement-vote-du-24-novembre-2026-dpe-confort-d-ete-bureaux',
+    art: 'dpe',
+    title: 'Loi logement : ce que le vote du 24 novembre change, ou pas encore, pour un bien atypique',
+    description:
+      'Le projet de loi logement a été voté à l’Assemblée le 24 novembre 2026. DPE, confort d’été, bureaux en logements : ce qui est voté et ce qui reste à trancher.',
+    category: 'Surfaces et travaux',
+    published: '2026-11-30',
+    updated: '2026-11-30',
+    readMinutes: 5,
+    intro:
+      'L’Assemblée nationale a adopté le 24 novembre 2026, en première lecture, le projet de loi visant la relance et la décentralisation du logement, déjà voté par le Sénat en juillet. Plusieurs articles touchent des sujets familiers à qui achète un loft sous verrière, un dernier étage ou un ancien local : le DPE, les protections contre la chaleur en copropriété, les bureaux transformés en logements. Mais les deux chambres n’ont pas voté le même texte, et rien n’est applicable à ce jour. Voici ce que disent les pages officielles du Parlement et la presse spécialisée, et ce qu’elles ne disent pas.',
+    takeaways: [
+      'Le texte a été adopté par l’Assemblée le 24 novembre 2026, après le Sénat le 8 juillet. Les deux versions diffèrent : une commission mixte paritaire doit chercher un accord début décembre.',
+      'Rien ne s’applique tant que la loi n’est pas définitivement votée et publiée. Les règles actuelles restent en vigueur d’ici là.',
+      'Sur le DPE, les députés ont supprimé le calendrier des interdictions de louer, contre l’avis du Gouvernement. Ce point peut être réécrit.',
+      'Les deux chambres veulent faciliter la pose de protections solaires extérieures en copropriété. Un article porte sur les bureaux transformés en logements, sans que les sources lues en détaillent le contenu.',
+    ],
+    sections: [
+      {
+        title: 'Où en est le texte ?',
+        paragraphs: [
+          'D’après le dossier de l’Assemblée nationale, le Gouvernement a déposé le projet de loi au Sénat le 25 juin 2026, en procédure accélérée. Le Sénat l’a adopté le 8 juillet. Les députés l’ont examiné en séance à partir du 16 novembre et l’ont adopté, modifié, le 24 novembre (texte adopté n° 372). Le Journal de l’Agence fait état de 362 voix pour.',
+          'Comme les deux textes diffèrent, sept députés et sept sénateurs doivent tenter de s’accorder en commission mixte paritaire. La date n’est pas arrêtée : le Journal de l’Agence, le 25 novembre, évoquait le 2 décembre sous réserve de confirmation ; le site NosParlementaires parle d’une réunion entre le 2 et le 4 décembre. Toujours selon le Journal de l’Agence, le ministère vise une adoption définitive vers le 15 décembre. Aucune des sources lues ne donne de date d’entrée en vigueur.',
+        ],
+      },
+      {
+        title: 'Que devient le calendrier du DPE pour la location ?',
+        paragraphs: [
+          'Aujourd’hui, la loi interdit progressivement de louer les logements les moins bien classés : ceux classés G depuis 2025, ceux classés F en 2028, ceux classés E en 2034, rappelle NosParlementaires. Le 17 novembre, les députés ont adopté, contre l’avis du Gouvernement et à six voix près (108 contre 102), un amendement qui réécrit l’article 6 du projet et supprime ce calendrier.',
+          'Ce vote n’est pas le dernier mot. Le Sénat, lui, avait assoupli la règle sans l’abroger. Selon le Journal de l’Agence, le Gouvernement souhaite revenir en commission mixte paritaire à une version proche de la sienne : un calendrier assoupli en échange d’un engagement de travaux. Le même journal précise que les interdictions actuelles restent en vigueur d’ici là.',
+          'Pour un acheteur, cela concerne les biens mal classés que l’on compte louer, tout de suite ou plus tard : ancien atelier chauffé à l’électricité, chambres de service réunies, rez-de-chaussée sur cour. Tant que la loi n’est pas publiée, le projet se monte avec la règle d’aujourd’hui.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce qui est prévu pour le confort d’été en copropriété ?',
+        paragraphs: [
+          'C’est le point le moins disputé. Les députés ont adopté presque à l’unanimité (118 voix contre 2, selon NosParlementaires) un article 6 bis qui assouplit les règles de majorité en assemblée générale pour des travaux de confort d’été ; le site cite les stores, les volets et les vitrages.',
+          'La page que le Sénat consacre au texte décrit ce qu’il avait lui-même voté en juillet : le confort d’été entrerait dans la définition de la rénovation énergétique performante et dans les plans pluriannuels de travaux des copropriétés ; quand un projet de protections solaires extérieures ou de système de refroidissement touche à l’aspect de l’immeuble, une seconde assemblée générale pourrait statuer à la majorité. Dans les secteurs protégés, l’avis de l’architecte des Bâtiments de France sur la pose de protections solaires extérieures deviendrait un avis simple, au lieu d’un avis conforme.',
+          'Une verrière plein sud, un dernier étage sous zinc, un atelier vitré : ce sont les biens où la chaleur d’été pèse le plus. Si ces dispositions vont au bout, elles pourraient rendre plus simple la pose de stores extérieurs. D’ici là, la règle actuelle s’applique : l’accord de la copropriété, et l’autorisation d’urbanisme quand elle est requise.',
+        ],
+      },
+      {
+        title: 'Et pour les bureaux transformés en logements ?',
+        paragraphs: [
+          'Le texte voté par les députés contient un article 2 bis intitulé « Bureaux en logements », adopté par 59 voix contre 16 d’après NosParlementaires. Aucune des sources lues n’en détaille le contenu : nous ne pouvons donc pas dire ce qu’il changerait pour un changement de destination.',
+          'Un autre article crée des « opérations d’intérêt local », qui permettraient au maire de déroger à certaines règles du plan local d’urbanisme pour accélérer la construction, selon la page du Sénat. Le Journal de l’Agence mentionne aussi une simplification de la reconstruction après un incendie, sans en donner le détail.',
+        ],
+      },
+      {
+        title: 'Que faire si vous achetez en ce moment ?',
+        paragraphs: [
+          'Rien de différent. Un projet de loi en cours de navette ne modifie ni un compromis, ni un règlement de copropriété, ni une règle d’urbanisme. Si votre projet dépend d’un de ces points (louer un bien classé F ou G, poser des stores extérieurs sur une façade protégée), raisonnez avec le droit en vigueur le jour de la signature.',
+          'Nous mettrons cette page à jour quand le texte définitif sera connu.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'La loi logement est-elle déjà applicable ?',
+        a: 'Non. Au 30 novembre 2026, le texte a été voté une fois par chaque chambre, dans des versions différentes. Il doit encore passer en commission mixte paritaire, être adopté définitivement, puis publié.',
+      },
+      {
+        q: 'Peut-on de nouveau louer un logement classé G ?',
+        a: 'Non. Les députés ont voté la suppression du calendrier des interdictions, mais ce vote n’est pas définitif et le Gouvernement s’y oppose. D’après le Journal de l’Agence, les interdictions actuelles restent en vigueur en attendant.',
+      },
+    ],
+    sources: [
+      { label: 'Assemblée nationale, dossier législatif « La relance et la décentralisation du logement » (texte adopté n° 372, 24 novembre 2026)', url: 'https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54608' },
+      { label: 'Sénat, « Projet de loi visant la relance et la décentralisation du logement » (page de présentation, consultée le 30 novembre 2026)', url: 'https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-visant-la-relance-et-la-decentralisation-du-logement.html' },
+      { label: 'Journal de l’Agence, 25 novembre 2026, « Projet de loi logement : adopté par les députés, le texte joue désormais son avenir en CMP »', url: 'https://www.journaldelagence.com/1414915-projet-de-loi-logement-adopte-par-les-deputes-le-texte-joue-desormais-son-avenir-en-cmp' },
+      { label: 'NosParlementaires, 22 novembre 2026 (mis à jour le 29 novembre), « Projet de loi logement : ce que les députés ont changé avant le vote solennel »', url: 'https://nosparlementaires.fr/actualites/projet-loi-logement-seance-assemblee-avant-vote-solennel' },
+    ],
+  },
+  {
     slug: 'laforet-collection-premiere-adresse-a-paris-luxembourg',
     art: 'hotel',
     title: 'Laforêt Collection prend sa première adresse à Paris, près du Luxembourg',
