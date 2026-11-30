@@ -57,7 +57,7 @@ export default function ThemeVue({ theme, parus = [], source }: { theme: Newslet
             )}
           </div>
           <div className="self-center">
-            <Recevoir source={source} titre={<>Abonnez-vous gratuitement pour recevoir <em>{theme.nom}</em> et {theme.mois === 1 ? 'les numéros suivants' : 'tous les autres numéros'}.</>} texte="En cadeau de bienvenue, notre guide : dix questions à poser avant d’acheter un bien atypique." />
+            <Recevoir source={source} titre={<>Abonnez-vous gratuitement pour recevoir <em>{theme.nom}</em> et {theme.mois === 1 ? 'les numéros suivants' : 'tous les autres numéros'}.</>} />
           </div>
         </section>
       </div>

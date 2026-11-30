@@ -50,10 +50,6 @@ export default function Abonnement() {
             .
           </p>
         )}
-        <p className="mt-5 leading-relaxed text-stone-700">
-          En attendant, voici votre cadeau :{' '}
-          <a href="/dix-questions" className="font-medium text-stone-900 underline underline-offset-4 decoration-stone-400">dix questions à poser avant d’acheter un bien atypique</a>.
-        </p>
       </div>
     );
   }

@@ -30,10 +30,6 @@ export default function Recevoir({ titre, texte, source }: { titre: React.ReactN
         <div role="status">
           <p className="font-serif text-4xl italic leading-none text-stone-900 md:text-5xl">Bienvenue à bord !</p>
           <p className="mt-4 font-serif text-2xl leading-snug text-stone-900">Vous êtes des nôtres. Ce numéro arrivera dans votre boîte mail.</p>
-          <p className="mt-5 leading-relaxed text-stone-700">
-            En attendant, voici votre cadeau :{' '}
-            <a href="/dix-questions" className="font-medium text-stone-900 underline underline-offset-4 decoration-stone-400">dix questions à poser avant d’acheter un bien atypique</a>.
-          </p>
         </div>
       ) : (
         <form onSubmit={envoyer}>
