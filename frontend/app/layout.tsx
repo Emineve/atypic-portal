@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Poppins, DM_Sans, Newsreader } from 'next/font/google';
+import { Poppins, DM_Sans, Newsreader, Archivo } from 'next/font/google';
 import SiteFooter from './SiteFooter';
 import BackToTop from './BackToTop';
 import './globals.css';
@@ -13,6 +13,9 @@ const logoFont = Poppins({ subsets: ['latin'], weight: ['600'], variable: '--fon
 const sansFont = DM_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 // Police des titres
 const serifFont = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' });
+
+// Police des grands titres des pages thème : étroite et très grasse
+const titreFont = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-titre', display: 'swap' });
 
 // Texte repris par Google, par les assistants IA et par les aperçus de partage
 const TITLE = 'Loftissime · Le média de l’immobilier atypique';
@@ -78,7 +81,7 @@ const siteLd = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const mode = await getSiteMode();
   return (
-    <html lang="fr" className={`${logoFont.variable} ${sansFont.variable} ${serifFont.variable}`}>
+    <html lang="fr" className={`${logoFont.variable} ${sansFont.variable} ${serifFont.variable} ${titreFont.variable}`}>
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd).replace(/</g, '\\u003c') }} />
         <SiteModeProvider mode={mode}>

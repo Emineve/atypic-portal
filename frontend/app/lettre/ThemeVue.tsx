@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import SiteHeader from '../SiteHeader';
-import Recevoir from './Recevoir';
 import { Verriere } from './Beton';
 import { dateLettre } from './LetterView';
 import { GUIDE_ARTICLES } from '../../lib/guide';
@@ -9,6 +8,7 @@ import { agencesDe, jourEnClair, type AnnonceReperee } from '../../lib/themeAnno
 import { typo } from '../../lib/typo';
 import type { IssueRow } from '../../lib/lettre';
 import { MOIS, NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
+import { peauDe } from '../../lib/peaux';
 
 
 
@@ -30,16 +30,21 @@ const PROPOS: Record<string, { pour: string; nom: string }> = {
   },
 };
 
-const LIEN = 'font-medium text-stone-900 underline underline-offset-4 decoration-stone-400 [@media(hover:hover)]:hover:decoration-[#F6CF4E]';
+// Les grands titres : une police étroite et très grasse, la même sur les douze pages
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const H2 = 'text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl';
+const BLOC = 'px-6 py-16 md:py-24';
+const LARGEUR = 'mx-auto max-w-6xl';
 
-// La page d'un thème, de haut en bas : la matière et l'inscription, un sommaire, les annonces du moment,
-// les articles, les agences qui vendent ces biens, puis ce que contient le numéro.
-// La page d'un thème : habillée de sa matière, elle dit à qui il s'adresse, ce qu'on y trouve, et propose l'inscription.
+// La page d'un thème prend la peau de sa matière : un mur dessiné en tête, le nom en très grand,
+// puis de haut en bas les annonces du moment, les articles, les agences, ce que contient le numéro, et l'abonnement sur fond jaune.
 export default function ThemeVue({ theme, parus = [], annonces = [], source }: { theme: Newsletter; parus?: IssueRow[]; annonces?: AnnonceReperee[]; source: string }) {
   const mois = MOIS[theme.mois - 1];
   // « de janvier », mais « d’avril », « d’août », « d’octobre »
   const deMois = /^[aeiouéèh]/i.test(mois) ? `d’${mois}` : `de ${mois}`;
   const propos = PROPOS[theme.slug];
+  const peau = peauDe(theme.slug);
   // les articles du site qui touchent ce thème, dans l'ordre choisi
   const articles = (ARTICLES_DU_THEME[theme.slug] || [])
     .map((slug) => GUIDE_ARTICLES.find((x) => x.slug === slug))
@@ -48,180 +53,169 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
   const agences = agencesDe(annonces);
   // la mise à jour la plus récente parmi les annonces affichées
   const maj = jourEnClair(annonces.map((a) => a.maj || '').sort().pop());
+  // le sujet du thème, pour le titre des articles : « les biens à rénover », « le haut de gamme »
+  const s = SUJET_DU_THEME[theme.slug] || '';
+  const sujetArticles = s ? `${s.startsWith('du ') ? 'le' : 'les'} ${s.replace(/^(des|du)\s+/, '').replace(/,? (et )?des /g, (m) => (m.includes('et') ? ' et ' : ', '))}` : '';
+  const filet = { borderColor: peau.encre };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#FCFBF8] font-sans text-stone-900">
+    <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: peau.papier, color: peau.encre }} data-source={source}>
       <SiteHeader />
-      {/* le haut de page est posé sur la matière du thème : le titre sur une carte de papier, l'inscription à côté */}
-      <div className="relative -mt-7 overflow-hidden rounded-t-[28px] md:-mt-9 md:rounded-t-[36px]" style={theme.matiere}>
-        <section className="mx-auto grid max-w-6xl items-stretch gap-x-10 gap-y-8 px-6 py-10 md:py-16 lg:grid-cols-[1.1fr_1fr]">
-          <div className="rounded-[18px] border-2 border-stone-900 bg-[#FCFBF8] p-7 shadow-[6px_6px_0_#3A2E2A] md:p-10">
-            <p className="text-sm text-stone-500">Le numéro {deMois}</p>
-            <h1 className="mt-3 font-serif text-6xl italic leading-[0.95] tracking-tight md:text-7xl lg:text-[5.5rem]">{theme.nom}</h1>
-            <p className="mt-6 font-serif text-3xl leading-tight md:text-4xl">{theme.sujet}</p>
-            {propos && (
-              <>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-stone-700">{propos.pour}</p>
-                <p className="mt-4 max-w-xl font-serif text-lg italic leading-snug text-stone-500">{propos.nom}</p>
-              </>
+
+      {/* le mur : la matière du thème, et son nom en très grand */}
+      <header className="px-6 pb-14 pt-16 md:pb-20 md:pt-28" style={{ ...peau.mur, color: peau.surMur }}>
+        <div className={LARGEUR}>
+          <p className="text-lg font-semibold md:text-xl">Le numéro {deMois}</p>
+          <h1 className="mt-3 text-[20vw] leading-[0.86] md:text-[9.5rem] lg:text-[13rem]" style={TITRE}>{theme.nom}</h1>
+          <p className="mt-7 max-w-2xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2rem]">{theme.sujet}</p>
+          <div className="mt-10 flex flex-wrap gap-3 md:mt-14">
+            <Link href="/recevoir" className="bg-[#F6CF4E] px-6 py-4 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
+              Recevoir ce numéro
+            </Link>
+            {annonces.length > 0 && (
+              <a href="#annonces" className="px-6 py-4 text-lg font-bold" style={{ backgroundColor: peau.encre, color: peau.papier }}>
+                {annonces.length} {annonces.length > 1 ? 'annonces' : 'annonce'} du moment
+              </a>
+            )}
+            {articles.length > 0 && (
+              <a href="#articles" className="px-6 py-4 text-lg font-bold" style={{ backgroundColor: peau.papier, color: peau.encre }}>
+                {articles.length} {articles.length > 1 ? 'articles' : 'article'}
+              </a>
             )}
           </div>
-          <div className="self-center">
-            <Recevoir source={source} titre={<>Abonnez-vous gratuitement pour recevoir <em>{theme.nom}</em> et {theme.mois === 1 ? 'les numéros suivants' : 'tous les autres numéros'}.</>} />
+        </div>
+      </header>
+
+      {annonces.length > 0 && (
+        <section id="annonces" className={`${BLOC} scroll-mt-20`} aria-labelledby="titre-annonces">
+          <div className={LARGEUR}>
+            <h2 id="titre-annonces" className={H2} style={TITRE}>Les annonces du moment</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: peau.gris }}>
+              Des biens repérés pour ce thème, que nous n’avons pas visités. Chaque lien mène à l’annonce, chez l’agence qui le vend.
+              {maj ? ` Mise à jour du ${maj}.` : ''}
+            </p>
+            <ul className="mt-10 border-y-[3px] md:mt-14" style={filet}>
+              {annonces.map((a, i) => (
+                <li key={a.url} className={i === 0 ? '' : 'border-t'} style={filet}>
+                  <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-7 md:py-9">
+                    <span className="min-w-0 flex-[1_1_26rem]">
+                      <span className="block text-[1.75rem] leading-[1.05] md:text-[2.5rem]" style={GRAS}>{a.lieu}</span>
+                      <span className="mt-2 block text-lg leading-snug" style={{ color: peau.gris }}>
+                        {[`${a.type}${a.travaux ? `, ${a.travaux}` : ''}`, a.surface].filter(Boolean).join(' · ')}
+                      </span>
+                    </span>
+                    <span className="flex flex-col items-start gap-3">
+                      {a.prix && <span className="text-[1.75rem] leading-none md:text-[2.5rem]" style={TITRE}>{a.prix}</span>}
+                      <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
+                        {a.agence.toLowerCase() === 'particulier' ? 'Vendu par son propriétaire' : `Voir chez ${a.agence}`} <span aria-hidden>↗</span>
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
-      </div>
+      )}
 
-      <main className="mx-auto max-w-6xl px-6 pb-24">
-        {/* le sommaire de la page : ce qu'on y trouve, avec le compte de chaque bloc */}
-        <nav aria-label="Sur cette page" className="mt-10 flex flex-wrap gap-x-7 gap-y-2 text-[15px] md:mt-14">
-          {annonces.length > 0 && <a href="#annonces" className={LIEN}>{annonces.length} {annonces.length > 1 ? 'annonces' : 'annonce'}</a>}
-          {articles.length > 0 && <a href="#articles" className={LIEN}>{articles.length} {articles.length > 1 ? 'articles' : 'article'}</a>}
-          {agences.length > 0 && <a href="#agences" className={LIEN}>{agences.length} {agences.length > 1 ? 'agences' : 'agence'}</a>}
-          <a href="#numero" className={LIEN}>Le numéro {deMois}</a>
-        </nav>
+      {articles.length > 0 && (
+        <section id="articles" className={`${BLOC} scroll-mt-20`} aria-labelledby="a-lire" style={{ backgroundColor: peau.encre, color: peau.papier }}>
+          <div className={LARGEUR}>
+            <h2 id="a-lire" className={H2} style={TITRE}>Nos articles sur {sujetArticles || 'le thème du mois'}</h2>
+            <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
+              {articles.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/guide/${a.slug}`} className="group block border-t-[3px] border-[#F6CF4E] pt-5">
+                    <span className="block text-[1.6rem] leading-[1.12] underline-offset-4 group-hover:underline" style={GRAS}>{typo(a.title)}</span>
+                    <span className="mt-3 block text-base" style={{ color: peau.moyen }}>{a.category} · {a.readMinutes} min de lecture</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
-        {annonces.length > 0 && (
-          <section id="annonces" className="mt-14 scroll-mt-28 md:mt-20" aria-labelledby="titre-annonces">
-            <div className="grid gap-x-12 gap-y-3 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
-              <div>
-                <h2 id="titre-annonces" className="font-serif text-3xl leading-[1.1] md:text-4xl">
-                  Les annonces <span className="italic text-stone-500">du moment.</span>
-                </h2>
-                <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-stone-500">
-                  Des biens repérés pour ce thème, que nous n’avons pas visités. Chaque lien mène à l’annonce, chez l’agence qui le vend.
-                  {maj ? ` Mise à jour du ${maj}.` : ''}
-                </p>
-              </div>
-              <ul className="border-b border-stone-200">
-                {annonces.map((a, i) => (
-                  <li key={a.url} className={i === 0 ? '' : 'border-t border-stone-200'}>
-                    <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[1fr_auto] md:py-5">
-                      <span>
-                        <span className="block text-[15px] text-stone-500">{[a.lieu, a.surface].filter(Boolean).join(' · ')}</span>
-                        <span className="mt-1 block font-serif text-[1.3rem] leading-snug text-stone-900 underline-offset-4 group-hover:underline md:text-[1.5rem]">
-                          {a.type}{a.travaux ? `, ${a.travaux}` : ''}
-                        </span>
-                      </span>
-                      {a.prix && <span className="font-serif text-[1.3rem] text-stone-900 sm:pt-6 sm:text-right md:text-[1.5rem]">{a.prix}</span>}
-                      <span className="text-[15px] text-stone-700 sm:col-span-2">
-                        {a.agence.toLowerCase() === 'particulier' ? 'Vendu par son propriétaire' : `Voir l’annonce chez ${a.agence}`} <span aria-hidden>↗</span>
-                      </span>
+      {agences.length > 0 && (
+        <section id="agences" className={`${BLOC} scroll-mt-20`} aria-labelledby="titre-agences" style={{ backgroundColor: peau.moyen }}>
+          <div className={LARGEUR}>
+            <h2 id="titre-agences" className={H2} style={TITRE}>Les agences qui vendent ces biens</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: peau.gris }}>Celles chez qui nous avons repéré une annonce sur ce thème.</p>
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {agences.map((g) => (
+                <li key={g.nom} className="flex flex-col gap-2 p-7" style={{ backgroundColor: peau.papier }}>
+                  <span className="text-[1.6rem] leading-tight" style={GRAS}>{g.nom}</span>
+                  <span className="text-base" style={{ color: peau.gris }}>{g.biens} {g.biens > 1 ? 'biens repérés' : 'bien repéré'}</span>
+                  {g.site && (
+                    <a href={g.site} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 self-start py-2 text-base font-bold underline underline-offset-4">
+                      Voir le site <span aria-hidden>↗</span>
                     </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
-        {articles.length > 0 && (
-          <section id="articles" className="mt-20 scroll-mt-28 md:mt-28" aria-labelledby="a-lire">
-            <div className="grid gap-x-12 gap-y-3 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
-              <h2 id="a-lire" className="font-serif text-3xl leading-[1.1] md:text-4xl">
-                Nos articles{' '}
-                <span className="italic text-stone-500">
-                  {(() => {
-                    const s = SUJET_DU_THEME[theme.slug] || '';
-                    if (!s) return 'sur le thème du mois.';
-                    const nom = s.replace(/^(des|du)\s+/, '').replace(/,? (et )?des /g, (m) => (m.includes('et') ? ' et ' : ', '));
-                    return `sur ${s.startsWith('du ') ? 'le' : 'les'} «\u00a0${nom}\u00a0»`;
-                  })()}
-                </span>
-              </h2>
-              <ul className="border-b border-stone-200">
-                {articles.map((a, i) => (
-                  <li key={a.slug} className={i === 0 ? '' : 'border-t border-stone-200'}>
-                    <Link href={`/guide/${a.slug}`} className="group block py-4 md:py-5">
-                      <span className="block text-[15px] text-stone-500">{a.category} · {a.readMinutes} min de lecture</span>
-                      <span className="mt-1 block font-serif text-[1.3rem] leading-snug text-stone-900 underline-offset-4 group-hover:underline md:text-[1.5rem]">{typo(a.title)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        {agences.length > 0 && (
-          <section id="agences" className="mt-20 scroll-mt-28 md:mt-28" aria-labelledby="titre-agences">
-            <div className="grid gap-x-12 gap-y-3 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
-              <div>
-                <h2 id="titre-agences" className="font-serif text-3xl leading-[1.1] md:text-4xl">
-                  Les agences <span className="italic text-stone-500">qui vendent ces biens.</span>
-                </h2>
-                <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-stone-500">Celles chez qui nous avons repéré une annonce sur ce thème.</p>
-              </div>
-              <ul className="border-b border-stone-200">
-                {agences.map((g, i) => (
-                  <li key={g.nom} className={`flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 md:py-5 ${i === 0 ? '' : 'border-t border-stone-200'}`}>
-                    <span>
-                      <span className="block font-serif text-[1.3rem] leading-snug text-stone-900 md:text-[1.5rem]">{g.nom}</span>
-                      <span className="mt-1 block text-[15px] text-stone-500">{g.biens} {g.biens > 1 ? 'biens repérés' : 'bien repéré'}</span>
-                    </span>
-                    {g.site && (
-                      <a href={g.site} target="_blank" rel="noopener noreferrer nofollow" className={LIEN}>
-                        Voir le site <span aria-hidden>↗</span>
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        <section id="numero" className="mt-20 scroll-mt-28 md:mt-28" aria-labelledby="dans-ce-numero">
-          <div className="grid gap-x-12 gap-y-3 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
-            <div>
-              <h2 id="dans-ce-numero" className="font-serif text-3xl leading-[1.1] md:text-4xl">
-                Dans ce numéro, <span className="italic text-stone-500">quatre temps.</span>
-              </h2>
-              <figure className="mt-6 max-w-sm md:mt-8">
-                <div className="overflow-hidden rounded-[14px]">
-                  <Verriere label={`La visite filmée du numéro ${theme.nom}`} />
-                </div>
-                <figcaption className="mt-3 text-sm text-stone-500">Dans chaque numéro, la visite en vidéo.</figcaption>
-              </figure>
-            </div>
-            <ol>
+      <section id="numero" className={`${BLOC} scroll-mt-20`} aria-labelledby="dans-ce-numero">
+        <div className={LARGEUR}>
+          <h2 id="dans-ce-numero" className={H2} style={TITRE}>Dans ce numéro, quatre temps</h2>
+          {propos && <p className="mt-6 max-w-3xl text-xl leading-relaxed" style={{ color: peau.gris }}>{propos.pour}</p>}
+          <div className="mt-10 grid gap-x-12 gap-y-10 md:mt-14 md:grid-cols-[1fr_1.4fr]">
+            <figure className="max-w-sm">
+              <Verriere label={`La visite filmée du numéro ${theme.nom}`} />
+              <figcaption className="mt-3 text-base" style={{ color: peau.gris }}>Dans chaque numéro, la visite en vidéo.</figcaption>
+            </figure>
+            <ol className="border-t-[3px]" style={filet}>
               {TEMPS.map(([titre, texte], i) => (
-                <li key={titre} className="flex gap-5 border-b border-stone-200 py-5 first:pt-1">
-                  <span className="w-7 shrink-0 font-serif text-2xl italic text-stone-500">{i + 1}.</span>
+                <li key={titre} className="flex gap-5 border-b py-5" style={filet}>
+                  <span className="w-8 shrink-0 text-3xl" style={TITRE}>{i + 1}</span>
                   <span>
-                    <span className="block font-serif text-2xl leading-tight">{titre}</span>
-                    <span className="mt-1 block text-lg leading-relaxed text-stone-700">{texte}</span>
+                    <span className="block text-[1.6rem] leading-tight" style={GRAS}>{titre}</span>
+                    <span className="mt-1 block text-lg leading-relaxed" style={{ color: peau.gris }}>{texte}</span>
                   </span>
                 </li>
               ))}
             </ol>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {parus.length > 0 && (
-          <section className="mt-20 md:mt-28" aria-labelledby="parus">
-            <h2 id="parus" className="border-t border-stone-900 pt-4 font-serif text-3xl leading-[1.1] md:text-4xl">
-              Les numéros parus
-            </h2>
-            <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {parus.length > 0 && (
+        <section className={BLOC} aria-labelledby="parus" style={{ backgroundColor: peau.moyen }}>
+          <div className={LARGEUR}>
+            <h2 id="parus" className={H2} style={TITRE}>Les numéros parus</h2>
+            <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {parus.map((l) => (
                 <li key={l.numero}>
                   <Link href={`/lettre/numero-${l.numero}`} className="group block">
-                    <span className="block overflow-hidden rounded-[14px]">
-                      <Verriere label={`La visite du numéro ${l.numero}`} />
-                    </span>
-                    <span className="mt-4 block text-sm text-stone-500">
+                    <Verriere label={`La visite du numéro ${l.numero}`} />
+                    <span className="mt-4 block text-base" style={{ color: peau.gris }}>
                       {themeDe(NEWSLETTERS[(l.numero - 1) % NEWSLETTERS.length].slug).nom}, n° {l.numero}, {dateLettre(l.date_parution, false)}
                     </span>
-                    <span className="mt-1 block font-serif text-2xl leading-tight underline-offset-4 group-hover:underline">{l.titre}</span>
-                    {l.resume && <span className="mt-2 block text-[15px] leading-relaxed text-stone-700">{l.resume}</span>}
+                    <span className="mt-1 block text-[1.6rem] leading-tight underline-offset-4 group-hover:underline" style={GRAS}>{l.titre}</span>
+                    {l.resume && <span className="mt-2 block text-base leading-relaxed" style={{ color: peau.gris }}>{l.resume}</span>}
                   </Link>
                 </li>
               ))}
             </ul>
-          </section>
-        )}
-      </main>
+          </div>
+        </section>
+      )}
+
+      {/* l'abonnement : le seul endroit où le jaune prend toute la place */}
+      <section className="bg-[#F6CF4E] px-6 py-20 text-[#1f1e1c] md:py-28" aria-labelledby="recevoir-numero">
+        <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-10`}>
+          <div className="min-w-0 flex-[1_1_30rem]">
+            <h2 id="recevoir-numero" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Recevez le numéro {deMois}</h2>
+            <p className="mt-6 max-w-xl text-xl leading-snug">Une newsletter, douze thèmes, un par mois. Vous choisissez ceux qui vous intéressent.</p>
+          </div>
+          <Link href="/recevoir" className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
+            Choisir mes thèmes
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
