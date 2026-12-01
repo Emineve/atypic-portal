@@ -15,12 +15,20 @@ export type AnnonceReperee = {
   maj?: string | null; // jour de la dernière mise à jour (AAAA-MM-JJ)
 };
 
+// « 1 150 000 € net vendeur » → « 1 150 000 € (NV) » (à la demande d'Evrard), quelle que soit la façon dont c'est écrit dans la base
+export function prixCourt(prix?: string | null): string | null {
+  if (!prix) return prix ?? null;
+  return prix.replace(/\s*\(?\s*net\s+vendeur\s*\)?/i, ' (NV)').trim();
+}
+
 // Les annonces publiées d'un thème, lues dans la base. Si la base ne répond pas, la page s'affiche sans ce bloc.
 export async function getAnnonces(slug: string): Promise<AnnonceReperee[]> {
   try {
     const { getSupabase } = await import('./supabase');
     const { data } = await getSupabase().rpc('theme_listings_public', { p_theme: slug });
-    return Array.isArray(data) ? (data as AnnonceReperee[]).filter((a) => a && typeof a.url === 'string' && a.url.startsWith('https://')) : [];
+    return Array.isArray(data)
+      ? (data as AnnonceReperee[]).filter((a) => a && typeof a.url === 'string' && a.url.startsWith('https://')).map((a) => ({ ...a, prix: prixCourt(a.prix) }))
+      : [];
   } catch {
     return [];
   }
