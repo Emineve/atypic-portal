@@ -14,14 +14,11 @@ type C = { p: string; credit: string };
 const U = (p: string, w = 1200, q = 75) => `https://images.unsplash.com/${p}?w=${w}&q=${q}&auto=format&fit=crop`;
 
 const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photos: C[] }[] = [
-  { slug: 'verriere', nom: 'Verrière', mois: 'mars', vise: 'une seconde photo : un loft à grandes baies vitrées (C est déjà prise)', photos: [
-    { p: 'photo-1543589365-3cc63c87243f', credit: 'Nathan Van Egmond' },
-    { p: 'photo-1766431045668-29cc90215762', credit: 'Annie Spratt' },
-    { p: 'photo-1568233554441-71af3bbb4f7c', credit: 'Elle Cartier' },
-    { p: 'photo-1613643044194-5f11845ab16b', credit: '' },
-    { p: 'photo-1791763259243-d0b170ce1084', credit: '' },
-    { p: 'photo-1679344156149-cbfb6a3d44b7', credit: '' },
-    { p: 'photo-1690368358248-6ab7d1921e27', credit: '' },
+  { slug: 'verriere', nom: 'Verrière', mois: 'mars', vise: 'la même verrière d’atelier que l’ancienne F, mais dans un loft habité (C est déjà prise)', photos: [
+    { p: 'photo-1783990349147-906f62b882c1', credit: '' },
+    { p: 'photo-1617817643768-8855fc457e3a', credit: '' },
+    { p: 'photo-1759264244827-1dde5bee00a5', credit: '' },
+    { p: 'photo-1625987108223-3b038bd134f9', credit: '' },
   ] },
   { slug: 'seconde-vie', nom: 'Seconde vie', mois: 'août', vise: 'nouvelles candidates : une ancienne fabrique ou une chapelle', photos: [
     { p: 'photo-1761034278174-bf8d69530182', credit: 'Kristian Gonzalez' },
