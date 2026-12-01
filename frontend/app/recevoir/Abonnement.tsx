@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { getSupabase } from '../../lib/supabase';
 import { FIELD, LABEL } from '../../lib/form';
-import { MOIS, NEWSLETTERS } from '../../lib/newsletters';
+import { NEWSLETTERS } from '../../lib/newsletters';
 import { sujetCourt } from '../../lib/themeArticles';
 
 // La page d'abonnement : un e-mail, puis les thèmes qui intéressent le plus. On reçoit les douze numéros dans tous les cas ;
@@ -39,7 +39,7 @@ export default function Abonnement() {
             Vos thèmes : {retenus.map((n, i) => (
               <span key={n.slug}>
                 {i > 0 && (i === retenus.length - 1 ? ' et ' : ', ')}
-                <span className="italic text-stone-900">{n.nom}</span> en {MOIS[n.mois - 1]}
+                <span className="italic text-stone-900">{n.nom}</span>
               </span>
             ))}
             .

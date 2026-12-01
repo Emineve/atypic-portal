@@ -7,7 +7,7 @@ import { ARTICLES_DU_THEME, SUJET_DU_THEME, sujetCourt } from '../../lib/themeAr
 import { agencesDe, jourEnClair, type AnnonceReperee } from '../../lib/themeAnnonces';
 import { typo } from '../../lib/typo';
 import type { IssueRow } from '../../lib/lettre';
-import { MOIS, NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
+import { NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
 import { peauDe, photoDe } from '../../lib/peaux';
 import Ouverture from './Ouverture';
 
@@ -50,9 +50,6 @@ function icone(site?: string | null): string {
 // La page d'un thème prend la peau de sa matière : un mur dessiné en tête, le nom en très grand,
 // puis de haut en bas les annonces du moment, les articles, les agences, ce que contient le numéro, et l'abonnement sur fond jaune.
 export default function ThemeVue({ theme, parus = [], annonces = [], source }: { theme: Newsletter; parus?: IssueRow[]; annonces?: AnnonceReperee[]; source: string }) {
-  const mois = MOIS[theme.mois - 1];
-  // « de janvier », mais « d’avril », « d’août », « d’octobre »
-  const deMois = /^[aeiouéèh]/i.test(mois) ? `d’${mois}` : `de ${mois}`;
   const propos = PROPOS[theme.slug];
   const peau = peauDe(theme.slug);
   // les articles du site qui touchent ce thème, dans l'ordre choisi
@@ -231,7 +228,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
       <section className="bg-[#F6CF4E] px-6 py-20 text-[#1f1e1c] md:py-28" aria-labelledby="recevoir-numero">
         <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-10`}>
           <div className="min-w-0 flex-[1_1_30rem]">
-            <h2 id="recevoir-numero" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Recevez le numéro {deMois}</h2>
+            <h2 id="recevoir-numero" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Recevez ce numéro</h2>
             <p className="mt-6 max-w-xl text-xl leading-snug">Une newsletter, douze thèmes, un par mois. Vous choisissez ceux qui vous intéressent.</p>
           </div>
           <Link href="/recevoir" className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">

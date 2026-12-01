@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Logo from '../../Logo';
 import { getSupabase } from '../../../lib/supabase';
-import { MOIS, NEWSLETTERS } from '../../../lib/newsletters';
+import { NEWSLETTERS } from '../../../lib/newsletters';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Chaque réponse renvoie au thème de l'année qui lui est consacré : on annonce son mois, sur sa matière
@@ -38,7 +38,6 @@ export default function LetterAnswerPage() {
   }, []);
 
   const theme = NEWSLETTERS.find((n) => n.slug === CHOICES[choice]?.theme);
-  const mois = theme ? MOIS[theme.mois - 1] : '';
 
   return (
     <div className="min-h-screen bg-[#F4F2EE] text-[#1F1E1C] font-sans">
@@ -54,9 +53,9 @@ export default function LetterAnswerPage() {
             <div className="mx-auto max-w-xl rounded-[14px] border-2 border-stone-900 bg-[#F4F2EE] p-7 shadow-[6px_6px_0_#1F1E1C] md:p-12">
               <p className="text-[15px] font-medium text-stone-600">Merci, c’est noté.</p>
               <h1 className="mt-3 font-serif text-3xl leading-[1.1] text-stone-900 md:text-4xl">
-                {CHOICES[choice].gout} <span className="italic text-stone-500">Rendez-vous en {mois}.</span>
+                {CHOICES[choice].gout} <span className="italic text-stone-500">Rendez-vous au numéro {theme.mois}.</span>
               </h1>
-              <p className="mt-8 text-[15px] text-stone-600">Le numéro de {mois}</p>
+              <p className="mt-8 text-[15px] text-stone-600">Newsletter n° {theme.mois}</p>
               <p className="mt-1 font-serif text-6xl italic leading-none text-stone-900 md:text-7xl">{theme.nom}</p>
               <p className="mt-4 text-lg leading-relaxed text-stone-700">{theme.sujet}</p>
               <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[15px] font-medium text-stone-900">
