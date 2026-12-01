@@ -142,7 +142,10 @@ export default async function LetterHome() {
       {/* les douze matières : le calendrier de l'année, en grands pavés bord à bord */}
       <section aria-labelledby="douze-matieres">
         <div className="px-6 pb-10 pt-16 md:pb-12 md:pt-24">
-          <h2 id="douze-matieres" className={`${LARGEUR} ${H2}`} style={TITRE}>Douze matières, douze mois</h2>
+          <div className={LARGEUR}>
+            <h2 id="douze-matieres" className={H2} style={TITRE}>Douze thèmes</h2>
+            <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">pour ceux qui aiment les biens qui sortent de l’ordinaire.</p>
+          </div>
         </div>
         {/* chaque pavé : la matière sur toute la surface, et le texte sur deux étiquettes pleines pour qu'il ne croise jamais les joints (proposition A, choisie par Evrard) */}
         <ul className="grid grid-cols-2 gap-[3px] bg-[#1f1e1c] lg:grid-cols-3">
