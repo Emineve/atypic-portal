@@ -5,7 +5,7 @@ import { typo } from '../../lib/typo';
 import { MOIS, NEWSLETTERS, themeDe } from '../../lib/newsletters';
 import { ARTICLES_DU_THEME, sujetCourt } from '../../lib/themeArticles';
 import { getAnnoncesParTheme, type AnnonceReperee } from '../../lib/themeAnnonces';
-import { peauDe, photoAccueilDe, slugDuMoment, tonSurTon } from '../../lib/peaux';
+import { peauDe, photoAccueilDe, slugDuMoment } from '../../lib/peaux';
 import Ouverture from './Ouverture';
 import Mesure from './Mesure';
 import { EXEMPLES_ACTIFS } from '../../lib/lettreExemples';
@@ -143,15 +143,18 @@ export default async function LetterHome() {
         <div className="px-6 pb-10 pt-16 md:pb-12 md:pt-24">
           <h2 id="douze-matieres" className={`${LARGEUR} ${H2}`} style={TITRE}>Douze matières, douze mois</h2>
         </div>
-        <ul className="grid grid-cols-2 lg:grid-cols-3">
+        {/* chaque pavé : la matière en haut, la légende sur une bande pleine en dessous, pour que le texte ne croise jamais les joints */}
+        <ul className="grid grid-cols-2 gap-[3px] bg-[#1f1e1c] lg:grid-cols-3">
           {NEWSLETTERS.map((n) => {
             const p = peauDe(n.slug);
             return (
-              <li key={n.slug}>
-                <Link href={`/theme/${n.slug}`} className="group flex min-h-[11rem] flex-col justify-end p-4 sm:min-h-[15rem] sm:p-7 md:min-h-[19rem]" style={{ ...p.mur, color: tonSurTon(p) }}>
-                  {/* le numéro et le nom du thème sur une ligne, puis en grand ce qu'on y trouve */}
-                  <span className="text-lg leading-tight sm:text-2xl" style={GRAS}>n° {n.mois} · {n.nom}</span>
-                  <span className="mt-2 text-[1.7rem] leading-[0.95] underline-offset-8 group-hover:underline sm:text-[2.6rem] md:text-[3rem]" style={TITRE}>{sujetCourt(n.slug)}</span>
+              <li key={n.slug} className="flex">
+                <Link href={`/theme/${n.slug}`} className="group flex w-full flex-col">
+                  <span aria-hidden className="block h-24 sm:h-40 md:h-52" style={p.mur} />
+                  <span className="flex flex-1 flex-col bg-[#1f1e1c] px-4 pb-5 pt-3.5 text-white sm:px-7 sm:pb-7 sm:pt-5">
+                    <span className="text-base leading-tight text-[#C8C5BE] sm:text-xl" style={GRAS}>n° {n.mois} · {n.nom}</span>
+                    <span className="mt-1.5 text-[1.55rem] leading-[0.98] underline-offset-8 [@media(hover:hover)]:group-hover:underline sm:text-[2.4rem] md:text-[2.8rem]" style={TITRE}>{sujetCourt(n.slug)}</span>
+                  </span>
                 </Link>
               </li>
             );
