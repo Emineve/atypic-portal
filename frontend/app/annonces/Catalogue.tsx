@@ -191,7 +191,7 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
               {a.surface && <span className="text-base font-semibold" style={{ color: GRIS }}>{a.surface}</span>}
             </span>
             <span className="mt-5 flex items-center justify-between gap-4 border-t-2 pt-4" style={{ borderColor: ENCRE }}>
-              <span className="min-w-0 truncate text-sm font-semibold" style={{ color: GRIS }}>
+              <span className="min-w-0 text-sm font-semibold leading-snug" style={{ color: GRIS }}>
                 {particulier ? 'Vente entre particuliers' : `Chez ${a.agence}`}
               </span>
               <span className="shrink-0 border-2 px-3.5 py-2 text-base font-bold transition-colors [@media(hover:hover)]:group-hover:bg-[#F6CF4E]" style={{ borderColor: ENCRE }}>

@@ -228,7 +228,7 @@ export default async function ListingPage({ params }: { params: { id: string } }
             <Link href={`/agence/${slugify(item.source_agency)}`} className="group flex items-center gap-4 py-4">
               <span className="flex-1 min-w-0">
                 <span className="block text-xs uppercase tracking-widest text-stone-500">Proposé par</span>
-                <span className="block mt-1 font-sans text-lg font-medium text-stone-900 truncate">{item.source_agency}</span>
+                <span className="block mt-1 font-sans text-lg font-medium leading-snug text-stone-900">{item.source_agency}</span>
                 <span className="block text-sm text-stone-500">
                   {agencyCount > 1 ? `Voir ses ${agencyCount} biens sur Loftissime` : 'Voir sa page sur Loftissime'}
                 </span>
