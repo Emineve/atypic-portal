@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { AnnonceDuCatalogue } from '../../lib/toutesAnnonces';
-import { PEAUX, peauDe } from '../../lib/peaux';
+import { peauDe } from '../../lib/peaux';
+import { Matiere, MenuFiltre, libelleFiltre, pastilleFiltre } from '../Filtres';
 
 // Le catalogue : deux filtres (le thème, le lieu), puis les biens en cartes.
 // Le filtrage se fait dans le navigateur, sans recharger la page ; l'adresse garde le choix (?theme=brique&loc=paris-11e),
@@ -12,7 +13,6 @@ const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const ENCRE = '#1f1e1c';
 const GRIS = '#4a4843';
-const JAUNE = '#F6CF4E';
 
 export type ThemeOption = { slug: string; nom: string };
 
@@ -93,7 +93,7 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
             <fieldset>
-              <legend className="text-sm font-bold uppercase tracking-[0.18em]" style={{ color: GRIS }}>Le thème</legend>
+              <legend className={libelleFiltre}>Le thème</legend>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <Pastille actif={!theme} onClick={() => choisir('', loc)} nombre={annonces.filter((a) => dansLieu(a, loc)).length}>
                   Tous
@@ -106,40 +106,33 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
               </div>
             </fieldset>
             <div>
-              <label htmlFor="loc" className="text-sm font-bold uppercase tracking-[0.18em]" style={{ color: GRIS }}>Où</label>
-              <div className="relative mt-4">
-                <select
-                  id="loc"
-                  value={loc}
-                  onChange={(e) => choisir(theme, e.target.value)}
-                  className="w-full cursor-pointer appearance-none border-[3px] bg-white py-3.5 pl-4 pr-12 text-xl outline-none focus-visible:ring-4 focus-visible:ring-[#F6CF4E]"
-                  style={{ ...GRAS, borderColor: ENCRE, color: ENCRE, backgroundColor: loc ? JAUNE : '#fff' }}
-                >
-                  <option value="">Partout</option>
-                  {lieux.toutParis > 0 && (
-                    <optgroup label="Paris">
-                      <option value="paris">Tout Paris ({lieux.toutParis})</option>
-                      {lieux.paris.map((x) => (
-                        <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
-                      ))}
-                    </optgroup>
-                  )}
-                  {lieux.idf.length > 0 && (
-                    <optgroup label="Île-de-France">
-                      {lieux.idf.map((x) => (
-                        <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
-                      ))}
-                    </optgroup>
-                  )}
-                  {lieux.ailleurs.length > 0 && (
-                    <optgroup label="Ailleurs en France">
-                      {lieux.ailleurs.map((x) => (
-                        <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
-                      ))}
-                    </optgroup>
-                  )}
-                </select>
-                <span aria-hidden className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xl" style={GRAS}>↓</span>
+              <label htmlFor="loc" className={libelleFiltre}>Où</label>
+              <div className="mt-4">
+                <MenuFiltre id="loc" value={loc} onChange={(v) => choisir(theme, v)}>
+                    <option value="">Partout</option>
+                    {lieux.toutParis > 0 && (
+                      <optgroup label="Paris">
+                        <option value="paris">Tout Paris ({lieux.toutParis})</option>
+                        {lieux.paris.map((x) => (
+                          <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
+                        ))}
+                      </optgroup>
+                    )}
+                    {lieux.idf.length > 0 && (
+                      <optgroup label="Île-de-France">
+                        {lieux.idf.map((x) => (
+                          <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
+                        ))}
+                      </optgroup>
+                    )}
+                    {lieux.ailleurs.length > 0 && (
+                      <optgroup label="Ailleurs en France">
+                        {lieux.ailleurs.map((x) => (
+                          <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
+                        ))}
+                      </optgroup>
+                    )}
+                </MenuFiltre>
               </div>
             </div>
           </div>
@@ -183,19 +176,8 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
 function Pastille({ actif, onClick, nombre, matiere, children }: { actif: boolean; onClick: () => void; nombre: number; matiere?: string; children: React.ReactNode }) {
   const vide = nombre === 0 && !actif;
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={vide}
-      aria-pressed={actif}
-      className="flex items-center gap-2.5 border-[3px] py-2 pl-2 pr-3.5 text-base font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-30 [@media(hover:hover)]:enabled:hover:bg-white"
-      style={{ borderColor: ENCRE, backgroundColor: actif ? JAUNE : 'transparent', color: ENCRE }}
-    >
-      {matiere ? (
-        <span aria-hidden className="h-6 w-6 shrink-0 border-2" style={{ ...PEAUX[matiere]?.mur, borderColor: ENCRE }} />
-      ) : (
-        <span aria-hidden className="h-6 w-6 shrink-0 border-2" style={{ borderColor: ENCRE, background: `conic-gradient(#a5452e 0 25%, #1f5a73 0 50%, #b8923a 0 75%, #b4b1aa 0)` }} />
-      )}
+    <button type="button" onClick={onClick} disabled={vide} aria-pressed={actif} className={`${pastilleFiltre(actif)} pl-2`}>
+      <Matiere slug={matiere} />
       <span>{children}</span>
       <span className="text-sm font-semibold tabular-nums opacity-60">{nombre}</span>
     </button>

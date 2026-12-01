@@ -1,7 +1,7 @@
 // Toutes les annonces repérées, tous thèmes confondus, pour la page /annonces.
 // Elles viennent de la même table que les pages thème (theme_listings, via la RPC theme_listings_public) :
 // une annonce publiée sur un thème apparaît ici sans rien faire de plus.
-import { getAnnonces, type AnnonceReperee } from './themeAnnonces';
+import { getAnnoncesParTheme, prixCourt, type AnnonceReperee } from './themeAnnonces';
 import { NEWSLETTERS } from './newsletters';
 
 export type AnnonceDuCatalogue = AnnonceReperee & { theme: string; ville: string; zone: 'paris' | 'idf' | 'ailleurs' };
@@ -19,11 +19,10 @@ export function villeDe(lieu: string): { ville: string; zone: AnnonceDuCatalogue
   return { ville, zone: IDF.includes(dep) ? 'idf' : 'ailleurs' };
 }
 
-// Les douze thèmes lus en parallèle ; un thème dont la lecture échoue est simplement vide.
+// Toutes les annonces publiées, lues en un seul appel ; si la base ne répond pas, la liste est vide.
 export async function getToutesAnnonces(): Promise<AnnonceDuCatalogue[]> {
-  const parTheme = await Promise.all(
-    NEWSLETTERS.map(async (n) => (await getAnnonces(n.slug)).map((a) => ({ ...a, theme: n.slug, ...villeDe(a.lieu || '') }))),
-  );
+  const parSlug = await getAnnoncesParTheme();
+  const parTheme = NEWSLETTERS.map((n) => (parSlug[n.slug] || []).map((a) => ({ ...a, prix: prixCourt(a.prix), theme: n.slug, ...villeDe(a.lieu || '') })));
   const vues = new Set<string>();
   // de la plus récente à la plus ancienne ; une annonce rangée dans deux thèmes n'apparaît qu'une fois
   return parTheme
