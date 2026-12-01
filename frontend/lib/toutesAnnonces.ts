@@ -30,3 +30,34 @@ export async function getToutesAnnonces(): Promise<AnnonceDuCatalogue[]> {
     .sort((a, b) => (b.maj || '').localeCompare(a.maj || ''))
     .filter((a) => (vues.has(a.url) ? false : (vues.add(a.url), true)));
 }
+
+// Une clé sans accents ni majuscules, pour comparer des noms de lieux ou d'agences : « Pantin » = « pantin »
+export const cle = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+// Un bien est dans un lieu choisi si sa ville correspond, ou si le lieu est cité dans son adresse (« Paris 16e, Boulogne-Billancourt »).
+// « Paris » couvre tous les arrondissements. Sans lieu choisi, tout passe.
+export function dansLieux(a: AnnonceDuCatalogue, lieux: string[]): boolean {
+  if (lieux.length === 0) return true;
+  return lieux.some((l) => {
+    const k = cle(l);
+    if (k === 'paris') return a.zone === 'paris';
+    return cle(a.ville) === k || cle(a.lieu).includes(k);
+  });
+}
+
+export const estParticulier = (a: { agence: string }) => a.agence.trim().toLowerCase() === 'particulier';
+
+// L'icône du site d'une agence, pour la reconnaître d'un coup d'œil
+export function iconeAgence(site?: string | null): string {
+  try {
+    return site ? `https://www.google.com/s2/favicons?domain=${new URL(site).hostname}&sz=128` : '';
+  } catch {
+    return '';
+  }
+}

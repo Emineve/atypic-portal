@@ -17,6 +17,7 @@ export default function LetterFooter() {
         <nav aria-label="Loftissime" className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
           <a href="/recevoir" className={link}>Recevoir la newsletter</a>
           <a href="/annonces" className={link}>Toutes les annonces</a>
+          <a href="/agences" className={link}>Toutes les agences</a>
           <a href="/guide" className={link}>Ressources</a>
           <a href="/qui-sommes-nous" className={link}>Pourquoi Loftissime</a>
           <a href="/equipe" className={link}>L’équipe</a>
