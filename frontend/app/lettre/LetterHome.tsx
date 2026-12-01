@@ -151,7 +151,7 @@ export default async function LetterHome() {
               <li key={n.slug}>
                 <Link href={`/theme/${n.slug}`} className="group flex min-h-[11rem] flex-col justify-end p-4 sm:min-h-[15rem] sm:p-7 md:min-h-[19rem]" style={{ ...p.mur, color: tonSurTon(p) }}>
                   {/* le numéro et le nom du thème sur une ligne, puis en grand ce qu'on y trouve */}
-                  <span className="text-lg leading-tight sm:text-2xl" style={GRAS}>Newsletter n° {n.mois} · {n.nom}</span>
+                  <span className="text-lg leading-tight sm:text-2xl" style={GRAS}>n° {n.mois} · {n.nom}</span>
                   <span className="mt-2 text-[1.7rem] leading-[0.95] underline-offset-8 group-hover:underline sm:text-[2.6rem] md:text-[3rem]" style={TITRE}>{sujetCourt(n.slug)}</span>
                 </Link>
               </li>

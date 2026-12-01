@@ -73,7 +73,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
       <Ouverture peau={peau} photo={photoDe(theme.slug)}>
           {/* dans l'ordre : le numéro et le nom du thème sur une ligne (sans le mois, à la demande d'Evrard), puis en très grand ce qu'on y trouve */}
           <h1>
-            <span className="block text-2xl leading-none md:text-4xl" style={GRAS}>Newsletter n° {theme.mois} · {theme.nom}</span>
+            <span className="block text-2xl leading-none md:text-4xl" style={GRAS}>n° {theme.mois} · {theme.nom}</span>
             <span className="mt-4 block text-[15vw] leading-[0.88] md:text-[7.5rem] lg:text-[9.5rem]" style={TITRE}>{sujetCourt(theme.slug)}</span>
           </h1>
           <p className="mt-7 max-w-2xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2rem]">{theme.sujet}</p>
