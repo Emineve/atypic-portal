@@ -231,9 +231,14 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
             <h2 id="recevoir-numero" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Recevez ce numéro</h2>
             <p className="mt-6 max-w-xl text-xl leading-snug">Une newsletter, douze thèmes, un par mois. Vous choisissez ceux qui vous intéressent.</p>
           </div>
-          <Link href={`/recevoir?theme=${theme.slug}#themes`} className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
-            Choisir mes thèmes
-          </Link>
+          <div className="flex flex-col items-start gap-4">
+            <Link href={`/recevoir?theme=${theme.slug}#themes`} className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
+              Choisir mes thèmes
+            </Link>
+            <Link href="/annonces" className="text-base underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#1f1e1c]">
+              Non merci, je préfère les appartements comme les autres
+            </Link>
+          </div>
         </div>
       </section>
     </div>

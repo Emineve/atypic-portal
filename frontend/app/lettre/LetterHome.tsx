@@ -253,9 +253,14 @@ export default async function LetterHome() {
             <h2 id="choisir" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Choisissez vos thèmes</h2>
             <p className="mt-6 max-w-xl text-xl leading-snug">Vous recevez les numéros qui vous intéressent. Un numéro par mois, gratuit.</p>
           </div>
-          <Link href="/recevoir" className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
-            Je m’abonne
-          </Link>
+          <div className="flex flex-col items-start gap-4">
+            <Link href="/recevoir" className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
+              Je m’abonne
+            </Link>
+            <Link href="/annonces" className="text-base underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#1f1e1c]">
+              Non merci, je préfère les appartements comme les autres
+            </Link>
+          </div>
         </div>
       </section>
     </div>

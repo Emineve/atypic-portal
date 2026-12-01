@@ -110,7 +110,7 @@ ${k.total != null ? total('Le vrai prix', eur(k.total)) : ''}`));
     const suite = [c.profil_metier, c.profil_revenus, a(c.profil_apport) ? `${c.profil_apport} d’apport` : undefined].filter(a).map((v) => esc(v));
     rows.push(`<tr><td style="padding:34px 24px 0;${TITRE}font-size:24px;line-height:1.1;color:${INK};">Qui pourrait l’acheter&nbsp;? <span style="color:${GRIS};">On a imaginé quelqu’un.</span></td></tr>
 <tr><td style="padding:14px 24px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td width="120" valign="bottom" style="padding:0 16px 0 0;"><img src="${SITE}/lettre/acheteur-${figure}.png?v=1" width="120" height="110" alt="" style="display:block;border:0;"></td>
+<td width="120" valign="bottom" style="padding:0 16px 0 0;"><img src="${SITE}/lettre/acheteur-${figure}.png?v=2" width="120" height="110" alt="" style="display:block;border:0;"></td>
 <td valign="middle" style="font-family:${SANS};font-size:16px;line-height:1.5;color:${INK};">${a(c.profil_qui) ? `<strong style="font-size:19px;">${esc(c.profil_qui)}</strong><br>` : ''}${suite.join('<br>')}</td>
 </tr></table></td></tr>`);
   }

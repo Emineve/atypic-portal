@@ -183,7 +183,7 @@ export default function NumeroView({ numero, c, items, brouillon = false }: { nu
             <h3 className="mt-8 font-serif text-[22px] leading-tight">Qui pourrait l’acheter ? <span className="italic text-[#74695A]">On a imaginé quelqu’un.</span></h3>
             {/* un petit personnage plutôt que quatre cases, comme dans le mail */}
             <div className="mt-4 flex items-end gap-4">
-              <img src={`/lettre/acheteur-${figure}.png?v=1`} width={120} height={110} alt="" className="block flex-none" />
+              <img src={`/lettre/acheteur-${figure}.png?v=2`} width={120} height={110} alt="" className="block flex-none" />
               <div className="text-base leading-normal">
                 <div className="text-[19px] font-bold leading-snug"><T v={c.profil_qui} ph="un prénom, un âge, seul ou à deux" /></div>
                 <div><T v={c.profil_metier} ph="la profession, le type de contrat" /></div>

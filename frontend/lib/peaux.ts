@@ -129,7 +129,7 @@ export const PHOTOS: Record<string, PhotoOuverture> = {
   'verriere': { src: 'https://images.unsplash.com/photo-1625987108223-3b038bd134f9?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft habité sous une grande verrière d’atelier' },
   'zinc': { src: 'https://images.unsplash.com/photo-1679231926687-6bc6279e1e5b?w=2400&q=80&auto=format&fit=crop', alt: 'Les toits de Paris au coucher du soleil', credit: 'Timelab / Unsplash' },
   'a-flot': { src: 'https://images.unsplash.com/photo-1583937210305-67183a60e597?w=2400&q=80&auto=format&fit=crop', alt: 'Une péniche amarrée sur la Seine, vue sous l’arche d’un pont', credit: 'Robin Benzrihem / Unsplash' },
-  // Teck : pas de photo tant qu'un jardin ou une terrasse n'a pas été choisi (le thème a changé de sujet le 1er décembre 2026) ; la page ouvre sur le mur dessiné
+  'teck': { src: 'https://images.unsplash.com/photo-1776363284806-873eeef565a7?w=2400&q=80&auto=format&fit=crop', alt: 'Une terrasse en bois avec un salon de jardin et un arbre, au-dessus de la ville', credit: '@aalolens / Unsplash' },
   'etabli': { src: 'https://images.unsplash.com/photo-1591285687558-632ddc5e026a?w=2400&q=80&auto=format&fit=crop', alt: 'Un atelier de travail baigné de lumière, établis et outils', credit: 'Devin Berko / Unsplash' },
   'pilotis': { src: 'https://images.unsplash.com/photo-1760485275913-158eb385d5b6?w=2400&q=80&auto=format&fit=crop', alt: 'La villa Savoye de Le Corbusier, posée sur ses pilotis', credit: 'valentin ciccarone / Unsplash' },
   'parpaing': { src: 'https://images.unsplash.com/photo-1586711696425-561bb5fd9f81?w=2400&q=80&auto=format&fit=crop', alt: 'Un coin salon aménagé sous une fenêtre, dans un petit espace', credit: 'Andrea Davis / Unsplash' },
@@ -139,6 +139,7 @@ export const photoDe = (slug: string): PhotoOuverture | undefined => PHOTOS[slug
 // L'accueil, pendant le mois d'un thème, peut ouvrir sur une autre photo que la page du thème (choix d'Evrard, 1er décembre).
 // Sans photo d'accueil propre, l'accueil reprend celle de la page.
 export const PHOTOS_ACCUEIL: Record<string, PhotoOuverture> = {
+  'teck': { src: 'https://images.unsplash.com/photo-1493246318656-5bfd4cfb29b8?w=2400&q=80&auto=format&fit=crop', alt: 'Un salon de terrasse sur un toit, face à la ville au coucher du soleil', credit: '@garrettpsystems / Unsplash' },
   'beton-cire': { src: 'https://images.unsplash.com/photo-1791763259248-dc41a1e9f84c?w=2400&q=80&auto=format&fit=crop', alt: 'Un atelier industriel vide, ses grandes verrières et un sol de béton dans la lumière rasante', credit: 'Jason Leung / Unsplash' },
   'verriere': { src: 'https://images.unsplash.com/photo-1625987108223-3b038bd134f9?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft habité sous une grande verrière d’atelier' },
   'cour-pavee': { src: 'https://images.unsplash.com/photo-1774032472155-4cf285e8e647?w=2400&q=80&auto=format&fit=crop', alt: 'Une cour pavée vue depuis le porche d’un immeuble' },
