@@ -17,8 +17,10 @@ const LETTER_LINKS: { href: string; label: string }[] = [
   { href: '/financement', label: 'Financement' },
   { href: '/qui-sommes-nous', label: 'Pourquoi Loftissime' },
 ];
+// Menu et bouton dans la police des titres, aux proportions des boutons des pages
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const LETTER_LINK =
-  'whitespace-nowrap text-[15px] font-semibold text-stone-900 bg-[linear-gradient(#1F1E1C,#1F1E1C)] bg-[position:0_100%] pb-[3px] bg-no-repeat transition-[background-size,color] duration-300 bg-[length:0%_2px] hover:bg-[length:100%_2px] focus-visible:bg-[length:100%_2px]';
+  'whitespace-nowrap text-[1.2rem] text-stone-900 bg-[linear-gradient(#1F1E1C,#1F1E1C)] bg-[position:0_100%] pb-[3px] bg-no-repeat transition-[background-size,color] duration-300 bg-[length:0%_2px] hover:bg-[length:100%_2px] focus-visible:bg-[length:100%_2px]';
 
 const FAVORITES_KEY = 'singulier:favorites';
 
@@ -103,15 +105,15 @@ export default function SiteHeaderClient({
           aria-label="Navigation principale"
           className={`${apparait ? `fixed inset-x-0 transition-transform duration-300 ${visible ? 'translate-y-0' : '-translate-y-full'}` : 'sticky'} top-0 z-50 border-b-[3px] border-[#1F1E1C] bg-[#F4F2EE]`}
         >
-          <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[76px] flex items-center justify-between gap-6">
-            <Logo className="text-[1.9rem] md:text-[2.25rem]" />
+          <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[80px] flex items-center justify-between gap-6">
+            <Logo titre className="text-[2.2rem] md:text-[2.6rem]" />
             <div className="flex items-center gap-8">
-              <div className="hidden lg:flex items-center gap-9">
+              <div className="hidden lg:flex items-center gap-8">
                 {LETTER_LINKS.map((l) => (
-                  <Link key={l.href} href={l.href} className={LETTER_LINK}>{l.label}</Link>
+                  <Link key={l.href} href={l.href} className={LETTER_LINK} style={GRAS}>{l.label}</Link>
                 ))}
               </div>
-              <a href="/recevoir" aria-hidden={!defile} tabIndex={defile ? 0 : -1} className={`${defile ? 'opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300 whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-[15px] font-bold text-[#1F1E1C] max-sm:text-sm [@media(hover:hover)]:hover:bg-[#ffdf6b]`}>
+              <a href="/recevoir" aria-hidden={!defile} tabIndex={defile ? 0 : -1} className={`${defile ? 'opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300 whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-base text-[#1F1E1C] md:px-6 md:py-3.5 md:text-[1.2rem] [@media(hover:hover)]:hover:bg-[#ffdf6b]`} style={GRAS}>
                 Recevoir la newsletter
               </a>
             </div>
