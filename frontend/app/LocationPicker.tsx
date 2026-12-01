@@ -37,12 +37,16 @@ export default function LocationPicker({
   onChange,
   placeholder = 'Localisation',
   max = 10,
+  look = 'standard',
 }: {
   value: string[];
   onChange: (next: string[]) => void;
   placeholder?: string;
   max?: number;
+  // 'filtre' : le style des filtres du site (bordure épaisse, texte en gras), comme sur la page Annonces
+  look?: 'standard' | 'filtre';
 }) {
+  const filtre = look === 'filtre';
   const [input, setInput] = useState('');
   const [remote, setRemote] = useState<Place[]>([]);
   const [focused, setFocused] = useState(false);
@@ -120,7 +124,7 @@ export default function LocationPicker({
   return (
     <div>
       <div className="relative">
-        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500 pointer-events-none" />
+        <MapPin className={filtre ? 'absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#1f1e1c] pointer-events-none' : 'absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500 pointer-events-none'} strokeWidth={filtre ? 2.5 : 2} />
         <input
           type="text"
           inputMode="search"
@@ -148,17 +152,25 @@ export default function LocationPicker({
             if (e.key === 'Backspace' && input === '' && value.length > 0) onChange(value.slice(0, -1));
           }}
           placeholder={value.length > 0 ? 'Ajouter une localisation' : placeholder}
-          className="w-full h-12 rounded-[10px] border border-stone-300 bg-white pl-9 pr-3 text-base placeholder:text-stone-400 focus:outline-none focus:border-stone-900"
+          className={
+            filtre
+              ? 'w-full h-[3.25rem] border-[3px] border-[#1f1e1c] bg-white pl-12 pr-3 text-lg font-semibold text-[#1f1e1c] placeholder:font-normal placeholder:text-stone-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F6CF4E]'
+              : 'w-full h-12 rounded-[10px] border border-stone-300 bg-white pl-9 pr-3 text-base placeholder:text-stone-400 focus:outline-none focus:border-stone-900'
+          }
         />
         {open && (
-          <ul id="lieux-proposes" role="listbox" className="absolute left-0 right-0 top-full z-20 mt-1 rounded-[10px] overflow-hidden border border-stone-300 bg-white shadow-lg">
+          <ul id="lieux-proposes" role="listbox" className={filtre ? 'absolute left-0 right-0 top-full z-20 -mt-[3px] overflow-hidden border-[3px] border-[#1f1e1c] bg-white' : 'absolute left-0 right-0 top-full z-20 mt-1 rounded-[10px] overflow-hidden border border-stone-300 bg-white shadow-lg'}>
             {dropdown.map((p, i) => (
               <li key={p.value} role="option" aria-selected={i === 0}>
                 <button
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => add(p.value)}
-                  className={`w-full min-h-[44px] px-3 py-2 flex items-center gap-2 text-left text-sm text-stone-900 hover:bg-stone-100 ${i === 0 ? 'bg-stone-50' : ''}`}
+                  className={
+                    filtre
+                      ? `w-full min-h-[48px] px-4 py-2 flex items-center gap-2 text-left text-base font-semibold text-[#1f1e1c] hover:bg-[#F6CF4E] ${i === 0 ? 'bg-stone-100' : ''}`
+                      : `w-full min-h-[44px] px-3 py-2 flex items-center gap-2 text-left text-sm text-stone-900 hover:bg-stone-100 ${i === 0 ? 'bg-stone-50' : ''}`
+                  }
                 >
                   <MapPin className="w-4 h-4 flex-none text-stone-500" />
                   {p.label}
@@ -169,9 +181,9 @@ export default function LocationPicker({
         )}
       </div>
       {value.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className={filtre ? 'mt-3 flex flex-wrap gap-2.5' : 'mt-2 flex flex-wrap gap-2'}>
           {value.map((l) => (
-            <span key={l} className="inline-flex items-center h-8 pl-3 rounded-full bg-[#F6CF4E] text-stone-800 text-[13px]">
+            <span key={l} className={filtre ? 'inline-flex items-center h-10 pl-3.5 border-[3px] border-[#1f1e1c] bg-[#F6CF4E] text-[#1f1e1c] text-base font-bold' : 'inline-flex items-center h-8 pl-3 rounded-full bg-[#F6CF4E] text-stone-800 text-[13px]'}>
               {l}
               <button
                 type="button"

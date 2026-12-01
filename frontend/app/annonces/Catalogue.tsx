@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { AnnonceDuCatalogue } from '../../lib/toutesAnnonces';
 import { peauDe } from '../../lib/peaux';
-import { Matiere, MenuFiltre, libelleFiltre, pastilleFiltre } from '../Filtres';
+import { Matiere, libelleFiltre, pastilleFiltre } from '../Filtres';
+import LocationPicker from '../LocationPicker';
 
 // Le catalogue : deux filtres (le thème, le lieu), puis les biens en cartes.
 // Le filtrage se fait dans le navigateur, sans recharger la page ; l'adresse garde le choix (?theme=brique&loc=paris-11e),
@@ -24,8 +25,6 @@ const cle = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-// « Paris 2e » avant « Paris 11e »
-const numero = (v: string) => parseInt(v.replace(/\D/g, ''), 10) || 0;
 
 // le prix arrive déjà raccourci (« 1 150 000 € (NV) », voir prixCourt) ; il ne se coupe pas en fin de ligne
 const prixAffiche = (p: string) => p.trim().replace(/\s/g, '\u00a0');
@@ -34,56 +33,55 @@ const estParticulier = (a: AnnonceDuCatalogue) => a.agence.trim().toLowerCase() 
 
 export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCatalogue[]; themes: ThemeOption[] }) {
   const [theme, setTheme] = useState('');
-  const [loc, setLoc] = useState('');
+  // les lieux choisis : « Paris », un arrondissement (« Paris 11e ») ou une commune (« Pantin »), plusieurs à la fois
+  const [loc, setLoc] = useState<string[]>([]);
 
-  // le choix arrive par l'adresse, puis y retourne à chaque changement
+  // le choix arrive par l'adresse (?theme=brique&loc=Paris 11e,Pantin), puis y retourne à chaque changement
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     setTheme(p.get('theme') || '');
-    setLoc(p.get('loc') || '');
+    setLoc((p.get('loc') || '').split(',').map((x) => x.trim()).filter(Boolean));
   }, []);
-  const choisir = (t: string, l: string) => {
+  const choisir = (t: string, l: string[]) => {
     setTheme(t);
     setLoc(l);
     const p = new URLSearchParams();
     if (t) p.set('theme', t);
-    if (l) p.set('loc', l);
+    if (l.length) p.set('loc', l.join(','));
     const q = p.toString();
     window.history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
   };
 
-  const dansLieu = (a: AnnonceDuCatalogue, l: string) => !l || (l === 'paris' ? a.zone === 'paris' : cle(a.ville) === l);
+  // un bien est dans un lieu choisi si sa ville correspond, ou si le lieu est cité dans son adresse (« Paris 16e, Boulogne-Billancourt »)
+  const dansUnLieu = (a: AnnonceDuCatalogue, l: string) => {
+    const k = cle(l);
+    if (k === 'paris') return a.zone === 'paris';
+    return cle(a.ville) === k || cle(a.lieu).includes(k);
+  };
+  const dansLieu = (a: AnnonceDuCatalogue, ls: string[]) => ls.length === 0 || ls.some((l) => dansUnLieu(a, l));
   const dansTheme = (a: AnnonceDuCatalogue, t: string) => !t || a.theme === t;
 
   const visibles = useMemo(() => annonces.filter((a) => dansTheme(a, theme) && dansLieu(a, loc)), [annonces, theme, loc]);
 
-  // les compteurs de chaque filtre tiennent compte de l'autre
+  // le compteur de chaque thème tient compte des lieux choisis
   const parTheme = useMemo(() => {
     const c: Record<string, number> = {};
     for (const a of annonces) if (dansLieu(a, loc)) c[a.theme] = (c[a.theme] || 0) + 1;
     return c;
   }, [annonces, loc]);
-  const lieux = useMemo(() => {
-    const c = new Map<string, { ville: string; zone: string; n: number }>();
-    for (const a of annonces) {
-      if (!dansTheme(a, theme)) continue;
-      const k = cle(a.ville);
-      const x = c.get(k) || { ville: a.ville, zone: a.zone, n: 0 };
-      x.n += 1;
-      c.set(k, x);
-    }
-    const liste = Array.from(c.entries()).map(([k, v]) => ({ k, ...v }));
-    const de = (z: string) => liste.filter((x) => x.zone === z);
-    return {
-      paris: de('paris').filter((x) => x.k !== 'paris').sort((a, b) => numero(a.ville) - numero(b.ville)),
-      toutParis: de('paris').reduce((s, x) => s + x.n, 0),
-      idf: de('idf').sort((a, b) => a.ville.localeCompare(b.ville, 'fr')),
-      ailleurs: de('ailleurs').sort((a, b) => a.ville.localeCompare(b.ville, 'fr')),
-    };
-  }, [annonces, theme]);
+  // quelques lieux à proposer d'un clic : ceux qui ont le plus de biens, pour le thème choisi
+  const suggestions = useMemo(() => {
+    const c = new Map<string, number>();
+    for (const a of annonces) if (dansTheme(a, theme)) c.set(a.ville, (c.get(a.ville) || 0) + 1);
+    const paris = annonces.filter((a) => dansTheme(a, theme) && a.zone === 'paris').length;
+    const liste = Array.from(c.entries()).filter(([v]) => v !== 'Paris' && !/^Paris \d/.test(v)).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], 'fr'));
+    return [...(paris ? [['Paris', paris] as [string, number]] : []), ...liste]
+      .filter(([v]) => !loc.some((l) => cle(l) === cle(v)))
+      .slice(0, 5);
+  }, [annonces, theme, loc]);
 
   const nomTheme = themes.find((t) => t.slug === theme)?.nom;
-  const nomLieu = loc === 'paris' ? 'Paris' : annonces.find((a) => cle(a.ville) === loc)?.ville;
+  const nomLieu = loc.join(', ');
   const n = visibles.length;
 
   return (
@@ -106,33 +104,23 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
               </div>
             </fieldset>
             <div>
-              <label htmlFor="loc" className={libelleFiltre}>Où</label>
+              <span className={libelleFiltre}>Où</span>
               <div className="mt-4">
-                <MenuFiltre id="loc" value={loc} onChange={(v) => choisir(theme, v)}>
-                    <option value="">Partout</option>
-                    {lieux.toutParis > 0 && (
-                      <optgroup label="Paris">
-                        <option value="paris">Tout Paris ({lieux.toutParis})</option>
-                        {lieux.paris.map((x) => (
-                          <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
-                        ))}
-                      </optgroup>
-                    )}
-                    {lieux.idf.length > 0 && (
-                      <optgroup label="Île-de-France">
-                        {lieux.idf.map((x) => (
-                          <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
-                        ))}
-                      </optgroup>
-                    )}
-                    {lieux.ailleurs.length > 0 && (
-                      <optgroup label="Ailleurs en France">
-                        {lieux.ailleurs.map((x) => (
-                          <option key={x.k} value={x.k}>{x.ville} ({x.n})</option>
-                        ))}
-                      </optgroup>
-                    )}
-                </MenuFiltre>
+                <LocationPicker look="filtre" value={loc} onChange={(l) => choisir(theme, l)} placeholder="Une ville, un arrondissement" />
+                {suggestions.length > 0 && (
+                  <p className="mt-3 text-base" style={{ color: GRIS }}>
+                    {loc.length ? 'Ajouter : ' : 'Par exemple : '}
+                    {suggestions.map(([v, nb], i) => (
+                      <span key={v}>
+                        {i > 0 && ' · '}
+                        <button type="button" onClick={() => choisir(theme, [...loc, v])} className="font-semibold text-[#1f1e1c] underline decoration-2 underline-offset-4 hover:decoration-[#F6CF4E]">
+                          {v}
+                        </button>
+                        <span className="tabular-nums"> {nb}</span>
+                      </span>
+                    ))}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -148,8 +136,8 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
               {nomTheme ? ` · ${nomTheme}` : ''}
               {nomLieu ? ` · ${nomLieu}` : ''}
             </p>
-            {(theme || loc) && (
-              <button type="button" onClick={() => choisir('', '')} className="text-base font-semibold underline decoration-2 underline-offset-4 hover:decoration-[#F6CF4E]">
+            {(theme || loc.length > 0) && (
+              <button type="button" onClick={() => choisir('', [])} className="text-base font-semibold underline decoration-2 underline-offset-4 hover:decoration-[#F6CF4E]">
                 Tout afficher
               </button>
             )}
