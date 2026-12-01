@@ -143,18 +143,15 @@ export default async function LetterHome() {
         <div className="px-6 pb-10 pt-16 md:pb-12 md:pt-24">
           <h2 id="douze-matieres" className={`${LARGEUR} ${H2}`} style={TITRE}>Douze matières, douze mois</h2>
         </div>
-        {/* chaque pavé : la matière en haut, la légende sur une bande pleine en dessous, pour que le texte ne croise jamais les joints */}
+        {/* chaque pavé : la matière sur toute la surface, et le texte sur deux étiquettes pleines pour qu'il ne croise jamais les joints (proposition A, choisie par Evrard) */}
         <ul className="grid grid-cols-2 gap-[3px] bg-[#1f1e1c] lg:grid-cols-3">
           {NEWSLETTERS.map((n) => {
             const p = peauDe(n.slug);
             return (
               <li key={n.slug} className="flex">
-                <Link href={`/theme/${n.slug}`} className="group flex w-full flex-col">
-                  <span aria-hidden className="block h-24 sm:h-40 md:h-52" style={p.mur} />
-                  <span className="flex flex-1 flex-col bg-[#1f1e1c] px-4 pb-5 pt-3.5 text-white sm:px-7 sm:pb-7 sm:pt-5">
-                    <span className="text-base leading-tight text-[#C8C5BE] sm:text-xl" style={GRAS}>n° {n.mois} · {n.nom}</span>
-                    <span className="mt-1.5 text-[1.55rem] leading-[0.98] underline-offset-8 [@media(hover:hover)]:group-hover:underline sm:text-[2.4rem] md:text-[2.8rem]" style={TITRE}>{sujetCourt(n.slug)}</span>
-                  </span>
+                <Link href={`/theme/${n.slug}`} className="group flex h-48 w-full flex-col items-start justify-end gap-1.5 p-3 sm:h-64 sm:gap-2 sm:p-6 md:h-80" style={p.mur}>
+                  <span className="bg-[#F4F2EE] px-2 py-1 text-sm leading-none text-[#1f1e1c] sm:px-3 sm:py-1.5 sm:text-lg" style={GRAS}>n° {n.mois} · {n.nom}</span>
+                  <span className="bg-[#1f1e1c] px-2.5 py-1.5 text-[1.45rem] leading-[1.05] text-white sm:px-4 sm:py-2.5 sm:text-[2.2rem] md:text-[2.6rem] [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={TITRE}>{sujetCourt(n.slug)}</span>
                 </Link>
               </li>
             );
