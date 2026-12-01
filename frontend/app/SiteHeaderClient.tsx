@@ -11,8 +11,9 @@ import MenuPanel from './MenuPanel';
 import ModeEmploiBack from './ModeEmploiBack';
 import { useSiteMode } from './SiteMode';
 
-// Le menu du mode lettre : trois entrées, à droite du logo sur ordinateur, sur une seconde ligne sur téléphone.
+// Le menu du mode lettre : quatre entrées, à droite du logo sur ordinateur, sur une seconde ligne sur téléphone.
 const LETTER_LINKS: { href: string; label: string }[] = [
+  { href: '/annonces', label: 'Annonces' },
   { href: '/guide', label: 'Ressources' },
   { href: '/financement', label: 'Financement' },
   { href: '/qui-sommes-nous', label: 'Pourquoi Loftissime' },
