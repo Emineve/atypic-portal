@@ -50,6 +50,117 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'habiter-sur-un-golf',
+    art: 'vue',
+    title: 'Habiter sur un golf : le fairway pour jardin',
+    description: 'Villas en bord de parcours, domaines fermés, appartements face au green : où l’on habite sur un golf en France, ce que cela change au quotidien, et qui vend ces biens.',
+    category: 'Insolite',
+    published: '2026-12-01',
+    updated: '2026-12-01',
+    readMinutes: 7,
+    intro:
+      'Certains choisissent leur maison pour l’école ou pour la gare. D’autres pour le trou n° 7. En France, des centaines de logements ont été construits au bord d’un parcours, parfois au milieu : villas de Provence, maisons landaises sous les pins, appartements face au green. On y achète une vue qui ne sera jamais construite, et un voisin un peu particulier. Tour d’horizon, sources à l’appui.',
+    takeaways: [
+      'La France compte 446 547 licenciés de golf en 2025, un record selon la fédération : un public fidèle, d’un âge moyen de 54 ans.',
+      'On habite sur un golf de trois façons : dans un domaine fermé autour du parcours, dans un lotissement qui le borde, ou dans une résidence d’appartements.',
+      'Acheter la maison n’est pas acheter le golf : le droit de jouer, l’adhésion au club et l’avenir du parcours se vérifient à part.',
+      'Les balles perdues ont leur droit : un golf répond des troubles qui dépassent les inconvénients normaux du voisinage, et les juges l’ont déjà dit.',
+    ],
+    sections: [
+      {
+        title: 'Pourquoi vouloir habiter sur un golf ?',
+        paragraphs: [
+          'Pour jouer, d’abord. Le départ du 1 à pied ou en voiturette, neuf trous avant le dîner, le practice au bout du jardin : c’est la promesse que mettent en avant tous ceux qui vendent ces biens. La fédération française de golf a compté 446 547 licenciés en 2025, soit 4 011 de plus qu’en 2024, et parle d’un record. Leur âge moyen est de 54 ans, et un quart sont des femmes.',
+          'Pour le paysage, ensuite, et l’on n’a pas besoin de jouer pour l’aimer. Un parcours, ce sont des dizaines d’hectares tondus, plantés et arrosés par quelqu’un d’autre. Pas de vis-à-vis, peu de constructions, des arbres adultes. Les agences décrivent aussi une clientèle venue de l’étranger, britannique, scandinave, allemande, belge ou américaine, pour une résidence secondaire ou une retraite au soleil.',
+        ],
+      },
+      {
+        title: 'Où habite-t-on sur un golf, en France ?',
+        paragraphs: [
+          'Voici les domaines que citent les sources que nous avons lues. La liste n’est pas complète : elle donne les grandes familles.',
+        ],
+        list: [
+          'En Provence, le domaine de Pont Royal, à Mallemort, entre les Alpilles et le Luberon : 180 hectares fermés, deux parcours dont un 18 trous signé Severiano Ballesteros, des appartements, des villas et des mas.',
+          'Dans le Var, Terre Blanche, à Tourrettes : un domaine privé et fermé, connu pour ses grandes villas. Et le golf de Saint-Tropez, à Gassin.',
+          'Sur la Côte d’Azur, les abords des golfs d’Opio-Valbonne et de Mougins.',
+          'Dans les Landes, Seignosse, où les maisons se glissent sous les pins.',
+          'En Sologne, Les Bordes, un club réservé à ses membres : deux parcours de 18 trous et un petit parcours de dix trous. Un programme de 52 maisons y a été lancé début 2024.',
+          'En Dordogne, le château des Vigiers et ses 27 trous, au milieu d’un domaine hôtelier.',
+        ],
+      },
+      {
+        title: 'Domaine fermé, lotissement, résidence : quelle différence ?',
+        paragraphs: [
+          'Le domaine fermé est le modèle le plus abouti. Un portail, un gardien, des voies privées, le parcours au centre, et souvent un hôtel, un restaurant ou un spa. On y est le plus souvent en copropriété ou dans une association de propriétaires, avec des charges qui paient l’entretien et la sécurité. Demandez leur montant et ce qu’elles couvrent : aucune des sources lues ne les chiffre.',
+          'Le lotissement en bordure de golf est plus simple. Les maisons longent le parcours sans en faire partie. Le lien avec le golf tient alors à un cahier des charges ou à un règlement de lotissement, qu’il faut lire : il peut dire ce que l’on a le droit de planter, de clôturer ou de construire côté fairway.',
+          'La résidence d’appartements, enfin, ouvre la vue sur le green à des budgets plus modestes. Certaines sont pensées pour la location de vacances, avec un gestionnaire sur place.',
+        ],
+      },
+      {
+        title: 'Acheter la maison, est-ce acheter le droit de jouer ?',
+        paragraphs: [
+          'Non, et c’est la première question à poser. La maison et le club sont deux choses. Aux Bordes, par exemple, les propriétaires peuvent demander leur adhésion au club de golf et au club du domaine : demander n’est pas obtenir d’office, et la cotisation s’ajoute. Ailleurs, le parcours est ouvert à tous contre un droit de jeu, et habiter à côté ne change rien au tarif.',
+          'Demandez aussi à qui appartient le golf et qui l’exploite. Un parcours peut changer de mains, modifier son tracé ou, plus rarement, fermer. La vue que vous achetez dépend de quelqu’un d’autre : mieux vaut savoir qui.',
+        ],
+      },
+      {
+        title: 'Et les balles perdues ?',
+        paragraphs: [
+          'Elles existent, et le droit les connaît. Depuis la loi du 15 avril 2024, le Code civil dit que celui qui cause un trouble dépassant les inconvénients normaux du voisinage en est responsable de plein droit. Une exception protège l’activité qui était là avant vous : elle joue si cette activité respecte les lois et les règlements et se poursuit dans les mêmes conditions, sans aggraver le trouble.',
+          'Les juges ont déjà appliqué ce raisonnement à un golf. Dans un arrêt du 10 juin 2004, la Cour de cassation a confirmé la condamnation de l’exploitant d’un parcours : le tracé exposait la villa d’une riveraine à des tirs puissants, bien plus que ses voisins, alors même que le golf existait avant la maison. Autrement dit, quelques balles dans la haie font partie du décor ; un jardin dans l’axe d’un départ, non.',
+          'En pratique, visitez un samedi matin, quand le parcours est plein. Regardez où se trouve la maison par rapport aux départs et à la ligne de jeu. Demandez au vendeur ce qu’il ramasse dans son jardin. Et vérifiez ce que prévoit le règlement du lotissement.',
+        ],
+      },
+      {
+        title: 'Combien cela coûte-t-il ?',
+        paragraphs: [
+          'Les prix demandés que nous avons relevés vont du simple au centuple. Sur le domaine de Pont Royal, une agence installée sur place affichait fin 2026 un appartement d’une chambre à 145 000 euros et une villa en bord de parcours à 1 050 000 euros. Aux Bordes, les maisons du programme lancé en 2024 étaient annoncées entre 2,57 et 8,18 millions d’euros. Sur la Côte d’Azur, un professionnel situe les villas des domaines privés entre 1,5 et 6 millions d’euros.',
+          'Ce sont des prix demandés, donnés par ceux qui vendent, à la date indiquée. Ils ne disent rien d’un prix de vente. Aucune étude publique ne mesure ce que la vue sur un golf ajoute à un bien : méfiez-vous des pourcentages annoncés sans source.',
+        ],
+      },
+      {
+        title: 'Qui vend ces biens ?',
+        paragraphs: [
+          'Aucun réseau national ne s’y consacre, à notre connaissance. On trouve trois sortes d’acteurs, cités ici par ordre alphabétique et sans classement.',
+        ],
+        list: [
+          'Les agences installées sur un domaine : John Cheetham Immobilier, dont le bureau se trouve sur le domaine de Pont Royal, en fait sa spécialité.',
+          'Les agences de prestige et leurs bureaux locaux : Savills, à Saint-Tropez et à Valbonne, présente des villas à Terre Blanche et à Gassin.',
+          'Les agences de biens de caractère en région : Beaux Villages, Cabinet Le Nail et Leggett ont chacune été citées par la presse pour un bien proche d’un golf.',
+          'Les programmes neufs vendus par leur promoteur ou leur marque : les résidences Six Senses, aux Bordes.',
+          'Les petites annonces spécialisées : le site Lecoingolf a une rubrique de biens situés sur des parcours.',
+        ],
+      },
+    ],
+    checklist: {
+      title: 'Avant de signer, à demander',
+      items: [
+        'Le plan du parcours, avec la place de la maison par rapport aux départs et à la ligne de jeu.',
+        'Le règlement du lotissement ou de la copropriété, et le montant des charges.',
+        'Les conditions d’adhésion au club et son tarif.',
+        'Le nom du propriétaire et de l’exploitant du golf.',
+        'Les horaires de tonte et d’arrosage.',
+      ],
+    },
+    faq: [
+      { q: 'Faut-il jouer au golf pour habiter sur un golf ?', a: 'Non. Beaucoup d’habitants y viennent pour le calme et le paysage. Vérifiez seulement que les charges ne financent pas des services dont vous ne vous servirez pas.' },
+      { q: 'Qui paie si une balle casse une vitre ?', a: 'Le joueur est responsable de sa balle, mais il est rarement identifié. Votre assurance habitation peut vous indemniser. Si les impacts se répètent, c’est vers l’exploitant du golf qu’il faut se tourner : un avocat vous dira ce qui s’applique à votre cas.' },
+    ],
+    sources: [
+      { label: 'Fédération française de golf, dossier annuel des statistiques de licences 2025', url: 'https://www.ffgolf.org/content/download/91745/file/Dossier%20annuel%20stat%20licences%202025.pdf' },
+      { label: 'Service-Public.fr, « La notion de trouble anormal de voisinage est davantage encadrée » (25 avril 2024)', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A17355' },
+      { label: 'Légifrance, Cour de cassation, 2e chambre civile, 10 juin 2004, n° 03-10.434', url: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT000007046926/' },
+      { label: 'Kohen Avocats, « Balle de golf dans mon jardin ou sur ma maison » (16 novembre 2026)', url: 'https://kohenavocats.fr/2026/11/16/balle-de-golf-jardin-maison-qui-paie-filets-protection-anteriorite-golf-recours-2026/' },
+      { label: 'Golf Business News, « Six Senses Residences launches at Les Bordes » (3 janvier 2024)', url: 'https://golfbusinessnews.com/news/property/six-senses-residences-launches-at-les-bordes/' },
+      { label: 'Complete France, « Golf in France: Find a French property near a golf course » (5 mars 2021)', url: 'https://www.completefrance.com/french-property/buying-and-selling/properties-near-a-french-golf-course-8308116/' },
+      { label: 'Avenue Gustave V, « Ces domaines privés nichés au cœur de parcours de golf » (18 mai 2025)', url: 'https://www.avenuegustavev.com/post/les-domaines-priv%C3%A9s-nich%C3%A9s-au-c%C5%93ur-d-un-parcours-de-golf' },
+      { label: 'Savills Riviera, « Vivre au bord des greens » (consulté le 1er décembre 2026)', url: 'https://riviera.savills.fr/fr/news/details/797/vivre-au-bord-des-greens-le-meilleur-de-la-cote-d-azur-pour-conjuguer-golf-confort-e/' },
+      { label: 'John Cheetham Immobilier, site de l’agence (consulté le 1er décembre 2026)', url: 'https://www.johncheetham-immobilier.com/' },
+      { label: 'Les Villas du Golf de Pont Royal, site du domaine (consulté le 1er décembre 2026)', url: 'https://lesvillasdepontroyal.fr/' },
+      { label: 'Lecoingolf, rubrique « Immobilier golf » (consulté le 1er décembre 2026)', url: 'https://lecoingolf.fr/immobilier-golf/' },
+    ],
+  },
+  {
     slug: 'apres-l-achat-les-garanties-de-l-acquereur',
     art: 'balance',
     title: 'Après l’achat : les garanties qui vous accompagnent',
