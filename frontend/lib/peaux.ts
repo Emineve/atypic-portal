@@ -134,7 +134,7 @@ export const PHOTOS: Record<string, PhotoOuverture> = {
   'verriere': { src: 'https://images.unsplash.com/photo-1568233554441-71af3bbb4f7c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft lumineux ouvert par de grandes baies vitrées' },
   'zinc': { src: 'https://images.unsplash.com/photo-1679231926687-6bc6279e1e5b?w=2400&q=80&auto=format&fit=crop', alt: 'Les toits de Paris au coucher du soleil', credit: 'Timelab / Unsplash' },
   'a-flot': { src: 'https://images.unsplash.com/photo-1583937210305-67183a60e597?w=2400&q=80&auto=format&fit=crop', alt: 'Une péniche amarrée sur la Seine, vue sous l’arche d’un pont', credit: 'Robin Benzrihem / Unsplash' },
-  'pierre-seche': { src: 'https://images.unsplash.com/photo-1787094663920-5bd61272ea9f?w=2400&q=80&auto=format&fit=crop', alt: 'Une maison de pierre ancienne aux fenêtres de bois', credit: 'Roger Starnes Sr / Unsplash' },
+  // Pierre sèche : pas de photo tant qu'un jardin ou une terrasse n'a pas été choisi (le thème a changé de sujet le 1er décembre 2026) ; la page ouvre sur le mur dessiné
   'etabli': { src: 'https://images.unsplash.com/photo-1591285687558-632ddc5e026a?w=2400&q=80&auto=format&fit=crop', alt: 'Un atelier de travail baigné de lumière, établis et outils', credit: 'Devin Berko / Unsplash' },
   'pilotis': { src: 'https://images.unsplash.com/photo-1760485275913-158eb385d5b6?w=2400&q=80&auto=format&fit=crop', alt: 'La villa Savoye de Le Corbusier, posée sur ses pilotis', credit: 'valentin ciccarone / Unsplash' },
   'parpaing': { src: 'https://images.unsplash.com/photo-1586711696425-561bb5fd9f81?w=2400&q=80&auto=format&fit=crop', alt: 'Un coin salon aménagé sous une fenêtre, dans un petit espace', credit: 'Andrea Davis / Unsplash' },

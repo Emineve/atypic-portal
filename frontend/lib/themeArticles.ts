@@ -53,6 +53,11 @@ export const ARTICLES_DU_THEME: Record<string, string[]> = {
     'habiter-une-ancienne-ecole',
     'une-prison-transformee-en-logements',
     'paris-canal-saint-martin-ancien-garage-de-1935-transforme-en-logements',
+    'acheter-un-moulin',
+    'une-chapelle-en-ruine-devenue-maison',
+    'vivre-dans-un-moulin-l-eau-sous-le-plancher',
+    'agences-moulins-granges-biens-de-caractere',
+    'oudon-ancien-presbytere-de-1903-mis-en-vente-par-la-commune',
   ],
   'zinc': [
     'acheter-un-dernier-etage',
@@ -84,13 +89,13 @@ export const ARTICLES_DU_THEME: Record<string, string[]> = {
     'acheter-un-atelier-d-artiste',
     'veranda-jardin-d-hiver-autorisations',
   ],
+  // Pierre sèche : les jardins et les terrasses (décision d'Evrard du 1er décembre 2026 ; les granges et les moulins sont passés à Seconde vie)
   'pierre-seche': [
-    'acheter-un-moulin',
-    'agences-moulins-granges-biens-de-caractere',
-    'une-chapelle-en-ruine-devenue-maison',
-    'vivre-dans-un-moulin-l-eau-sous-le-plancher',
-    'oudon-ancien-presbytere-de-1903-mis-en-vente-par-la-commune',
-    'acheter-un-bien-vendu-par-l-etat',
+    'terrasse-jardin-jouissance-privative',
+    'jacuzzi-bassin-sur-une-terrasse',
+    'veranda-jardin-d-hiver-autorisations',
+    'paris-ternes-duplex-terrasses-hotel-particulier-voie-privee',
+    'paris-luxembourg-duplex-jardin-hotel-particulier-prix-en-baisse',
   ],
   'etabli': [
     'travailler-chez-soi-usage-mixte',
@@ -112,7 +117,7 @@ export const SUJET_DU_THEME: Record<string, string> = {
   'a-flot': 'des péniches',
   pilotis: 'des maisons d’architecte',
   'cour-pavee': 'des fonds de cour',
-  'pierre-seche': 'des granges, des moulins et des chapelles',
+  'pierre-seche': 'des jardins et des terrasses',
   etabli: 'des lieux où travailler',
 };
 

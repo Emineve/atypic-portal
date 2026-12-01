@@ -104,8 +104,8 @@ const LISTE: Omit<Newsletter, 'mois'>[] = [
   {
     slug: 'pierre-seche',
     nom: 'Pierre sèche',
-    sujet: 'Les granges, les moulins et les chapelles, loin de Paris.',
-    addition: 'Le prix complet d’une vie à deux adresses.',
+    sujet: 'Les jardins, les terrasses et les cours plantées : habiter dehors, en ville.',
+    addition: 'Ce que coûte un extérieur, à l’achat puis à l’entretien.',
     ouverte: false,
     matiere: { backgroundColor: '#d9c69c', backgroundImage: joints('#a8946c', 34, 13) },
   },
