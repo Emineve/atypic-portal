@@ -10,7 +10,8 @@ export const metadata = {
 // Chaque vignette montre l'effet réel : la photo, le voile sombre, le nom du thème en blanc par-dessus.
 
 type C = { p: string; credit: string };
-const U = (p: string, w = 1200) => `https://images.unsplash.com/${p}?w=${w}&q=75&auto=format&fit=crop`;
+// des vignettes légères (la page en affiche une soixantaine) ; « voir en grand » ouvre l'image en pleine taille
+const U = (p: string, w = 1200, q = 75) => `https://images.unsplash.com/${p}?w=${w}&q=${q}&auto=format&fit=crop`;
 
 const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photos: C[] }[] = [
   { slug: 'verriere', nom: 'Verrière', mois: 'mars', vise: 'une seconde photo : un loft à grandes baies vitrées (C est déjà prise)', photos: [
@@ -127,7 +128,7 @@ export default function ApercuPhotos() {
           Répondez par exemple « Béton ciré B, Brique A… ». Toutes viennent d’Unsplash, sous licence gratuite.
         </p>
         {CANDIDATES.map((t) => (
-          <section key={t.slug} className="mt-14">
+          <section key={t.slug} className="mt-14" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 700px' }}>
             <div className="flex flex-wrap items-baseline gap-x-4 border-b-4 pb-2" style={{ borderColor: PEAUX[t.slug]?.mur.backgroundColor as string || '#888' }}>
               <h2 className="text-3xl md:text-4xl" style={TITRE}>{t.nom}</h2>
               <p className="text-base text-white/70">{t.mois} · on cherche {t.vise}</p>
@@ -137,7 +138,7 @@ export default function ApercuPhotos() {
                 <figure key={c.p}>
                   <div className="relative flex aspect-[4/3] items-end overflow-hidden bg-black">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={U(c.p, 900)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={U(c.p, 560, 55)} alt="" loading="lazy" decoding="async" width={560} height={420} className="absolute inset-0 h-full w-full object-cover" />
                     <div aria-hidden className="absolute inset-0 bg-black/40" />
                     <span className="absolute left-0 top-0 bg-[#F6CF4E] px-3 py-1 text-2xl font-extrabold text-[#1f1e1c]">{'ABCDEFG'[i]}</span>
                     <p className="relative p-4 text-4xl leading-none md:text-5xl" style={TITRE}>{t.nom}</p>

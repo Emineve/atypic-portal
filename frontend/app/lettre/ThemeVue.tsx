@@ -7,7 +7,7 @@ import { ARTICLES_DU_THEME, SUJET_DU_THEME, sujetCourt } from '../../lib/themeAr
 import { agencesDe, jourEnClair, type AnnonceReperee } from '../../lib/themeAnnonces';
 import { typo } from '../../lib/typo';
 import type { IssueRow } from '../../lib/lettre';
-import { MOIS, NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
+import { NEWSLETTERS, themeDe, type Newsletter } from '../../lib/newsletters';
 import { peauDe, photoDe } from '../../lib/peaux';
 import Ouverture from './Ouverture';
 
@@ -50,9 +50,6 @@ function icone(site?: string | null): string {
 // La page d'un thème prend la peau de sa matière : un mur dessiné en tête, le nom en très grand,
 // puis de haut en bas les annonces du moment, les articles, les agences, ce que contient le numéro, et l'abonnement sur fond jaune.
 export default function ThemeVue({ theme, parus = [], annonces = [], source }: { theme: Newsletter; parus?: IssueRow[]; annonces?: AnnonceReperee[]; source: string }) {
-  const mois = MOIS[theme.mois - 1];
-  // « de janvier », mais « d’avril », « d’août », « d’octobre »
-  const deMois = /^[aeiouéèh]/i.test(mois) ? `d’${mois}` : `de ${mois}`;
   const propos = PROPOS[theme.slug];
   const peau = peauDe(theme.slug);
   // les articles du site qui touchent ce thème, dans l'ordre choisi
@@ -74,15 +71,14 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
 
       {/* l'ouverture : la photo du thème quand il en a une, sinon le mur de sa matière ; le nom en très grand */}
       <Ouverture peau={peau} photo={photoDe(theme.slug)}>
-          {/* dans l'ordre : le numéro et son mois, le nom du thème, puis en très grand ce qu'on y trouve */}
-          <p className="text-lg font-semibold md:text-xl">Newsletter n° {theme.mois}, {mois}</p>
-          <h1 className="mt-4">
-            <span className="block text-4xl leading-none md:text-6xl" style={GRAS}>{theme.nom}</span>
-            <span className="mt-3 block text-[15vw] leading-[0.88] md:text-[7.5rem] lg:text-[9.5rem]" style={TITRE}>{sujetCourt(theme.slug)}</span>
+          {/* dans l'ordre : le numéro et le nom du thème sur une ligne (sans le mois, à la demande d'Evrard), puis en très grand ce qu'on y trouve */}
+          <h1>
+            <span className="block text-2xl leading-none md:text-4xl" style={GRAS}>Newsletter n° {theme.mois} · {theme.nom}</span>
+            <span className="mt-4 block text-[15vw] leading-[0.88] md:text-[7.5rem] lg:text-[9.5rem]" style={TITRE}>{sujetCourt(theme.slug)}</span>
           </h1>
           <p className="mt-7 max-w-2xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2rem]">{theme.sujet}</p>
           <div className="mt-10 flex flex-wrap gap-3 md:mt-14">
-            <Link href="/recevoir" className="bg-[#F6CF4E] px-6 py-4 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
+            <Link href={`/recevoir?theme=${theme.slug}#themes`} className="bg-[#F6CF4E] px-6 py-4 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
               Recevoir ce numéro
             </Link>
             {annonces.length > 0 && (
@@ -232,10 +228,10 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
       <section className="bg-[#F6CF4E] px-6 py-20 text-[#1f1e1c] md:py-28" aria-labelledby="recevoir-numero">
         <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-10`}>
           <div className="min-w-0 flex-[1_1_30rem]">
-            <h2 id="recevoir-numero" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Recevez le numéro {deMois}</h2>
+            <h2 id="recevoir-numero" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Recevez ce numéro</h2>
             <p className="mt-6 max-w-xl text-xl leading-snug">Une newsletter, douze thèmes, un par mois. Vous choisissez ceux qui vous intéressent.</p>
           </div>
-          <Link href="/recevoir" className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
+          <Link href={`/recevoir?theme=${theme.slug}#themes`} className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
             Choisir mes thèmes
           </Link>
         </div>

@@ -4,7 +4,7 @@ import { publishedArticles } from '../../lib/guide';
 import { typo } from '../../lib/typo';
 import { MOIS, NEWSLETTERS, themeDe } from '../../lib/newsletters';
 import { ARTICLES_DU_THEME, sujetCourt } from '../../lib/themeArticles';
-import { getAnnonces, type AnnonceReperee } from '../../lib/themeAnnonces';
+import { getAnnoncesParTheme, type AnnonceReperee } from '../../lib/themeAnnonces';
 import { peauDe, photoAccueilDe, slugDuMoment, tonSurTon } from '../../lib/peaux';
 import Ouverture from './Ouverture';
 import Mesure from './Mesure';
@@ -100,7 +100,8 @@ export default async function LetterHome() {
   const filet = { borderColor: peau.encre };
 
   // Les annonces du moment, tous thèmes confondus : on en prend une par thème à tour de rôle, en commençant par le thème du mois
-  const parTheme = await Promise.all(NEWSLETTERS.map(async (n) => ({ n, liste: await getAnnonces(n.slug) })));
+  const toutes = await getAnnoncesParTheme();
+  const parTheme = NEWSLETTERS.map((n) => ({ n, liste: toutes[n.slug] || [] }));
   parTheme.sort((a, b) => Number(b.n.slug === slug) - Number(a.n.slug === slug));
   const annonces: { a: AnnonceReperee; nom: string }[] = [];
   for (let rang = 0; rang < 3 && annonces.length < 6; rang++) {
@@ -149,9 +150,8 @@ export default async function LetterHome() {
             return (
               <li key={n.slug}>
                 <Link href={`/theme/${n.slug}`} className="group flex min-h-[11rem] flex-col justify-end p-4 sm:min-h-[15rem] sm:p-7 md:min-h-[19rem]" style={{ ...p.mur, color: tonSurTon(p) }}>
-                  {/* le numéro et son mois, le nom du thème, puis en grand ce qu'on y trouve */}
-                  <span className="text-sm font-bold sm:text-base">Newsletter n° {n.mois}, {MOIS[n.mois - 1]}</span>
-                  <span className="mt-1 text-xl leading-tight sm:text-2xl" style={GRAS}>{n.nom}</span>
+                  {/* le numéro et le nom du thème sur une ligne, puis en grand ce qu'on y trouve */}
+                  <span className="text-lg leading-tight sm:text-2xl" style={GRAS}>Newsletter n° {n.mois} · {n.nom}</span>
                   <span className="mt-2 text-[1.7rem] leading-[0.95] underline-offset-8 group-hover:underline sm:text-[2.6rem] md:text-[3rem]" style={TITRE}>{sujetCourt(n.slug)}</span>
                 </Link>
               </li>

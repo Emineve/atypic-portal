@@ -1,7 +1,7 @@
 import Mesure from './Mesure';
 import type { LetterItem } from './LetterView';
 import { CHOIX, comptes, eur, lecteurVideo, liensDuNumero, type NumeroContent } from '../../lib/numero';
-import { MOIS, NEWSLETTERS, themeDe } from '../../lib/newsletters';
+import { NEWSLETTERS, themeDe } from '../../lib/newsletters';
 
 // Un numéro de la newsletter de Loftissime tel qu'il se lit : la même vue sert à l'aperçu du back-office et à la page du numéro sur le site.
 // `brouillon` : les champs vides s'affichent entre crochets, pour voir ce qui manque. Sans lui, une ligne vide n'apparaît pas.
@@ -279,7 +279,7 @@ export default function NumeroView({ numero, c, items, brouillon = false }: { nu
         return (
           <section className="px-6 pt-10 sm:px-10">
             <Poutre />
-            <h2 className="font-serif text-[27px] leading-tight">Et le mois prochain, <span className="italic text-[#74695A]">en {MOIS[suivant.mois - 1]}.</span></h2>
+            <h2 className="font-serif text-[27px] leading-tight">Et le mois prochain, <span className="italic text-[#74695A]">le n° {suivant.mois}.</span></h2>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/lettre/barre-${suivant.slug}.png?v=3`} alt="" className="mt-4 block w-full mix-blend-multiply" />
             <p className="mt-4 font-serif text-[40px] italic leading-none">{suivant.nom}</p>

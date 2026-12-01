@@ -7,7 +7,6 @@ import { NEWSLETTERS } from '../../lib/newsletters';
 // ce que nous faisons (trois verbes, puis les gens de métier), le nom, notre rôle, la conviction.
 // Le ton : on accompagne l'acheteur, on ne lui fait jamais peur et on n'oppose Loftissime à personne.
 
-const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
 // Trois verbes, dans l'ordre où les choses se font
 const GESTES: [string, string][] = [
@@ -51,7 +50,7 @@ export default function QuiSommesNous() {
               <li key={n.slug}>
                 <a href={`/theme/${n.slug}`} className="group block">
                   <span className="block aspect-[4/5] rounded-[10px] border-2 border-stone-900 shadow-[3px_3px_0_#1F1E1C]" style={n.matiere} />
-                  <span className="mt-3 block text-[13px] capitalize text-stone-500">{MOIS[n.mois - 1]}</span>
+                  <span className="mt-3 block text-[13px] text-stone-500">N° {n.mois}</span>
                   <span className="block font-serif text-[15px] italic leading-tight text-stone-900 underline-offset-4 group-hover:underline">{n.nom}</span>
                 </a>
               </li>

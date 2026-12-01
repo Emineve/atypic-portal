@@ -1,6 +1,6 @@
 import type { LetterItem } from '../app/lettre/LetterView';
 import { CHOIX, SITE, comptes, eur, liensDuNumero, type NumeroContent } from './numero';
-import { MOIS, NEWSLETTERS, themeDe } from './newsletters';
+import { NEWSLETTERS, themeDe } from './newsletters';
 
 // Le mail d'un numéro de la newsletter de Loftissime : même contenu que la page, en tableaux et styles en ligne pour les messageries.
 // {{TOKEN}} est remplacé à l'envoi par le jeton de chaque abonné (désinscription, réponse à la question).
@@ -149,7 +149,7 @@ ${liens.vigilance ? `<p style="margin:14px 0 0;font-family:${SANS};font-size:15p
   // Le mois prochain : la barre des douze matières, celle du prochain thème mise en avant
   const rang = NEWSLETTERS.findIndex((n) => n.slug === themeDe(c.theme).slug);
   const suivant = NEWSLETTERS[(rang + 1) % NEWSLETTERS.length];
-  rows.push(titre('Et le mois prochain,', `en ${MOIS[suivant.mois - 1]}.`));
+  rows.push(titre('Et le mois prochain,', `le n° ${suivant.mois}.`));
   rows.push(`<tr><td style="padding:16px 24px 0;">
 <img src="${SITE}/lettre/barre-${suivant.slug}.png?v=3" width="552" alt="" style="display:block;width:100%;max-width:552px;height:auto;border:0;">
 <p style="margin:16px 0 0;font-family:${SERIF};font-size:40px;line-height:1;font-style:italic;color:${INK};">${esc(suivant.nom)}</p>

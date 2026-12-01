@@ -34,6 +34,22 @@ export async function getAnnonces(slug: string): Promise<AnnonceReperee[]> {
   }
 }
 
+// Toutes les annonces publiées, rangées par thème, en un seul appel : pour l'accueil, qui en montre de plusieurs thèmes
+export async function getAnnoncesParTheme(): Promise<Record<string, AnnonceReperee[]>> {
+  const parTheme: Record<string, AnnonceReperee[]> = {};
+  try {
+    const { getSupabase } = await import('./supabase');
+    const { data } = await getSupabase().rpc('theme_listings_all_public');
+    for (const a of Array.isArray(data) ? (data as (AnnonceReperee & { theme: string })[]) : []) {
+      if (!a || typeof a.url !== 'string' || !a.url.startsWith('https://')) continue;
+      (parTheme[a.theme] ||= []).push(a);
+    }
+  } catch {
+    // si la base ne répond pas, l'accueil s'affiche sans ce bloc
+  }
+  return parTheme;
+}
+
 // Les agences d'une liste d'annonces, avec le nombre d'annonces repérées chez chacune, de la plus présente à la moins présente
 export function agencesDe(annonces: AnnonceReperee[]): { nom: string; site?: string | null; biens: number }[] {
   const liste: { nom: string; site?: string | null; biens: number }[] = [];

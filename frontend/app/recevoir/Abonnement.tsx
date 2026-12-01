@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { getSupabase } from '../../lib/supabase';
 import { FIELD, LABEL } from '../../lib/form';
-import { MOIS, NEWSLETTERS } from '../../lib/newsletters';
+import { NEWSLETTERS } from '../../lib/newsletters';
 import { sujetCourt } from '../../lib/themeArticles';
 
 // La page d'abonnement : un e-mail, puis les thèmes qui intéressent le plus. On reçoit les douze numéros dans tous les cas ;
@@ -14,6 +14,14 @@ export default function Abonnement() {
   const [email, setEmail] = useState('');
   const [choix, setChoix] = useState<string[]>([]);
   const [etat, setEtat] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
+
+  // Venu d'une page thème (« Recevoir ce numéro ») : ce thème arrive déjà coché, et la page s'ouvre sur la grille des thèmes
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('theme');
+    if (!t || !NEWSLETTERS.some((n) => n.slug === t)) return;
+    setChoix((c) => (c.includes(t) ? c : [...c, t]));
+    requestAnimationFrame(() => document.getElementById('themes')?.scrollIntoView({ block: 'start' }));
+  }, []);
 
   const basculer = (slug: string) => setChoix((c) => (c.includes(slug) ? c.filter((x) => x !== slug) : [...c, slug]));
 
@@ -39,7 +47,7 @@ export default function Abonnement() {
             Vos thèmes : {retenus.map((n, i) => (
               <span key={n.slug}>
                 {i > 0 && (i === retenus.length - 1 ? ' et ' : ', ')}
-                <span className="italic text-stone-900">{n.nom}</span> en {MOIS[n.mois - 1]}
+                <span className="italic text-stone-900">{n.nom}</span>
               </span>
             ))}
             .
@@ -56,7 +64,7 @@ export default function Abonnement() {
         <input type="email" required autoComplete="email" inputMode="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} className={`${FIELD} !h-14`} />
       </label>
 
-      <fieldset className="mt-12 border-t border-stone-900 pt-4 md:mt-16">
+      <fieldset id="themes" className="scroll-mt-24 mt-12 border-t border-stone-900 pt-4 md:mt-16">
         <legend className="sr-only">Les thèmes qui vous intéressent le plus</legend>
         <div className="grid gap-x-12 gap-y-3 md:grid-cols-[1fr_1.2fr]">
           <h2 aria-hidden className="font-serif text-3xl leading-[1.1] md:text-4xl">
