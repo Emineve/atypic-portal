@@ -36,8 +36,8 @@ export default function AnnoncesDuMoment({ annonces, peau, sujet, maj }: { annon
             return (
               <li key={a.url} className="flex">
                 <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex w-full flex-col border-[3px] bg-white" style={filet}>
-                  <span aria-hidden className="flex h-20 items-end justify-between border-b-[3px] px-5 pb-2" style={{ ...peau.mur, ...filet, color: peau.surMur }}>
-                    <span className="text-4xl leading-none" style={TITRE}>{String(i + 1).padStart(2, '0')}</span>
+                  <span aria-hidden className="flex h-12 items-center justify-between border-b-[3px] px-5" style={{ ...peau.mur, ...filet, color: peau.surMur }}>
+                    <span className="text-3xl leading-none" style={TITRE}>{String(i + 1).padStart(2, '0')}</span>
                   </span>
                   <span className="flex flex-1 flex-col p-5 md:p-7">
                     <span className="block text-[1.7rem] leading-[1.05] md:text-[2.1rem]" style={GRAS}>{a.lieu}</span>
