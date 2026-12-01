@@ -184,8 +184,8 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
         className="group flex w-full flex-col border-[3px] bg-white transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1"
         style={{ borderColor: ENCRE, color: ENCRE }}
       >
-        <span aria-hidden className="flex h-24 items-end border-b-[3px] px-5 pb-2.5" style={{ ...peau.mur, borderColor: ENCRE, color: peau.surMur }}>
-          <span className="text-2xl leading-none" style={TITRE}>{nomTheme}</span>
+        <span aria-hidden className="flex h-12 items-center border-b-[3px] px-5" style={{ ...peau.mur, borderColor: ENCRE, color: peau.surMur }}>
+          <span className="text-xl leading-none" style={TITRE}>{nomTheme}</span>
         </span>
         <span className="flex flex-1 flex-col p-5 md:p-6">
           <span className="block text-[1.6rem] leading-[1.05] md:text-[1.85rem]" style={GRAS}>{a.lieu}</span>
