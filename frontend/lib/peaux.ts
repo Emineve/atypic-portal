@@ -144,7 +144,7 @@ export const photoDe = (slug: string): PhotoOuverture | undefined => PHOTOS[slug
 // L'accueil, pendant le mois d'un thème, peut ouvrir sur une autre photo que la page du thème (choix d'Evrard, 1er décembre).
 // Sans photo d'accueil propre, l'accueil reprend celle de la page.
 export const PHOTOS_ACCUEIL: Record<string, PhotoOuverture> = {
-  'beton-cire': { src: 'https://images.unsplash.com/photo-1628611225255-0c20f60f4316?w=2400&q=80&auto=format&fit=crop', alt: 'Un plateau vide aux murs blancs, une grande verrière d’atelier et une plante posée au sol dans la lumière' },
+  'beton-cire': { src: 'https://images.unsplash.com/photo-1791763259248-dc41a1e9f84c?w=2400&q=80&auto=format&fit=crop', alt: 'Un atelier industriel vide, ses grandes verrières et un sol de béton dans la lumière rasante', credit: 'Jason Leung / Unsplash' },
   'verriere': { src: 'https://images.unsplash.com/photo-1568233554441-71af3bbb4f7c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft lumineux ouvert par de grandes baies vitrées' },
   'cour-pavee': { src: 'https://images.unsplash.com/photo-1774032472155-4cf285e8e647?w=2400&q=80&auto=format&fit=crop', alt: 'Une cour pavée vue depuis le porche d’un immeuble' },
   'etabli': { src: 'https://images.unsplash.com/photo-1597960194599-22929afc25b1?w=2400&q=80&auto=format&fit=crop', alt: 'Un grand atelier de travail sous de hautes fenêtres' },
