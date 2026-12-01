@@ -27,6 +27,9 @@ const cle = (s: string) =>
 // « Paris 2e » avant « Paris 11e »
 const numero = (v: string) => parseInt(v.replace(/\D/g, ''), 10) || 0;
 
+// « 1 150 000 € net vendeur » → « 1 150 000 € (NV) » (règle d'Evrard, 1er décembre)
+const prixAffiche = (p: string) => p.replace(/\s*net vendeur\s*/i, ' (NV)').replace(/\s/g, '\u00a0').trim();
+
 const estParticulier = (a: AnnonceDuCatalogue) => a.agence.trim().toLowerCase() === 'particulier';
 
 export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCatalogue[]; themes: ThemeOption[] }) {
@@ -223,7 +226,7 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
           <span className="mt-auto pt-7">
             <span className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
               <span className="text-[1.9rem] leading-none md:text-[2.2rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>
-                {a.prix ? a.prix.replace(/\s/g, ' ') : 'Prix sur demande'}
+                {a.prix ? prixAffiche(a.prix) : 'Prix sur demande'}
               </span>
               {a.surface && <span className="text-base font-semibold" style={{ color: GRIS }}>{a.surface}</span>}
             </span>
