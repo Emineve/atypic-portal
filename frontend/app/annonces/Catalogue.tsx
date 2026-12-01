@@ -27,8 +27,8 @@ const cle = (s: string) =>
 // « Paris 2e » avant « Paris 11e »
 const numero = (v: string) => parseInt(v.replace(/\D/g, ''), 10) || 0;
 
-// « 1 150 000 € net vendeur » → « 1 150 000 € (NV) » (règle d'Evrard, 1er décembre)
-const prixAffiche = (p: string) => p.replace(/\s*net vendeur\s*/i, ' (NV)').replace(/\s/g, '\u00a0').trim();
+// le prix arrive déjà raccourci (« 1 150 000 € (NV) », voir prixCourt) ; il ne se coupe pas en fin de ligne
+const prixAffiche = (p: string) => p.trim().replace(/\s/g, '\u00a0');
 
 const estParticulier = (a: AnnonceDuCatalogue) => a.agence.trim().toLowerCase() === 'particulier';
 
