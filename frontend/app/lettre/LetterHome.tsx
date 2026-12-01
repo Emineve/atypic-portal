@@ -151,8 +151,11 @@ export default async function LetterHome() {
             return (
               <li key={n.slug} className="flex">
                 <Link href={`/theme/${n.slug}`} className="group flex h-48 w-full flex-col items-start justify-end gap-1.5 p-3 sm:h-64 sm:gap-2 sm:p-6 md:h-80" style={p.mur}>
-                  <span className="bg-[#F4F2EE] px-2 py-1 text-sm leading-none text-[#1f1e1c] sm:px-3 sm:py-1.5 sm:text-lg" style={GRAS}>n° {n.mois} · {n.nom}</span>
-                  <span className="bg-[#1f1e1c] px-2.5 py-1.5 text-[1.45rem] leading-[1.05] text-white sm:px-4 sm:py-2.5 sm:text-[2.2rem] md:text-[2.6rem] [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={TITRE}>{sujetCourt(n.slug)}</span>
+                  <span className="border-2 border-[#1f1e1c] bg-[#F4F2EE] px-2 py-1 text-sm leading-none text-[#1f1e1c] sm:px-3 sm:py-1.5 sm:text-lg" style={GRAS}>n° {n.mois} · {n.nom}</span>
+                  {/* le sujet : chaque ligne porte son propre fond noir, ajusté au texte, même quand il passe sur deux lignes */}
+                  <span className="text-[1.45rem] leading-[1.42] sm:text-[2.2rem] md:text-[2.6rem]" style={TITRE}>
+                    <span className="box-decoration-clone bg-[#1f1e1c] px-2.5 py-1 text-white sm:px-4 sm:py-1.5 [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{sujetCourt(n.slug)}</span>
+                  </span>
                 </Link>
               </li>
             );
