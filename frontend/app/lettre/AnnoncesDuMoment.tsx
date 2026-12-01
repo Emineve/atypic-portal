@@ -46,7 +46,7 @@ export default function AnnoncesDuMoment({ annonces, peau, sujet, maj }: { annon
                     </span>
                     <span className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-7">
                       <span>
-                        {a.prix && <span className="block text-[2rem] leading-none md:text-[2.4rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix.replace(/\s/g, ' ')}</span>}
+                        <span className="block text-[2rem] leading-none md:text-[2.4rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, ' ') : 'Prix sur demande'}</span>
                         <span className="mt-2 block text-base font-semibold" style={{ color: peau.gris }}>
                           {[a.surface, parM2 && `${parM2} le m²`].filter(Boolean).join(' · ')}
                         </span>

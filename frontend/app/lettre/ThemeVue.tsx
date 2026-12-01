@@ -113,7 +113,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
                       </span>
                     </span>
                     <span className="flex flex-col items-start gap-3">
-                      {a.prix && <span className="text-[1.75rem] leading-none md:text-[2.5rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix.replace(/\s/g, '\u00a0')}</span>}
+                      <span className="text-[1.75rem] leading-none md:text-[2.5rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, '\u00a0') : 'Prix sur demande'}</span>
                       <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
                         Voir l’annonce <span aria-hidden>↗</span>
                       </span>
