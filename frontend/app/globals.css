@@ -21,6 +21,17 @@ body {
   font-style: normal;
 }
 
+/* Le grand titre des pages intérieures : une seule taille partout (Ressources, Financement, Pourquoi, Équipe, légal…) */
+h1.font-serif {
+  font-size: 2.6rem;
+  line-height: 1.02;
+}
+@media (min-width: 768px) {
+  h1.font-serif {
+    font-size: 4.5rem;
+  }
+}
+
 /* Hors des titres, l'ancienne serif disparaît aussi : intertitres de cartes, chiffres, prix et accroches prennent
    la même police étroite, un cran moins grasse (comme les sous-titres des pages thème). */
 .font-serif:not(:is(h1, h2, h3)):not(:is(h1, h2, h3) *) {
