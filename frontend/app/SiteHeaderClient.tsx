@@ -52,7 +52,13 @@ export default function SiteHeaderClient({
   const [defile, setDefile] = useState(false);
   useEffect(() => {
     // sur la page d'abonnement elle-même, le lien ne s'affiche jamais
-    const voir = () => setDefile(window.location.pathname !== '/recevoir' && (!document.getElementById('recevoir') || window.scrollY > 480));
+    // et tant qu'un bouton identique de la page est à l'écran (data-recevoir), celui de l'en-tête s'efface : jamais deux fois le même bouton
+    const double = () =>
+      Array.from(document.querySelectorAll('[data-recevoir]')).some((e) => {
+        const r = e.getBoundingClientRect();
+        return r.bottom > 64 && r.top < window.innerHeight;
+      });
+    const voir = () => setDefile(window.location.pathname !== '/recevoir' && (!document.getElementById('recevoir') || window.scrollY > 480) && !double());
     voir();
     window.addEventListener('scroll', voir, { passive: true });
     return () => window.removeEventListener('scroll', voir);

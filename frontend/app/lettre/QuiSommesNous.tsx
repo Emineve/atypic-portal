@@ -123,9 +123,6 @@ export default function QuiSommesNous() {
           <p className="mt-4 max-w-4xl font-serif text-3xl leading-[1.15] tracking-tight text-stone-900 md:text-5xl md:leading-[1.1]">
             Habiter un lieu qui ne ressemble à aucun autre n’est pas réservé à quelques-uns. <span className="italic">Il faut oser, faire ses comptes et être bien accompagné. Alors on y arrive.</span>
           </p>
-          <p className="mt-8">
-            <a href="/recevoir" className="inline-block rounded-full border-2 border-stone-900 bg-white px-6 py-3 text-[15px] font-medium text-stone-900 shadow-[3px_3px_0_#1F1E1C]">Recevoir la newsletter</a>
-          </p>
         </section>
       </main>
     </div>

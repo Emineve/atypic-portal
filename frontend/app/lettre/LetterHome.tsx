@@ -130,7 +130,7 @@ export default async function LetterHome() {
           Une newsletter, douze thèmes, un par mois. En {mois} : {theme.nom}, {sujetCourt(slug).toLowerCase()}.
         </p>
         <div className="mt-10 flex flex-wrap gap-3 md:mt-12">
-          <Link href="/recevoir" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
+          <Link href="/recevoir" data-recevoir className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
             Recevoir la newsletter
           </Link>
           <Link href={`/theme/${slug}`} className="px-7 py-5 text-xl font-extrabold" style={{ backgroundColor: peau.encre, color: peau.papier }}>
