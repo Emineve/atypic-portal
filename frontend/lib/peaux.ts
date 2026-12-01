@@ -119,7 +119,18 @@ export const peauDe = (slug: string): Peau => PEAUX[slug] || PEAUX['beton-cire']
 // Tant qu'un thème n'a pas sa photo, c'est le mur dessiné qui ouvre la page. Une photo n'entre ici qu'avec ses droits :
 // une image libre de droits ou une image à nous, jamais la photo d'une annonce. Le crédit s'affiche sous l'image.
 export type PhotoOuverture = { src: string; alt: string; credit?: string; position?: string };
-export const PHOTOS: Record<string, PhotoOuverture> = {};
+export const PHOTOS: Record<string, PhotoOuverture> = {
+  'beton-cire': { src: 'https://images.unsplash.com/photo-1628611225255-0c20f60f4316?w=2400&q=80&auto=format&fit=crop', alt: 'Un plateau vide aux murs blancs, une grande verrière d’atelier et une plante posée au sol dans la lumière', credit: 'John Tuesday / Unsplash' },
+  'brique': { src: 'https://images.unsplash.com/photo-1507149833265-60c372daea22?w=2400&q=80&auto=format&fit=crop', alt: 'Un canapé de cuir noir devant un mur de briques apparentes', credit: 'Aaron Huber / Unsplash' },
+  'cour-pavee': { src: 'https://images.unsplash.com/photo-1774032472155-4cf285e8e647?w=2400&q=80&auto=format&fit=crop', alt: 'Une cour pavée vue depuis le porche d’un immeuble', credit: 'Thomas Leblanc / Unsplash' },
+  'zinc': { src: 'https://images.unsplash.com/photo-1679231926687-6bc6279e1e5b?w=2400&q=80&auto=format&fit=crop', alt: 'Les toits de Paris au coucher du soleil', credit: 'Timelab / Unsplash' },
+  'a-flot': { src: 'https://images.unsplash.com/photo-1583937210305-67183a60e597?w=2400&q=80&auto=format&fit=crop', alt: 'Une péniche amarrée sur la Seine, vue sous l’arche d’un pont', credit: 'Robin Benzrihem / Unsplash' },
+  'pierre-seche': { src: 'https://images.unsplash.com/photo-1787094663920-5bd61272ea9f?w=2400&q=80&auto=format&fit=crop', alt: 'Une maison de pierre ancienne aux fenêtres de bois', credit: 'Roger Starnes Sr / Unsplash' },
+  'etabli': { src: 'https://images.unsplash.com/photo-1597960194599-22929afc25b1?w=2400&q=80&auto=format&fit=crop', alt: 'Un grand atelier de travail sous de hautes fenêtres', credit: 'Devin Berko / Unsplash' },
+  'pilotis': { src: 'https://images.unsplash.com/photo-1760485275913-158eb385d5b6?w=2400&q=80&auto=format&fit=crop', alt: 'La villa Savoye de Le Corbusier, posée sur ses pilotis', credit: 'valentin ciccarone / Unsplash' },
+  'parpaing': { src: 'https://images.unsplash.com/photo-1586711696425-561bb5fd9f81?w=2400&q=80&auto=format&fit=crop', alt: 'Un coin salon aménagé sous une fenêtre, dans un petit espace', credit: 'Andrea Davis / Unsplash' },
+  'laiton': { src: 'https://images.unsplash.com/photo-1505409628601-edc9af17fda6?w=2400&q=80&auto=format&fit=crop', alt: 'Une salle à manger haussmannienne avec moulures, parquet et lustre', credit: 'yann maignan / Unsplash' },
+};
 export const photoDe = (slug: string): PhotoOuverture | undefined => PHOTOS[slug];
 
 // Le thème du moment : celui du mois en cours, et Béton ciré tant que le premier numéro n'est pas paru (janvier 2027)
