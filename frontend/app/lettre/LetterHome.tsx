@@ -113,7 +113,7 @@ export default async function LetterHome() {
 
   return (
     <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: peau.papier, color: peau.encre }}>
-      <SiteHeader />
+      <SiteHeader apparait />
       {/* le filtre qui donne aux croquis des vignettes leur trait à main levée */}
       <svg aria-hidden width="0" height="0" className="absolute">
         <filter id="main-levee" x="-5%" y="-5%" width="110%" height="110%">

@@ -32,7 +32,9 @@ export default function SiteHeaderClient({
   alert = true,
   newArticles = 0,
   wide = false,
+  apparait = false,
 }: {
+  apparait?: boolean; // accueil : l'en-tête reste caché sur la photo d'ouverture et glisse en place une fois la page défilée
   wide?: boolean; // pages de listes d'annonces : même largeur que la grille
   backHref?: string;
   backLabel?: string;
@@ -52,6 +54,14 @@ export default function SiteHeaderClient({
     window.addEventListener('scroll', voir, { passive: true });
     return () => window.removeEventListener('scroll', voir);
   }, []);
+  const [visible, setVisible] = useState(!apparait);
+  useEffect(() => {
+    if (!apparait) return;
+    const voir = () => setVisible(window.scrollY > window.innerHeight * 0.55);
+    voir();
+    window.addEventListener('scroll', voir, { passive: true });
+    return () => window.removeEventListener('scroll', voir);
+  }, [apparait]);
   const [favs, setFavs] = useState(0);
   const [fab, setFab] = useState(false);
   const [fabOnDark, setFabOnDark] = useState(false); // le bouton passe au-dessus du pied de page sombre
@@ -89,7 +99,10 @@ export default function SiteHeaderClient({
     return (
       <>
         <DemoBand />
-        <nav aria-label="Navigation principale" className="sticky top-0 z-50 border-b-[3px] border-[#1F1E1C] bg-[#F4F2EE]">
+        <nav
+          aria-label="Navigation principale"
+          className={`${apparait ? `fixed inset-x-0 transition-transform duration-300 ${visible ? 'translate-y-0' : '-translate-y-full'}` : 'sticky'} top-0 z-50 border-b-[3px] border-[#1F1E1C] bg-[#F4F2EE]`}
+        >
           <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[76px] flex items-center justify-between gap-6">
             <Logo className="text-[1.9rem] md:text-[2.25rem]" />
             <div className="flex items-center gap-8">
