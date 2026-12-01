@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { cle, dansLieux, estParticulier, type AnnonceDuCatalogue } from '../../lib/toutesAnnonces';
 import { peauDe } from '../../lib/peaux';
+import { sujetCourt } from '../../lib/themeArticles';
 import { Matiere, libelleFiltre, pastilleFiltre } from '../Filtres';
 import LocationPicker from '../LocationPicker';
 
@@ -69,7 +70,7 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
       .slice(0, 5);
   }, [annonces, theme, loc]);
 
-  const nomTheme = themes.find((t) => t.slug === theme)?.nom;
+  const nomTheme = theme ? sujetCourt(theme) || themes.find((t) => t.slug === theme)?.nom : undefined;
   const nomLieu = loc.join(', ');
   const n = visibles.length;
 
@@ -87,7 +88,7 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
                 </Pastille>
                 {themes.map((t) => (
                   <Pastille key={t.slug} actif={theme === t.slug} onClick={() => choisir(theme === t.slug ? '' : t.slug, loc)} nombre={parTheme[t.slug] || 0} matiere={t.slug}>
-                    {t.nom}
+                    {sujetCourt(t.slug) || t.nom}
                   </Pastille>
                 ))}
               </div>
@@ -141,7 +142,7 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
           ) : (
             <ol className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {visibles.map((a) => (
-                <Carte key={a.url} a={a} nomTheme={themes.find((t) => t.slug === a.theme)?.nom || ''} />
+                <Carte key={a.url} a={a} nomTheme={sujetCourt(a.theme) || themes.find((t) => t.slug === a.theme)?.nom || ''} />
               ))}
             </ol>
           )}
@@ -174,8 +175,9 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
         className="group flex w-full flex-col border-[3px] bg-white transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1"
         style={{ borderColor: ENCRE, color: ENCRE }}
       >
-        <span aria-hidden className="flex h-12 items-center border-b-[3px] px-5" style={{ ...peau.mur, borderColor: ENCRE, color: peau.surMur }}>
-          <span className="text-xl leading-none" style={TITRE}>{nomTheme}</span>
+        {/* la bande reprend la matière du thème ; le sujet est écrit en clair sur une étiquette pleine, lisible sur toutes les matières */}
+        <span className="flex min-h-12 items-center border-b-[3px] px-3 py-2" style={{ ...peau.mur, borderColor: ENCRE }}>
+          <span className="px-2.5 py-1.5 text-lg leading-none text-white" style={{ ...TITRE, backgroundColor: ENCRE }}>{nomTheme}</span>
         </span>
         <span className="flex flex-1 flex-col p-5 md:p-6">
           <span className="block text-[1.6rem] leading-[1.05] md:text-[1.85rem]" style={GRAS}>{a.lieu}</span>
