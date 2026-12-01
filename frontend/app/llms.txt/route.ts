@@ -50,7 +50,7 @@ export async function GET() {
     '## Pages principales',
     '',
     `- [Les biens atypiques à vendre](${SITE_URL}/)`,
-    `- [Pourquoi Loftissime](${SITE_URL}/qui-sommes-nous)`,
+    `- [Qui sommes-nous](${SITE_URL}/qui-sommes-nous)`,
     `- [Mode d’emploi : du premier clic à la visite](${SITE_URL}/mode-d-emploi)`,
     `- [Questions fréquentes : sélection des biens, fonctionnement, classement](${SITE_URL}/charte)`,
     `- [Agences : diffuser ses annonces sur Loftissime](${SITE_URL}/pro)`,

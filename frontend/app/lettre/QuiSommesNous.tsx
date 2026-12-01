@@ -3,7 +3,7 @@ import SiteHeader from '../SiteHeader';
 import Fusain, { type FusainKind } from '../equipe/Fusain';
 import { NEWSLETTERS } from '../../lib/newsletters';
 
-// « Pourquoi Loftissime ? », version du site tant qu'il vit par sa newsletter.
+// « Qui sommes-nous ? » (ex « Pourquoi Loftissime ? », renommée par Evrard le 1er décembre 2026 ; lien dans le pied de page seulement), version du site tant qu'il vit par sa newsletter.
 // La page se lit de haut en bas : la newsletter vue comme une série (une saison, douze épisodes, montrés par les douze matières),
 // ce que nous faisons (trois verbes, puis les gens de métier), le nom, notre rôle, la conviction.
 // Le ton : on accompagne l'acheteur, on ne lui fait jamais peur et on n'oppose Loftissime à personne.
@@ -12,11 +12,11 @@ import { NEWSLETTERS } from '../../lib/newsletters';
 // L'écriture au feutre de « Notre conviction » (variante A choisie par Evrard, sans signature)
 const feutre = Caveat({ subsets: ['latin'], weight: ['500', '700'], display: 'swap' });
 
-// Trois verbes, dans l'ordre où les choses se font
+// Trois verbes : informer, accompagner, rapprocher (texte d'Evrard, 1er décembre 2026)
 const GESTES: [string, string][] = [
-  ['Nous cherchons.', 'Un atelier, une ancienne imprimerie, une péniche : nous repérons les biens qui sortent de l’ordinaire.'],
-  ['Nous visitons.', 'Sur place, avec ceux dont c’est le métier, pour comprendre le lieu et imaginer ce qu’on peut en faire.'],
-  ['Nous faisons les comptes.', 'Le prix, les frais, les travaux, puis ce que cela représente chaque mois. Pour décider sereinement.'],
+  ['Nous informons.', 'Nos articles expliquent, simplement et sources à l’appui, ce qu’il faut savoir avant d’acheter un bien de caractère.'],
+  ['Nous accompagnons.', 'Chaque mois, notre newsletter vous fait visiter un bien avec nos experts : l’architecte, l’entrepreneur, le courtier, le notaire.'],
+  ['Nous rapprochons.', 'Nos annonces réunissent les biens de caractère de nombreuses agences, pour qu’acheteurs et agences se rencontrent.'],
 ];
 
 const METIERS: [string, FusainKind][] = [
@@ -33,37 +33,14 @@ export default function QuiSommesNous() {
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:pt-20">
         <h1 className="font-serif text-[2.35rem] leading-[1.02] tracking-tight text-stone-900 md:text-7xl">
-          Pourquoi <span className="whitespace-nowrap italic text-stone-500">Loftissime&nbsp;?</span>
+          Qui <span className="whitespace-nowrap italic text-stone-500">sommes-nous&nbsp;?</span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone-700 md:mt-8 md:text-2xl md:leading-relaxed">
-          Parce qu’un bien qui sort de l’ordinaire, ça se raconte.
+          Loftissime est un média spécialisé dans la vente de biens de caractère.
         </p>
 
-        {/* la série : une saison, douze épisodes, rangés dans l'ordre */}
-        <section className="mt-12 md:mt-20" aria-labelledby="serie">
-          <div className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1.2fr]">
-            <h2 id="serie" className="font-serif text-3xl leading-[1.1] tracking-tight text-stone-900 md:text-5xl">
-              Une saison, <span className="italic text-stone-500">douze épisodes.</span>
-            </h2>
-            <p className="text-lg leading-relaxed text-stone-800 md:text-xl md:leading-relaxed">
-              Notre newsletter se suit comme une série. Chaque mois, un thème, un bien à la une et la même équipe pour vous le faire visiter. Premier épisode en janvier : <span className="italic">Béton ciré</span>, les biens à rénover.
-            </p>
-          </div>
-          <ol className="mt-10 grid grid-cols-4 gap-x-3 gap-y-6 sm:grid-cols-6 md:mt-14 md:gap-x-4 lg:grid-cols-12">
-            {NEWSLETTERS.map((n) => (
-              <li key={n.slug}>
-                <a href={`/theme/${n.slug}`} className="group block">
-                  <span className="block aspect-[4/5] rounded-[10px] border-2 border-stone-900 shadow-[3px_3px_0_#1F1E1C]" style={n.matiere} />
-                  <span className="mt-3 hidden text-[13px] text-stone-500 sm:block">N° {n.mois}</span>
-                  <span className="mt-3 block font-serif text-[15px] italic leading-tight text-stone-900 underline-offset-4 group-hover:underline sm:mt-0">{n.nom}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         {/* ce que nous faisons : trois verbes, puis les gens de métier */}
-        <section className="mt-20 border-t border-stone-900 pt-4 md:mt-28" aria-labelledby="faisons">
+        <section className="mt-12 border-t border-stone-900 pt-4 md:mt-20" aria-labelledby="faisons">
           <h2 id="faisons" className="font-serif text-3xl leading-[1.1] md:text-4xl">
             Ce que <span className="italic text-stone-500">nous faisons.</span>
           </h2>
@@ -90,6 +67,29 @@ export default function QuiSommesNous() {
             Les mêmes experts d’un épisode à l’autre. Seul le négociateur change : c’est l’invité du mois.{' '}
             <a href="/equipe" className="font-medium text-stone-900 underline underline-offset-4 decoration-stone-400">Découvrir l’équipe</a>
           </p>
+        </section>
+
+        {/* la série : une saison, douze épisodes, rangés dans l'ordre */}
+        <section className="mt-20 border-t border-stone-900 pt-4 md:mt-28" aria-labelledby="serie">
+          <div className="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1.2fr]">
+            <h2 id="serie" className="font-serif text-3xl leading-[1.1] tracking-tight text-stone-900 md:text-5xl">
+              Une saison, <span className="italic text-stone-500">douze épisodes.</span>
+            </h2>
+            <p className="text-lg leading-relaxed text-stone-800 md:text-xl md:leading-relaxed">
+              Notre newsletter se suit comme une série. Chaque mois, un thème, un bien à la une et la même équipe pour vous le faire visiter. Premier épisode en janvier : <span className="italic">Béton ciré</span>, les biens à rénover.
+            </p>
+          </div>
+          <ol className="mt-10 grid grid-cols-4 gap-x-3 gap-y-6 sm:grid-cols-6 md:mt-14 md:gap-x-4 lg:grid-cols-12">
+            {NEWSLETTERS.map((n) => (
+              <li key={n.slug}>
+                <a href={`/theme/${n.slug}`} className="group block">
+                  <span className="block aspect-[4/5] rounded-[10px] border-2 border-stone-900 shadow-[3px_3px_0_#1F1E1C]" style={n.matiere} />
+                  <span className="mt-3 hidden text-[13px] text-stone-500 sm:block">N° {n.mois}</span>
+                  <span className="mt-3 block font-serif text-[15px] italic leading-tight text-stone-900 underline-offset-4 group-hover:underline sm:mt-0">{n.nom}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* le nom : le loft, puis son superlatif */}

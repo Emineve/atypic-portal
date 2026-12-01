@@ -16,7 +16,6 @@ const LETTER_LINKS: { href: string; label: string }[] = [
   { href: '/annonces', label: 'Annonces' },
   { href: '/guide', label: 'Ressources' },
   { href: '/financement', label: 'Financement' },
-  { href: '/qui-sommes-nous', label: 'Pourquoi Loftissime' },
 ];
 // Menu et bouton dans la police des titres, aux proportions des boutons des pages
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };

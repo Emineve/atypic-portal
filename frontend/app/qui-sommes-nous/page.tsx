@@ -10,9 +10,9 @@ import { getSiteMode } from '../../lib/siteMode';
 export async function generateMetadata() {
   const lettre = (await getSiteMode()) === 'lettre';
   return {
-    title: 'Pourquoi Loftissime',
+    title: 'Qui sommes-nous',
     description: lettre
-      ? 'Pourquoi Loftissime : des biens atypiques cherchés, visités avec des gens de métier et chiffrés jusqu’au bout, racontés dans nos newsletters.'
+      ? 'Loftissime est un média spécialisé dans la vente de biens de caractère : des articles pour s’informer, une newsletter avec nos experts, des annonces pour se rencontrer.'
       : 'Pourquoi Loftissime réunit les biens atypiques à vendre, toutes agences confondues, et accompagne ceux qui les cherchent.',
     alternates: { canonical: '/qui-sommes-nous' },
   };

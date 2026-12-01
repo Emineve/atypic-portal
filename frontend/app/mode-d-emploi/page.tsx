@@ -31,7 +31,7 @@ export default function ModeEmploiPage() {
         <SmartAlert className="mt-14 md:mt-20" />
         <p className="mt-8">
           <Link href="/qui-sommes-nous" className="text-sm text-stone-600 underline underline-offset-4 decoration-stone-300 hover:text-stone-900">
-            Pourquoi Loftissime
+            Qui sommes-nous
           </Link>
         </p>
       </div>

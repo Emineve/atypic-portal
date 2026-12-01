@@ -19,7 +19,7 @@ export default function LetterFooter() {
           <a href="/annonces" className={link}>Toutes les annonces</a>
           <a href="/agences" className={link}>Toutes les agences</a>
           <a href="/guide" className={link}>Ressources</a>
-          <a href="/qui-sommes-nous" className={link}>Pourquoi Loftissime</a>
+          <a href="/qui-sommes-nous" className={link}>Qui sommes-nous</a>
           <a href="/equipe" className={link}>L’équipe</a>
           <a href="/financement" className={link}>Financement</a>
           <a href="/partenaires" className={link}>Partenaires</a>
