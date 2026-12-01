@@ -19,7 +19,7 @@ export default function AnnoncesDuMoment({ annonces, peau, sujet, maj }: { annon
   return (
     <section id="annonces" className="scroll-mt-20 px-6 py-16 md:py-24" aria-labelledby="titre-annonces">
       <div className="mx-auto max-w-6xl">
-        <p className="text-lg font-semibold md:text-xl" style={{ color: peau.gris }}>{enLettres(n)} {n > 1 ? 'biens repérés' : 'bien repéré'} : {sujet.toLowerCase()}</p>
+        <p className="text-lg font-semibold md:text-xl" style={{ color: peau.gris }}>{enLettres(n)} {n > 1 ? 'biens repérés' : 'bien repéré'} ce mois-ci</p>
         <h2 id="titre-annonces" className="mt-3 text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl" style={TITRE}>
           À vendre en ce moment
         </h2>
