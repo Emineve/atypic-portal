@@ -28,8 +28,8 @@ export default function QuiSommesNous() {
     <div className="min-h-screen bg-[#F4F2EE] font-sans text-[#1F1E1C]">
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:pt-20">
-        <h1 className="font-serif text-[2.6rem] leading-[1.02] tracking-tight text-stone-900 md:text-7xl">
-          Pourquoi <span className="italic text-stone-500">Loftissime ?</span>
+        <h1 className="font-serif text-[2.35rem] leading-[1.02] tracking-tight text-stone-900 md:text-7xl">
+          Pourquoi <span className="whitespace-nowrap italic text-stone-500">Loftissime&nbsp;?</span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone-700 md:mt-8 md:text-2xl md:leading-relaxed">
           Parce qu’un bien qui sort de l’ordinaire, ça se raconte.
@@ -66,8 +66,7 @@ export default function QuiSommesNous() {
           <ol className="mt-8 grid gap-x-10 gap-y-8 md:mt-12 md:grid-cols-3">
             {GESTES.map(([verbe, texte]) => (
               <li key={verbe}>
-                <span aria-hidden className="block text-2xl text-[#F6CF4E]">✦</span>
-                <h3 className="mt-2 font-serif text-[1.9rem] leading-[1.1] tracking-tight text-stone-900 md:text-[2.2rem]">{verbe}</h3>
+                <h3 className="font-serif text-[1.9rem] leading-[1.1] tracking-tight text-stone-900 md:text-[2.2rem]">{verbe}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-stone-700">{texte}</p>
               </li>
             ))}
