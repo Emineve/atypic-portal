@@ -126,7 +126,7 @@ export const PHOTOS: Record<string, PhotoOuverture> = {
   'beton-cire': { src: 'https://images.unsplash.com/photo-1569462993407-932bbcaee12a?w=2400&q=80&auto=format&fit=crop', alt: 'Un escalier de béton brut dans la lumière rasante', credit: 'John Tuesday / Unsplash' },
   'brique': { src: 'https://images.unsplash.com/photo-1507149833265-60c372daea22?w=2400&q=80&auto=format&fit=crop', alt: 'Un canapé de cuir noir devant un mur de briques apparentes', credit: 'Aaron Huber / Unsplash' },
   'cour-pavee': { src: 'https://images.unsplash.com/photo-1702506183913-4984987e5bf0?w=2400&q=80&auto=format&fit=crop', alt: 'Une cour d’hôtel particulier pavée, avec sa fontaine', credit: 'Thomas Leblanc / Unsplash' },
-  'verriere': { src: 'https://images.unsplash.com/photo-1568233554441-71af3bbb4f7c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft lumineux ouvert par de grandes baies vitrées' },
+  'verriere': { src: 'https://images.unsplash.com/photo-1625987108223-3b038bd134f9?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft habité sous une grande verrière d’atelier' },
   'zinc': { src: 'https://images.unsplash.com/photo-1679231926687-6bc6279e1e5b?w=2400&q=80&auto=format&fit=crop', alt: 'Les toits de Paris au coucher du soleil', credit: 'Timelab / Unsplash' },
   'a-flot': { src: 'https://images.unsplash.com/photo-1583937210305-67183a60e597?w=2400&q=80&auto=format&fit=crop', alt: 'Une péniche amarrée sur la Seine, vue sous l’arche d’un pont', credit: 'Robin Benzrihem / Unsplash' },
   // Teck : pas de photo tant qu'un jardin ou une terrasse n'a pas été choisi (le thème a changé de sujet le 1er décembre 2026) ; la page ouvre sur le mur dessiné
@@ -140,7 +140,7 @@ export const photoDe = (slug: string): PhotoOuverture | undefined => PHOTOS[slug
 // Sans photo d'accueil propre, l'accueil reprend celle de la page.
 export const PHOTOS_ACCUEIL: Record<string, PhotoOuverture> = {
   'beton-cire': { src: 'https://images.unsplash.com/photo-1791763259248-dc41a1e9f84c?w=2400&q=80&auto=format&fit=crop', alt: 'Un atelier industriel vide, ses grandes verrières et un sol de béton dans la lumière rasante', credit: 'Jason Leung / Unsplash' },
-  'verriere': { src: 'https://images.unsplash.com/photo-1568233554441-71af3bbb4f7c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft lumineux ouvert par de grandes baies vitrées' },
+  'verriere': { src: 'https://images.unsplash.com/photo-1625987108223-3b038bd134f9?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft habité sous une grande verrière d’atelier' },
   'cour-pavee': { src: 'https://images.unsplash.com/photo-1774032472155-4cf285e8e647?w=2400&q=80&auto=format&fit=crop', alt: 'Une cour pavée vue depuis le porche d’un immeuble' },
   'etabli': { src: 'https://images.unsplash.com/photo-1597960194599-22929afc25b1?w=2400&q=80&auto=format&fit=crop', alt: 'Un grand atelier de travail sous de hautes fenêtres' },
   'laiton': { src: 'https://images.unsplash.com/photo-1505409628601-edc9af17fda6?w=2400&q=80&auto=format&fit=crop', alt: 'Une salle à manger haussmannienne avec moulures, parquet et lustre' },

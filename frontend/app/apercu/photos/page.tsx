@@ -69,13 +69,13 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1659033859310-5ab512453f0c', credit: 'Fabien Maurin' },
     { p: 'photo-1666204093726-3b9231f35ae1', credit: 'Oleksandr' },
   ] },
-  { slug: 'teck', nom: 'Teck', mois: 'juillet', vise: 'nouveau sujet : un jardin ou une terrasse en ville', photos: [
-    { p: 'photo-1681103363236-fdbb1237bcc5', credit: '@thesmolbeann' },
-    { p: 'photo-1570017786079-d143ee05961c', credit: '@kevindous' },
-    { p: 'photo-1662261373814-307ac452cd6c', credit: '@tex450' },
-    { p: 'photo-1637458206910-3b0911d2189f', credit: '@neviasalsa' },
-    { p: 'photo-1764207498044-9e1170495df2', credit: '@malcolmovo' },
-    { p: 'photo-1651718872433-7e884f6df847', credit: '@donaldart' },
+  { slug: 'teck', nom: 'Teck', mois: 'juillet', vise: 'une terrasse qui claque, au-dessus de la ville (deuxième série, 1er décembre)', photos: [
+    { p: 'photo-1493246318656-5bfd4cfb29b8', credit: '@garrettpsystems' },
+    { p: 'photo-1776363284806-873eeef565a7', credit: '@aalolens' },
+    { p: 'photo-1776363116182-51694a04a1d5', credit: '@aalolens' },
+    { p: 'photo-1560448204-444f743ef6e7', credit: '@fromitaly' },
+    { p: 'photo-1613904970918-9a76f9de1a8e', credit: '@wanderfleur' },
+    { p: 'photo-1749759426604-063b5effd7a1', credit: '@karroniz' },
   ] },
   { slug: 'etabli', nom: 'Établi', mois: 'septembre', vise: 'un atelier où l’on travaille', photos: [
     { p: 'photo-1597960194599-22929afc25b1', credit: 'Devin Berko' },
