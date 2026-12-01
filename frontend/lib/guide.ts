@@ -50,6 +50,55 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'toulouse-hotel-pauilhac-mis-aux-encheres-par-l-etat',
+    art: 'hotel',
+    title: 'À Toulouse, l’État a mis aux enchères l’hôtel Pauilhac, un ensemble de 5 256 m² protégé',
+    description: 'À Toulouse, l’État a mis aux enchères en ligne un hôtel particulier de 1910 et son extension de 1962 : 5 256 m², inscrits aux monuments historiques en 2025.',
+    category: 'Hors norme',
+    tags: ['Laiton', 'Seconde vie'],
+    published: '2026-12-01',
+    updated: '2026-12-01',
+    readMinutes: 3,
+    intro: 'Un hôtel particulier du début du XXe siècle, une aile des années 1960 et plus de 5 000 m² en plein centre de Toulouse : l’État a proposé cet ensemble aux enchères en ligne, du 24 au 26 novembre 2026. Capital avait annoncé la vente le 12 septembre ; l’Essentiel Patrimoine culturel y est revenu le 20 novembre, quelques jours avant l’ouverture des enchères. Aucune des deux sources ne donne le résultat de la vente.',
+    takeaways: [
+      'L’ensemble compte 5 256 m² : l’hôtel particulier de Georges Pauilhac, bâti en 1910 par l’architecte Barthélémy Guitard, et une extension de 1962 signée Jacques Villemur.',
+      'Il est inscrit au titre des monuments historiques depuis décembre 2025, ce qui encadre les travaux.',
+      'La mise à prix était de 2,096 millions d’euros, sur la plateforme Agorastore Immo, du 24 novembre à 14 heures au 26 novembre à 16 heures.',
+      'Les services de l’Éducation nationale qui l’occupent doivent partir à l’été 2027 ; le bâtiment reste occupé jusqu’au 31 août 2027.',
+    ],
+    sections: [
+      {
+        title: 'Qu’est-ce qui est à vendre ?',
+        paragraphs: [
+          'Deux bâtiments d’époques différentes, en centre-ville de Toulouse. Le premier est l’hôtel particulier construit en 1910 pour Georges Pauilhac, d’une famille liée au papier à cigarette JOB, avec sa cour intérieure et son escalier d’hôtel particulier. Le second est une extension moderne de 1962, qui a accueilli le premier centre régional de documentation pédagogique, devenu Réseau Canopé, puis des services du rectorat.',
+          'La surface annoncée, 5 256 m², est une surface de plancher : Capital précise que le site n’est pas aujourd’hui un logement. Les sources ne décrivent ni l’état intérieur ni le nombre de pièces.',
+        ],
+      },
+      {
+        title: 'Que change la protection au titre des monuments historiques ?',
+        paragraphs: [
+          'L’inscription date de décembre 2025 ; Capital la situe à un arrêté du 10 décembre, pris à la demande de l’administration. Les deux sources n’en donnent pas tout à fait le même périmètre : l’Essentiel cite l’hôtel particulier, sa cour, ainsi que les façades et les toitures de l’extension ; Capital, l’hôtel particulier et les façades.',
+          'Dans les deux cas, le futur propriétaire devra obtenir les autorisations nécessaires avant d’engager des travaux. C’est la première question à poser pour tout bien protégé : ce qu’on a le droit d’y changer, et à quel rythme.',
+        ],
+      },
+      {
+        title: 'Pourra-t-on y habiter ?',
+        paragraphs: [
+          'Peut-être. L’Essentiel indique que des logements, des bureaux ou un programme mixte sont envisagés, et qu’une demande de certificat d’urbanisme opérationnel pour une transformation en logements aurait déjà été déposée. Capital évoque des promoteurs ou des hôteliers parmi les acheteurs possibles.',
+          'L’État reste libre de choisir l’acquéreur et peut interrompre la procédure, selon l’Essentiel. Les enchères se sont closes le 26 novembre ; nous n’avons trouvé aucun article sur leur issue.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'L’hôtel Pauilhac a-t-il été vendu ?', a: 'Nous ne le savons pas. Les enchères se sont terminées le 26 novembre 2026 ; aucune des sources lues n’en donne le résultat, et l’État pouvait choisir l’acquéreur ou arrêter la procédure.' },
+      { q: 'Peut-on acheter un bien de l’État comme un particulier ?', a: 'Pour cette vente, oui en principe : elle se faisait en ligne, ouverte à tous, sur la plateforme Agorastore Immo. Les sources ne précisent pas les conditions de participation.' },
+    ],
+    sources: [
+      { label: 'l’Essentiel Patrimoine culturel, 20 novembre 2026, « À Toulouse, l’État met aux enchères un hôtel particulier historique »', url: 'https://www.lessentiel.fr/patrimoine-culturel/2026-11-20/toulouse-letat-met-aux-encheres-un-hotel-particulier-historique' },
+      { label: 'Capital, repris par Yahoo Finance, 12 septembre 2026, « L’État met en vente un hôtel particulier de 5 256 m² en plein centre de Toulouse »', url: 'https://fr.finance.yahoo.com/actualites/letat-met-vente-h%C3%B4tel-particulier-214443901.html' },
+    ],
+  },
+  {
     slug: 'paris-plaine-monceau-hotel-haviland-vendu-par-la-ville',
     art: 'hotel',
     title: 'Plaine-Monceau : la Ville de Paris vend un hôtel particulier de 1880, après une enchère sans preneur',
