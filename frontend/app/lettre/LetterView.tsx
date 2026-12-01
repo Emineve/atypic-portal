@@ -67,9 +67,9 @@ export default function LetterView({ issue, items, articles, photosInternes = fa
   // Ce que l'architecte ferait du bien : ses mots, sa signature
   const architecte = c.carte?.on ? (
             <div className="border-b border-[#D9CFBC] py-5">
-              <h2 className="font-serif text-[22px] leading-tight">L’œil de l’architecte, <span className="italic text-[#74695A]"><Blank v={c.carte!.nom} ph="le nom de l’architecte" draft={draft} />.</span></h2>
+              <h2 className="font-serif text-[22px] leading-tight">L’œil de l’architecte, <span className="italic text-[#6F6C66]"><Blank v={c.carte!.nom} ph="le nom de l’architecte" draft={draft} />.</span></h2>
               <p className="mt-2.5 whitespace-pre-line text-[15px] leading-relaxed"><Blank v={c.carte!.texte} ph="Ce qu’il ou elle ferait de ce bien, en cinq lignes écrites de sa main." draft={draft} /></p>
-              <p className="mt-2 text-[13px] text-[#74695A]">
+              <p className="mt-2 text-[13px] text-[#6F6C66]">
                 {c.carte!.lien && c.carte!.signature ? <a href={c.carte!.lien} target="_blank" rel="noreferrer" className="underline underline-offset-4">{c.carte!.signature}</a> : <Blank v={c.carte!.signature} ph="Son agence, avec un lien vers son site" draft={draft} />}
               </p>
             </div>
@@ -80,20 +80,20 @@ export default function LetterView({ issue, items, articles, photosInternes = fa
                   <span className="w-[104px] shrink-0 self-start sm:w-[150px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={x.photo_url} alt="" referrerPolicy="no-referrer" className="block aspect-[4/3] w-full rounded-md object-cover" />
-                    <span className="mt-1 block text-[10px] leading-tight text-[#74695A]">Photo de travail, non publiée</span>
+                    <span className="mt-1 block text-[10px] leading-tight text-[#6F6C66]">Photo de travail, non publiée</span>
                   </span>
                 ) : (
                   x.kind !== 'aucun' && <Mesure kind={x.kind} valeur={x.valeur} className="w-[104px] shrink-0 self-start sm:w-[150px]" />
                 )}
                 <div className="min-w-0">
                   <p className="font-serif text-[34px] leading-none sm:text-[40px]">{x.mesure}</p>
-                  {x.mesure_detail && <p className="mt-1 font-serif text-[22px] italic leading-tight text-[#74695A]">{x.mesure_detail}</p>}
+                  {x.mesure_detail && <p className="mt-1 font-serif text-[22px] italic leading-tight text-[#6F6C66]">{x.mesure_detail}</p>}
                   <p className="mt-3 text-[13px] leading-normal">
                     {x.lieu}
-                    {x.surface && <span className="text-[#74695A]">, {x.surface}</span>}
+                    {x.surface && <span className="text-[#6F6C66]">, {x.surface}</span>}
                   </p>
                   {x.phrase && <p className="mt-1.5 text-[15px] leading-relaxed text-[#4a4238]">{x.phrase}</p>}
-                  {x.usage_note && <p className="mt-1.5 text-[13px] leading-normal text-[#74695A]">{x.usage_note}.</p>}
+                  {x.usage_note && <p className="mt-1.5 text-[13px] leading-normal text-[#6F6C66]">{x.usage_note}.</p>}
                   <p className="mt-3 font-serif text-[21px] leading-tight lining-nums">{euros(x.prix)}</p>
                   <p className="mt-1.5 text-sm font-medium">
                     {x.agency_url ? (
@@ -156,8 +156,8 @@ export default function LetterView({ issue, items, articles, photosInternes = fa
       {/* Déjà en ligne */}
       {(grands.length > 0 || articles.length > 0) && (
         <section className="px-6 pt-9 sm:px-10">
-          <h2 className="font-serif text-[27px] leading-tight">Déjà en ligne, <span className="italic text-[#74695A]">repérés cette semaine à Paris.</span></h2>
-          {c.sous_titre && <p className="mt-2 text-[13px] leading-normal text-[#74695A]">{c.sous_titre}</p>}
+          <h2 className="font-serif text-[27px] leading-tight">Déjà en ligne, <span className="italic text-[#6F6C66]">repérés cette semaine à Paris.</span></h2>
+          {c.sous_titre && <p className="mt-2 text-[13px] leading-normal text-[#6F6C66]">{c.sous_titre}</p>}
           <ul className="mt-4 border-t border-[#1F1E1C]">
             {grands.map(bien)}
             {articles.map((a) => (
@@ -167,7 +167,7 @@ export default function LetterView({ issue, items, articles, photosInternes = fa
                     <GuideArt art={a.art as never} fit="slice" className="block h-full w-full" />
                   </span>
                   <span>
-                    <span className="block text-[13px] text-[#74695A]">{a.rubrique}</span>
+                    <span className="block text-[13px] text-[#6F6C66]">{a.rubrique}</span>
                     <span className="mt-1 block font-serif text-xl leading-tight text-[#1F1E1C]">{a.title}</span>
                   </span>
                 </a>
@@ -180,7 +180,7 @@ export default function LetterView({ issue, items, articles, photosInternes = fa
       {/* Sous 500 000 € */}
       {petits.length > 0 && (
         <section className="px-6 pt-9 sm:px-10">
-          <h2 className="font-serif text-[27px] leading-tight">Sous 500 000 €, <span className="italic text-[#74695A]">à Paris et autour.</span></h2>
+          <h2 className="font-serif text-[27px] leading-tight">Sous 500 000 €, <span className="italic text-[#6F6C66]">à Paris et autour.</span></h2>
           <ul className="mt-4 border-t border-[#1F1E1C]">{petits.map(bien)}</ul>
           {architecte}
         </section>
@@ -192,7 +192,7 @@ export default function LetterView({ issue, items, articles, photosInternes = fa
       {/* La question */}
       {c.question?.on !== false && (c.question?.choix?.length || 0) > 0 && (
         <section className="px-6 pt-7 sm:px-10">
-          <h2 className="font-serif text-[22px] leading-tight">{c.question?.titre} <span className="italic text-[#74695A]">{c.question?.titre_italique}</span></h2>
+          <h2 className="font-serif text-[22px] leading-tight">{c.question?.titre} <span className="italic text-[#6F6C66]">{c.question?.titre_italique}</span></h2>
           <div className="mt-4 flex flex-wrap gap-x-1.5 gap-y-2">
             {(c.question?.choix || []).map((t) => (
               <a key={t} href="/?alerte=1" className="rounded-full border border-[#1F1E1C] px-4 py-2 text-[13px] font-medium text-[#1F1E1C] no-underline">{t}</a>
@@ -211,16 +211,16 @@ export default function LetterView({ issue, items, articles, photosInternes = fa
             ['Périmètre', horsParis ? 'Paris et petite couronne' : 'Paris'],
           ].map(([k, v]) => (
             <div key={k} className="border-b border-r border-[#1F1E1C] px-2.5 py-2">
-              <div className="text-[10px] leading-tight text-[#74695A]">{k}</div>
+              <div className="text-[10px] leading-tight text-[#6F6C66]">{k}</div>
               <div className="font-serif text-[15px] leading-tight lining-nums">{v}</div>
             </div>
           ))}
           <div className="col-span-2 border-b border-r border-[#1F1E1C] p-2.5 sm:col-span-4">
             <span className="font-[Poppins,Helvetica,Arial,sans-serif] text-[15px] font-semibold tracking-[-0.4px]">loftissime.</span>{' '}
-            <span className="font-serif text-[15px] italic text-[#74695A]">Le média de l’immobilier atypique</span>
+            <span className="font-serif text-[15px] italic text-[#6F6C66]">Le média de l’immobilier atypique</span>
           </div>
         </div>
-        <p className="mt-3.5 text-[11px] leading-relaxed text-[#74695A]">
+        <p className="mt-3.5 text-[11px] leading-relaxed text-[#6F6C66]">
           Chaque bien est présenté par son agence ou par son propriétaire, vers l’annonce duquel le lien renvoie. Loftissime n’est pas une agence et n’intervient pas dans la vente.
         </p>
       </footer>
