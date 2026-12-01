@@ -23,10 +23,10 @@ export const PEAUX: Record<string, Peau> = {
   'beton-cire': {
     mur: {
       backgroundColor: '#b4b1aa',
-      // chaque trou est en creux : un fond sombre, plus sombre en haut, et un liseré clair en bas, comme sous une lumière qui vient du haut
-      backgroundImage: 'radial-gradient(circle at 50% 44%, #6a6761 0 2.5px, #85827b 5.5px, transparent 6.5px), radial-gradient(circle, #d6d3cc 0 6.5px, transparent 7.5px), radial-gradient(circle at 50% 44%, #6a6761 0 2.5px, #85827b 5.5px, transparent 6.5px), radial-gradient(circle, #d6d3cc 0 6.5px, transparent 7.5px), linear-gradient(to right, #9d9a93 0 2px, transparent 2px), linear-gradient(to bottom, #9d9a93 0 2px, transparent 2px)',
+      // chaque trou est en creux : un fond sombre, plus sombre au centre, et un liseré clair en bas, comme sous une lumière qui vient du haut
+      backgroundImage: 'radial-gradient(circle, #6a6761 0 2.5px, #85827b 5.5px, transparent 6.5px), radial-gradient(circle, #d6d3cc 0 6.5px, transparent 7.5px), radial-gradient(circle, #6a6761 0 2.5px, #85827b 5.5px, transparent 6.5px), radial-gradient(circle, #d6d3cc 0 6.5px, transparent 7.5px), linear-gradient(to right, #9d9a93 0 2px, transparent 2px), linear-gradient(to bottom, #9d9a93 0 2px, transparent 2px)',
       backgroundSize: '340px 240px',
-      backgroundPosition: '60px 50px, 60px 52px, 280px 190px, 280px 192px, 0 0, 0 0',
+      backgroundPosition: '60px 50px, 60px 51.5px, 280px 190px, 280px 191.5px, 0 0, 0 0',
     },
     surMur: '#1f1e1c', encre: '#1f1e1c', papier: '#f4f2ee', moyen: '#c8c5be', gris: '#4a4843',
   },
