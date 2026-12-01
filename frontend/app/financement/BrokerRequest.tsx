@@ -51,70 +51,35 @@ export default function BrokerRequest({ price, down, years, monthly }: Props) {
 
   const field = FIELD;
   const label = LABEL;
-  const btn = 'inline-flex h-12 items-center px-8 border-2 border-stone-900 bg-[#F6CF4E] text-stone-900 text-[15px] font-semibold [@media(hover:hover)]:hover:bg-[#EFC22F] transition rounded-full disabled:opacity-60';
+  const btn = 'inline-flex h-14 items-center px-8 bg-[#F6CF4E] text-stone-900 text-lg font-bold [@media(hover:hover)]:hover:bg-[#EFC22F] transition disabled:opacity-60';
+
+  const points = [
+    'Vous savez ce que vous pouvez emprunter avant de faire une offre.',
+    'Il met les banques en concurrence pour vous.',
+    'Il défend votre dossier, y compris pour un bien atypique.',
+  ];
 
   return (
     <section id="courtier" aria-live="polite" className="scroll-mt-24 mt-14 border-t-[3px] border-stone-900 pt-10">
-      <div className="flex items-start justify-between gap-6">
-        <div className="max-w-xl">
-          {status === 'done' ? (
-            <div className="flex items-start gap-4">
-              <span className="mt-1 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-stone-900 text-[#F4F2EE]">
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-              </span>
-              <div>
-                <h2 className="font-serif text-2xl md:text-3xl tracking-tight text-stone-900">Votre demande est bien envoyée.</h2>
-                <p className="mt-2 text-stone-600 leading-relaxed">Un courtier vous recontacte très vite pour étudier votre projet.</p>
-              </div>
-            </div>
-          ) : (
-            <>
-              <h2 className="font-serif text-2xl md:text-3xl tracking-tight text-stone-900">
-                {listing ? 'Faites étudier le financement de ce bien.' : 'Faites étudier votre projet par un courtier.'}
-              </h2>
-              <p className="mt-3 text-stone-600 leading-relaxed">
-                Laissez vos coordonnées, un courtier vous recontacte.
-              </p>
-              <ul className="mt-5 border-t border-stone-900 text-[15px] leading-snug text-stone-800">
-                {[
-                  'Vous savez ce que vous pouvez emprunter avant de faire une offre.',
-                  'Il met les banques en concurrence pour vous.',
-                  'Il défend votre dossier, y compris pour un bien atypique.',
-                ].map((t) => (
-                  <li key={t} className="border-b border-stone-200 py-2.5">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+      {status === 'done' ? (
+        <div className="max-w-2xl">
+          <h2 className="font-serif text-3xl leading-[1.02] text-stone-900 md:text-5xl">Votre demande est bien envoyée.</h2>
+          <p className="mt-4 text-lg text-stone-600">Un courtier vous recontacte très vite pour étudier votre projet.</p>
         </div>
-        <svg viewBox="0 0 72 72" className={`h-20 w-20 flex-none ${status === 'done' ? 'hidden' : 'hidden sm:block'}`} fill="none" stroke="#1c1917" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          {/* Un dossier de prêt, tamponné */}
-          <path d="M14 10 h30 l10 10 v40 a3 3 0 0 1 -3 3 h-37 a3 3 0 0 1 -3 -3 v-47 a3 3 0 0 1 3 -3 z" fill="#fff" />
-          <path d="M44 10 v10 h10" />
-          <path d="M20 26 h20 M20 33 h26 M20 40 h14" />
-          <circle cx="45" cy="50" r="10" fill="#F6CF4E" />
-          <path d="M40.5 50 l3.2 3.2 l6 -6.4" strokeWidth="2" />
-        </svg>
-      </div>
-
-      {status !== 'done' && !open && (
-        <p className="mt-6">
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="text-base font-medium text-stone-900 underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900 transition"
-          >
-            Être contacté(e) →
-          </button>
-        </p>
-      )}
-
-      {status !== 'done' && open && (
-        <form onSubmit={onSubmit} className="mt-8">
+      ) : (
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="font-serif text-3xl leading-[1.02] text-stone-900 md:text-5xl">
+              {listing ? 'Faites étudier le financement de ce bien.' : 'Faites étudier votre projet par un courtier.'}
+            </h2>
+            <p className="mt-4 text-lg text-stone-600">Laissez vos coordonnées, un courtier vous recontacte.</p>
+            {!open && (
+              <button type="button" onClick={() => setOpen(true)} className={`mt-8 ${btn}`}>
+                Être contacté(e)
+              </button>
+            )}
+            {status !== 'done' && open && (
+            <form onSubmit={onSubmit} className="mt-8">
           <div className="grid max-w-md gap-4">
             <label className={label}>
               Prénom et nom *
@@ -140,6 +105,16 @@ export default function BrokerRequest({ price, down, years, monthly }: Props) {
             <a href="/confidentialite" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-stone-900">Confidentialité</a>
           </p>
         </form>
+      )}
+          </div>
+          <ul className="self-start border-t-2 border-stone-900">
+            {points.map((t) => (
+              <li key={t} className="border-b-2 border-stone-900 py-5 text-xl font-semibold leading-snug text-stone-900 md:text-2xl">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </section>
   );
