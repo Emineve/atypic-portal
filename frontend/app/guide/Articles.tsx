@@ -5,11 +5,9 @@ import Link from 'next/link';
 import { Search } from 'lucide-react';
 import GuideArt, { type GuideArtKey } from './GuideArt';
 import { typo } from '../../lib/typo';
-import { NEWSLETTERS } from '../../lib/newsletters';
-import { SUJET_DU_THEME } from '../../lib/themeArticles';
 import { MenuFiltre, champFiltre, libelleFiltre, pastilleFiltre } from '../Filtres';
 
-// La page « Ressources » : une ligne de rubriques, puis la recherche avec un menu des thèmes.
+// La page « Ressources » : une ligne de rubriques, puis la recherche. Pas de filtre par thème : les articles d'un thème sont sur sa page.
 // Les filtres ont le même style que ceux de la page Annonces (app/Filtres.tsx).
 // Un choix qui ne donnerait aucun article n'est jamais proposé.
 
@@ -35,8 +33,6 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
     if (t && articles.some((a) => a.tags?.includes(t))) (themes.includes(t) ? setTheme : setTag)(t);
   }, [rubriques, articles, themes]);
 
-  const themesPresents = useMemo(() => themes.filter((t) => articles.some((a) => a.tags?.includes(t))), [articles, themes]);
-
   // Un article passe-t-il les filtres ? On peut en ignorer un, pour compter ce que donnerait chaque autre choix.
   const mots = useMemo(() => plain(q).split(/\s+/).filter((m) => m.length >= 2), [q]);
   const passe = (a: ArticleCard, sauf?: 'rubrique' | 'tag' | 'theme') =>
@@ -47,13 +43,7 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
   const liste = articles.filter((a) => passe(a));
   // Ce que chaque choix donnerait, compte tenu des autres filtres : on ne montre que ce qui mène à au moins un article
   const parRubrique = (name: string) => articles.filter((a) => passe(a, 'rubrique') && a.category === name).length;
-  const parTheme = (t: string) => articles.filter((a) => passe(a, 'theme') && !!a.tags?.includes(t)).length;
-  // « Béton ciré » ne dit rien à qui arrive : on ajoute le sujet du thème
-  const libelleTheme = (t: string) => {
-    const n = NEWSLETTERS.find((x) => x.nom === t);
-    const sujet = n ? (SUJET_DU_THEME[n.slug] || '').replace(/^(des|du|de la|de l’|d’)\s*/, '') : '';
-    return sujet ? `${t} : ${sujet}` : t;
-  };
+
   const filtres = Boolean(rubrique || tag || theme || q);
 
   const choisir = (name: string) => {
@@ -74,7 +64,7 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
         </div>
       </div>
 
-      <div className="grid gap-x-4 gap-y-6 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="grid gap-x-4 gap-y-6 sm:mt-8 sm:max-w-2xl">
         <label className="block">
           <span className={libelleFiltre}>Chercher</span>
           <span className={`${champFiltre} mt-4 flex h-[3.25rem] items-center gap-3 px-4`}>
@@ -102,19 +92,6 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
             </MenuFiltre>
           </span>
         </label>
-        {themesPresents.length > 0 && (
-          <label className="block">
-            <span className={libelleFiltre}>Le thème</span>
-            <span className="mt-4 block">
-              <MenuFiltre value={theme} onChange={(v) => { setTheme(v); setMax(PAS); }}>
-                <option value="">Tous les thèmes</option>
-                {themesPresents.filter((t) => theme === t || parTheme(t) > 0).map((t) => (
-                  <option key={t} value={t}>{libelleTheme(t)} ({parTheme(t)})</option>
-                ))}
-              </MenuFiltre>
-            </span>
-          </label>
-        )}
       </div>
 
       <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
