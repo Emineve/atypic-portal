@@ -3,7 +3,7 @@ import SiteHeader from '../SiteHeader';
 import { Verriere } from './Beton';
 import { dateLettre } from './LetterView';
 import { GUIDE_ARTICLES } from '../../lib/guide';
-import { ARTICLES_DU_THEME, SUJET_DU_THEME } from '../../lib/themeArticles';
+import { ARTICLES_DU_THEME, SUJET_DU_THEME, sujetCourt } from '../../lib/themeArticles';
 import { agencesDe, jourEnClair, type AnnonceReperee } from '../../lib/themeAnnonces';
 import { typo } from '../../lib/typo';
 import type { IssueRow } from '../../lib/lettre';
@@ -38,6 +38,15 @@ const H2 = 'text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl';
 const BLOC = 'px-6 py-16 md:py-24';
 const LARGEUR = 'mx-auto max-w-6xl';
 
+// L'icône du site d'une agence, pour la reconnaître d'un coup d'œil dans la liste
+function icone(site?: string | null): string {
+  try {
+    return site ? `https://www.google.com/s2/favicons?domain=${new URL(site).hostname}&sz=128` : '';
+  } catch {
+    return '';
+  }
+}
+
 // La page d'un thème prend la peau de sa matière : un mur dessiné en tête, le nom en très grand,
 // puis de haut en bas les annonces du moment, les articles, les agences, ce que contient le numéro, et l'abonnement sur fond jaune.
 export default function ThemeVue({ theme, parus = [], annonces = [], source }: { theme: Newsletter; parus?: IssueRow[]; annonces?: AnnonceReperee[]; source: string }) {
@@ -65,8 +74,12 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
 
       {/* l'ouverture : la photo du thème quand il en a une, sinon le mur de sa matière ; le nom en très grand */}
       <Ouverture peau={peau} photo={photoDe(theme.slug)}>
-          <p className="text-lg font-semibold md:text-xl">Le numéro {deMois}</p>
-          <h1 className="mt-3 text-[20vw] leading-[0.86] md:text-[9.5rem] lg:text-[13rem]" style={TITRE}>{theme.nom}</h1>
+          {/* dans l'ordre : le numéro et son mois, le nom du thème, puis en très grand ce qu'on y trouve */}
+          <p className="text-lg font-semibold md:text-xl">Newsletter n° {theme.mois}, {mois}</p>
+          <h1 className="mt-4">
+            <span className="block text-4xl leading-none md:text-6xl" style={GRAS}>{theme.nom}</span>
+            <span className="mt-3 block text-[15vw] leading-[0.88] md:text-[7.5rem] lg:text-[9.5rem]" style={TITRE}>{sujetCourt(theme.slug)}</span>
+          </h1>
           <p className="mt-7 max-w-2xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2rem]">{theme.sujet}</p>
           <div className="mt-10 flex flex-wrap gap-3 md:mt-14">
             <Link href="/recevoir" className="bg-[#F6CF4E] px-6 py-4 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
@@ -104,9 +117,9 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
                       </span>
                     </span>
                     <span className="flex flex-col items-start gap-3">
-                      {a.prix && <span className="text-[1.75rem] leading-none md:text-[2.5rem]" style={TITRE}>{a.prix}</span>}
+                      {a.prix && <span className="text-[1.75rem] leading-none md:text-[2.5rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix.replace(/\s/g, '\u00a0')}</span>}
                       <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
-                        {a.agence.toLowerCase() === 'particulier' ? 'Vente entre particuliers' : `Voir chez ${a.agence}`} <span aria-hidden>↗</span>
+                        Voir l’annonce <span aria-hidden>↗</span>
                       </span>
                     </span>
                   </a>
@@ -122,7 +135,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
           <div className={LARGEUR}>
             <h2 id="a-lire" className={H2} style={TITRE}>Nos articles sur {sujetArticles || 'le thème du mois'}</h2>
             <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
-              {articles.map((a) => (
+              {articles.slice(0, 6).map((a) => (
                 <li key={a.slug}>
                   <Link href={`/guide/${a.slug}`} className="group block border-t-[3px] border-[#F6CF4E] pt-5">
                     <span className="block text-[1.6rem] leading-[1.12] underline-offset-4 group-hover:underline" style={GRAS}>{typo(a.title)}</span>
@@ -131,6 +144,11 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
                 </li>
               ))}
             </ul>
+            {articles.length > 6 && (
+              <p className="mt-10">
+                <Link href="/guide" className="inline-block border-2 px-5 py-3 text-base font-bold" style={{ borderColor: peau.papier }}>Voir les {articles.length} articles</Link>
+              </p>
+            )}
           </div>
         </section>
       )}
@@ -143,7 +161,14 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {agences.map((g) => (
                 <li key={g.nom} className="flex flex-col gap-2 p-7" style={{ backgroundColor: peau.papier }}>
-                  <span className="text-[1.6rem] leading-tight" style={GRAS}>{g.nom}</span>
+                  <span className="flex items-center gap-3">
+                    {/* le petit logo de l'agence : l'icône de son propre site */}
+                    {icone(g.site) && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={icone(g.site)} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 shrink-0 bg-white object-contain p-1" />
+                    )}
+                    <span className="text-[1.6rem] leading-tight" style={GRAS}>{g.nom}</span>
+                  </span>
                   <span className="text-base" style={{ color: peau.gris }}>{g.biens} {g.biens > 1 ? 'biens repérés' : 'bien repéré'}</span>
                   {g.site && (
                     <a href={g.site} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 self-start py-2 text-base font-bold underline underline-offset-4">

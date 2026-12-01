@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-[#FCFBF8] font-sans text-[#3A2E2A]">
+    <div className="min-h-screen bg-[#F4F2EE] font-sans text-[#1F1E1C]">
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:pt-20">
         <h1 className="font-serif text-[2.6rem] leading-[1.02] tracking-tight text-stone-900 md:text-7xl">

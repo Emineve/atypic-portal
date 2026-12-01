@@ -74,7 +74,7 @@ const link = 'underline underline-offset-4 decoration-stone-300 hover:decoration
 export default function ContreVisitePage() {
   const first = SERIES[0];
   return (
-    <div className="min-h-screen bg-[#FCFBF8] text-[#3A2E2A] font-sans">
+    <div className="min-h-screen bg-[#F4F2EE] text-[#1F1E1C] font-sans">
       <SiteHeader />
 
       <header className="max-w-6xl mx-auto px-6 pt-8 md:pt-12 pb-10 md:pb-14">

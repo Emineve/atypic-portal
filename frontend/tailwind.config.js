@@ -8,20 +8,20 @@ module.exports = {
   ],
   theme: {
     extend: {
-      // Les gris du site sont des bruns chauds, et l'encre un brun foncé plutôt qu'un noir
+      // Les gris du site sont ceux du béton : des gris à peine chauds, et une encre presque noire
       colors: {
         stone: {
-          50: '#F8F6F2',
-          100: '#F2EEE8',
-          200: '#E4DDD5',
-          300: '#D5CCC3',
-          400: '#A89C94',
-          500: '#8B7E77',
-          600: '#6F635D',
-          700: '#5A4D47',
-          800: '#463935',
-          900: '#3A2E2A',
-          950: '#2B2320',
+          50: '#F6F5F2',
+          100: '#E9E6E0',
+          200: '#DAD7D0',
+          300: '#C8C5BE',
+          400: '#9D9A93',
+          500: '#6F6C66',
+          600: '#5E5B56',
+          700: '#4A4843',
+          800: '#33312E',
+          900: '#1F1E1C',
+          950: '#141312',
         },
       },
       fontFamily: {

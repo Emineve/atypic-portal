@@ -149,9 +149,10 @@ export default async function LetterHome() {
             return (
               <li key={n.slug}>
                 <Link href={`/theme/${n.slug}`} className="group flex min-h-[11rem] flex-col justify-end p-4 sm:min-h-[15rem] sm:p-7 md:min-h-[19rem]" style={{ ...p.mur, color: p.surMur }}>
-                  <span className="text-[15px] font-bold sm:text-[17px]">{Maj(MOIS[n.mois - 1])}</span>
-                  <span className="mt-1 text-[1.85rem] leading-[0.92] underline-offset-8 group-hover:underline sm:text-[3.2rem] md:text-[4rem]" style={TITRE}>{n.nom}</span>
-                  <span className="mt-2 text-sm font-semibold leading-snug sm:mt-3 sm:text-[17px]">{sujetCourt(n.slug)}</span>
+                  {/* le numéro et son mois, le nom du thème, puis en grand ce qu'on y trouve */}
+                  <span className="text-sm font-bold sm:text-base">Newsletter n° {n.mois}, {MOIS[n.mois - 1]}</span>
+                  <span className="mt-1 text-xl leading-tight sm:text-2xl" style={GRAS}>{n.nom}</span>
+                  <span className="mt-2 text-[1.7rem] leading-[0.95] underline-offset-8 group-hover:underline sm:text-[2.6rem] md:text-[3rem]" style={TITRE}>{sujetCourt(n.slug)}</span>
                 </Link>
               </li>
             );
@@ -178,9 +179,9 @@ export default async function LetterHome() {
                       </span>
                     </span>
                     <span className="flex flex-col items-start gap-3">
-                      {a.prix && <span className="text-[1.75rem] leading-none md:text-[2.4rem]" style={TITRE}>{a.prix}</span>}
+                      {a.prix && <span className="text-[1.75rem] leading-none md:text-[2.4rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix.replace(/\s/g, '\u00a0')}</span>}
                       <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
-                        {a.agence.toLowerCase() === 'particulier' ? 'Vente entre particuliers' : `Voir chez ${a.agence}`} <span aria-hidden>↗</span>
+                        Voir l’annonce <span aria-hidden>↗</span>
                       </span>
                     </span>
                   </a>

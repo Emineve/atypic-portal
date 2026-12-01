@@ -75,7 +75,7 @@ export default function Famille({ extrait, intro, articles }: { extrait?: React.
     return (
       <li key={n.slug}>
         {abonne ? (
-          <button type="button" aria-pressed={on} disabled={on || busy === n.slug} onClick={() => preferer(n.slug)} className={`${cadre} ${on ? 'border-stone-900 bg-[#F6CF4E] shadow-[4px_4px_0_#3A2E2A]' : 'border-stone-200 bg-white [@media(hover:hover)]:hover:border-stone-900'}`}>
+          <button type="button" aria-pressed={on} disabled={on || busy === n.slug} onClick={() => preferer(n.slug)} className={`${cadre} ${on ? 'border-stone-900 bg-[#F6CF4E] shadow-[4px_4px_0_#1F1E1C]' : 'border-stone-200 bg-white [@media(hover:hover)]:hover:border-stone-900'}`}>
             {contenu}
             <span aria-hidden className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border-2 ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 text-transparent'}`}>
               <Check className="h-4 w-4" strokeWidth={2.5} />
@@ -95,7 +95,7 @@ export default function Famille({ extrait, intro, articles }: { extrait?: React.
       {/* 1. La promesse à gauche, la carte d'inscription à droite : une seule action dès l'ouverture */}
       <div className="grid items-center gap-x-14 gap-y-5 lg:grid-cols-[1.25fr_1fr] lg:gap-y-10">
         <div>{intro}</div>
-        <div id="recevoir" className="scroll-mt-28 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#3A2E2A] md:p-8">
+        <div id="recevoir" className="scroll-mt-28 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#1F1E1C] md:p-8">
           {abonne ? (
             <div role="status">
               <p className="font-serif text-4xl italic leading-none text-stone-900 md:text-5xl">Bienvenue à bord !</p>

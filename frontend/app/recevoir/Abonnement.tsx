@@ -31,7 +31,7 @@ export default function Abonnement() {
   if (etat === 'done') {
     const retenus = NEWSLETTERS.filter((n) => choix.includes(n.slug));
     return (
-      <div role="status" className="mt-10 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#3A2E2A] md:mt-14 md:p-10">
+      <div role="status" className="mt-10 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#1F1E1C] md:mt-14 md:p-10">
         <p className="font-serif text-4xl italic leading-none text-stone-900 md:text-5xl">Bienvenue à bord !</p>
         <p className="mt-4 font-serif text-2xl leading-snug text-stone-900">Vous êtes des nôtres. Le premier numéro arrivera dans votre boîte mail en janvier.</p>
         {retenus.length > 0 && (
@@ -73,7 +73,7 @@ export default function Abonnement() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => basculer(n.slug)}
-                  className={`flex w-full items-center gap-4 rounded-[14px] border-2 p-3 text-left transition ${on ? 'border-stone-900 bg-[#F6CF4E] shadow-[4px_4px_0_#3A2E2A]' : 'border-stone-200 bg-white [@media(hover:hover)]:hover:border-stone-900'}`}
+                  className={`flex w-full items-center gap-4 rounded-[14px] border-2 p-3 text-left transition ${on ? 'border-stone-900 bg-[#F6CF4E] shadow-[4px_4px_0_#1F1E1C]' : 'border-stone-200 bg-white [@media(hover:hover)]:hover:border-stone-900'}`}
                 >
                   <span aria-hidden className="block h-16 w-14 flex-none rounded-[8px] border-2 border-stone-900" style={n.matiere} />
                   <span className="min-w-0 flex-1">
@@ -92,7 +92,7 @@ export default function Abonnement() {
       </fieldset>
 
       <div className="mt-10">
-        <button type="submit" disabled={etat === 'busy'} className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-stone-900 bg-[#F6CF4E] px-8 text-base font-semibold text-stone-900 shadow-[4px_4px_0_#3A2E2A] transition [@media(hover:hover)]:hover:bg-[#EFC22F] active:bg-[#EFC22F] disabled:opacity-50 sm:w-auto">
+        <button type="submit" disabled={etat === 'busy'} className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-stone-900 bg-[#F6CF4E] px-8 text-base font-semibold text-stone-900 shadow-[4px_4px_0_#1F1E1C] transition [@media(hover:hover)]:hover:bg-[#EFC22F] active:bg-[#EFC22F] disabled:opacity-50 sm:w-auto">
           {etat === 'busy' ? 'Inscription…' : 'Je m’abonne'}
           <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
         </button>

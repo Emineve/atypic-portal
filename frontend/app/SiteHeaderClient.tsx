@@ -18,7 +18,7 @@ const LETTER_LINKS: { href: string; label: string }[] = [
   { href: '/qui-sommes-nous', label: 'Pourquoi Loftissime' },
 ];
 const LETTER_LINK =
-  'whitespace-nowrap text-[15px] font-medium text-stone-900 bg-[linear-gradient(#3A2E2A,#3A2E2A)] bg-[position:0_100%] pb-[3px] bg-no-repeat transition-[background-size,color] duration-300 bg-[length:0%_2px] hover:bg-[length:100%_2px] focus-visible:bg-[length:100%_2px]';
+  'whitespace-nowrap text-[15px] font-semibold text-stone-900 bg-[linear-gradient(#1F1E1C,#1F1E1C)] bg-[position:0_100%] pb-[3px] bg-no-repeat transition-[background-size,color] duration-300 bg-[length:0%_2px] hover:bg-[length:100%_2px] focus-visible:bg-[length:100%_2px]';
 
 const FAVORITES_KEY = 'singulier:favorites';
 
@@ -89,8 +89,8 @@ export default function SiteHeaderClient({
     return (
       <>
         <DemoBand />
-        <nav aria-label="Navigation principale" className="bg-[#F2EEE8]/95 backdrop-blur-md sticky top-0 z-50">
-          <div className="max-w-6xl mx-auto px-6 h-[68px] md:h-20 flex items-center justify-between gap-6">
+        <nav aria-label="Navigation principale" className="sticky top-0 z-50 border-b-[3px] border-[#1F1E1C] bg-[#F4F2EE]">
+          <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[76px] flex items-center justify-between gap-6">
             <Logo className="text-[1.9rem] md:text-[2.25rem]" />
             <div className="flex items-center gap-8">
               <div className="hidden lg:flex items-center gap-9">
@@ -98,18 +98,12 @@ export default function SiteHeaderClient({
                   <Link key={l.href} href={l.href} className={LETTER_LINK}>{l.label}</Link>
                 ))}
               </div>
-            <a href="/recevoir" aria-hidden={!defile} tabIndex={defile ? 0 : -1} className={`${defile ? 'opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300 inline-flex items-center gap-2 whitespace-nowrap max-sm:text-sm ${LETTER_LINK}`}>
-              <span aria-hidden className="hidden text-lg leading-none text-[#F6CF4E] sm:inline">✦</span>
-              Recevoir la newsletter
-              <span aria-hidden className="hidden text-lg leading-none text-[#F6CF4E] sm:inline">✦</span>
-            </a>
+              <a href="/recevoir" aria-hidden={!defile} tabIndex={defile ? 0 : -1} className={`${defile ? 'opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300 whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-[15px] font-bold text-[#1F1E1C] max-sm:text-sm [@media(hover:hover)]:hover:bg-[#ffdf6b]`}>
+                Recevoir la newsletter
+              </a>
             </div>
           </div>
         </nav>
-        {/* la page remonte sur l'en-tête, coins arrondis */}
-        <div aria-hidden className="bg-[#F2EEE8]">
-          <div className="h-7 rounded-t-[28px] bg-[#FCFBF8] md:h-9 md:rounded-t-[36px]" />
-        </div>
       </>
     );
 
@@ -150,7 +144,7 @@ export default function SiteHeaderClient({
           <a
             href="/?alerte=1"
             className={`pointer-events-auto inline-flex h-12 items-center gap-2 pl-5 pr-6 rounded-full text-sm font-medium shadow-lg transition ${
-              fabOnDark ? 'bg-white text-stone-900 hover:bg-stone-100' : 'bg-stone-900 text-[#FCFBF8] hover:bg-stone-800'
+              fabOnDark ? 'bg-white text-stone-900 hover:bg-stone-100' : 'bg-stone-900 text-[#F4F2EE] hover:bg-stone-800'
             }`}
           >
             <Plus className="w-4 h-4" strokeWidth={2} />

@@ -26,7 +26,7 @@ const METIERS: [string, FusainKind][] = [
 
 export default function QuiSommesNous() {
   return (
-    <div className="min-h-screen bg-[#FCFBF8] font-sans text-[#3A2E2A]">
+    <div className="min-h-screen bg-[#F4F2EE] font-sans text-[#1F1E1C]">
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:pt-20">
         <h1 className="font-serif text-[2.6rem] leading-[1.02] tracking-tight text-stone-900 md:text-7xl">
@@ -50,7 +50,7 @@ export default function QuiSommesNous() {
             {NEWSLETTERS.map((n) => (
               <li key={n.slug}>
                 <a href={`/theme/${n.slug}`} className="group block">
-                  <span className="block aspect-[4/5] rounded-[10px] border-2 border-stone-900 shadow-[3px_3px_0_#3A2E2A]" style={n.matiere} />
+                  <span className="block aspect-[4/5] rounded-[10px] border-2 border-stone-900 shadow-[3px_3px_0_#1F1E1C]" style={n.matiere} />
                   <span className="mt-3 block text-[13px] capitalize text-stone-500">{MOIS[n.mois - 1]}</span>
                   <span className="block font-serif text-[15px] italic leading-tight text-stone-900 underline-offset-4 group-hover:underline">{n.nom}</span>
                 </a>
@@ -77,7 +77,7 @@ export default function QuiSommesNous() {
           <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:mt-16 md:grid-cols-5 md:gap-x-5">
             {METIERS.map(([nom, kind]) => (
               <li key={kind}>
-                <span className="block overflow-hidden rounded-[12px] border-2 border-stone-900 shadow-[4px_4px_0_#3A2E2A]">
+                <span className="block overflow-hidden rounded-[12px] border-2 border-stone-900 shadow-[4px_4px_0_#1F1E1C]">
                   <Fusain kind={kind} className="block w-full" />
                 </span>
                 <span className="mt-3 block font-serif text-xl italic text-stone-500">{nom}</span>
@@ -120,13 +120,13 @@ export default function QuiSommesNous() {
         </section>
 
         {/* la conviction, seule et en grand : c'est la phrase qu'on retient */}
-        <section className="mt-20 rounded-[14px] border-2 border-stone-900 bg-[#F6CF4E] px-7 py-10 shadow-[6px_6px_0_#3A2E2A] md:mt-28 md:px-14 md:py-16">
+        <section className="mt-20 rounded-[14px] border-2 border-stone-900 bg-[#F6CF4E] px-7 py-10 shadow-[6px_6px_0_#1F1E1C] md:mt-28 md:px-14 md:py-16">
           <p className="text-[15px] font-medium text-stone-800">Notre conviction</p>
           <p className="mt-4 max-w-4xl font-serif text-3xl leading-[1.15] tracking-tight text-stone-900 md:text-5xl md:leading-[1.1]">
             Habiter un lieu qui ne ressemble à aucun autre n’est pas réservé à quelques-uns. <span className="italic">Il faut oser, faire ses comptes et être bien accompagné. Alors on y arrive.</span>
           </p>
           <p className="mt-8">
-            <a href="/recevoir" className="inline-block rounded-full border-2 border-stone-900 bg-white px-6 py-3 text-[15px] font-medium text-stone-900 shadow-[3px_3px_0_#3A2E2A]">Recevoir la newsletter</a>
+            <a href="/recevoir" className="inline-block rounded-full border-2 border-stone-900 bg-white px-6 py-3 text-[15px] font-medium text-stone-900 shadow-[3px_3px_0_#1F1E1C]">Recevoir la newsletter</a>
           </p>
         </section>
       </main>

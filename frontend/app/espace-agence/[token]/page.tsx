@@ -100,7 +100,7 @@ export default async function EspaceAgence({
               aria-current={p === days ? 'true' : undefined}
               className={`h-10 px-4 inline-flex items-center text-sm border transition ${
                 p === days
-                  ? 'bg-stone-900 border-stone-900 text-[#FCFBF8]'
+                  ? 'bg-stone-900 border-stone-900 text-[#F4F2EE]'
                   : 'bg-white border-stone-300 text-stone-700 hover:border-stone-900'
               }`}
             >

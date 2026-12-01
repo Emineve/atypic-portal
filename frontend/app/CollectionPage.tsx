@@ -49,7 +49,7 @@ export default function CollectionPage({
     })),
   };
   return (
-    <div className="min-h-screen bg-[#FCFBF8] text-[#3A2E2A] font-sans">
+    <div className="min-h-screen bg-[#F4F2EE] text-[#1F1E1C] font-sans">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <Tracker />
       <SiteHeader wide />

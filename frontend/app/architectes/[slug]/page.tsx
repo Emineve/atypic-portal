@@ -62,7 +62,7 @@ export default async function ArchitectPage({ params }: { params: { slug: string
   const paragraphs = (a.bio || '').split(/\n\s*\n/).filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-[#FCFBF8] text-[#3A2E2A] font-sans">
+    <div className="min-h-screen bg-[#F4F2EE] text-[#1F1E1C] font-sans">
       <SiteHeader />
 
       {a.is_demo && (
@@ -107,7 +107,7 @@ export default async function ArchitectPage({ params }: { params: { slug: string
       <section className="max-w-2xl mx-auto px-6 pb-16 text-center">
         <Link
           href="/"
-          className="inline-flex h-12 items-center px-8 bg-stone-900 text-[#FCFBF8] text-[15px] font-medium hover:bg-stone-800 transition rounded-full"
+          className="inline-flex h-12 items-center px-8 bg-stone-900 text-[#F4F2EE] text-[15px] font-medium hover:bg-stone-800 transition rounded-full"
         >
           Découvrez les biens à visiter
         </Link>
