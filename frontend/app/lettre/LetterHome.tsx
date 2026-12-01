@@ -5,7 +5,7 @@ import { typo } from '../../lib/typo';
 import { MOIS, NEWSLETTERS, themeDe } from '../../lib/newsletters';
 import { ARTICLES_DU_THEME, sujetCourt } from '../../lib/themeArticles';
 import { getAnnonces, type AnnonceReperee } from '../../lib/themeAnnonces';
-import { peauDe, photoDe, slugDuMoment, tonSurTon } from '../../lib/peaux';
+import { peauDe, photoAccueilDe, slugDuMoment, tonSurTon } from '../../lib/peaux';
 import Ouverture from './Ouverture';
 import Mesure from './Mesure';
 import { EXEMPLES_ACTIFS } from '../../lib/lettreExemples';
@@ -122,7 +122,7 @@ export default async function LetterHome() {
         </filter>
       </svg>
 
-      <Ouverture peau={peau} photo={photoDe(slug)}>
+      <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
         <p className="text-lg font-semibold md:text-xl">Le média de l’immobilier atypique</p>
         <h1 className="mt-3 text-[19vw] leading-[0.84] md:text-[10.5rem] lg:text-[14.5rem]" style={{ ...TITRE, fontStretch: '68%', letterSpacing: '-0.03em' }}>loftissime.</h1>
         <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">

@@ -128,18 +128,30 @@ export const peauDe = (slug: string): Peau => PEAUX[slug] || PEAUX['beton-cire']
 // une image libre de droits ou une image à nous, jamais la photo d'une annonce. Le crédit s'affiche sous l'image.
 export type PhotoOuverture = { src: string; alt: string; credit?: string; position?: string };
 export const PHOTOS: Record<string, PhotoOuverture> = {
-  'beton-cire': { src: 'https://images.unsplash.com/photo-1628611225255-0c20f60f4316?w=2400&q=80&auto=format&fit=crop', alt: 'Un plateau vide aux murs blancs, une grande verrière d’atelier et une plante posée au sol dans la lumière', credit: 'John Tuesday / Unsplash' },
+  'beton-cire': { src: 'https://images.unsplash.com/photo-1569462993407-932bbcaee12a?w=2400&q=80&auto=format&fit=crop', alt: 'Un escalier de béton brut dans la lumière rasante', credit: 'John Tuesday / Unsplash' },
   'brique': { src: 'https://images.unsplash.com/photo-1507149833265-60c372daea22?w=2400&q=80&auto=format&fit=crop', alt: 'Un canapé de cuir noir devant un mur de briques apparentes', credit: 'Aaron Huber / Unsplash' },
-  'cour-pavee': { src: 'https://images.unsplash.com/photo-1774032472155-4cf285e8e647?w=2400&q=80&auto=format&fit=crop', alt: 'Une cour pavée vue depuis le porche d’un immeuble', credit: 'Thomas Leblanc / Unsplash' },
+  'cour-pavee': { src: 'https://images.unsplash.com/photo-1702506183913-4984987e5bf0?w=2400&q=80&auto=format&fit=crop', alt: 'Une cour d’hôtel particulier pavée, avec sa fontaine', credit: 'Thomas Leblanc / Unsplash' },
+  'verriere': { src: 'https://images.unsplash.com/photo-1568233554441-71af3bbb4f7c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft lumineux ouvert par de grandes baies vitrées' },
   'zinc': { src: 'https://images.unsplash.com/photo-1679231926687-6bc6279e1e5b?w=2400&q=80&auto=format&fit=crop', alt: 'Les toits de Paris au coucher du soleil', credit: 'Timelab / Unsplash' },
   'a-flot': { src: 'https://images.unsplash.com/photo-1583937210305-67183a60e597?w=2400&q=80&auto=format&fit=crop', alt: 'Une péniche amarrée sur la Seine, vue sous l’arche d’un pont', credit: 'Robin Benzrihem / Unsplash' },
   'pierre-seche': { src: 'https://images.unsplash.com/photo-1787094663920-5bd61272ea9f?w=2400&q=80&auto=format&fit=crop', alt: 'Une maison de pierre ancienne aux fenêtres de bois', credit: 'Roger Starnes Sr / Unsplash' },
-  'etabli': { src: 'https://images.unsplash.com/photo-1597960194599-22929afc25b1?w=2400&q=80&auto=format&fit=crop', alt: 'Un grand atelier de travail sous de hautes fenêtres', credit: 'Devin Berko / Unsplash' },
+  'etabli': { src: 'https://images.unsplash.com/photo-1591285687558-632ddc5e026a?w=2400&q=80&auto=format&fit=crop', alt: 'Un atelier de travail baigné de lumière, établis et outils', credit: 'Devin Berko / Unsplash' },
   'pilotis': { src: 'https://images.unsplash.com/photo-1760485275913-158eb385d5b6?w=2400&q=80&auto=format&fit=crop', alt: 'La villa Savoye de Le Corbusier, posée sur ses pilotis', credit: 'valentin ciccarone / Unsplash' },
   'parpaing': { src: 'https://images.unsplash.com/photo-1586711696425-561bb5fd9f81?w=2400&q=80&auto=format&fit=crop', alt: 'Un coin salon aménagé sous une fenêtre, dans un petit espace', credit: 'Andrea Davis / Unsplash' },
-  'laiton': { src: 'https://images.unsplash.com/photo-1505409628601-edc9af17fda6?w=2400&q=80&auto=format&fit=crop', alt: 'Une salle à manger haussmannienne avec moulures, parquet et lustre', credit: 'yann maignan / Unsplash' },
+  'laiton': { src: 'https://images.unsplash.com/photo-1785441513748-8ef7034a4424?w=2400&q=80&auto=format&fit=crop', alt: 'Un salon ancien orné de boiseries et de dorures', credit: 'yann maignan / Unsplash' },
 };
 export const photoDe = (slug: string): PhotoOuverture | undefined => PHOTOS[slug];
+// L'accueil, pendant le mois d'un thème, peut ouvrir sur une autre photo que la page du thème (choix d'Evrard, 1er décembre).
+// Sans photo d'accueil propre, l'accueil reprend celle de la page.
+export const PHOTOS_ACCUEIL: Record<string, PhotoOuverture> = {
+  'beton-cire': { src: 'https://images.unsplash.com/photo-1628611225255-0c20f60f4316?w=2400&q=80&auto=format&fit=crop', alt: 'Un plateau vide aux murs blancs, une grande verrière d’atelier et une plante posée au sol dans la lumière' },
+  'verriere': { src: 'https://images.unsplash.com/photo-1568233554441-71af3bbb4f7c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft lumineux ouvert par de grandes baies vitrées' },
+  'cour-pavee': { src: 'https://images.unsplash.com/photo-1774032472155-4cf285e8e647?w=2400&q=80&auto=format&fit=crop', alt: 'Une cour pavée vue depuis le porche d’un immeuble' },
+  'etabli': { src: 'https://images.unsplash.com/photo-1597960194599-22929afc25b1?w=2400&q=80&auto=format&fit=crop', alt: 'Un grand atelier de travail sous de hautes fenêtres' },
+  'laiton': { src: 'https://images.unsplash.com/photo-1505409628601-edc9af17fda6?w=2400&q=80&auto=format&fit=crop', alt: 'Une salle à manger haussmannienne avec moulures, parquet et lustre' },
+};
+export const photoAccueilDe = (slug: string): PhotoOuverture | undefined => PHOTOS_ACCUEIL[slug] || PHOTOS[slug];
+
 
 // Le thème du moment : celui du mois en cours, et Béton ciré tant que le premier numéro n'est pas paru (janvier 2027)
 export function slugDuMoment(maintenant = new Date()): string {
