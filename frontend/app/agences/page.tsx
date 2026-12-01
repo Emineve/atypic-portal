@@ -49,14 +49,12 @@ export default async function ToutesLesAgences() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/25" />
         <div className="relative w-full px-6 pb-12 pt-36 md:pb-16">
           <div className="mx-auto max-w-6xl">
-            {/* le nombre d'agences fait le titre, comme le nombre de biens sur la page Annonces */}
+            {/* le titre choisi par Evrard (1er décembre) ; le nombre d'agences passe dans la phrase dessous */}
             <h1 className="text-[3.6rem] leading-[0.86] sm:text-7xl md:text-8xl lg:text-[9.5rem]" style={TITRE}>
-              <span className="text-[#F6CF4E]">{agences}</span> agences
-              <br />
-              spécialisées
+              Les agences qui ont du <span className="text-[#F6CF4E]">caractère</span>&nbsp;!
             </h1>
             <p className="mt-7 max-w-xl text-lg font-semibold leading-snug md:text-xl">
-              Lofts, ateliers, péniches, maisons d’architecte : {pro.length} biens repérés chez elles en ce moment{maj ? `, mis à jour le ${maj}` : ''}.
+              {agences} agences qui vendent des lofts, des ateliers, des péniches, des maisons d’architecte : {pro.length} biens repérés chez elles en ce moment{maj ? `, mis à jour le ${maj}` : ''}.
             </p>
           </div>
         </div>
