@@ -53,7 +53,7 @@ export default async function ToutesLesAgences() {
             <h1 className="text-[3.6rem] leading-[0.86] sm:text-7xl md:text-8xl lg:text-[9.5rem]" style={TITRE}>
               <span className="text-[#F6CF4E]">{agences}</span> agences
               <br />
-              de l’atypique
+              spécialisées
             </h1>
             <p className="mt-7 max-w-xl text-lg font-semibold leading-snug md:text-xl">
               Lofts, ateliers, péniches, maisons d’architecte : {pro.length} biens repérés chez elles en ce moment{maj ? `, mis à jour le ${maj}` : ''}.
