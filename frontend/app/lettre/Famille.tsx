@@ -13,7 +13,6 @@ import { sujetCourt } from '../../lib/themeArticles';
 // 2. une fois inscrit, on peut dire d'un geste quels thèmes on préfère (facultatif : cela nous dit quoi creuser).
 // `intro` : le titre et la phrase de mission, écrits côté serveur. `extrait` : le cadre vidéo du premier numéro.
 
-const Maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function Famille({ extrait, intro, articles }: { extrait?: React.ReactNode; intro?: React.ReactNode; articles?: React.ReactNode }) {
   const [abonne, setAbonne] = useState(false);
@@ -67,7 +66,6 @@ export default function Famille({ extrait, intro, articles }: { extrait?: React.
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-xl italic leading-tight text-stone-900">{n.nom}</span>
           <span className="mt-0.5 block text-[15px] leading-snug text-stone-700">{sujetCourt(n.slug)}</span>
-          <span className="mt-0.5 block text-sm text-stone-500">{Maj(MOIS[n.mois - 1])}</span>
         </span>
       </>
     );

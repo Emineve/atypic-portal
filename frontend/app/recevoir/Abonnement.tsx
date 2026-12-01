@@ -79,7 +79,6 @@ export default function Abonnement() {
                   <span className="min-w-0 flex-1">
                     <span className="block font-serif text-xl italic leading-tight text-stone-900">{n.nom}</span>
                     <span className="mt-0.5 block text-[15px] leading-snug text-stone-700">{sujetCourt(n.slug)}</span>
-                    <span className="mt-0.5 block text-sm capitalize text-stone-500">{MOIS[n.mois - 1]}</span>
                   </span>
                   <span aria-hidden className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border-2 ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 text-transparent'}`}>
                     <Check className="h-4 w-4" strokeWidth={2.5} />
