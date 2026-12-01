@@ -197,8 +197,8 @@ function Carte({ g, themes, filtre }: { g: Agence; themes: ThemeOption[]; filtre
         <div className="flex flex-1 flex-col p-5">
           <div className="flex flex-wrap gap-2">
             {sesThemes.map(([slug, k]) => (
-              <span key={slug} className="inline-flex items-center gap-2 border-2 py-1 pl-1 pr-2.5 text-sm font-bold" style={{ borderColor: ENCRE }}>
-                <span className="scale-[0.8]"><Matiere slug={slug} /></span>
+              <span key={slug} className="inline-flex items-center gap-2 border-2 py-1 pl-1.5 pr-2.5 text-sm font-bold" style={{ borderColor: ENCRE }}>
+                <Matiere slug={slug} petit />
                 {themes.find((t) => t.slug === slug)?.nom || slug}
                 <span className="font-semibold tabular-nums opacity-60">{k}</span>
               </span>

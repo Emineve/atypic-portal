@@ -22,11 +22,11 @@ export const champFiltre =
   'w-full border-[3px] border-[#1f1e1c] bg-white text-lg text-[#1f1e1c] outline-none focus-within:ring-4 focus-within:ring-[#F6CF4E] focus-visible:ring-4 focus-visible:ring-[#F6CF4E]';
 
 // Le petit carré de la matière d'un thème ; sans slug, les quatre couleurs mêlées (« Tous »)
-export function Matiere({ slug }: { slug?: string }) {
+export function Matiere({ slug, petit = false }: { slug?: string; petit?: boolean }) {
   const style: React.CSSProperties = slug
     ? { ...PEAUX[slug]?.mur }
     : { background: 'conic-gradient(#a5452e 0 25%, #1f5a73 0 50%, #b8923a 0 75%, #b4b1aa 0)' };
-  return <span aria-hidden className="h-6 w-6 shrink-0 border-2 border-[#1f1e1c]" style={style} />;
+  return <span aria-hidden className={`inline-block shrink-0 border-2 border-[#1f1e1c] ${petit ? 'h-4 w-4' : 'h-6 w-6'}`} style={style} />;
 }
 
 // Un menu déroulant aux couleurs des filtres : jaune quand un choix est fait, flèche à droite
