@@ -80,7 +80,7 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
       </div>
 
       <div className="flex flex-wrap items-center gap-3 sm:mt-6">
-        <label className="flex h-12 w-full max-w-md items-center gap-3 rounded-full border border-stone-300 bg-white px-5 focus-within:border-stone-900 sm:w-auto sm:flex-1">
+        <label className="flex h-12 w-full max-w-md items-center gap-3 rounded-full border border-stone-300 bg-white px-5 focus-within:border-stone-900 sm:w-auto sm:min-w-[18rem] sm:flex-1">
           <Search aria-hidden className="h-5 w-5 shrink-0 text-stone-500" strokeWidth={1.75} />
           <span className="sr-only">Chercher un article</span>
           <input

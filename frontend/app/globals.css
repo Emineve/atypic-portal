@@ -56,6 +56,15 @@ h1.font-serif {
 :is(a, button, input[type='submit'])[class*='rounded']:not(.admin-zone *) {
   border-radius: 0 !important;
 }
+/* Même règle pour les champs, les menus et les cartes : angles droits, sans ombre décalée.
+   Les petits ronds (cases à cocher, pastilles, points) gardent leur forme. */
+:is(label, input:not([type='radio']):not([type='checkbox']), select, textarea)[class*='rounded']:not(.admin-zone *),
+:is(div, section, article, li, figure, aside, form, span, ol, ul)[class*='rounded']:not([class*='rounded-full']):not(.admin-zone *) {
+  border-radius: 0 !important;
+}
+:is(div, section, article, li, figure, aside, form, span)[class*='rounded'][class*='shadow-[']:not([class*='rounded-full']):not(.admin-zone *) {
+  box-shadow: none !important;
+}
 :is(a, button, input[type='submit'])[class*='rounded'][class*='shadow-[']:not(.admin-zone *) {
   box-shadow: none !important;
 }

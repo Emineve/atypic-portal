@@ -37,6 +37,8 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1507149833265-60c372daea22', credit: 'Aaron Huber' },
     { p: 'photo-1651607826886-efd567ad54f2', credit: '@ashlynciara' },
     { p: 'photo-1610677420570-366cba5fbdbc', credit: '@labunsky' },
+    { p: 'photo-1776812007560-564da574ba72', credit: 'Freddie Addery' },
+    { p: 'photo-1788888884076-034557496427', credit: 'Mathias Reding' },
   ] },
   { slug: 'cour-pavee', nom: 'Cour pavée', mois: 'avril', vise: 'une cour parisienne derrière son porche', photos: [
     { p: 'photo-1774032472155-4cf285e8e647', credit: 'Thomas Leblanc' },
@@ -51,6 +53,8 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1679231926687-6bc6279e1e5b', credit: 'Timelab' },
     { p: 'photo-1632606469693-c2e669b6852c', credit: '@fionamurrayphoto' },
     { p: 'photo-1736026737511-2c503b4e946b', credit: '@rgreen' },
+    { p: 'photo-1560153540-105885dbe450', credit: 'Svetlana Gumerova' },
+    { p: 'photo-1481907392529-ff3288918f4d', credit: 'Chris Lawton' },
   ] },
   { slug: 'a-flot', nom: 'À flot', mois: 'juin', vise: 'une péniche sur la Seine', photos: [
     { p: 'photo-1706128462083-9808c6ab979f', credit: 'Dmitrii E.' },
@@ -58,6 +62,8 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1583937210305-67183a60e597', credit: 'Robin Benzrihem' },
     { p: 'photo-1775919586857-6e6ce2da6abd', credit: '@anniespratt' },
     { p: 'photo-1772485801796-4dc8d082210f', credit: '@fffph' },
+    { p: 'photo-1659033859310-5ab512453f0c', credit: 'Fabien Maurin' },
+    { p: 'photo-1666204093726-3b9231f35ae1', credit: 'Oleksandr' },
   ] },
   { slug: 'pierre-seche', nom: 'Pierre sèche', mois: 'juillet', vise: 'une grange ou une maison de pierre', photos: [
     { p: 'photo-1778223298450-9e37f80e8e15', credit: 'snap wander' },
@@ -66,6 +72,8 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1685731079837-83a919f2b22a', credit: '@passimage' },
     { p: 'photo-1694171738257-76d1260d491d', credit: '@xavierfoucrier' },
     { p: 'photo-1780513458620-683c704b867c', credit: '@passimage' },
+    { p: 'photo-1729881001108-93ceee132220', credit: 'Marc Pell' },
+    { p: 'photo-1760899951495-d5b0604fae29', credit: 'snap wander' },
   ] },
   { slug: 'etabli', nom: 'Établi', mois: 'septembre', vise: 'un atelier où l’on travaille', photos: [
     { p: 'photo-1597960194599-22929afc25b1', credit: 'Devin Berko' },
@@ -80,6 +88,8 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1668379968601-9112cdb40df9', credit: 'Arch Stop' },
     { p: 'photo-1613490493576-7fde63acd811', credit: '@aviwerde' },
     { p: 'photo-1670589953882-b94c9cb380f5', credit: '@salmansaqib' },
+    { p: 'photo-1759952135996-d2caddb87ebc', credit: 'Sue Winston' },
+    { p: 'photo-1794778927768-99261b7eaa92', credit: 'Antoine Pouligny' },
   ] },
   { slug: 'parpaing', nom: 'Parpaing', mois: 'novembre', vise: 'un petit espace malin', photos: [
     { p: 'photo-1628394029749-ea3dcce4caa6', credit: 'Jed Owen' },
@@ -87,6 +97,8 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1657222669925-a3c046866763', credit: 'Bram Van Oost' },
     { p: 'photo-1722942116153-ee3aa0fc2153', credit: '@lisaanna195' },
     { p: 'photo-1702014862053-946a122b920d', credit: '@aquilionproperty' },
+    { p: 'photo-1591825729269-caeb344f6df2', credit: 'Andrea Davis' },
+    { p: 'photo-1616878947099-1d84f74c434e', credit: 'TOH - Tiny Overland House' },
   ] },
   { slug: 'laiton', nom: 'Laiton', mois: 'décembre', vise: 'un intérieur d’hôtel particulier', photos: [
     { p: 'photo-1505409628601-edc9af17fda6', credit: 'yann maignan' },
