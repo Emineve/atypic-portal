@@ -13,6 +13,17 @@ type C = { p: string; credit: string };
 const U = (p: string, w = 1200) => `https://images.unsplash.com/${p}?w=${w}&q=75&auto=format&fit=crop`;
 
 const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photos: C[] }[] = [
+  { slug: 'verriere', nom: 'Verrière', mois: 'mars', vise: 'nouvelles candidates : un loft à grandes baies vitrées', photos: [
+    { p: 'photo-1543589365-3cc63c87243f', credit: 'Nathan Van Egmond' },
+    { p: 'photo-1766431045668-29cc90215762', credit: 'Annie Spratt' },
+    { p: 'photo-1568233554441-71af3bbb4f7c', credit: 'Elle Cartier' },
+  ] },
+  { slug: 'seconde-vie', nom: 'Seconde vie', mois: 'août', vise: 'nouvelles candidates : une ancienne fabrique ou une chapelle', photos: [
+    { p: 'photo-1761034278174-bf8d69530182', credit: 'Kristian Gonzalez' },
+    { p: 'photo-1779608993327-5531b0d41c69', credit: 'X F' },
+    { p: 'photo-1551323729-3c94cd4db5e7', credit: 'Michelle Tresemer' },
+    { p: 'photo-1718106455064-26559b6071fe', credit: 'Stephen Tafra' },
+  ] },
   { slug: 'beton-cire', nom: 'Béton ciré', mois: 'janvier', vise: 'un plateau brut, vide, avec de la lumière', photos: [
     { p: 'photo-1791763259248-dc41a1e9f84c', credit: 'Jason Leung' },
     { p: 'photo-1628611225255-0c20f60f4316', credit: 'John Tuesday' },
@@ -26,14 +37,6 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1507149833265-60c372daea22', credit: 'Aaron Huber' },
     { p: 'photo-1651607826886-efd567ad54f2', credit: '@ashlynciara' },
     { p: 'photo-1610677420570-366cba5fbdbc', credit: '@labunsky' },
-  ] },
-  { slug: 'verriere', nom: 'Verrière', mois: 'mars', vise: 'un atelier d’artiste sous verrière', photos: [
-    { p: 'photo-1784061032046-4565fd6e5fb0', credit: 'Emanuel Haas' },
-    { p: 'photo-1755314156803-02e3738014ed', credit: 'lost voyager' },
-    { p: 'photo-1757894651531-c318fe4072b2', credit: 'oliver hu' },
-    { p: 'photo-1534511902651-6ab0ce131f2a', credit: '@jsmorris_' },
-    { p: 'photo-1655175468016-a38acfa1277b', credit: '@walloftheo' },
-    { p: 'photo-1759333213207-daabf2584348', credit: '@quietcreativestudio' },
   ] },
   { slug: 'cour-pavee', nom: 'Cour pavée', mois: 'avril', vise: 'une cour parisienne derrière son porche', photos: [
     { p: 'photo-1774032472155-4cf285e8e647', credit: 'Thomas Leblanc' },
@@ -63,12 +66,6 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1685731079837-83a919f2b22a', credit: '@passimage' },
     { p: 'photo-1694171738257-76d1260d491d', credit: '@xavierfoucrier' },
     { p: 'photo-1780513458620-683c704b867c', credit: '@passimage' },
-  ] },
-  { slug: 'seconde-vie', nom: 'Seconde vie', mois: 'août', vise: 'une chapelle ou un lieu qui a changé d’usage', photos: [
-    { p: 'photo-1627451927203-a2ec52dfa827', credit: 'Richie Roberts' },
-    { p: 'photo-1668282979519-4e7578df6a1a', credit: 'Rick Oldland' },
-    { p: 'photo-1560186988-df939f7f71ca', credit: 'Ben Berwers' },
-    { p: 'photo-1668705708165-ed8a4afd0949', credit: '@jwvbraak' },
   ] },
   { slug: 'etabli', nom: 'Établi', mois: 'septembre', vise: 'un atelier où l’on travaille', photos: [
     { p: 'photo-1597960194599-22929afc25b1', credit: 'Devin Berko' },
