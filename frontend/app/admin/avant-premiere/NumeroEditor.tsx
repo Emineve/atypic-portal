@@ -342,7 +342,7 @@ export default function NumeroEditor({ token, items }: { token: string; items: F
 
       <div className="lg:sticky lg:top-4 lg:self-start">
         <p className={lab}>Aperçu</p>
-        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border border-stone-200 bg-[#EFE7D6] p-3">
+        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-2 border-stone-900 bg-[#C8C5BE] p-3">
           <NumeroView numero={issue.numero} c={c} items={biens} brouillon />
         </div>
       </div>

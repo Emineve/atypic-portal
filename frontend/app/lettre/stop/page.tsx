@@ -41,7 +41,7 @@ export default function LetterStopPage() {
           <Done title="Vous êtes désinscrit de la newsletter.">Vous ne recevrez plus de numéro. Vous pouvez vous réinscrire à tout moment depuis l’accueil.</Done>
         ) : token === '' ? (
           <>
-            <h1 className="font-serif text-3xl text-stone-900 leading-tight">Ce lien n’est pas valide.</h1>
+            <h1 className="font-serif text-3xl text-stone-900 leading-tight">Ce lien a déménagé sans laisser d’adresse.</h1>
             <p className="mt-4 text-stone-600 leading-relaxed">Ouvrez le lien « Se désinscrire » depuis le dernier numéro reçu.</p>
           </>
         ) : (

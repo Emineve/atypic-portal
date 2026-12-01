@@ -68,7 +68,7 @@ export default function LetterAnswerPage() {
       )}
       {status === 'error' && (
         <main className="max-w-md mx-auto px-6 py-20">
-          <h1 className="font-serif text-3xl text-stone-900 leading-tight">Ce lien n’est pas valide.</h1>
+          <h1 className="font-serif text-3xl text-stone-900 leading-tight">Ce lien a déménagé sans laisser d’adresse.</h1>
           <p className="mt-4 text-stone-600 leading-relaxed">Ouvrez-le depuis le mail de bienvenue ou depuis un numéro de la newsletter.</p>
           <p className="mt-9">
             <Link href="/guide" className="text-[15px] font-medium text-stone-900 underline underline-offset-4 decoration-stone-400">Lire nos ressources en attendant</Link>
