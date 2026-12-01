@@ -8,7 +8,7 @@ import { typo } from '../../lib/typo';
 import { NEWSLETTERS } from '../../lib/newsletters';
 import { SUJET_DU_THEME } from '../../lib/themeArticles';
 
-// La page « Ressources » : une ligne de rubriques, puis la recherche avec deux menus (thème, lieu).
+// La page « Ressources » : une ligne de rubriques, puis la recherche avec un menu des thèmes.
 // Un choix qui ne donnerait aucun article n'est jamais proposé.
 
 export type ArticleCard = { slug: string; art: GuideArtKey; title: string; description: string; category: string; tags?: string[]; date: string; minutes: number };
@@ -33,11 +33,6 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
     if (t && articles.some((a) => a.tags?.includes(t))) (themes.includes(t) ? setTheme : setTag)(t);
   }, [rubriques, articles, themes]);
 
-  // Les étiquettes de lieu présentes, les arrondissements dans l'ordre (Paris, Paris 6e, Paris 7e… Paris 19e). Les thèmes des lettres ont leur propre ligne.
-  const etiquettes = useMemo(() => {
-    const rang = (t: string) => parseInt(t.replace(/\D/g, ''), 10) || 0;
-    return Array.from(new Set(articles.flatMap((a) => a.tags ?? []))).filter((t) => !themes.includes(t)).sort((x, y) => rang(x) - rang(y) || x.localeCompare(y, 'fr'));
-  }, [articles, themes]);
   const themesPresents = useMemo(() => themes.filter((t) => articles.some((a) => a.tags?.includes(t))), [articles, themes]);
 
   // Un article passe-t-il les filtres ? On peut en ignorer un, pour compter ce que donnerait chaque autre choix.
@@ -51,7 +46,6 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
   // Ce que chaque choix donnerait, compte tenu des autres filtres : on ne montre que ce qui mène à au moins un article
   const parRubrique = (name: string) => articles.filter((a) => passe(a, 'rubrique') && a.category === name).length;
   const parTheme = (t: string) => articles.filter((a) => passe(a, 'theme') && !!a.tags?.includes(t)).length;
-  const parLieu = (t: string) => articles.filter((a) => passe(a, 'tag') && !!a.tags?.includes(t)).length;
   // « Béton ciré » ne dit rien à qui arrive : on ajoute le sujet du thème
   const libelleTheme = (t: string) => {
     const n = NEWSLETTERS.find((x) => x.nom === t);
@@ -110,17 +104,6 @@ export default function Articles({ articles, rubriques, themes = [] }: { article
               <option value="">Tous les thèmes</option>
               {themesPresents.filter((t) => theme === t || parTheme(t) > 0).map((t) => (
                 <option key={t} value={t}>{libelleTheme(t)} ({parTheme(t)})</option>
-              ))}
-            </select>
-          </label>
-        )}
-        {etiquettes.length > 0 && (
-          <label className="w-full sm:w-48">
-            <span className="sr-only">Lieu</span>
-            <select value={tag} onChange={(e) => { setTag(e.target.value); setMax(PAS); }} className={menu}>
-              <option value="">Tous les lieux</option>
-              {etiquettes.filter((t) => tag === t || parLieu(t) > 0).map((t) => (
-                <option key={t} value={t}>{t} ({parLieu(t)})</option>
               ))}
             </select>
           </label>
