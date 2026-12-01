@@ -23,6 +23,9 @@ function pct(n: number) {
   return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+// Le grand chiffre de la mensualité : la police étroite et très grasse des titres
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em' };
+
 export default function Simulator() {
   const [price, setPrice] = useState('');
   const [down, setDown] = useState('');
@@ -58,13 +61,15 @@ export default function Simulator() {
 
   const total = principal + interest + insTotal || 1;
 
-  const box = 'no-autofill-tint h-14 w-full rounded-[10px] border border-stone-300 bg-white pl-4 pr-10 font-sans text-xl tabular-nums [word-spacing:0] text-stone-900 placeholder:text-stone-300 focus:border-stone-900 focus:outline-none';
-  const label = 'block text-sm font-medium text-stone-900';
+  const box = 'no-autofill-tint h-16 w-full border-2 border-stone-900 bg-white pl-4 pr-10 font-sans text-2xl tabular-nums [word-spacing:0] text-stone-900 placeholder:text-stone-300 focus:border-stone-900 focus:outline-none';
+  const label = 'block text-base font-semibold text-stone-900';
   const more = 'cursor-pointer list-none text-sm font-medium text-stone-900 underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900 [&::-webkit-details-marker]:hidden';
 
   return (
     <div>
-    <div className="rounded-[18px] border-2 border-stone-900 bg-white p-5 shadow-[6px_6px_0_#1F1E1C] md:p-8">
+    {/* à gauche ce qu'on saisit, à droite la mensualité en très grand */}
+    <div className="grid gap-10 lg:grid-cols-2 lg:gap-14 lg:items-start">
+      <div>
       <div className="grid grid-cols-2 gap-3 md:gap-5">
         <label className={label}>
           Prix du bien
@@ -82,7 +87,7 @@ export default function Simulator() {
         </label>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-7">
         <span className={label}>Durée</span>
         <div className="mt-2 grid grid-cols-3 gap-2 md:gap-3" role="group" aria-label="Durée du prêt">
           {RATES.byYears.map((o) => (
@@ -91,8 +96,8 @@ export default function Simulator() {
               type="button"
               onClick={() => pickYears(o.years)}
               aria-pressed={years === o.years}
-              className={`h-12 rounded-full border-2 border-stone-900 text-base transition ${
-                years === o.years ? 'bg-[#F6CF4E] font-semibold text-stone-900' : 'bg-white text-stone-900 [@media(hover:hover)]:hover:bg-stone-100'
+              className={`h-14 border-2 border-stone-900 text-lg transition ${
+                years === o.years ? 'bg-stone-900 font-bold text-[#F6CF4E]' : 'bg-white text-stone-900 [@media(hover:hover)]:hover:bg-stone-100'
               }`}
             >
               {o.years} ans
@@ -101,14 +106,38 @@ export default function Simulator() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-[14px] bg-[#FCF1C9] px-5 py-5 md:px-7 md:py-6" aria-live="polite">
+      <details className="group mt-7">
+        <summary className={more}>Ajuster le taux et l&apos;assurance</summary>
+        <div className="mt-4 grid grid-cols-2 gap-3 md:gap-5">
+          <label className={label}>
+            Taux, hors assurance
+            <span className="relative mt-2 block">
+              <input inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} className={box} />
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-stone-500">%</span>
+            </span>
+          </label>
+          <label className={label}>
+            Assurance, par an
+            <span className="relative mt-2 block">
+              <input inputMode="decimal" value={insurance} onChange={(e) => setInsurance(e.target.value)} className={box} />
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-stone-500">%</span>
+            </span>
+          </label>
+        </div>
+        <p className="mt-3 text-xs text-stone-500 leading-relaxed">
+          L&apos;assurance s&apos;exprime en pourcentage du capital emprunté : elle va d&apos;environ 0,10 % à 25 ans à 0,47 % à 55 ans pour un non-fumeur (moyennes indicatives Meilleurtaux, 2026).
+        </p>
+      </details>
+      </div>
+      <div>
+      <div className="bg-[#F6CF4E] px-6 py-9 md:px-10 md:py-12" aria-live="polite">
         {principal <= 0 ? (
-          <p className="text-stone-600">Indiquez le prix du bien et votre apport : votre mensualité s&apos;affiche ici.</p>
+          <p className="text-2xl font-semibold leading-snug text-stone-900 md:text-3xl">Indiquez le prix du bien et votre apport : votre mensualité s&apos;affiche ici.</p>
         ) : (
           <>
-            <p className="text-sm text-stone-600">Votre mensualité</p>
-            <p className="mt-1 font-serif text-5xl lining-nums tabular-nums leading-none tracking-tight text-stone-900 md:text-6xl">{eur(monthlyAll)}</p>
-            <p className="mt-2 text-sm text-stone-600">
+            <p className="text-lg font-semibold text-stone-900">Votre mensualité</p>
+            <p className="mt-2 whitespace-nowrap text-[4rem] leading-none text-stone-900 sm:text-[5.5rem] lg:text-[6.5rem]" style={{ ...TITRE, wordSpacing: '0.12em' }}>{eur(monthlyAll)}</p>
+            <p className="mt-4 text-lg text-stone-900">
               par mois sur {years} ans, à {pct(num(rate))}&nbsp;%, assurance comprise
             </p>
           </>
@@ -152,28 +181,7 @@ export default function Simulator() {
         </details>
       )}
 
-      <details className="group mt-4">
-        <summary className={more}>Ajuster le taux et l&apos;assurance</summary>
-        <div className="mt-4 grid grid-cols-2 gap-3 md:gap-5">
-          <label className={label}>
-            Taux, hors assurance
-            <span className="relative mt-2 block">
-              <input inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} className={box} />
-              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-stone-500">%</span>
-            </span>
-          </label>
-          <label className={label}>
-            Assurance, par an
-            <span className="relative mt-2 block">
-              <input inputMode="decimal" value={insurance} onChange={(e) => setInsurance(e.target.value)} className={box} />
-              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-stone-500">%</span>
-            </span>
-          </label>
-        </div>
-        <p className="mt-3 text-xs text-stone-500 leading-relaxed">
-          L&apos;assurance s&apos;exprime en pourcentage du capital emprunté : elle va d&apos;environ 0,10 % à 25 ans à 0,47 % à 55 ans pour un non-fumeur (moyennes indicatives Meilleurtaux, 2026).
-        </p>
-      </details>
+      </div>
     </div>
     <BrokerRequest price={num(price)} down={num(down)} years={years} monthly={monthlyAll} />
     </div>

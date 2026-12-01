@@ -54,7 +54,7 @@ export default function BrokerRequest({ price, down, years, monthly }: Props) {
   const btn = 'inline-flex h-12 items-center px-8 border-2 border-stone-900 bg-[#F6CF4E] text-stone-900 text-[15px] font-semibold [@media(hover:hover)]:hover:bg-[#EFC22F] transition rounded-full disabled:opacity-60';
 
   return (
-    <section id="courtier" aria-live="polite" className="scroll-mt-24 mt-10 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#1F1E1C] md:p-8">
+    <section id="courtier" aria-live="polite" className="scroll-mt-24 mt-14 border-t-[3px] border-stone-900 pt-10">
       <div className="flex items-start justify-between gap-6">
         <div className="max-w-xl">
           {status === 'done' ? (
