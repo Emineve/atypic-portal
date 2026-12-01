@@ -50,6 +50,85 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'apres-l-achat-les-garanties-de-l-acquereur',
+    art: 'balance',
+    title: 'Après l’achat : les garanties qui vous accompagnent',
+    description: 'Défaut découvert après la vente, travaux récents, bien transformé : les garanties dont bénéficie l’acheteur, leurs délais, et les papiers à demander avant de signer.',
+    category: 'Surfaces et travaux',
+    tags: ['Béton ciré', 'Seconde vie'],
+    published: '2026-12-01',
+    updated: '2026-12-01',
+    readMinutes: 5,
+    intro:
+      'Un atelier refait il y a trois ans, un local devenu logement, une maison dont la toiture vient d’être reprise : un bien atypique a souvent connu des travaux. Bonne nouvelle, la loi ne vous laisse pas seul une fois les clés en main. Plusieurs garanties courent après la vente. Les connaître avant de signer, c’est surtout savoir quels papiers demander.',
+    takeaways: [
+      'Un défaut grave, invisible à l’achat et déjà présent ce jour-là, ouvre la garantie des vices cachés : deux ans pour agir à compter de sa découverte.',
+      'Des travaux réalisés par une entreprise sont couverts un an, deux ans ou dix ans après leur réception, selon la nature du désordre.',
+      'L’assurance dommages-ouvrage, quand elle existe, est transmise au nouveau propriétaire : l’acte de vente doit la mentionner.',
+      'Avant de signer : la date de réception des travaux, les factures, les attestations d’assurance des entreprises.',
+    ],
+    sections: [
+      {
+        title: 'Et si un défaut apparaît après la vente ?',
+        paragraphs: [
+          'C’est le rôle de la garantie des vices cachés, prévue par le Code civil. Trois conditions : le défaut n’était pas apparent au moment de l’achat, il existait déjà ce jour-là, et il rend le bien impropre à son usage ou le diminue très fortement.',
+          'Vous avez deux ans pour agir à partir du jour où vous découvrez le défaut, sans pouvoir dépasser vingt ans après la vente. C’est à l’acheteur d’apporter la preuve, par des devis, des attestations ou une expertise.',
+          'Deux issues sont possibles : garder le bien et obtenir une réduction du prix, ou le rendre et être remboursé du prix et des frais. L’acte de vente peut aménager cette garantie : demandez à votre notaire ce que le vôtre prévoit.',
+        ],
+      },
+      {
+        title: 'Le bien a été refait récemment : que couvrent les garanties des travaux ?',
+        paragraphs: [
+          'Tout part de la réception des travaux, le jour où celui qui les a commandés les a acceptés. Trois garanties courent à partir de cette date.',
+        ],
+        list: [
+          'Pendant un an, la garantie de parfait achèvement : l’entreprise répare les désordres notés à la réception et ceux qui apparaissent dans l’année.',
+          'Pendant deux ans, la garantie de bon fonctionnement : elle vise les équipements que l’on peut retirer sans abîmer le bâti, un ballon d’eau chaude par exemple.',
+          'Pendant dix ans, la garantie décennale : elle couvre les dommages qui compromettent la solidité du bâtiment ou le rendent impropre à sa destination, fondations, ossature, réseaux, installation électrique encastrée.',
+        ],
+      },
+      {
+        title: 'À quoi sert l’assurance dommages-ouvrage ?',
+        paragraphs: [
+          'Elle doit être souscrite avant le chantier par celui qui fait construire, agrandir ou rénover lourdement. Elle finance la réparation des dommages relevant de la garantie décennale sans attendre que l’on ait désigné un responsable : l’assureur paie, puis se retourne contre les entreprises.',
+          'Si le bien est vendu dans les dix ans qui suivent la réception, elle est transmise au nouveau propriétaire. L’acte de vente doit mentionner son existence et l’attestation y est annexée. Un sinistre se déclare à l’assureur dans les deux ans qui suivent sa découverte.',
+          'Tous les chantiers n’en ont pas eu. Ce n’est pas une raison de renoncer à un bien : c’est une information à avoir, et à faire inscrire dans l’acte.',
+        ],
+      },
+      {
+        title: 'Et pour un bien transformé ?',
+        paragraphs: [
+          'Un ancien local, un grenier aménagé, un plateau divisé : la transformation est un chantier comme un autre, et les mêmes garanties s’appliquent si une entreprise l’a réalisée. La date de réception compte double ici : elle dit ce qui est encore couvert, et pour combien de temps.',
+        ],
+      },
+    ],
+    checklist: {
+      title: 'À demander avant de signer',
+      items: [
+        'La liste des travaux réalisés depuis dix ans et la date de leur réception.',
+        'Les factures des entreprises.',
+        'Leurs attestations d’assurance décennale, valables à la date du chantier.',
+        'L’attestation d’assurance dommages-ouvrage, s’il y en a une.',
+        'Ce que l’acte de vente prévoit sur la garantie des vices cachés.',
+      ],
+    },
+    faq: [
+      {
+        q: 'Les garanties des travaux profitent-elles à celui qui achète le bien ensuite ?',
+        a: 'Pour l’assurance dommages-ouvrage, oui : Service-Public indique qu’elle est transmise au nouveau propriétaire en cas de vente dans les dix ans. Pour les autres garanties, la fiche officielle s’adresse à celui qui a fait réaliser les travaux et ne le précise pas : faites le point avec votre notaire, attestations en main.',
+      },
+      {
+        q: 'Le vendeur a fait les travaux lui-même : suis-je couvert ?',
+        a: 'Les fiches que nous avons lues portent sur les travaux réalisés par une entreprise. Pour des travaux faits par le vendeur, la réponse dépend de leur nature : c’est une question à poser au notaire avant la promesse.',
+      },
+    ],
+    sources: [
+      { label: 'Ministère de la Justice, justice.fr, « Garantie légale des vices cachés » (mis à jour le 25 novembre 2025)', url: 'https://www.justice.fr/fiche/achat-produit-garantie-legale-vices-caches' },
+      { label: 'Service-Public.fr, « Garanties après la réception des travaux » (vérifié le 25 septembre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2958' },
+      { label: 'Service-Public.fr, « Assurance dommages-ouvrage (DO) » (vérifié le 17 septembre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2032' },
+    ],
+  },
+  {
     slug: 'toulouse-hotel-pauilhac-mis-aux-encheres-par-l-etat',
     art: 'hotel',
     title: 'À Toulouse, l’État a mis aux enchères l’hôtel Pauilhac, un ensemble de 5 256 m² protégé',
@@ -3971,7 +4050,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'Droits de mutation, rémunération du notaire, débours : de quoi sont faits les frais de notaire dans l’ancien, sur quelle base ils sont calculés et ce qui a changé avec la hausse votée par les départements.',
     category: 'Financement',
     published: '2026-11-22',
-    updated: '2026-11-22',
+    updated: '2026-12-01',
     readMinutes: 5,
     intro:
       'On les appelle frais de notaire, et c’est un faux ami : pour l’essentiel, ce sont des taxes. Dans l’ancien, ils représentent de l’ordre de 7 à 8 % du prix, à payer le jour de la vente et que la banque finance rarement. Mieux vaut savoir de quoi ils sont faits, et sur quelle base ils sont calculés.',
@@ -4019,6 +4098,25 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           'Les frais sont plus bas, de l’ordre de 2 à 3 % du prix, parce que la vente est soumise à la TVA et non aux mêmes droits de mutation. Attention : un bien ancien entièrement rénové reste, sauf exception, un bien ancien.',
         ],
       },
+      {
+        title: 'Le jour de la vente, qui paie quoi ?',
+        paragraphs: [
+          'Les frais d’acte sont à votre charge. D’autres sommes se partagent entre le vendeur et vous, et le notaire les fait figurer dans son décompte.',
+        ],
+        list: [
+          'La taxe foncière de l’année : l’avis est adressé à celui qui était propriétaire au 1er janvier, donc au vendeur. L’usage veut que vous lui remboursiez votre part, du jour de la vente au 31 décembre.',
+          'Les charges de copropriété : elles sont à vous à compter du jour de la vente. Vous remboursez au vendeur la part du trimestre en cours qu’il a déjà réglée, et les avances qu’il a versées à la copropriété.',
+          'Les travaux déjà votés : sans clause particulière, les appels de fonds qui tombent après la vente sont pour vous. L’acte peut prévoir autre chose : c’est un point à discuter avant la promesse.',
+          'Les diagnostics et l’état daté demandé au syndic : ils sont à la charge du vendeur.',
+        ],
+      },
+      {
+        title: 'Et pour un local, un bureau ou une péniche ?',
+        paragraphs: [
+          'Un ancien local commercial ou un bureau est un bien immobilier : sa vente passe devant notaire et supporte des droits de mutation, comme un logement. En Île-de-France s’y ajoute une taxe de 0,6 % du prix sur les ventes de bureaux ; le texte d’origine vise aussi les locaux commerciaux et les locaux de stockage. Si vous achetez un local pour en faire votre logement, demandez à votre notaire le décompte exact, et si l’exonération de hausse prévue pour une première résidence principale peut jouer.',
+          'Une péniche, elle, n’est pas un bien immobilier. La vente se fait par un contrat écrit, qui est obligatoire ; le passage devant notaire ne l’est pas. L’acte est ensuite inscrit au greffe du tribunal de commerce du lieu d’immatriculation du bateau. Les frais ne sont donc pas ceux décrits dans cet article : les sources que nous avons lues ne les chiffrent pas, faites-les préciser avant de signer.',
+        ],
+      },
     ],
     faq: [
       {
@@ -4035,6 +4133,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
     sources: [
+      { label: 'Chambre des notaires de Paris, « Immobilier : vendeur, acheteur : qui paie quoi ? » (mis à jour en 2016)', url: 'https://paris.notaires.fr/fr/actualites/immobilier-vendeur-acheteur-qui-paie-quoi' },
+      { label: 'Weblex, « Taux des droits d’enregistrement en matière de vente immobilière – 2026 » (19 mars 2026)', url: 'https://www.weblex.fr/chiffres-cles/taux-des-droits-d-enregistrement-en-matiere-de-vente-immobiliere-2026' },
+      { label: 'LégiFiscal, « Droits d’enregistrement : taxe additionnelle sur les cessions de bureaux en Île-de-France » (11 avril 2016)', url: 'https://www.legifiscal.fr/actualites-fiscales/1065-droits-denregistrement-taxe-additionnelle-sur-les-cessions-de-bureaux-en-ile-de-france.html' },
+      { label: 'Solent Avocats, « La propriété du bateau fluvial et sa transmission » (mis à jour le 8 avril 2026)', url: 'https://solent-avocats.com/la-propriete-du-bateau-fluvial-et-sa-transmission/' },
       {
         label: 'Service-Public.fr, « Ventes immobilières : les frais de notaire augmentent dans certains départements »',
         url: 'https://www.service-public.gouv.fr/particuliers/actualites/A18183',
@@ -8842,7 +8944,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     category: 'Types de biens',
     tags: ['À flot'],
     published: '2026-11-18',
-    updated: '2026-11-18',
+    updated: '2026-12-01',
     readMinutes: 6,
     intro:
       'Vivre sur l’eau, au cœur de la ville, avec une terrasse sur le pont. La péniche est sans doute le plus atypique des biens atypiques. Elle obéit aussi à des règles qui n’ont rien à voir avec celles d’un appartement : on achète un bateau, pas un bien immobilier, et l’emplacement ne fait pas partie de la vente.',
@@ -8904,6 +9006,13 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           'La péniche n’étant pas un bien immobilier, toutes les banques ne la financent pas comme un appartement. Interrogez votre banque ou votre courtier dès le début du projet, avant de faire une offre.',
         ],
       },
+      {
+        title: 'Comment se signe la vente ?',
+        paragraphs: [
+          'Par un contrat écrit : pour un bateau immatriculé, la loi l’exige, et un accord verbal ne suffit pas. Ce contrat peut être signé entre vous et le vendeur ou rédigé par un notaire ; le notaire n’est pas obligatoire.',
+          'Entre le vendeur et vous, vous êtes propriétaire dès la signature. Pour que la vente compte aussi aux yeux des autres, créanciers du vendeur ou gestionnaire de la voie d’eau, l’acte doit être inscrit au greffe du tribunal de commerce du lieu d’immatriculation du bateau. La demande se fait avec l’acte et le certificat d’immatriculation. Ne laissez pas traîner cette formalité.',
+        ],
+      },
     ],
     checklist: {
       title: 'Les documents à demander avant de faire une offre',
@@ -8935,6 +9044,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
     sources: [
+      { label: 'Solent Avocats, « La propriété du bateau fluvial et sa transmission » (mis à jour le 8 avril 2026)', url: 'https://solent-avocats.com/la-propriete-du-bateau-fluvial-et-sa-transmission/' },
       { label: 'SeLoger, « Vivre sur une péniche : long fleuve tranquille ou grosse galère ? »', url: 'https://edito.seloger.com/conseils-d-experts/acheter/vivre-une-peniche-plan-grosse-galere-article-17604.html' },
       { label: 'Me Catherine Taurand, « Vente de bateau : attention aux formalités » (Conseil d’État, 13 septembre 2021)', url: 'https://consultation.avocat.fr/blog/catherine-taurand/article-50081-vente-de-bateau-attention-aux-formalites.html' },
       { label: 'Assemblée nationale, réponse ministérielle n° 3237 du 8 avril 2025 sur les redevances d’occupation du domaine public fluvial', url: 'https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE3237.pdf' },
@@ -9359,7 +9469,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'Taux d’endettement, durée, travaux, assurance : les règles du crédit immobilier en 2026 et les points que la banque examine de plus près quand le bien sort de l’ordinaire.',
     category: 'Financement',
     published: '2026-11-19',
-    updated: '2026-11-19',
+    updated: '2026-12-01',
     readMinutes: 6,
     intro:
       'Une banque finance un emprunteur, mais elle prend le bien en garantie. Devant un loft issu d’un ancien local, un souplex ou une péniche, elle se pose une question de plus : que vaudrait ce bien s’il fallait le revendre ? Mieux vaut le savoir avant de faire une offre, et préparer les réponses.',
@@ -9423,6 +9533,14 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           'Rencontrez votre banque ou un courtier avant de visiter. Vous connaîtrez votre budget réel, et vous pourrez vous décider vite le jour où le bon bien se présente.',
         ],
       },
+      {
+        title: 'Quelles aides peuvent compléter le prêt ?',
+        paragraphs: [
+          'Le prêt à taux zéro, d’abord. Il finance une résidence principale, en complément d’un autre prêt, pour qui n’a pas été propriétaire de sa résidence principale au cours des deux années précédentes, sous plafonds de revenus. Seule une banque peut l’accorder.',
+          'Dans le neuf, il est ouvert sur tout le territoire pour les offres de prêt émises depuis avril 2025. Dans l’ancien, il est réservé aux communes des zones B2 et C, et les travaux doivent représenter au moins un quart du coût total de l’opération. Un bien à rénover peut donc y ouvrir droit, mais pas partout : la zone de la commune se vérifie sur le simulateur de Service-Public.',
+          'Il se cumule depuis 2025 avec MaPrimeRénov’ et les aides de l’Anah. D’autres prêts peuvent s’ajouter selon votre situation : prêt d’Action Logement pour les salariés, épargne-logement, aides de certaines communes ou de certains départements. L’agence départementale d’information sur le logement de votre département en tient la liste.',
+        ],
+      },
     ],
     checklist: {
       title: 'Les pièces qui rassurent une banque',
@@ -9454,6 +9572,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
     sources: [
+      { label: 'Service-Public.fr, « Prêt à taux zéro (PTZ) » (vérifié le 15 septembre 2026)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10871' },
       { label: 'Pretto, « Haut Conseil de stabilité financière (HCSF) : définition et normes en 2026 »', url: 'https://www.pretto.fr/pret-immobilier/hcsf/assouplissements-credit-immobilier-hcsf' },
       { label: 'Meilleurtaux, « Comparez les taux d’assurance de prêt immobilier »', url: 'https://www.meilleurtaux.com/assurance-de-pret/taux.html' },
     ],
