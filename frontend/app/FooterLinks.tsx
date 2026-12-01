@@ -56,6 +56,7 @@ export default function FooterLinks({ cities }: { cities: string[] }) {
             <nav aria-label="Loftissime" className="col-span-2 sm:col-span-1">
               <h2 className={title}>Loftissime</h2>
               <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 sm:grid-cols-1">
+                <li><a href="/annonces" className={link}>Toutes les annonces</a></li>
                 <li><a href="/qui-sommes-nous" className={link}>Pourquoi Loftissime</a></li>
                 <li><a href="/mode-d-emploi" className={link}>Mode d&apos;emploi</a></li>
                 <li><a href="/alerte" className={link}>Mes alertes</a></li>
