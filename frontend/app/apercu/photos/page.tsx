@@ -13,16 +13,22 @@ type C = { p: string; credit: string };
 const U = (p: string, w = 1200) => `https://images.unsplash.com/${p}?w=${w}&q=75&auto=format&fit=crop`;
 
 const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photos: C[] }[] = [
-  { slug: 'verriere', nom: 'Verrière', mois: 'mars', vise: 'nouvelles candidates : un loft à grandes baies vitrées', photos: [
+  { slug: 'verriere', nom: 'Verrière', mois: 'mars', vise: 'une seconde photo : un loft à grandes baies vitrées (C est déjà prise)', photos: [
     { p: 'photo-1543589365-3cc63c87243f', credit: 'Nathan Van Egmond' },
     { p: 'photo-1766431045668-29cc90215762', credit: 'Annie Spratt' },
     { p: 'photo-1568233554441-71af3bbb4f7c', credit: 'Elle Cartier' },
+    { p: 'photo-1613643044194-5f11845ab16b', credit: '' },
+    { p: 'photo-1791763259243-d0b170ce1084', credit: '' },
+    { p: 'photo-1679344156149-cbfb6a3d44b7', credit: '' },
+    { p: 'photo-1690368358248-6ab7d1921e27', credit: '' },
   ] },
   { slug: 'seconde-vie', nom: 'Seconde vie', mois: 'août', vise: 'nouvelles candidates : une ancienne fabrique ou une chapelle', photos: [
     { p: 'photo-1761034278174-bf8d69530182', credit: 'Kristian Gonzalez' },
     { p: 'photo-1779608993327-5531b0d41c69', credit: 'X F' },
     { p: 'photo-1551323729-3c94cd4db5e7', credit: 'Michelle Tresemer' },
     { p: 'photo-1718106455064-26559b6071fe', credit: 'Stephen Tafra' },
+    { p: 'photo-1760169537635-ad543435470b', credit: '' },
+    { p: 'photo-1788346824562-656520ae752d', credit: '' },
   ] },
   { slug: 'beton-cire', nom: 'Béton ciré', mois: 'janvier', vise: 'un plateau brut, vide, avec de la lumière', photos: [
     { p: 'photo-1791763259248-dc41a1e9f84c', credit: 'Jason Leung' },
@@ -117,7 +123,7 @@ export default function ApercuPhotos() {
       <div className="mx-auto max-w-6xl">
         <h1 className="text-4xl md:text-6xl" style={TITRE}>Les photos d’ouverture</h1>
         <p className="mt-4 max-w-2xl text-lg">
-          Jusqu’à six candidates par thème, de A à F. Chaque vignette montre l’effet sur la page : la photo, le voile sombre et le titre en blanc.
+          Jusqu’à sept candidates par thème. Chaque vignette montre l’effet sur la page : la photo, le voile sombre et le titre en blanc.
           Répondez par exemple « Béton ciré B, Brique A… ». Toutes viennent d’Unsplash, sous licence gratuite.
         </p>
         {CANDIDATES.map((t) => (
@@ -133,7 +139,7 @@ export default function ApercuPhotos() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={U(c.p, 900)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                     <div aria-hidden className="absolute inset-0 bg-black/40" />
-                    <span className="absolute left-0 top-0 bg-[#F6CF4E] px-3 py-1 text-2xl font-extrabold text-[#1f1e1c]">{'ABCDEF'[i]}</span>
+                    <span className="absolute left-0 top-0 bg-[#F6CF4E] px-3 py-1 text-2xl font-extrabold text-[#1f1e1c]">{'ABCDEFG'[i]}</span>
                     <p className="relative p-4 text-4xl leading-none md:text-5xl" style={TITRE}>{t.nom}</p>
                   </div>
                   <figcaption className="mt-1.5 text-sm text-white/60">
