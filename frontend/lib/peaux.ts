@@ -113,6 +113,14 @@ export const PEAUX: Record<string, Peau> = {
   },
 };
 
+// Le texte « ton sur ton » posé sur un mur : une teinte très foncée de la couleur du mur (ou très claire sur les murs sombres),
+// plutôt qu'un noir ou un blanc neutres. Utilisé sur la mosaïque des douze thèmes de l'accueil.
+export function tonSurTon(p: Peau): string {
+  const fond = (p.mur.backgroundColor as string | undefined) || p.surMur;
+  const clair = parseInt(p.surMur.slice(1, 3), 16) > 128; // le texte d'origine est clair : le mur est sombre
+  return clair ? `color-mix(in oklab, ${fond} 28%, white)` : `color-mix(in oklab, ${fond} 42%, black)`;
+}
+
 export const peauDe = (slug: string): Peau => PEAUX[slug] || PEAUX['beton-cire'];
 
 // La photo d'ouverture d'un thème : une image forte, plein écran, sur laquelle se pose le titre.

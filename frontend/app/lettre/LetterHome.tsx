@@ -5,7 +5,7 @@ import { typo } from '../../lib/typo';
 import { MOIS, NEWSLETTERS, themeDe } from '../../lib/newsletters';
 import { ARTICLES_DU_THEME, sujetCourt } from '../../lib/themeArticles';
 import { getAnnonces, type AnnonceReperee } from '../../lib/themeAnnonces';
-import { peauDe, photoDe, slugDuMoment } from '../../lib/peaux';
+import { peauDe, photoDe, slugDuMoment, tonSurTon } from '../../lib/peaux';
 import Ouverture from './Ouverture';
 import Mesure from './Mesure';
 import { EXEMPLES_ACTIFS } from '../../lib/lettreExemples';
@@ -148,7 +148,7 @@ export default async function LetterHome() {
             const p = peauDe(n.slug);
             return (
               <li key={n.slug}>
-                <Link href={`/theme/${n.slug}`} className="group flex min-h-[11rem] flex-col justify-end p-4 sm:min-h-[15rem] sm:p-7 md:min-h-[19rem]" style={{ ...p.mur, color: p.surMur }}>
+                <Link href={`/theme/${n.slug}`} className="group flex min-h-[11rem] flex-col justify-end p-4 sm:min-h-[15rem] sm:p-7 md:min-h-[19rem]" style={{ ...p.mur, color: tonSurTon(p) }}>
                   {/* le numéro et son mois, le nom du thème, puis en grand ce qu'on y trouve */}
                   <span className="text-sm font-bold sm:text-base">Newsletter n° {n.mois}, {MOIS[n.mois - 1]}</span>
                   <span className="mt-1 text-xl leading-tight sm:text-2xl" style={GRAS}>{n.nom}</span>
