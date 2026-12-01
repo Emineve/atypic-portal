@@ -102,12 +102,13 @@ const LISTE: Omit<Newsletter, 'mois'>[] = [
     matiere: { backgroundColor: '#6b655c', backgroundImage: 'radial-gradient(ellipse at center, #a59e92 0 58%, transparent 60%)', backgroundSize: '24px 19px' },
   },
   {
-    slug: 'pierre-seche',
-    nom: 'Pierre sèche',
+    slug: 'teck',
+    nom: 'Teck',
     sujet: 'Les jardins, les terrasses et les cours plantées : habiter dehors, en ville.',
     addition: 'Ce que coûte un extérieur, à l’achat puis à l’entretien.',
     ouverte: false,
-    matiere: { backgroundColor: '#d9c69c', backgroundImage: joints('#a8946c', 34, 13) },
+    // les lames d'une terrasse en teck : de longues lames horizontales, et leur fil
+    matiere: { backgroundColor: '#9a673f', backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 15px, #6b4226 15px 17px), repeating-linear-gradient(0deg, rgba(60,35,18,.16) 0 1px, transparent 1px 5px)' },
   },
   {
     slug: 'etabli',
@@ -123,7 +124,7 @@ const LISTE: Omit<Newsletter, 'mois'>[] = [
 // Le calendrier de l'année : un thème par mois
 const MOIS_DU_THEME: Record<string, number> = {
   'beton-cire': 1, brique: 2, verriere: 3, 'cour-pavee': 4, zinc: 5, 'a-flot': 6,
-  'pierre-seche': 7, 'seconde-vie': 8, etabli: 9, pilotis: 10, parpaing: 11, laiton: 12,
+  teck: 7, 'seconde-vie': 8, etabli: 9, pilotis: 10, parpaing: 11, laiton: 12,
 };
 export const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 

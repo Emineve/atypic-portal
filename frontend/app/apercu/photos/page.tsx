@@ -69,7 +69,7 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
     { p: 'photo-1659033859310-5ab512453f0c', credit: 'Fabien Maurin' },
     { p: 'photo-1666204093726-3b9231f35ae1', credit: 'Oleksandr' },
   ] },
-  { slug: 'pierre-seche', nom: 'Pierre sèche', mois: 'juillet', vise: 'nouveau sujet : un jardin ou une terrasse en ville', photos: [
+  { slug: 'teck', nom: 'Teck', mois: 'juillet', vise: 'nouveau sujet : un jardin ou une terrasse en ville', photos: [
     { p: 'photo-1681103363236-fdbb1237bcc5', credit: '@thesmolbeann' },
     { p: 'photo-1570017786079-d143ee05961c', credit: '@kevindous' },
     { p: 'photo-1662261373814-307ac452cd6c', credit: '@tex450' },

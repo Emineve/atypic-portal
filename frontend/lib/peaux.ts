@@ -67,15 +67,10 @@ export const PEAUX: Record<string, Peau> = {
     },
     surMur: '#f1f8fa', encre: '#0f2a36', papier: '#eef5f7', moyen: '#cfe2e8', gris: '#3f5a65',
   },
-  // un mur de pierres sèches : des assises régulières, des pierres de longueurs inégales
-  'pierre-seche': {
-    mur: {
-      backgroundColor: '#cdb98c',
-      backgroundImage: 'linear-gradient(to bottom, #9a8760 0 3px, transparent 3px), conic-gradient(from 0deg at 3px 38px, transparent 0 270deg, #9a8760 270deg), conic-gradient(from 0deg at 3px 38px, transparent 0 270deg, #9a8760 270deg)',
-      backgroundSize: '100% 38px, 170px 76px, 110px 76px',
-      backgroundPosition: '0 0, 0 0, 40px 38px',
-    },
-    surMur: '#2b2416', encre: '#2b2416', papier: '#f7f2e6', moyen: '#e6dabd', gris: '#5b4f37',
+  // une terrasse en teck : de longues lames posées à joints décalés
+  teck: {
+    mur: { backgroundColor: '#8f5f3b', ...quinconce('#6b4226', 420, 46, 3) },
+    surMur: '#fbf3e8', encre: '#2a1a10', papier: '#f7f0e8', moyen: '#e3cdb6', gris: '#5c4433',
   },
   // un sol de carreaux de ciment, en damier doux
   'seconde-vie': {
@@ -134,7 +129,7 @@ export const PHOTOS: Record<string, PhotoOuverture> = {
   'verriere': { src: 'https://images.unsplash.com/photo-1568233554441-71af3bbb4f7c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft lumineux ouvert par de grandes baies vitrées' },
   'zinc': { src: 'https://images.unsplash.com/photo-1679231926687-6bc6279e1e5b?w=2400&q=80&auto=format&fit=crop', alt: 'Les toits de Paris au coucher du soleil', credit: 'Timelab / Unsplash' },
   'a-flot': { src: 'https://images.unsplash.com/photo-1583937210305-67183a60e597?w=2400&q=80&auto=format&fit=crop', alt: 'Une péniche amarrée sur la Seine, vue sous l’arche d’un pont', credit: 'Robin Benzrihem / Unsplash' },
-  // Pierre sèche : pas de photo tant qu'un jardin ou une terrasse n'a pas été choisi (le thème a changé de sujet le 1er décembre 2026) ; la page ouvre sur le mur dessiné
+  // Teck : pas de photo tant qu'un jardin ou une terrasse n'a pas été choisi (le thème a changé de sujet le 1er décembre 2026) ; la page ouvre sur le mur dessiné
   'etabli': { src: 'https://images.unsplash.com/photo-1591285687558-632ddc5e026a?w=2400&q=80&auto=format&fit=crop', alt: 'Un atelier de travail baigné de lumière, établis et outils', credit: 'Devin Berko / Unsplash' },
   'pilotis': { src: 'https://images.unsplash.com/photo-1760485275913-158eb385d5b6?w=2400&q=80&auto=format&fit=crop', alt: 'La villa Savoye de Le Corbusier, posée sur ses pilotis', credit: 'valentin ciccarone / Unsplash' },
   'parpaing': { src: 'https://images.unsplash.com/photo-1586711696425-561bb5fd9f81?w=2400&q=80&auto=format&fit=crop', alt: 'Un coin salon aménagé sous une fenêtre, dans un petit espace', credit: 'Andrea Davis / Unsplash' },
@@ -156,6 +151,6 @@ export const photoAccueilDe = (slug: string): PhotoOuverture | undefined => PHOT
 // Le thème du moment : celui du mois en cours, et Béton ciré tant que le premier numéro n'est pas paru (janvier 2027)
 export function slugDuMoment(maintenant = new Date()): string {
   if (maintenant.getFullYear() < 2027) return 'beton-cire';
-  const ordre = ['beton-cire', 'brique', 'verriere', 'cour-pavee', 'zinc', 'a-flot', 'pierre-seche', 'seconde-vie', 'etabli', 'pilotis', 'parpaing', 'laiton'];
+  const ordre = ['beton-cire', 'brique', 'verriere', 'cour-pavee', 'zinc', 'a-flot', 'teck', 'seconde-vie', 'etabli', 'pilotis', 'parpaing', 'laiton'];
   return ordre[maintenant.getMonth()];
 }

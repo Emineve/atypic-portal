@@ -89,8 +89,8 @@ export const ARTICLES_DU_THEME: Record<string, string[]> = {
     'acheter-un-atelier-d-artiste',
     'veranda-jardin-d-hiver-autorisations',
   ],
-  // Pierre sèche : les jardins et les terrasses (décision d'Evrard du 1er décembre 2026 ; les granges et les moulins sont passés à Seconde vie)
-  'pierre-seche': [
+  // Teck : les jardins et les terrasses (décision d'Evrard du 1er décembre 2026 ; les granges et les moulins sont passés à Seconde vie)
+  'teck': [
     'terrasse-jardin-jouissance-privative',
     'jacuzzi-bassin-sur-une-terrasse',
     'veranda-jardin-d-hiver-autorisations',
@@ -117,7 +117,7 @@ export const SUJET_DU_THEME: Record<string, string> = {
   'a-flot': 'des péniches',
   pilotis: 'des maisons d’architecte',
   'cour-pavee': 'des fonds de cour',
-  'pierre-seche': 'des jardins et des terrasses',
+  'teck': 'des jardins et des terrasses',
   etabli: 'des lieux où travailler',
 };
 

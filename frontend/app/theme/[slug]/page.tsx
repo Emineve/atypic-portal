@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import ThemeVue from '../../lettre/ThemeVue';
 import { NEWSLETTERS } from '../../../lib/newsletters';
 import { partage } from '../../../lib/partage';
@@ -25,6 +25,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 }
 
 export default async function ThemePage({ params }: { params: { slug: string } }) {
+  // le thème de juillet s'est d'abord appelé « Pierre sèche » : son ancienne adresse mène à la nouvelle
+  if (params.slug === 'pierre-seche') permanentRedirect('/theme/teck');
   const theme = NEWSLETTERS.find((n) => n.slug === params.slug);
   if (!theme) notFound();
   const annonces = await getAnnonces(theme.slug);
