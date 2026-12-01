@@ -13,6 +13,8 @@ import { sujetCourt } from '../../lib/themeArticles';
 export default function Abonnement() {
   const [email, setEmail] = useState('');
   const [choix, setChoix] = useState<string[]>([]);
+  // l'alerte annonces : un mail par semaine avec les nouveaux biens des thèmes cochés ; jamais cochée d'office
+  const [annonces, setAnnonces] = useState(false);
   const [etat, setEtat] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
 
   // Venu d'une page thème (« Recevoir ce numéro ») : ce thème arrive déjà coché, et la page s'ouvre sur la grille des thèmes
@@ -38,7 +40,7 @@ export default function Abonnement() {
     e.preventDefault();
     setEtat('busy');
     try {
-      const { data, error } = await getSupabase().rpc('subscribe_letters', { p_email: email, p_consent: true, p_letters: choix, p_source: 'lettre-recevoir' });
+      const { data, error } = await getSupabase().rpc('subscribe_letters', { p_email: email, p_consent: true, p_letters: choix, p_source: 'lettre-recevoir', p_annonces: annonces });
       setEtat(!error && data === true ? 'done' : 'error');
     } catch {
       setEtat('error');
@@ -62,6 +64,7 @@ export default function Abonnement() {
             .
           </p>
         )}
+        {annonces && <p className="mt-5 text-lg leading-relaxed text-stone-700">Vous recevrez aussi, une fois par semaine, les nouvelles annonces de vos thèmes.</p>}
         <p className="mt-7 text-lg">
           <a href="/" className="underline decoration-stone-900 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Voir les douze thèmes →</a>
         </p>
@@ -104,6 +107,15 @@ export default function Abonnement() {
           })}
         </ul>
       </fieldset>
+
+      {/* l'alerte annonces, en plus de la newsletter : une case à cocher, jamais cochée d'office */}
+      <label className="mt-10 flex cursor-pointer items-start gap-4 border-2 border-stone-900 bg-white p-4 md:max-w-2xl">
+        <input type="checkbox" checked={annonces} onChange={(e) => setAnnonces(e.target.checked)} className="mt-1 h-6 w-6 flex-none accent-[#1F1E1C]" />
+        <span>
+          <span className="block text-lg font-bold leading-snug text-stone-900">Recevoir aussi les nouvelles annonces de mes thèmes</span>
+          <span className="mt-1 block text-base leading-snug text-stone-700">Un mail par semaine, seulement quand il y a du nouveau. {choix.length === 0 ? 'Sans thème coché, vous recevrez les annonces de tous les thèmes.' : 'Vous pouvez l’arrêter à tout moment, sans quitter la newsletter.'}</span>
+        </span>
+      </label>
 
       {/* l'e-mail juste au-dessus du bouton : on choisit ses thèmes, on donne son adresse, on s'abonne, sans remonter */}
       <div className="mt-10">
