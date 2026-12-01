@@ -231,7 +231,7 @@ export default async function LetterHome() {
 
       <section className={BLOC} aria-labelledby="questions">
         <div className={LARGEUR}>
-          <h2 id="questions" className={H2} style={TITRE}>Vos questions, nos réponses</h2>
+          <h2 id="questions" className={H2} style={TITRE}>Vos questions fréquentes</h2>
           <div className="mt-8 max-w-3xl border-t-[3px]" style={filet}>
             {QUESTIONS.map(([q, r], i) => (
               <details key={q} open={i === 0} className="group border-b" style={filet}>
