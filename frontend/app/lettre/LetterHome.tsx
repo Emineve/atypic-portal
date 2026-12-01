@@ -165,7 +165,7 @@ export default async function LetterHome() {
           <div className={LARGEUR}>
             <h2 id="annonces-moment" className={H2} style={TITRE}>Les annonces du moment</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: peau.gris }}>
-              Des biens repérés chez les agences, que nous n’avons pas visités. {total > annonces.length ? `${total} annonces en ce moment, classées par thème.` : 'Tous thèmes confondus.'}
+              Des biens repérés chez les agences ou les particuliers, que nous n’avons pas visités. {total > annonces.length ? `${total} annonces en ce moment, classées par thème.` : 'Tous thèmes confondus.'}
             </p>
             <ul className="mt-10 border-y-[3px] md:mt-14" style={filet}>
               {annonces.map(({ a, nom }, i) => (
