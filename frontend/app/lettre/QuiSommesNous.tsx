@@ -1,3 +1,4 @@
+import { Caveat } from 'next/font/google';
 import SiteHeader from '../SiteHeader';
 import Fusain, { type FusainKind } from '../equipe/Fusain';
 import { NEWSLETTERS } from '../../lib/newsletters';
@@ -7,6 +8,9 @@ import { NEWSLETTERS } from '../../lib/newsletters';
 // ce que nous faisons (trois verbes, puis les gens de métier), le nom, notre rôle, la conviction.
 // Le ton : on accompagne l'acheteur, on ne lui fait jamais peur et on n'oppose Loftissime à personne.
 
+
+// L'écriture au feutre de « Notre conviction » (variante A choisie par Evrard, sans signature)
+const feutre = Caveat({ subsets: ['latin'], weight: ['500', '700'], display: 'swap' });
 
 // Trois verbes, dans l'ordre où les choses se font
 const GESTES: [string, string][] = [
@@ -118,10 +122,10 @@ export default function QuiSommesNous() {
         </section>
 
         {/* la conviction, seule et en grand : c'est la phrase qu'on retient */}
-        <section className="mt-20 rounded-[14px] border-2 border-stone-900 bg-[#F6CF4E] px-7 py-10 shadow-[6px_6px_0_#1F1E1C] md:mt-28 md:px-14 md:py-16">
+        <section className="mt-20 bg-[#F6CF4E] px-7 py-10 md:mt-28 md:px-14 md:py-16">
           <p className="text-[15px] font-medium text-stone-800">Notre conviction</p>
-          <p className="mt-4 max-w-4xl font-serif text-3xl leading-[1.15] tracking-tight text-stone-900 md:text-5xl md:leading-[1.1]">
-            Habiter un lieu qui ne ressemble à aucun autre n’est pas réservé à quelques-uns. <span className="italic">Il faut oser, faire ses comptes et être bien accompagné. Alors on y arrive.</span>
+          <p className={`mt-5 max-w-4xl text-[2.3rem] leading-[1.15] text-stone-900 md:text-[3.4rem] ${feutre.className}`}>
+            Habiter un lieu qui ne ressemble à aucun autre n’est pas réservé à quelques-uns. Il faut oser, faire ses comptes et être bien accompagné. Alors on y arrive.
           </p>
         </section>
       </main>
