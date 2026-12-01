@@ -6,6 +6,7 @@ import { peauDe } from '../../lib/peaux';
 import { sujetCourt } from '../../lib/themeArticles';
 import { Matiere, libelleFiltre, pastilleFiltre } from '../Filtres';
 import LocationPicker from '../LocationPicker';
+import { getSupabase } from '../../lib/supabase';
 
 // Le catalogue : deux filtres (le thème, le lieu), puis les biens en cartes.
 // Le filtrage se fait dans le navigateur, sans recharger la page ; l'adresse garde le choix (?theme=brique&loc=paris-11e),
@@ -134,6 +135,8 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
             )}
           </div>
 
+          <Alerte theme={theme} loc={loc} resume={[nomTheme || 'Tous les thèmes', nomLieu || 'partout en France'].join(' · ')} />
+
           {n === 0 ? (
             <div className="mt-10 border-[3px] px-6 py-12 text-center md:py-16" style={{ borderColor: ENCRE }}>
               <p className="text-3xl md:text-4xl" style={TITRE}>Rien pour l’instant, ici.</p>
@@ -204,5 +207,63 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
         </span>
       </a>
     </li>
+  );
+}
+
+// L'alerte : être prévenu par mail des nouveaux biens de la sélection en cours (le type de bien et les lieux, rien d'autre).
+// Un mail par semaine, seulement s'il y a du nouveau. Ce n'est pas un abonnement à la newsletter.
+function Alerte({ theme, loc, resume }: { theme: string; loc: string[]; resume: string }) {
+  const [ouvert, setOuvert] = useState(false);
+  const [email, setEmail] = useState('');
+  const [etat, setEtat] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
+
+  async function creer(e: React.FormEvent) {
+    e.preventDefault();
+    setEtat('busy');
+    try {
+      const { data, error } = await getSupabase().rpc('subscribe_annonces', { p_email: email, p_consent: true, p_themes: theme ? [theme] : [], p_locations: loc, p_source: 'annonces' });
+      setEtat(!error && data === true ? 'done' : 'error');
+    } catch {
+      setEtat('error');
+    }
+  }
+
+  if (etat === 'done') {
+    return (
+      <p role="status" className="mt-6 border-[3px] bg-[#F6CF4E] px-5 py-4 text-lg font-semibold" style={{ borderColor: ENCRE }}>
+        Alerte créée : {resume}. Vous recevrez un mail par semaine, seulement quand il y a du nouveau.
+      </p>
+    );
+  }
+  if (!ouvert) {
+    return (
+      <p className="mt-6">
+        <button type="button" onClick={() => setOuvert(true)} className="bg-[#F6CF4E] px-5 py-3.5 text-lg font-bold [@media(hover:hover)]:hover:bg-[#ffdf6b]" style={{ color: ENCRE }}>
+          Créer une alerte
+        </button>
+        <span className="ml-4 hidden text-base sm:inline" style={{ color: GRIS }}>Recevez par mail les nouveaux biens de cette sélection.</span>
+      </p>
+    );
+  }
+  return (
+    <form onSubmit={creer} className="mt-6 border-[3px] bg-white px-5 py-5 md:px-6" style={{ borderColor: ENCRE }}>
+      <p className="text-2xl leading-tight" style={GRAS}>Créer une alerte</p>
+      <p className="mt-2 text-lg leading-snug">
+        Pour : <strong>{resume}</strong>. <span style={{ color: GRIS }}>Changez les filtres ci-dessus pour ajuster.</span>
+      </p>
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <label className="flex-1">
+          <span className="sr-only">Votre e-mail</span>
+          <input type="email" required autoFocus autoComplete="email" inputMode="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} className="h-14 w-full border-2 bg-white px-4 text-lg outline-none focus:bg-[#F4F2EE]" style={{ borderColor: ENCRE }} />
+        </label>
+        <button type="submit" disabled={etat === 'busy'} className="h-14 bg-[#1f1e1c] px-6 text-lg font-bold text-[#F6CF4E] disabled:opacity-60">
+          {etat === 'busy' ? 'Un instant…' : 'Créer mon alerte'}
+        </button>
+      </div>
+      <p className="mt-3 text-sm leading-relaxed" style={{ color: GRIS }}>
+        Un mail par semaine, seulement quand il y a du nouveau. Votre adresse ne sert qu’à cela, et chaque mail permet d’arrêter l’alerte en un clic.
+      </p>
+      {etat === 'error' && <p role="alert" className="mt-2 text-sm text-red-700">L’alerte n’a pas pu être créée. Vérifiez votre adresse et réessayez.</p>}
+    </form>
   );
 }
