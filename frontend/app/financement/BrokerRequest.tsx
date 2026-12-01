@@ -78,7 +78,7 @@ export default function BrokerRequest({ price, down, years, monthly }: Props) {
                 Être contacté(e)
               </button>
             )}
-            {status !== 'done' && open && (
+            {open && (
             <form onSubmit={onSubmit} className="mt-8">
           <div className="grid max-w-md gap-4">
             <label className={label}>
