@@ -104,9 +104,15 @@ ${k.total != null ? total('Le vrai prix', eur(k.total)) : ''}`));
 
   const profil: [string, string | undefined][] = [['Qui', c.profil_qui], ['Métier', c.profil_metier], ['Revenus', c.profil_revenus], ['Apport', c.profil_apport]];
   if (profil.some(([, v]) => a(v))) {
-    const cell = ([l, v]: [string, string | undefined]) => `<td width="50%" valign="top" style="background:#ffffff;border:1px solid ${INK};padding:12px 14px;"><span style="font-family:${SANS};font-size:12px;color:${GRIS};">${l}</span><br><span style="font-family:${SANS};font-size:16px;font-weight:bold;color:${INK};">${esc(v)}</span></td>`;
+    // un petit personnage plutôt que quatre cases : seul, seule, à deux ou en famille, d'après la ligne « Qui »
+    const qui = (c.profil_qui || '').toLowerCase();
+    const figure = /enfant|famille|fils|fille|bébé/.test(qui) ? 'famille' : /couple|à deux|a deux|mari|épou|compagn|conjoint| et /.test(qui) ? 'couple' : /seule|\belle\b|madame|femme/.test(qui) ? 'seule' : 'seul';
+    const suite = [c.profil_metier, c.profil_revenus, a(c.profil_apport) ? `${c.profil_apport} d’apport` : undefined].filter(a).map((v) => esc(v));
     rows.push(`<tr><td style="padding:34px 24px 0;${TITRE}font-size:24px;line-height:1.1;color:${INK};">Qui pourrait l’acheter&nbsp;? <span style="color:${GRIS};">On a imaginé quelqu’un.</span></td></tr>
-<tr><td style="padding:6px 18px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="6" style="border-collapse:separate;"><tr>${cell(profil[0])}${cell(profil[1])}</tr><tr>${cell(profil[2])}${cell(profil[3])}</tr></table></td></tr>`);
+<tr><td style="padding:14px 24px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td width="120" valign="bottom" style="padding:0 16px 0 0;"><img src="${SITE}/lettre/acheteur-${figure}.png?v=1" width="120" height="110" alt="" style="display:block;border:0;"></td>
+<td valign="middle" style="font-family:${SANS};font-size:16px;line-height:1.5;color:${INK};">${a(c.profil_qui) ? `<strong style="font-size:19px;">${esc(c.profil_qui)}</strong><br>` : ''}${suite.join('<br>')}</td>
+</tr></table></td></tr>`);
   }
   if (a(c.courtier_mots)) {
     rows.push(`<tr><td style="padding:14px 24px 0;${texte}"><strong>Ce que ${a(c.courtier_nom) ? esc(c.courtier_nom) : 'le courtier'} négocierait pour lui&nbsp;:</strong> ${esc(c.courtier_mots)}</td></tr>`);

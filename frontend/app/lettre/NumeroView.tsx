@@ -64,6 +64,8 @@ export default function NumeroView({ numero, c, items, brouillon = false }: { nu
     ['Apport', c.profil_apport, 'ce qu’il a de côté'],
   ];
   const aProfil = profil.some(([, v]) => a(v));
+  const qui = (c.profil_qui || '').toLowerCase();
+  const figure = /enfant|famille|fils|fille|bébé/.test(qui) ? 'famille' : /couple|à deux|a deux|mari|épou|compagn|conjoint| et /.test(qui) ? 'couple' : /seule|\belle\b|madame|femme/.test(qui) ? 'seule' : 'seul';
   const aMois = k.mois != null;
   const aVigilance = a(c.vigilance_question);
   const video = (
@@ -179,13 +181,15 @@ export default function NumeroView({ numero, c, items, brouillon = false }: { nu
         {(aProfil || brouillon) && (
           <>
             <h3 className="mt-8 font-serif text-[22px] leading-tight">Qui pourrait l’acheter ? <span className="italic text-[#74695A]">On a imaginé quelqu’un.</span></h3>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {profil.map(([label, v, ph]) => (
-                <div key={label} className="rounded-[10px] border border-[#E3D9C6] bg-white px-3.5 py-3">
-                  <div className="text-xs leading-tight text-[#74695A]">{label}</div>
-                  <div className="mt-0.5 font-serif text-[17px] leading-snug"><T v={v} ph={ph} /></div>
-                </div>
-              ))}
+            {/* un petit personnage plutôt que quatre cases, comme dans le mail */}
+            <div className="mt-4 flex items-end gap-4">
+              <img src={`/lettre/acheteur-${figure}.png?v=1`} width={120} height={110} alt="" className="block flex-none" />
+              <div className="text-base leading-normal">
+                <div className="text-[19px] font-bold leading-snug"><T v={c.profil_qui} ph="un prénom, un âge, seul ou à deux" /></div>
+                <div><T v={c.profil_metier} ph="la profession, le type de contrat" /></div>
+                <div><T v={c.profil_revenus} ph="par mois, nets" /></div>
+                <div><T v={c.profil_apport} ph="ce qu’il a de côté" />{a(c.profil_apport) ? ' d’apport' : ''}</div>
+              </div>
             </div>
           </>
         )}
