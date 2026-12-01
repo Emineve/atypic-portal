@@ -178,7 +178,7 @@ export default async function LetterHome() {
                         {[`${a.type}${a.travaux ? `, ${a.travaux}` : ''}`, a.surface].filter(Boolean).join(' · ')}
                       </span>
                     </span>
-                    <span className="flex flex-col items-start gap-3">
+                    <span className="flex flex-col items-start gap-3 md:items-end">
                       <span className="text-[1.75rem] leading-none md:text-[2.4rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, '\u00a0') : 'Prix sur demande'}</span>
                       <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
                         Voir l’annonce <span aria-hidden>↗</span>
