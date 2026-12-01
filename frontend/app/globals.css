@@ -21,6 +21,25 @@ body {
   font-style: normal;
 }
 
+/* Hors des titres, l'ancienne serif disparaît aussi : intertitres de cartes, chiffres, prix et accroches prennent
+   la même police étroite, un cran moins grasse (comme les sous-titres des pages thème). */
+.font-serif:not(:is(h1, h2, h3)):not(:is(h1, h2, h3) *) {
+  font-family: var(--font-titre), var(--font-sans), system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: -0.005em;
+}
+.font-serif:not(:is(h1, h2, h3)):not(:is(h1, h2, h3) *) :is(.italic, em),
+.font-serif.italic:not(:is(h1, h2, h3)) {
+  font-style: normal;
+}
+/* Les paragraphes de lecture écrits en serif (chapeaux d'articles) passent dans la police du texte, en demi-gras */
+.font-serif.leading-relaxed {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 500;
+  font-stretch: 100%;
+}
+
 /* Sur téléphone, l'iPhone zoome toute la page dès qu'on touche un champ dont le texte
    fait moins de 16 px, et ne revient pas en arrière. On fixe donc 16 px pour tous les champs. */
 @media (max-width: 767px) {
