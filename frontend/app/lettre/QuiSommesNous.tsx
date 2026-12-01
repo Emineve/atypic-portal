@@ -54,8 +54,8 @@ export default function QuiSommesNous() {
               <li key={n.slug}>
                 <a href={`/theme/${n.slug}`} className="group block">
                   <span className="block aspect-[4/5] rounded-[10px] border-2 border-stone-900 shadow-[3px_3px_0_#1F1E1C]" style={n.matiere} />
-                  <span className="mt-3 block text-[13px] text-stone-500">N° {n.mois}</span>
-                  <span className="block font-serif text-[15px] italic leading-tight text-stone-900 underline-offset-4 group-hover:underline">{n.nom}</span>
+                  <span className="mt-3 hidden text-[13px] text-stone-500 sm:block">N° {n.mois}</span>
+                  <span className="mt-3 block font-serif text-[15px] italic leading-tight text-stone-900 underline-offset-4 group-hover:underline sm:mt-0">{n.nom}</span>
                 </a>
               </li>
             ))}
