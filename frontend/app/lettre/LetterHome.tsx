@@ -151,7 +151,7 @@ export default async function LetterHome() {
               <li key={n.slug}>
                 <Link href={`/theme/${n.slug}`} className="group flex min-h-[11rem] flex-col justify-end p-4 sm:min-h-[15rem] sm:p-7 md:min-h-[19rem]" style={{ ...p.mur, color: tonSurTon(p) }}>
                   {/* le numéro et le nom du thème sur une ligne, puis en grand ce qu'on y trouve */}
-                  <span className="text-lg leading-tight sm:text-2xl" style={GRAS}>Newsletter n° {n.mois} · {n.nom}</span>
+                  <span className="text-lg leading-tight sm:text-2xl" style={GRAS}>n° {n.mois} · {n.nom}</span>
                   <span className="mt-2 text-[1.7rem] leading-[0.95] underline-offset-8 group-hover:underline sm:text-[2.6rem] md:text-[3rem]" style={TITRE}>{sujetCourt(n.slug)}</span>
                 </Link>
               </li>
@@ -165,7 +165,7 @@ export default async function LetterHome() {
           <div className={LARGEUR}>
             <h2 id="annonces-moment" className={H2} style={TITRE}>Les annonces du moment</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: peau.gris }}>
-              Des biens repérés chez les agences, que nous n’avons pas visités. {total > annonces.length ? `${total} annonces en ce moment, classées par thème.` : 'Tous thèmes confondus.'}
+              Des biens repérés chez les agences ou les particuliers, que nous n’avons pas visités. {total > annonces.length ? `${total} annonces en ce moment, classées par thème.` : 'Tous thèmes confondus.'}
             </p>
             <ul className="mt-10 border-y-[3px] md:mt-14" style={filet}>
               {annonces.map(({ a, nom }, i) => (
@@ -231,7 +231,7 @@ export default async function LetterHome() {
 
       <section className={BLOC} aria-labelledby="questions">
         <div className={LARGEUR}>
-          <h2 id="questions" className={H2} style={TITRE}>Vos questions, nos réponses</h2>
+          <h2 id="questions" className={H2} style={TITRE}>Vos questions fréquentes</h2>
           <div className="mt-8 max-w-3xl border-t-[3px]" style={filet}>
             {QUESTIONS.map(([q, r], i) => (
               <details key={q} open={i === 0} className="group border-b" style={filet}>

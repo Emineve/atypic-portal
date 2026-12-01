@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { getSupabase } from '../../lib/supabase';
 import { FIELD, LABEL } from '../../lib/form';
 import { NEWSLETTERS } from '../../lib/newsletters';
 import { sujetCourt } from '../../lib/themeArticles';
 
-// La page d'abonnement : un e-mail, puis les thèmes qui intéressent le plus. On reçoit les douze numéros dans tous les cas ;
+// La page d'abonnement : les thèmes qui intéressent le plus, puis l'e-mail juste au-dessus du bouton. On reçoit les douze numéros dans tous les cas ;
 // les thèmes cochés nous disent quoi creuser. Un seul envoi, un seul bouton.
 
 export default function Abonnement() {
@@ -22,6 +22,15 @@ export default function Abonnement() {
     setChoix((c) => (c.includes(t) ? c : [...c, t]));
     requestAnimationFrame(() => document.getElementById('themes')?.scrollIntoView({ block: 'start' }));
   }, []);
+
+  // Après l'envoi, le long formulaire laisse place à un court message : on ramène ce message en haut de l'écran, sous l'en-tête,
+  // sinon on reste en bas de page et son début est caché.
+  const merci = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (etat !== 'done') return;
+    merci.current?.scrollIntoView({ block: 'start' });
+    merci.current?.focus({ preventScroll: true });
+  }, [etat]);
 
   const basculer = (slug: string) => setChoix((c) => (c.includes(slug) ? c.filter((x) => x !== slug) : [...c, slug]));
 
@@ -39,7 +48,7 @@ export default function Abonnement() {
   if (etat === 'done') {
     const retenus = NEWSLETTERS.filter((n) => choix.includes(n.slug));
     return (
-      <div role="status" className="mt-10 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#1F1E1C] md:mt-14 md:p-10">
+      <div ref={merci} tabIndex={-1} role="status" className="scroll-mt-28 outline-none md:scroll-mt-36 mt-10 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#1F1E1C] md:mt-14 md:p-10">
         <p className="font-serif text-4xl italic leading-none text-stone-900 md:text-5xl">Bienvenue à bord !</p>
         <p className="mt-4 font-serif text-2xl leading-snug text-stone-900">Vous êtes des nôtres. Le premier numéro arrivera dans votre boîte mail en janvier.</p>
         {retenus.length > 0 && (
@@ -53,18 +62,16 @@ export default function Abonnement() {
             .
           </p>
         )}
+        <p className="mt-7 text-lg">
+          <a href="/" className="underline decoration-stone-900 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Voir les douze thèmes →</a>
+        </p>
       </div>
     );
   }
 
   return (
     <form onSubmit={envoyer} className="mt-10 md:mt-14">
-      <label className={`${LABEL} max-w-md`}>
-        Votre e-mail <span aria-hidden="true">*</span>
-        <input type="email" required autoComplete="email" inputMode="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} className={`${FIELD} !h-14`} />
-      </label>
-
-      <fieldset id="themes" className="scroll-mt-24 mt-12 border-t border-stone-900 pt-4 md:mt-16">
+      <fieldset id="themes" className="scroll-mt-24 border-t border-stone-900 pt-4 md:mt-16">
         <legend className="sr-only">Les thèmes qui vous intéressent le plus</legend>
         <div className="grid gap-x-12 gap-y-3 md:grid-cols-[1fr_1.2fr]">
           <h2 aria-hidden className="font-serif text-3xl leading-[1.1] md:text-4xl">
@@ -98,8 +105,13 @@ export default function Abonnement() {
         </ul>
       </fieldset>
 
+      {/* l'e-mail juste au-dessus du bouton : on choisit ses thèmes, on donne son adresse, on s'abonne, sans remonter */}
       <div className="mt-10">
-        <button type="submit" disabled={etat === 'busy'} className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-stone-900 bg-[#F6CF4E] px-8 text-base font-semibold text-stone-900 shadow-[4px_4px_0_#1F1E1C] transition [@media(hover:hover)]:hover:bg-[#EFC22F] active:bg-[#EFC22F] disabled:opacity-50 sm:w-auto">
+        <label className={`${LABEL} max-w-md`}>
+          Votre e-mail <span aria-hidden="true">*</span>
+          <input type="email" required autoComplete="email" inputMode="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} className={`${FIELD} !h-14`} />
+        </label>
+        <button type="submit" disabled={etat === 'busy'} className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-stone-900 bg-[#F6CF4E] px-8 text-base font-semibold text-stone-900 shadow-[4px_4px_0_#1F1E1C] transition [@media(hover:hover)]:hover:bg-[#EFC22F] active:bg-[#EFC22F] disabled:opacity-50 sm:w-auto mt-5">
           {etat === 'busy' ? 'Inscription…' : 'Je m’abonne'}
           <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
         </button>

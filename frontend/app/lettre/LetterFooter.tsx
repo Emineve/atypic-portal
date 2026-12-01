@@ -6,7 +6,7 @@ export default function LetterFooter() {
       <div className="max-w-6xl mx-auto px-6 pt-14 pb-10 md:pt-20">
         <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-10">
           <div>
-            <a href="/" aria-label="Loftissime, retour à l'accueil" className="block font-logo text-4xl md:text-5xl font-semibold tracking-tight leading-none text-[#F4F2EE]">
+            <a href="/" aria-label="Loftissime, retour à l'accueil" className="block text-5xl md:text-6xl leading-none text-[#F4F2EE]" style={{ fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '68%', letterSpacing: '-0.03em' }}>
               loftissime.
             </a>
             <p className="mt-5 font-serif text-xl md:text-2xl leading-none">
