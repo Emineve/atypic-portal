@@ -51,6 +51,18 @@ h1.font-serif {
   font-stretch: 100%;
 }
 
+/* Les boutons de tout le site suivent ceux des pages thème : des aplats à angles droits, sans ombre décalée, en gras.
+   Le jaune pour l'action principale, l'encre pour la secondaire. (L'administration garde ses propres boutons.) */
+:is(a, button, input[type='submit'])[class*='rounded']:not(.admin-zone *) {
+  border-radius: 0 !important;
+}
+:is(a, button, input[type='submit'])[class*='rounded'][class*='shadow-[']:not(.admin-zone *) {
+  box-shadow: none !important;
+}
+:is(a, button, input[type='submit'])[class*='rounded']:is(.bg-\[\#F6CF4E\], .bg-stone-900, .bg-\[\#1F1E1C\], .bg-\[\#1f1e1c\]):not(.admin-zone *) {
+  font-weight: 800;
+}
+
 /* Sur téléphone, l'iPhone zoome toute la page dès qu'on touche un champ dont le texte
    fait moins de 16 px, et ne revient pas en arrière. On fixe donc 16 px pour tous les champs. */
 @media (max-width: 767px) {
