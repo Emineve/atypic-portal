@@ -48,18 +48,15 @@ export default async function ToutesLesAnnonces() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/25" />
         <div className="relative w-full px-6 pb-12 pt-36 md:pb-16">
           <div className="mx-auto max-w-6xl">
-            <p className="text-lg font-semibold md:text-xl">{maj ? `Mis à jour le ${maj}` : 'Les biens repérés'}</p>
-            <h1 className="mt-3 text-[3.4rem] leading-[0.88] sm:text-7xl md:text-8xl lg:text-[9.5rem]" style={TITRE}>
-              Toutes
+            {/* le nombre de biens fait le titre : c'est l'information, et elle se met à jour toute seule */}
+            <h1 className="text-[3.6rem] leading-[0.86] sm:text-7xl md:text-8xl lg:text-[9.5rem]" style={TITRE}>
+              <span className="text-[#F6CF4E]">{annonces.length}</span> biens atypiques
               <br />
-              les annonces
+              à vendre
             </h1>
-            <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-3">
-              <span className="text-7xl leading-[0.8] text-[#F6CF4E] md:text-9xl" style={TITRE}>{annonces.length}</span>
-              <p className="max-w-md text-lg font-semibold leading-snug md:text-xl">
-                biens atypiques à vendre en ce moment, chez {agences} agences et entre particuliers.
-              </p>
-            </div>
+            <p className="mt-7 max-w-xl text-lg font-semibold leading-snug md:text-xl">
+              Chez {agences} agences et entre particuliers{maj ? `, mis à jour le ${maj}` : ''}.
+            </p>
           </div>
         </div>
       </header>
