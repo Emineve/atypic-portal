@@ -100,7 +100,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
             <h2 id="titre-annonces" className={H2} style={TITRE}>Les annonces du moment</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: peau.gris }}>
               Des biens repérés pour ce thème, que nous n’avons pas visités. Chaque lien mène à l’annonce d’origine.
-              {maj ? ` Mise à jour du ${maj}.` : ''}
+              {maj ? ` Dernière mise à jour, le ${maj}.` : ''}
             </p>
             <ul className="mt-10 border-y-[3px] md:mt-14" style={filet}>
               {annonces.map((a, i) => (
