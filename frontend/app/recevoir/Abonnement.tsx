@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { getSupabase } from '../../lib/supabase';
 import { FIELD, LABEL } from '../../lib/form';
@@ -23,6 +23,15 @@ export default function Abonnement() {
     requestAnimationFrame(() => document.getElementById('themes')?.scrollIntoView({ block: 'start' }));
   }, []);
 
+  // Après l'envoi, le long formulaire laisse place à un court message : on ramène ce message en haut de l'écran, sous l'en-tête,
+  // sinon on reste en bas de page et son début est caché.
+  const merci = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (etat !== 'done') return;
+    merci.current?.scrollIntoView({ block: 'start' });
+    merci.current?.focus({ preventScroll: true });
+  }, [etat]);
+
   const basculer = (slug: string) => setChoix((c) => (c.includes(slug) ? c.filter((x) => x !== slug) : [...c, slug]));
 
   async function envoyer(e: React.FormEvent) {
@@ -39,7 +48,7 @@ export default function Abonnement() {
   if (etat === 'done') {
     const retenus = NEWSLETTERS.filter((n) => choix.includes(n.slug));
     return (
-      <div role="status" className="mt-10 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#1F1E1C] md:mt-14 md:p-10">
+      <div ref={merci} tabIndex={-1} role="status" className="scroll-mt-28 outline-none md:scroll-mt-36 mt-10 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#1F1E1C] md:mt-14 md:p-10">
         <p className="font-serif text-4xl italic leading-none text-stone-900 md:text-5xl">Bienvenue à bord !</p>
         <p className="mt-4 font-serif text-2xl leading-snug text-stone-900">Vous êtes des nôtres. Le premier numéro arrivera dans votre boîte mail en janvier.</p>
         {retenus.length > 0 && (
@@ -53,6 +62,9 @@ export default function Abonnement() {
             .
           </p>
         )}
+        <p className="mt-7 text-lg">
+          <a href="/" className="underline decoration-stone-900 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Voir les douze thèmes →</a>
+        </p>
       </div>
     );
   }
