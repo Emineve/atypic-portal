@@ -180,7 +180,7 @@ export default async function LetterHome() {
                     <span className="flex flex-col items-start gap-3">
                       {a.prix && <span className="text-[1.75rem] leading-none md:text-[2.4rem]" style={TITRE}>{a.prix}</span>}
                       <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
-                        {a.agence.toLowerCase() === 'particulier' ? 'Vendu par son propriétaire' : `Voir chez ${a.agence}`} <span aria-hidden>↗</span>
+                        {a.agence.toLowerCase() === 'particulier' ? 'Vente entre particuliers' : `Voir chez ${a.agence}`} <span aria-hidden>↗</span>
                       </span>
                     </span>
                   </a>
