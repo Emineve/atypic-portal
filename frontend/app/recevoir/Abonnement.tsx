@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { getSupabase } from '../../lib/supabase';
 import { FIELD, LABEL } from '../../lib/form';
@@ -14,6 +14,14 @@ export default function Abonnement() {
   const [email, setEmail] = useState('');
   const [choix, setChoix] = useState<string[]>([]);
   const [etat, setEtat] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
+
+  // Venu d'une page thème (« Recevoir ce numéro ») : ce thème arrive déjà coché, et la page s'ouvre sur la grille des thèmes
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('theme');
+    if (!t || !NEWSLETTERS.some((n) => n.slug === t)) return;
+    setChoix((c) => (c.includes(t) ? c : [...c, t]));
+    requestAnimationFrame(() => document.getElementById('themes')?.scrollIntoView({ block: 'start' }));
+  }, []);
 
   const basculer = (slug: string) => setChoix((c) => (c.includes(slug) ? c.filter((x) => x !== slug) : [...c, slug]));
 
@@ -56,7 +64,7 @@ export default function Abonnement() {
         <input type="email" required autoComplete="email" inputMode="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} className={`${FIELD} !h-14`} />
       </label>
 
-      <fieldset className="mt-12 border-t border-stone-900 pt-4 md:mt-16">
+      <fieldset id="themes" className="scroll-mt-24 mt-12 border-t border-stone-900 pt-4 md:mt-16">
         <legend className="sr-only">Les thèmes qui vous intéressent le plus</legend>
         <div className="grid gap-x-12 gap-y-3 md:grid-cols-[1fr_1.2fr]">
           <h2 aria-hidden className="font-serif text-3xl leading-[1.1] md:text-4xl">

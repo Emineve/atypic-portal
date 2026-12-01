@@ -78,7 +78,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
           </h1>
           <p className="mt-7 max-w-2xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2rem]">{theme.sujet}</p>
           <div className="mt-10 flex flex-wrap gap-3 md:mt-14">
-            <Link href="/recevoir" className="bg-[#F6CF4E] px-6 py-4 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
+            <Link href={`/recevoir?theme=${theme.slug}#themes`} className="bg-[#F6CF4E] px-6 py-4 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
               Recevoir ce numéro
             </Link>
             {annonces.length > 0 && (
@@ -231,7 +231,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
             <h2 id="recevoir-numero" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Recevez ce numéro</h2>
             <p className="mt-6 max-w-xl text-xl leading-snug">Une newsletter, douze thèmes, un par mois. Vous choisissez ceux qui vous intéressent.</p>
           </div>
-          <Link href="/recevoir" className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
+          <Link href={`/recevoir?theme=${theme.slug}#themes`} className="bg-[#1f1e1c] px-8 py-5 text-xl font-extrabold text-[#F6CF4E] [@media(hover:hover)]:hover:bg-black">
             Choisir mes thèmes
           </Link>
         </div>
