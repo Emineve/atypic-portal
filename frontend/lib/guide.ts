@@ -8196,7 +8196,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       'Un loft ou un atelier d’artiste n’a pas de prix au mètre carré de référence. Les arguments qui pèsent vraiment dans une négociation, ceux qui ne pèsent rien, et le bon moment pour parler prix.',
     category: 'Visite et négociation',
     published: '2026-11-19',
-    updated: '2026-11-19',
+    updated: '2026-12-02',
     readMinutes: 7,
     intro:
       'Pour un trois-pièces classique, la négociation tient en une phrase : « le voisin s’est vendu moins cher ». Pour un atelier sous verrière ou un dernier étage avec terrasse, il n’y a pas de voisin. Le vendeur le sait, et il en joue. On négocie pourtant un bien atypique comme les autres, à condition de changer d’arguments : moins de moyennes, plus de faits.',
@@ -8252,6 +8252,8 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         title: 'Jusqu’où peut-on descendre ?',
         paragraphs: [
           'Il n’existe pas de pourcentage magique. Un bien juste, arrivé la semaine dernière, se vend au prix, parfois à plusieurs acheteurs à la fois. Un bien affiché trop haut depuis six mois se négocie nettement.',
+          'Un ordre de grandeur existe pourtant. Selon le baromètre publié par SeLoger le 1er décembre 2026, 77 % des ventes se concluent en France après une négociation, contre 67 % en 2022. La baisse obtenue est de 4,6 % en moyenne, contre 3,5 % en 2022. Discuter le prix est donc devenu la règle, et le faire n’a rien d’inconvenant.',
+          'Cette moyenne porte sur tous les logements. Elle ne dit rien d’un bien en particulier : un atelier rare et bien placé peut partir au prix affiché, un bien à reprendre entièrement peut se discuter bien au-delà.',
           'Fixez-vous deux chiffres avant de discuter : le prix que vous proposez, justifié poste par poste, et celui que vous ne dépasserez pas. Et gardez en tête qu’un bien rare ne revient pas toutes les semaines : perdre un coup de cœur pour une somme que vous auriez pu payer est aussi une mauvaise affaire.',
         ],
       },
@@ -8289,6 +8291,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     sources: [
       { label: 'Explorateur des ventes immobilières (données DVF, Etalab)', url: 'https://app.dvf.etalab.gouv.fr/' },
       { label: 'Justice.fr, « Offre d’achat d’un bien immobilier »', url: 'https://www.justice.fr/fiche/offre-achat-bien-immobilier' },
+      { label: 'The Connexion, « Eight out of ten homes in France sell at below asking price as buyers negotiate » (baromètre SeLoger du 1er décembre 2026)', url: 'https://www.connexionfrance.com/property/eight-out-of-ten-homes-in-france-sell-at-below-asking-price-as-buyers-negotiate/833196' },
     ],
   },
   {
