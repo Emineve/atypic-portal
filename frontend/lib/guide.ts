@@ -50,6 +50,57 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'evreux-ancienne-kommandantur-hotel-particulier-mis-en-vente-par-la-ville',
+    art: 'hotel',
+    title: 'À Évreux, la Ville cherche un acquéreur pour l’hôtel particulier qui abrita la Kommandantur',
+    description: 'À Évreux, la Ville met en vente un hôtel particulier du XIXe siècle, siège de l’administration allemande sous l’Occupation. Il est estimé à 220 000 euros.',
+    category: 'Hors norme',
+    tags: ['Parpaing', 'Seconde vie'],
+    published: '2026-12-02',
+    updated: '2026-12-02',
+    readMinutes: 3,
+    intro: 'Un hôtel particulier du XIXe siècle, tout près de l’hôtel de ville d’Évreux, dans l’Eure, cherche un repreneur. La Ville, qui en est propriétaire, le met en vente. Le bâtiment a une histoire lourde : il a abrité la Kommandantur, l’administration allemande, pendant l’Occupation. France 3 Normandie l’a raconté le 21 novembre 2026, ICI le 1er décembre. Les candidats ont jusqu’au 10 décembre pour se manifester.',
+    takeaways: [
+      'Le bien est un hôtel particulier du XIXe siècle, en centre-ville, en face de l’hôtel de ville selon France 3 Normandie.',
+      'Il a été estimé à 220 000 euros, d’après les deux sources.',
+      'La Ville souhaite qu’il soit conservé ; s’il ne pouvait pas l’être, une reconstruction à l’identique serait imposée.',
+      'Les candidatures sont attendues jusqu’au 10 décembre 2026 ; la Ville choisira ensuite un projet, pas seulement un prix.',
+    ],
+    sections: [
+      {
+        title: 'Quelle est l’histoire du bâtiment ?',
+        paragraphs: [
+          'Selon France 3 Normandie et ICI, l’hôtel particulier a été réquisitionné par l’occupant dès juin 1940 et a servi de siège à l’administration civile allemande. Après la Libération, la Ville l’a utilisé pour loger des sinistrés des bombardements, puis il a accueilli les sapeurs-pompiers à partir de 1954, avant des services municipaux.',
+          'Il est inoccupé depuis une vingtaine d’années et a été assez fortement endommagé lors des travaux du parking de la mairie, d’après ICI. Les sources ne donnent ni sa surface ni le détail de son état intérieur.',
+        ],
+      },
+      {
+        title: 'Comment se passe la vente ?',
+        paragraphs: [
+          'La Ville ne vend pas au plus offrant sur une simple annonce : elle recueille des projets. Un appel à manifestation d’intérêt, publié le 7 novembre 2026 pour la cession et la réhabilitation d’un immeuble patrimonial du centre-ville, à deux pas de l’hôtel de ville, fixe la même date limite, le 10 décembre à 16 heures. L’avis ne nomme pas la Kommandantur, mais tout indique qu’il s’agit du même bien.',
+          'Ce calendrier prévoit l’audition des candidats en janvier 2027, des offres finales le 28 janvier, le choix du lauréat en février et une désignation par le conseil municipal en avril. Les projets peuvent porter sur des logements, des commerces, des bureaux, une activité culturelle ou un programme mixte.',
+          'Le montant de 220 000 euros est présenté comme une estimation par France 3 Normandie et dans le corps de l’article d’ICI, et comme une mise à prix dans son chapeau.',
+        ],
+      },
+      {
+        title: 'Quelles contraintes pour un acheteur ?',
+        paragraphs: [
+          'Le bâtiment n’est pas classé, d’après le service de l’urbanisme de la Ville cité par ICI, mais il se trouve dans le site patrimonial remarquable d’Évreux, selon l’avis d’appel à manifestation d’intérêt. La Ville souhaite le garder ; à défaut, la reconstruction à l’identique serait obligatoire.',
+          'C’est le schéma de nombreuses ventes de biens communaux : le prix compte, mais le projet aussi. Le cahier des charges et le règlement de la consultation sont à télécharger sur le site de la Ville d’Évreux, d’après l’avis.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Un particulier peut-il se porter candidat ?', a: 'Les sources ne le précisent pas. L’avis parle d’un porteur de projet capable de réhabiliter le bâtiment ; le règlement de la consultation, sur le site de la Ville, en fixe les conditions.' },
+      { q: 'Peut-on le transformer en logements ?', a: 'Oui, c’est l’une des possibilités listées dans l’avis, à côté des commerces, des bureaux, de la culture et des programmes mixtes, dans le respect des règles du site patrimonial remarquable.' },
+    ],
+    sources: [
+      { label: 'ICI (France 3 Normandie), 1er décembre 2026, « Un hôtel particulier, bâtiment qui a hébergé la Kommandantur dans cette ville normande, est à vendre »', url: 'https://www.ici.fr/normandie/eure-27/evreux/video-le-batiment-qui-a-heberge-la-kommandantur-a-evreux-est-a-vendre-8615135' },
+      { label: 'France 3 Normandie, 21 novembre 2026, « L’ancienne Kommandantur mise en vente à Évreux »', url: 'https://france3-regions.franceinfo.fr/normandie/eure/evreux/c-est-le-lieu-ou-l-on-faisait-appliquer-les-ordonnances-allemandes-pendant-la-seconde-guerre-mondiale-l-ancienne-kommandantur-mise-en-vente-a-evreux-3449682.html' },
+      { label: 'Marchés Online, avis de la communauté d’agglomération Évreux Portes de Normandie, 7 novembre 2026, appel à manifestation d’intérêt « Donnez une nouvelle vie » à un immeuble du centre-ville', url: 'https://www.marchesonline.com/appels-offres/avis/ami-evreux-donnez-une-nouvelle-vie-au-16-rue-saintlo/ao-4357193-1' },
+    ],
+  },
+  {
     slug: 'habiter-sur-un-golf',
     art: 'vue',
     title: 'Habiter sur un golf : le fairway pour jardin',
