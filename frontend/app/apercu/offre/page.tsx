@@ -20,7 +20,7 @@ const LARGEUR = 'mx-auto max-w-6xl';
 
 const SITUATIONS = [
   'Vous rêvez d’un loft ou d’un atelier, sans savoir par où commencer.',
-  'Vous avez repéré un bien atypique, et le budget et la durée des travaux restent flous.',
+  'Vous avez repéré un bien atypique, et vous peinez à imaginer ce qu’il peut devenir, à quel prix et en combien de temps.',
   'Vous souhaitez vous positionner sur un bien hors norme, et vous vous demandez quoi vérifier avant d’aller plus loin.',
 ];
 
@@ -35,8 +35,8 @@ const RENDEZ_VOUS: { verbe: string; moment: string; recu: string; qui: string; p
   },
   {
     verbe: 'Se projeter',
-    moment: '« J’ai trouvé, mais il y a des travaux. »',
-    recu: 'Un échange sur ce bien précis avec un architecte d’intérieur ou un entrepreneur : des idées, un ordre de prix et une durée de travaux.',
+    moment: '« J’ai trouvé, mais j’ai du mal à me projeter. »',
+    recu: 'L’architecte d’intérieur vous aide à imaginer ce que le bien peut devenir. L’entrepreneur vous donne ensuite un ordre de prix et une durée de travaux.',
     qui: 'Avec l’architecte et l’entrepreneur',
     prix: 'Premier échange offert',
   },
@@ -67,14 +67,14 @@ const DETAILS: { verbe: string; titre: string; phrase: string; vocal: string; ec
   {
     verbe: 'Se projeter',
     titre: 'Montrez-nous le bien que vous avez repéré',
-    phrase: 'Des travaux se chiffrent mieux à plusieurs. Notre architecte d’intérieur et notre entrepreneur regardent le bien avec vous.',
+    phrase: 'D’abord l’imaginer, ensuite le chiffrer. Notre architecte d’intérieur et notre entrepreneur regardent le bien avec vous.',
     vocal: 'Envoyer l’annonce sur WhatsApp',
     ecrit: 'Envoyer l’annonce par écrit',
     href: '/equipe',
     etapes: [
       ['Vous envoyez', 'L’annonce, le plan, vos photos, et ce que vous aimeriez faire du bien.'],
-      ['Ils vous rappellent', 'L’architecte d’intérieur ou l’entrepreneur échange avec vous sur ce bien. Ce premier échange est offert.'],
-      ['Vous y voyez clair', 'Des idées d’aménagement, un ordre de prix et une durée de travaux.'],
+      ['L’architecte vous rappelle', 'Il vous aide à imaginer ce que le bien peut devenir. Ce premier échange est offert.'],
+      ['Vous y voyez clair', 'Une idée du projet, puis, avec l’entrepreneur, un ordre de prix et une durée de travaux.'],
     ],
   },
   {
