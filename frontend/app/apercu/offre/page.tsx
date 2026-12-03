@@ -20,8 +20,8 @@ const LARGEUR = 'mx-auto max-w-6xl';
 
 const SITUATIONS = [
   'Vous rêvez d’un loft ou d’un atelier, sans savoir par où commencer.',
-  'Vous avez repéré un bien à rénover, et le budget des travaux reste flou.',
-  'Vous avez visité un bien hors norme, et vous vous demandez quoi vérifier avant d’aller plus loin.',
+  'Vous avez repéré un bien atypique, et le budget et la durée des travaux restent flous.',
+  'Vous souhaitez vous positionner sur un bien hors norme, et vous vous demandez quoi vérifier avant d’aller plus loin.',
 ];
 
 // Les trois rendez-vous, dans l'ordre d'un achat : le verbe, le moment, ce qu'on reçoit, qui intervient, ce que cela coûte
@@ -128,16 +128,17 @@ export default function ApercuOffre() {
         </div>
       </section>
 
-      {/* le financement : il vit dans la masterclass et sur sa page */}
-      <section className="px-6 pb-20 md:pb-28">
-        <div className={`${LARGEUR} border-t-[3px] pt-8`} style={filet}>
-          <h2 className="text-[2rem] leading-none md:text-[2.6rem]" style={GRAS}>Et le financement ?</h2>
-          <p className="mt-4 max-w-3xl text-xl leading-relaxed" style={{ color: peau.gris }}>
-            Il a sa leçon dans la masterclass, avec les conseils de notre courtier sur ce que les banques financent aujourd’hui, travaux compris.
+      {/* la masterclass : l'accompagnement gratuit, poussé le plus loin possible ; le financement y a sa leçon */}
+      <section className={BLOC} aria-labelledby="masterclass" style={{ backgroundColor: '#F6CF4E', color: '#1f1e1c' }}>
+        <div className={LARGEUR}>
+          <h2 id="masterclass" className={H2} style={TITRE}>La masterclass</h2>
+          <p className="mt-4 max-w-3xl text-2xl font-semibold leading-tight md:text-3xl">Il y a de fortes chances que nos experts aient déjà répondu à la question que vous vous posez.</p>
+          <p className="mt-6 max-w-2xl text-xl leading-relaxed">
+            Sept leçons gratuites, par e-mail, de la première visite à la signature. L’architecte, l’entrepreneur, le courtier et le notaire y répondent, y compris sur le financement des travaux.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/apercu/positionnement#lecons" className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:hover:bg-[#F6CF4E]" style={filet}>Voir les sept leçons</Link>
-            <Link href="/financement" className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:hover:bg-[#F6CF4E]" style={filet}>Simuler mon financement</Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/apercu/positionnement#lecons" className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Voir les sept leçons</Link>
+            <Link href="/financement" className="border-2 border-[#1f1e1c] px-7 py-5 text-xl font-extrabold">Simuler mon financement</Link>
           </div>
         </div>
       </section>
