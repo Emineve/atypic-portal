@@ -138,7 +138,7 @@ export default function ApercuOffre() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/apercu/positionnement#lecons" className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Voir les sept leçons</Link>
-            <Link href="/financement" className="border-2 border-[#1f1e1c] px-7 py-5 text-xl font-extrabold">Simuler mon financement</Link>
+            <Link href="/guide" className="border-2 border-[#1f1e1c] px-7 py-5 text-xl font-extrabold">Découvrir tous nos conseils</Link>
           </div>
         </div>
       </section>
