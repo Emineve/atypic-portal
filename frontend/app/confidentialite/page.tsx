@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <LegalPage title="Politique de confidentialité">
       <p>
-        Loftissime est un média consacré à l’immobilier atypique. Cette page explique, simplement, quelles données personnelles nous
+        Loftissime accompagne les acheteurs de biens atypiques. Cette page explique, simplement, quelles données personnelles nous
         collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits.
       </p>
 

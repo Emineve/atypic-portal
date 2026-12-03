@@ -18,11 +18,11 @@ import { getIssue, getIssues } from '../../lib/lettre';
 
 // Les questions de l'accueil : ce qu'est le site, ce qu'est sa newsletter, ce qu'on fait de l'adresse e-mail
 const QUESTIONS: [string, string][] = [
-  ['Qu’est-ce que Loftissime ?', 'Loftissime est un média consacré à l’immobilier atypique. Il édite une fois par mois une newsletter, sur un thème différent à chaque numéro : les biens à rénover, les lofts, les ateliers d’artistes, les péniches… Avec toujours le même objectif : vous accompagner, vous rassurer et vous aider à vous poser les bonnes questions, pour oser acheter un bien qui ne ressemble à aucun autre.'],
+  ['Qu’est-ce que Loftissime ?', 'Loftissime accompagne ceux qui veulent acheter un bien atypique. Il édite une fois par mois une newsletter, sur un thème différent à chaque numéro : les biens à rénover, les lofts, les ateliers d’artistes, les péniches… Avec toujours le même objectif : vous accompagner, vous rassurer et vous aider à vous poser les bonnes questions, pour oser acheter un bien qui ne ressemble à aucun autre.'],
   ['Que trouve-t-on dans un numéro ?', 'Chaque numéro a son thème : Béton ciré, le premier, est consacré aux biens atypiques à rénover. À chaque fois, nous poussons la porte d’un bien : la visite en vidéo, ce qu’on peut en faire, ce qu’il coûte vraiment, travaux et mensualité compris, et le point à vérifier avant de signer.'],
   ['Qui sont nos experts ?', 'Un architecte, un entrepreneur du bâtiment, un courtier en crédit et un notaire, les mêmes d’un numéro à l’autre. Seul le négociateur immobilier change chaque mois. Chacun intervient dans son domaine et s’engage sur ce qu’il avance.'],
   ['Quand paraît la newsletter ?', 'Une fois par mois, douze fois par an. Chaque mois a son thème : les biens à rénover, les lofts, les ateliers d’artistes, les derniers étages, les péniches… Le calendrier complet est sur cette page.'],
-  ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime est un média. Chaque bien présenté est vendu en direct par son propriétaire ou par l’intermédiaire d’une agence.'],
+  ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime n’est pas une agence. Chaque bien présenté est vendu en direct par son propriétaire ou par l’intermédiaire d’une agence.'],
   ['L’abonnement est-il payant ?', 'Non, la newsletter de Loftissime est gratuite.'],
   ['Que faites-vous de mon adresse e-mail ?', 'Elle sert à vous envoyer la newsletter, rien d’autre. Elle n’est ni vendue ni transmise, et chaque numéro contient un lien pour se désinscrire en un clic.'],
 ];
@@ -124,7 +124,7 @@ export default async function LetterHome() {
       </svg>
 
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
-        <p className="text-lg font-semibold md:text-xl">Le média de l’immobilier atypique</p>
+        <p className="text-lg font-semibold md:text-xl">Acheter un bien atypique, étape par étape</p>
         <h1 className="mt-3 text-[19vw] leading-[0.84] md:text-[10.5rem] lg:text-[14.5rem]" style={{ ...TITRE, fontStretch: '68%', letterSpacing: '-0.03em' }}>loftissime.</h1>
         <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">
           Une newsletter, douze thèmes, un par mois. En {mois} : {theme.nom}, {sujetCourt(slug).toLowerCase()}.

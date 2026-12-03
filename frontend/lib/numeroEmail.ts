@@ -169,7 +169,7 @@ ${liens.vigilance ? `<p style="margin:14px 0 0;font-family:${SANS};font-size:15p
   // Le bloc final
   rows.push(`<tr><td style="padding-top:48px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${INK};"><tr><td style="padding:36px 24px;">
 <p style="margin:0;${TITRE}font-size:44px;line-height:1;color:${PAPIER};">loftissime.</p>
-<p style="margin:12px 0 0;${TITRE}font-weight:800;font-size:21px;line-height:1.15;color:${PAPIER};">Le média de l’immobilier <span style="color:#9D9A93;">atypique</span></p>
+<p style="margin:12px 0 0;${TITRE}font-weight:800;font-size:21px;line-height:1.15;color:${PAPIER};">Acheter un bien <span style="color:#9D9A93;">atypique</span>, étape par étape</p>
 <p style="margin:14px 0 0;font-family:${SANS};font-size:15px;line-height:1.5;color:#C8C5BE;">Douze numéros par an, un thème par mois.</p>
 ${a(c.collaborateurs) ? `<p style="margin:22px 0 0;font-family:${SANS};font-size:14px;line-height:1.6;color:#9D9A93;">Ont collaboré à ce numéro : ${esc(c.collaborateurs)}</p>` : ''}
 <p style="margin:20px 0 0;font-family:${SANS};font-size:15px;line-height:2;">${lien(`mailto:?subject=${encodeURIComponent(`Loftissime, ${theme} n° ${numero}`)}&body=${encodeURIComponent(page)}`, 'Faire suivre à quelqu’un qui cherche', PAPIER)}<br>${lien(`${SITE}/lettre/va?n=${numero}&k=site`, 'Lire ce numéro sur le site', PAPIER)}</p>

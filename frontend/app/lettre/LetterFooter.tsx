@@ -10,7 +10,7 @@ export default function LetterFooter() {
               loftissime.
             </a>
             <p className="mt-5 font-serif text-xl md:text-2xl leading-none">
-              Le média de l’immobilier <span className="italic text-stone-400">atypique</span>
+              Acheter un bien <span className="italic text-stone-400">atypique</span>, étape par étape
             </p>
           </div>
         </div>

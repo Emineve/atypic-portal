@@ -11,9 +11,9 @@ export function generateMetadata({ params }: { params: { role: string } }) {
   const f = FICHES[params.role as Role];
   return {
     title: f ? `Présentation aux partenaires, ${f.metier} · Loftissime` : 'Présentation aux partenaires · Loftissime',
-    description: 'Loftissime, le média de l’immobilier atypique : votre place dans la newsletter.',
+    description: 'Loftissime, aux côtés des acheteurs de biens atypiques : votre place dans la newsletter.',
     robots: { index: false, follow: false },
-    ...(f ? partage(`Loftissime · Présentation aux partenaires, ${f.metier}`, 'Loftissime, le média de l’immobilier atypique : votre place dans la newsletter.', `/og/partenaire-${params.role}.png`) : {}),
+    ...(f ? partage(`Loftissime · Présentation aux partenaires, ${f.metier}`, 'Loftissime, aux côtés des acheteurs de biens atypiques : votre place dans la newsletter.', `/og/partenaire-${params.role}.png`) : {}),
   };
 }
 

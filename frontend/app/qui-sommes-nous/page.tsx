@@ -12,7 +12,7 @@ export async function generateMetadata() {
   return {
     title: 'Qui sommes-nous',
     description: lettre
-      ? 'Loftissime est un média spécialisé dans la vente de biens de caractère : des articles pour s’informer, une newsletter avec nos experts, des annonces pour se rencontrer.'
+      ? 'Loftissime accompagne ceux qui veulent acheter un bien qui sort de l’ordinaire : des articles pour s’informer, une newsletter avec nos experts, des annonces pour se rencontrer.'
       : 'Pourquoi Loftissime réunit les biens atypiques à vendre, toutes agences confondues, et accompagne ceux qui les cherchent.',
     alternates: { canonical: '/qui-sommes-nous' },
   };

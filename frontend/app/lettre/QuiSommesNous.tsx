@@ -36,7 +36,7 @@ export default function QuiSommesNous() {
           Qui <span className="whitespace-nowrap italic text-stone-500">sommes-nous&nbsp;?</span>
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone-700 md:mt-8 md:text-2xl md:leading-relaxed">
-          Loftissime est un média spécialisé dans la vente de biens de caractère.
+          Loftissime accompagne ceux qui veulent acheter un bien qui sort de l’ordinaire.
         </p>
 
         {/* ce que nous faisons : trois verbes, puis les gens de métier */}
@@ -114,7 +114,7 @@ export default function QuiSommesNous() {
             </h2>
             <div className="text-lg leading-relaxed text-stone-800 md:text-xl md:leading-relaxed">
               <p>
-                Loftissime est un média. Chaque bien reste vendu par son propriétaire ou par son agence : nous, nous le racontons, et nous vous aidons à vous poser les bonnes questions.
+                Loftissime n’est pas une agence. Chaque bien reste vendu par son propriétaire ou par son agence : nous, nous le racontons, et nous vous aidons à vous poser les bonnes questions.
               </p>
               <p className="mt-4">Votre adresse ne sert qu’à vous écrire.</p>
             </div>

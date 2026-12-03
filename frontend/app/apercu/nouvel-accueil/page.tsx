@@ -95,6 +95,8 @@ const LECONS: [string, string][] = [
   ['Faire une offre et signer', 'De l’offre à l’acte, étape par étape.'],
 ];
 
+const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+
 export default function ApercuNouvelAccueil() {
   const slug = slugDuMoment();
   const peau = peauDe(slug);
@@ -210,29 +212,28 @@ export default function ApercuNouvelAccueil() {
         </div>
       </section>
 
-      {/* les douze thèmes : inchangés */}
-      <section aria-labelledby="douze-themes">
-        <div className="px-6 pb-10 pt-14 md:pb-12 md:pt-20">
-          <div className={LARGEUR}>
-            <h2 id="douze-themes" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Douze thèmes</h2>
-            <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">pour ceux qui aiment les biens qui sortent de l’ordinaire.</p>
+      {/* l'agenda de la newsletter : douze lignes, un mois et son thème, à la place des grandes tuiles */}
+      <section className="px-6 py-14 md:py-20" aria-labelledby="agenda">
+        <div className={LARGEUR}>
+          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+            <div className="min-w-0 flex-[1_1_30rem]">
+              <h2 id="agenda" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>L’agenda de la newsletter</h2>
+              <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Un thème par mois. Premier numéro en janvier.</p>
+            </div>
+            <Link href="/recevoir" className="bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Recevoir la newsletter</Link>
           </div>
-        </div>
-        <ul className="grid grid-cols-2 gap-[3px] bg-[#1f1e1c] lg:grid-cols-3">
-          {NEWSLETTERS.map((n) => {
-            const p = peauDe(n.slug);
-            return (
-              <li key={n.slug} className="flex">
-                <Link href={`/theme/${n.slug}`} className="group flex h-48 w-full flex-col items-start justify-end gap-1.5 p-3 sm:h-64 sm:gap-2 sm:p-6 md:h-80" style={p.mur}>
-                  <span className="border-2 border-[#1f1e1c] bg-[#F4F2EE] px-2 py-1 text-sm leading-none text-[#1f1e1c] sm:px-3 sm:py-1.5 sm:text-lg" style={GRAS}>n° {n.mois} · {n.nom}</span>
-                  <span className="text-[1.45rem] leading-[1.42] sm:text-[2.2rem] md:text-[2.6rem]" style={TITRE}>
-                    <span className="box-decoration-clone bg-[#1f1e1c] px-2.5 py-1 text-white sm:px-4 sm:py-1.5 [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{sujetCourt(n.slug)}</span>
-                  </span>
+          <ol className="mt-10 grid grid-cols-1 gap-x-10 border-t-[3px] border-[#1f1e1c] sm:grid-cols-2 lg:grid-cols-3">
+            {NEWSLETTERS.map((n) => (
+              <li key={n.slug} className="border-b border-[#c8c5be]">
+                <Link href={`/theme/${n.slug}`} className="group flex items-center gap-3 py-3.5">
+                  <span aria-hidden="true" className="h-7 w-7 shrink-0 border border-[#1f1e1c]" style={peauDe(n.slug).mur} />
+                  <span className="w-[6.2rem] shrink-0 text-lg text-[#4a4843]">{MOIS[n.mois - 1]}</span>
+                  <span className="text-xl font-bold leading-tight underline-offset-4 [@media(hover:hover)]:group-hover:underline">{sujetCourt(n.slug)}</span>
                 </Link>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ol>
+        </div>
       </section>
     </div>
   );

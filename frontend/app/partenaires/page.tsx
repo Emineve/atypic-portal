@@ -5,7 +5,7 @@ import { themeDe } from '../../lib/newsletters';
 // L'entrée des présentations aux partenaires : une carte par métier, chacune sur sa matière.
 export const metadata = {
   title: 'Partenaires · Loftissime',
-  description: 'Notaire, courtier, entrepreneur du bâtiment : votre place dans la newsletter de Loftissime, le média de l’immobilier atypique.',
+  description: 'Notaire, courtier, entrepreneur du bâtiment : votre place dans la newsletter de Loftissime, qui accompagne les acheteurs de biens atypiques.',
   alternates: { canonical: '/partenaires' },
 };
 
