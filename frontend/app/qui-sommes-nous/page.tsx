@@ -12,7 +12,7 @@ export async function generateMetadata() {
   return {
     title: 'Qui sommes-nous',
     description: lettre
-      ? 'Loftissime accompagne ceux qui veulent acheter un bien qui sort de l’ordinaire : des articles pour s’informer, une newsletter avec nos experts, des annonces pour se rencontrer.'
+      ? 'Spécialistes de l’immobilier atypique depuis quinze ans, nous accompagnons ceux qui cherchent un bien qui sort de l’ordinaire : le trouver, s’y projeter, s’entourer des bons professionnels.'
       : 'Pourquoi Loftissime réunit les biens atypiques à vendre, toutes agences confondues, et accompagne ceux qui les cherchent.',
     alternates: { canonical: '/qui-sommes-nous' },
   };

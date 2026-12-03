@@ -106,8 +106,8 @@ export default function ApercuNouvelAccueil() {
 
       {/* la promesse sur la photo du thème, puis le sommaire des trois rendez-vous : trois liens qui descendent au bon panneau */}
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
-        <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Le plan pour acheter un bien atypique, étape par étape.</h1>
-        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Trouver le bien, l’imaginer, chiffrer les travaux, signer : un chemin à suivre, avec un expert à chaque étape.</p>
+        <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Vous cherchez un bien atypique ? Nous vous accompagnons.</h1>
+        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Trouver le bien, l’imaginer, chiffrer les travaux, signer : nous sommes à vos côtés à chaque étape, avec nos experts.</p>
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-11">
           <Link href="/apercu/demarrer" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Commencer gratuitement</Link>
           <p className="flex flex-wrap gap-x-5 gap-y-1 text-lg font-semibold"><span>Gratuit</span><span>Sans engagement</span></p>
