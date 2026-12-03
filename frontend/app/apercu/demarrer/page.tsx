@@ -20,7 +20,7 @@ const COMPRIS: [string, string][] = [
   ['Voir des biens en avant-première', 'Ceux que les agences nous confient avant de les publier.'],
   ['Choisir un architecte d’intérieur et lui confier votre projet', 'Un premier échange pour imaginer le bien que vous avez repéré.'],
   ['Chiffrer les travaux avec l’un de nos entrepreneurs partenaires', 'Vous recevez un ordre de prix et une durée de travaux.'],
-  ['Faire le point avec un notaire avant de formuler votre offre', 'Sur les documents du bien.'],
+  ['Faire le point avec un notaire sur les points de vigilance, avant de formuler votre offre', ''],
   ['Suivre la masterclass', 'Sept leçons pour prendre tout de suite les bons réflexes.'],
   ['Recevoir la newsletter', 'Chaque mois, un rendez-vous incontournable avec nos experts.'],
   ['Accéder à tous nos articles sur l’immobilier atypique', 'Plus de 140 articles pour préparer votre achat.'],
@@ -50,7 +50,7 @@ export default function ApercuDemarrer() {
                   <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 items-center justify-center bg-[#F6CF4E] text-base font-black leading-none">✓</span>
                   <span>
                     <span className="block text-xl font-bold leading-snug">{geste}</span>
-                    <span className="mt-0.5 block text-lg leading-snug text-[#4a4843]">{detail}</span>
+                    {detail && <span className="mt-0.5 block text-lg leading-snug text-[#4a4843]">{detail}</span>}
                   </span>
                 </li>
               ))}
