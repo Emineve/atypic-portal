@@ -104,7 +104,7 @@ export default function ApercuNouvelAccueil() {
 
       {/* la promesse sur la photo du thème, puis le sommaire des trois rendez-vous : trois liens qui descendent au bon panneau */}
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
-        <p className="text-lg font-semibold md:text-xl">loftissime, le média qui accompagne les acheteurs de biens atypiques</p>
+        <p className="text-lg font-semibold md:text-xl">loftissime accompagne les acheteurs de biens atypiques</p>
         <h1 className="mt-4 max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien qui sort de l’ordinaire, bien accompagné.</h1>
         <p className="mt-6 max-w-2xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Trois rendez-vous, un pour chaque moment de votre achat. Gratuits pour vous.</p>
         <nav aria-label="Les trois rendez-vous" className="mt-8 md:mt-10">

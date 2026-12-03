@@ -60,7 +60,7 @@ export default function ApercuPositionnement({ searchParams }: { searchParams?: 
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
         {b ? (
           <>
-            <p className="text-lg font-semibold md:text-xl">Le média qui accompagne les acheteurs de biens atypiques</p>
+            <p className="text-lg font-semibold md:text-xl">Loftissime accompagne les acheteurs de biens atypiques</p>
             <h1 className="mt-4 max-w-5xl text-[3.3rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien qui sort de l’ordinaire, bien accompagné.</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">
               Loft, atelier, péniche, bien à rénover : le plan, étape par étape, de l’envie à la signature.
@@ -68,7 +68,7 @@ export default function ApercuPositionnement({ searchParams }: { searchParams?: 
           </>
         ) : (
           <>
-            <p className="text-lg font-semibold md:text-xl">Le média qui accompagne les acheteurs de biens atypiques</p>
+            <p className="text-lg font-semibold md:text-xl">Loftissime accompagne les acheteurs de biens atypiques</p>
             <h1 className="mt-3 text-[19vw] leading-[0.84] md:text-[10.5rem] lg:text-[14.5rem]" style={{ ...TITRE, fontStretch: '68%', letterSpacing: '-0.03em' }}>loftissime.</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">
               Pour acheter un bien qui sort de l’ordinaire, bien accompagné.
