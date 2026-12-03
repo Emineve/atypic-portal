@@ -59,9 +59,6 @@ export default function QuiSommesNous() {
           <p className="mt-10 md:mt-12">
             <span className="inline-block whitespace-nowrap bg-[#F6CF4E] px-3 py-2 text-[2.5rem] leading-none text-[#1f1e1c] md:px-4 md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Nous sommes là.</span>
           </p>
-          <div className="mt-10">
-            <Link href="/recevoir" className="inline-block border-2 border-[#f4f2ee] px-6 py-4 text-lg font-extrabold md:text-xl [@media(hover:hover)]:hover:bg-[#F6CF4E] [@media(hover:hover)]:hover:text-[#1f1e1c]">Recevoir la newsletter</Link>
-          </div>
         </div>
       </section>
 
