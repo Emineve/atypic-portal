@@ -16,14 +16,14 @@ const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-s
 
 // Tout ce qui est compris, dans l'ordre d'un achat : le geste, puis une précision courte
 const COMPRIS: [string, string][] = [
-  ['Recevoir votre sélection de biens atypiques', 'Selon la recherche que vous nous décrivez, à la voix ou par écrit.'],
+  ['Recevoir votre sélection de biens atypiques', 'Selon la recherche que vous nous décrivez.'],
   ['Voir des biens en avant-première', 'Ceux que les agences nous confient avant de les publier.'],
-  ['Imaginer le bien avec notre architecte d’intérieur', 'Un premier échange sur le bien que vous avez repéré.'],
-  ['Chiffrer les travaux avec notre entrepreneur', 'Un ordre de prix et une durée.'],
-  ['Faire le point avec notre notaire', 'Sur les documents du bien, avant votre offre.'],
+  ['Choisir un architecte d’intérieur et lui confier votre projet', 'Un premier échange pour imaginer le bien que vous avez repéré.'],
+  ['Chiffrer les travaux avec l’un de nos entrepreneurs partenaires', 'Vous recevez un ordre de prix et une durée de travaux.'],
+  ['Faire le point avec un notaire avant de formuler votre offre', 'Sur les documents du bien.'],
   ['Suivre la masterclass', 'Sept leçons, de la première visite à la signature.'],
-  ['Recevoir la newsletter', 'Chaque mois, un thème et un bien visité avec nos experts.'],
-  ['Lire tous nos conseils', 'Plus de 140 articles pour préparer votre achat.'],
+  ['Recevoir la newsletter', 'Chaque mois, un rendez-vous incontournable avec nos experts.'],
+  ['Accéder à tous nos articles sur l’immobilier atypique', 'Plus de 140 articles pour préparer votre achat.'],
 ];
 
 export default function ApercuDemarrer() {
