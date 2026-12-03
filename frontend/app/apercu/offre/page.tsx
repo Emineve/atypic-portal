@@ -36,7 +36,7 @@ const RENDEZ_VOUS: { verbe: string; moment: string; recu: string; qui: string; p
   {
     verbe: 'Se projeter',
     moment: '« J’ai trouvé, mais il y a des travaux. »',
-    recu: 'Un échange sur ce bien précis avec un architecte d’intérieur ou un entrepreneur : des idées, et un ordre de prix.',
+    recu: 'Un échange sur ce bien précis avec un architecte d’intérieur ou un entrepreneur : des idées, un ordre de prix et une durée de travaux.',
     qui: 'Avec l’architecte et l’entrepreneur',
     prix: 'Premier échange offert',
   },
@@ -49,10 +49,47 @@ const RENDEZ_VOUS: { verbe: string; moment: string; recu: string; qui: string; p
   },
 ];
 
-const ETAPES: [string, string][] = [
-  ['Vous décrivez', 'Un vocal de deux minutes, avec vos mots : le lieu, le budget, ce qui vous fait envie.'],
-  ['Vous confirmez', 'Nous vous renvoyons votre recherche mise au propre. Vous corrigez si besoin.'],
-  ['Vous recevez', 'Votre sélection arrive par e-mail, dès qu’un bien correspond.'],
+// Le détail de chaque rendez-vous, sur le même modèle : ce qu'on demande à l'acheteur, deux façons de le faire, trois étapes
+const DETAILS: { verbe: string; titre: string; phrase: string; vocal: string; ecrit: string; href: string; etapes: [string, string][] }[] = [
+  {
+    verbe: 'Trouver',
+    titre: 'Dites-nous ce que vous cherchez',
+    phrase: 'Un bien atypique se raconte mieux qu’il ne se coche. Alors racontez-le-nous.',
+    vocal: 'Envoyer un vocal sur WhatsApp',
+    ecrit: 'Décrire ma recherche par écrit',
+    href: '/annonces',
+    etapes: [
+      ['Vous décrivez', 'Un vocal de deux minutes, avec vos mots : le lieu, le budget, ce qui vous fait envie.'],
+      ['Vous confirmez', 'Nous vous renvoyons votre recherche mise au propre. Vous corrigez si besoin.'],
+      ['Vous recevez', 'Votre sélection arrive par e-mail, dès qu’un bien correspond.'],
+    ],
+  },
+  {
+    verbe: 'Se projeter',
+    titre: 'Montrez-nous le bien que vous avez repéré',
+    phrase: 'Des travaux se chiffrent mieux à plusieurs. Notre architecte d’intérieur et notre entrepreneur regardent le bien avec vous.',
+    vocal: 'Envoyer l’annonce sur WhatsApp',
+    ecrit: 'Envoyer l’annonce par écrit',
+    href: '/equipe',
+    etapes: [
+      ['Vous envoyez', 'L’annonce, le plan, vos photos, et ce que vous aimeriez faire du bien.'],
+      ['Ils vous rappellent', 'L’architecte d’intérieur ou l’entrepreneur échange avec vous sur ce bien. Ce premier échange est offert.'],
+      ['Vous y voyez clair', 'Des idées d’aménagement, un ordre de prix et une durée de travaux.'],
+    ],
+  },
+  {
+    verbe: 'Signer sereinement',
+    titre: 'Posez vos questions avant de vous engager',
+    phrase: 'Un bien hors norme a ses particularités. Autant les connaître avant de faire votre offre.',
+    vocal: 'Poser ma question sur WhatsApp',
+    ecrit: 'Poser ma question par écrit',
+    href: '/equipe',
+    etapes: [
+      ['Vous envoyez', 'Votre question, et les documents que vous avez déjà : règlement de copropriété, diagnostics, procès-verbaux.'],
+      ['Le notaire vous rappelle', 'Il fait le point avec vous sur ce bien. Ce premier échange est offert.'],
+      ['Vous savez quoi vérifier', 'Les points à faire confirmer et les pièces à demander au vendeur, avant de signer.'],
+    ],
+  },
 ];
 
 export default function ApercuOffre() {
@@ -104,31 +141,37 @@ export default function ApercuOffre() {
         </div>
       </section>
 
-      {/* la porte d'entrée : décrire sa recherche, à la voix ou par écrit */}
-      <section className={BLOC} aria-labelledby="entree">
-        <div className={LARGEUR}>
-          <h2 id="entree" className={H2} style={TITRE}>Dites-nous ce que vous cherchez</h2>
-          <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Un bien atypique se raconte mieux qu’il ne se coche. Alors racontez-le-nous.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/recevoir" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
-              Envoyer un vocal sur WhatsApp
-            </Link>
-            <Link href="/annonces" className="border-2 px-7 py-5 text-xl font-extrabold" style={filet}>
-              Décrire ma recherche par écrit
-            </Link>
+      {/* le détail des trois rendez-vous, sur le même modèle ; le fond alterne pour les séparer */}
+      {DETAILS.map((d, i) => (
+        <section key={d.verbe} className={BLOC} aria-labelledby={`detail-${i + 1}`} style={i === 1 ? { backgroundColor: peau.moyen } : undefined}>
+          <div className={LARGEUR}>
+            <p className="flex items-baseline gap-3 text-[1.7rem] leading-none md:text-[2.1rem]" style={GRAS}>
+              <span className="bg-[#1f1e1c] px-3 py-1.5 text-[#F6CF4E]">{i + 1}</span>
+              <span>{d.verbe}</span>
+            </p>
+            <h2 id={`detail-${i + 1}`} className={`mt-6 ${H2}`} style={TITRE}>{d.titre}</h2>
+            <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">{d.phrase}</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/recevoir" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
+                {d.vocal}
+              </Link>
+              <Link href={d.href} className="border-2 px-7 py-5 text-xl font-extrabold" style={filet}>
+                {d.ecrit}
+              </Link>
+            </div>
+            <ol className="mt-12 grid gap-x-10 gap-y-8 md:mt-16 md:grid-cols-3">
+              {d.etapes.map(([nom, texte], n) => (
+                <li key={nom} className="border-t-[3px] pt-5" style={filet}>
+                  <h3 className="text-[1.8rem] leading-none md:text-[2.1rem]" style={GRAS}>{n + 1}. {nom}</h3>
+                  <p className="mt-3 text-lg leading-relaxed" style={{ color: peau.gris }}>{texte}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="mt-12 grid gap-x-10 gap-y-8 md:mt-16 md:grid-cols-3">
-            {ETAPES.map(([nom, texte], i) => (
-              <li key={nom} className="border-t-[3px] pt-5" style={filet}>
-                <h3 className="text-[1.8rem] leading-none md:text-[2.1rem]" style={GRAS}>{i + 1}. {nom}</h3>
-                <p className="mt-3 text-lg leading-relaxed" style={{ color: peau.gris }}>{texte}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        </section>
+      ))}
 
-      {/* la masterclass : l'accompagnement gratuit, poussé le plus loin possible ; le financement y a sa leçon */}
+      {/* la masterclass : l'accompagnement gratuit, poussé le plus loin possible ; le financement y a sa leçon */}
       <section className={BLOC} aria-labelledby="masterclass" style={{ backgroundColor: '#F6CF4E', color: '#1f1e1c' }}>
         <div className={LARGEUR}>
           <h2 id="masterclass" className={H2} style={TITRE}>La masterclass</h2>
