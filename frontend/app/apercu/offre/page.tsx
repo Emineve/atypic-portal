@@ -179,9 +179,8 @@ export default function ApercuOffre() {
           <p className="mt-6 max-w-2xl text-xl leading-relaxed">
             Sept leçons gratuites, par e-mail, de la première visite à la signature. L’architecte, l’entrepreneur, le courtier et le notaire y répondent, y compris sur le financement des travaux.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/apercu/positionnement#lecons" className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Voir les sept leçons</Link>
-            <Link href="/guide" className="border-2 border-[#1f1e1c] px-7 py-5 text-xl font-extrabold">Découvrir tous nos conseils</Link>
+          <div className="mt-8">
+            <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Participer à la masterclass</Link>
           </div>
         </div>
       </section>
