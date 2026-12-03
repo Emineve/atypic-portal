@@ -51,7 +51,7 @@ const RENDEZ_VOUS: {
     situation: 'Vous avez repéré un bien atypique, le projet, le budget et la durée des travaux restent flous.',
     recu: 'Un architecte d’intérieur vous aide à imaginer le bien. Un entrepreneur vous donne ensuite un ordre de prix et une durée de travaux.',
     bouton: 'Découvrir nos architectes',
-    href: '/equipe',
+    href: '',
     etapes: [
       ['Vous choisissez', 'Un architecte d’intérieur parmi ceux que nous vous présentons.'],
       ['Vous partagez votre projet', 'L’annonce, le plan, vos photos, et ce que vous aimeriez faire du bien.'],
@@ -65,7 +65,7 @@ const RENDEZ_VOUS: {
     situation: 'Vous souhaitez vous positionner sur un bien atypique, et vous vous demandez quoi vérifier avant d’aller plus loin.',
     recu: 'Un notaire fait le tour des points de vigilance avec vous, avant de formuler votre offre.',
     bouton: 'Poser ma question',
-    href: '/equipe',
+    href: '',
     etapes: [
       ['Vous envoyez', 'Votre question, et les documents que vous avez déjà : règlement de copropriété, diagnostics, procès-verbaux.'],
       ['Le notaire vous rappelle', 'Il fait le point avec vous sur ce bien.'],
@@ -135,13 +135,16 @@ export default function ApercuNouvelAccueil() {
             <div className="md:pt-3">
               <p className="text-xl leading-snug md:text-[1.45rem]">{r.recu}</p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link
-                  href={r.href}
-                  className="px-6 py-4 text-lg font-extrabold md:text-xl"
-                  style={i === 2 ? { backgroundColor: JAUNE, color: ENCRE } : { backgroundColor: ENCRE, color: PAPIER }}
-                >
-                  {r.bouton}
-                </Link>
+                {/* sans page à ouvrir pour l'instant, le bouton est affiché en dur, non cliquable (demande d'Evrard) */}
+                {r.href ? (
+                  <Link href={r.href} className="px-6 py-4 text-lg font-extrabold md:text-xl" style={{ backgroundColor: ENCRE, color: PAPIER }}>
+                    {r.bouton}
+                  </Link>
+                ) : (
+                  <span className="px-6 py-4 text-lg font-extrabold md:text-xl" style={i === 2 ? { backgroundColor: JAUNE, color: ENCRE } : { backgroundColor: ENCRE, color: PAPIER }}>
+                    {r.bouton}
+                  </span>
+                )}
               </div>
               <details className="group mt-8 border-t-2" style={{ borderColor: r.texte }}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
