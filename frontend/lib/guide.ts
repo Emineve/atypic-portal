@@ -50,6 +50,57 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'loi-logement-echec-de-la-commission-mixte-paritaire-2-decembre-2026',
+    art: 'dpe',
+    title: 'Loi logement : la commission mixte paritaire a échoué, rien ne change pour l’instant',
+    description: 'Le 2 décembre 2026, députés et sénateurs ne se sont pas accordés sur la loi logement. Le texte repart en nouvelle lecture ; les règles du DPE restent les mêmes.',
+    category: 'Surfaces et travaux',
+    tags: ['Béton ciré'],
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    readMinutes: 3,
+    intro: 'Le projet de loi visant la relance et la décentralisation du logement devait trouver sa version finale le 2 décembre 2026. Ce n’est pas le cas : la commission mixte paritaire, qui réunit sept députés et sept sénateurs, n’a pas abouti, selon le site du Sénat. Pour un acheteur, la conséquence est simple : aucune des mesures votées à l’Assemblée le 24 novembre, dont nous avions fait le point, ne s’applique. Voici ce qui se passe maintenant.',
+    takeaways: [
+      'Le Sénat indique que la commission mixte paritaire réunie le 2 décembre 2026 n’a pas été conclusive.',
+      'Le texte n’est pas une loi : il repart pour une nouvelle lecture à l’Assemblée nationale puis au Sénat.',
+      'Ensuite, le Gouvernement peut donner le dernier mot à l’Assemblée nationale, selon Vie publique.',
+      'En attendant, le calendrier de décence énergétique reste celui en vigueur : classe F minimum depuis 2025, E en 2028, D en 2034, d’après le ministère de la Transition écologique.',
+    ],
+    sections: [
+      {
+        title: 'Que s’est-il passé le 2 décembre ?',
+        paragraphs: [
+          'Le Sénat avait adopté le texte le 8 juillet 2026, l’Assemblée nationale l’a adopté avec des modifications le 24 novembre. Pour concilier les deux versions, une commission mixte paritaire s’est réunie le 2 décembre. Le site du Sénat indique qu’elle n’a pas été conclusive.',
+          'The Paris Times, citant Le Monde, rapporte le 3 décembre que le Gouvernement a annoncé que le texte serait de nouveau soumis aux parlementaires, sans calendrier précis. Les sources officielles lues ne détaillent pas les points de désaccord.',
+        ],
+      },
+      {
+        title: 'Que se passe-t-il ensuite ?',
+        paragraphs: [
+          'Vie publique, le site d’information de l’administration, décrit la suite prévue par l’article 45 de la Constitution quand une commission mixte paritaire échoue : la navette reprend, avec une nouvelle lecture dans chacune des deux assemblées. À l’issue de cette navette, le Gouvernement peut donner le dernier mot à l’Assemblée nationale.',
+          'Une fois le texte définitivement adopté, il pourra encore être soumis au Conseil constitutionnel, puis sera promulgué dans les quinze jours et entrera en vigueur après sa publication au Journal officiel, selon la même source. Aucune date n’est connue.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce que cela change pour un acheteur de bien atypique ?',
+        paragraphs: [
+          'Rien, pour l’instant. Le projet de loi touchait au DPE des logements loués, au confort d’été et à la transformation de bureaux en logements, autant de sujets qui comptent pour un loft, un atelier ou un bien ancien. Tant qu’il n’est pas définitivement adopté et publié, ce sont les règles actuelles qui s’appliquent.',
+          'Pour qui achète pour louer, le ministère de la Transition écologique rappelle le calendrier en vigueur : un logement doit avoir au moins la classe F depuis le 1er janvier 2025, la classe E à partir du 1er janvier 2028 et la classe D à partir du 1er janvier 2034 pour être décent. Ces critères s’appliquent aux nouveaux baux et aux baux renouvelés ou tacitement reconduits. Mieux vaut donc chiffrer les travaux avec les règles d’aujourd’hui, pas avec celles d’un texte encore en discussion.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'La loi logement est-elle abandonnée ?', a: 'Non. L’échec de la commission mixte paritaire ouvre une nouvelle lecture dans les deux assemblées ; le Gouvernement peut ensuite donner le dernier mot à l’Assemblée nationale.' },
+      { q: 'Peut-on encore louer un logement classé G ?', a: 'Pas pour un nouveau bail ni pour un bail renouvelé ou reconduit : depuis le 1er janvier 2025, un logement doit avoir au moins la classe F pour être décent, selon le ministère de la Transition écologique.' },
+    ],
+    sources: [
+      { label: 'Sénat, page du projet de loi visant la relance et la décentralisation du logement, consultée le 3 décembre 2026', url: 'https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-visant-la-relance-et-la-decentralisation-du-logement.html' },
+      { label: 'Vie publique, « Qu’est-ce qu’une commission mixte paritaire ? », mise à jour le 20 février 2026', url: 'https://www.vie-publique.fr/fiches/292358-quest-ce-quune-commission-mixte-paritaire' },
+      { label: 'Ministère de la Transition écologique, « Location et gel des loyers des passoires énergétiques », mise à jour le 19 décembre 2025', url: 'https://www.ecologie.gouv.fr/politiques-publiques/interdiction-location-gel-loyers-passoires-energetiques' },
+      { label: 'The Paris Times, 3 décembre 2026, « Le projet de loi logement bute sur le désaccord entre députés et sénateurs » (d’après Le Monde)', url: 'https://paris-times.fr/2026/12/le-projet-de-loi-logement-bute-sur-le-desaccord-entre-deputes-et-senateurs/' },
+    ],
+  },
+  {
     slug: 'evreux-ancienne-kommandantur-hotel-particulier-mis-en-vente-par-la-ville',
     art: 'hotel',
     title: 'À Évreux, la Ville cherche un acquéreur pour l’hôtel particulier qui abrita la Kommandantur',
