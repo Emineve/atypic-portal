@@ -1,0 +1,146 @@
+import Link from 'next/link';
+import SiteHeader from '../../SiteHeader';
+import { peauDe, slugDuMoment } from '../../../lib/peaux';
+
+// Page de travail, cachée : l'offre aux acheteurs en trois rendez-vous (Trouver, Se projeter, Signer sereinement),
+// telle que décrite par Evrard le 3 décembre 2026. Maquette seulement : le vocal WhatsApp, la sélection sur mesure
+// et les échanges avec les partenaires n'existent pas encore, les boutons mènent aux pages existantes.
+export const dynamic = 'force-dynamic';
+
+export const metadata = {
+  title: 'Aperçu : l’offre aux acheteurs · loftissime.',
+  robots: { index: false, follow: false },
+};
+
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const H2 = 'text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl';
+const BLOC = 'px-6 py-16 md:py-24';
+const LARGEUR = 'mx-auto max-w-6xl';
+
+const SITUATIONS = [
+  'Vous rêvez d’un loft ou d’un atelier, sans savoir par où commencer.',
+  'Vous avez repéré un bien à rénover, et le budget des travaux reste flou.',
+  'Vous avez visité un bien hors norme, et vous vous demandez quoi vérifier avant d’aller plus loin.',
+];
+
+// Les trois rendez-vous, dans l'ordre d'un achat : le verbe, le moment, ce qu'on reçoit, qui intervient, ce que cela coûte
+const RENDEZ_VOUS: { verbe: string; moment: string; recu: string; qui: string; prix: string }[] = [
+  {
+    verbe: 'Trouver',
+    moment: '« Je cherche. »',
+    recu: 'Vous nous décrivez le bien que vous cherchez. Nous vous envoyons votre sélection, dès qu’un bien lui ressemble.',
+    qui: 'Avec Loftissime',
+    prix: 'Gratuit',
+  },
+  {
+    verbe: 'Se projeter',
+    moment: '« J’ai trouvé, mais il y a des travaux. »',
+    recu: 'Un échange sur ce bien précis avec un architecte d’intérieur ou un entrepreneur : des idées, et un ordre de prix.',
+    qui: 'Avec l’architecte et l’entrepreneur',
+    prix: 'Premier échange offert',
+  },
+  {
+    verbe: 'Signer sereinement',
+    moment: '« J’ai besoin d’être rassuré. »',
+    recu: 'Un point sur les documents du bien avec un notaire, avant de faire votre offre.',
+    qui: 'Avec le notaire',
+    prix: 'Premier échange offert',
+  },
+];
+
+const ETAPES: [string, string][] = [
+  ['Vous décrivez', 'Un vocal de deux minutes, avec vos mots : le lieu, le budget, ce qui vous fait envie.'],
+  ['Vous confirmez', 'Nous vous renvoyons votre recherche mise au propre. Vous corrigez si besoin.'],
+  ['Vous recevez', 'Votre sélection arrive par e-mail, dès qu’un bien correspond.'],
+];
+
+export default function ApercuOffre() {
+  const peau = peauDe(slugDuMoment());
+  const filet = { borderColor: peau.encre };
+
+  return (
+    <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: peau.papier, color: peau.encre }}>
+      <SiteHeader apparait />
+
+      {/* la promesse : trois situations dans lesquelles l'acheteur se reconnaît */}
+      <section className="px-6 pb-16 pt-12 md:pb-24 md:pt-20">
+        <div className={LARGEUR}>
+          <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien qui sort de l’ordinaire, bien accompagné.</h1>
+          <ul className="mt-12 border-t-[3px] md:mt-16" style={filet}>
+            {SITUATIONS.map((t) => (
+              <li key={t} className="border-b py-5 text-[1.5rem] leading-[1.14] md:py-7 md:text-[2.2rem]" style={{ ...GRAS, ...filet }}>{t}</li>
+            ))}
+          </ul>
+          <p className="mt-8 text-2xl font-semibold md:text-3xl">
+            <span className="bg-[#F6CF4E] px-3 py-1 text-[#1f1e1c]">Loftissime est là pour ça.</span>
+          </p>
+        </div>
+      </section>
+
+      {/* les trois rendez-vous, numérotés parce qu'ils se suivent dans l'ordre d'un achat */}
+      <section className={BLOC} aria-labelledby="rendez-vous" style={{ backgroundColor: peau.encre, color: peau.papier }}>
+        <div className={LARGEUR}>
+          <h2 id="rendez-vous" className={H2} style={TITRE}>Trois rendez-vous</h2>
+          <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Un pour chaque moment de votre achat. Vous prenez ceux dont vous avez besoin.</p>
+          <ol className="mt-10 border-t-[3px] border-[#F6CF4E] md:mt-14">
+            {RENDEZ_VOUS.map((r, i) => (
+              <li key={r.verbe} className="grid grid-cols-[2.6rem_1fr] gap-x-4 gap-y-4 border-b py-8 md:grid-cols-[5rem_1fr_1.15fr] md:gap-x-10 md:py-10" style={{ borderColor: peau.gris }}>
+                <span className="text-[2.4rem] leading-none text-[#F6CF4E] md:text-[3.6rem]" style={TITRE}>{i + 1}</span>
+                <div>
+                  <h3 className="text-[2.3rem] leading-[0.98] md:text-[3.4rem]" style={TITRE}>{r.verbe}</h3>
+                  <p className="mt-3 text-xl md:text-2xl" style={{ color: peau.moyen }}>{r.moment}</p>
+                </div>
+                <div className="col-start-2 md:col-start-3">
+                  <p className="text-xl leading-snug md:text-[1.4rem]">{r.recu}</p>
+                  <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-lg">
+                    <span className="bg-[#F6CF4E] px-2.5 py-1 font-bold text-[#1f1e1c]">{r.prix}</span>
+                    <span style={{ color: peau.moyen }}>{r.qui}</span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* la porte d'entrée : décrire sa recherche, à la voix ou par écrit */}
+      <section className={BLOC} aria-labelledby="entree">
+        <div className={LARGEUR}>
+          <h2 id="entree" className={H2} style={TITRE}>Dites-nous ce que vous cherchez</h2>
+          <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Un bien atypique se raconte mieux qu’il ne se coche. Alors racontez-le-nous.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/recevoir" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
+              Envoyer un vocal sur WhatsApp
+            </Link>
+            <Link href="/annonces" className="border-2 px-7 py-5 text-xl font-extrabold" style={filet}>
+              Décrire ma recherche par écrit
+            </Link>
+          </div>
+          <ol className="mt-12 grid gap-x-10 gap-y-8 md:mt-16 md:grid-cols-3">
+            {ETAPES.map(([nom, texte], i) => (
+              <li key={nom} className="border-t-[3px] pt-5" style={filet}>
+                <h3 className="text-[1.8rem] leading-none md:text-[2.1rem]" style={GRAS}>{i + 1}. {nom}</h3>
+                <p className="mt-3 text-lg leading-relaxed" style={{ color: peau.gris }}>{texte}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* le financement : il vit dans la masterclass et sur sa page */}
+      <section className="px-6 pb-20 md:pb-28">
+        <div className={`${LARGEUR} border-t-[3px] pt-8`} style={filet}>
+          <h2 className="text-[2rem] leading-none md:text-[2.6rem]" style={GRAS}>Et le financement ?</h2>
+          <p className="mt-4 max-w-3xl text-xl leading-relaxed" style={{ color: peau.gris }}>
+            Il a sa leçon dans la masterclass, avec les conseils de notre courtier sur ce que les banques financent aujourd’hui, travaux compris.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/apercu/positionnement#lecons" className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:hover:bg-[#F6CF4E]" style={filet}>Voir les sept leçons</Link>
+            <Link href="/financement" className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:hover:bg-[#F6CF4E]" style={filet}>Simuler mon financement</Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
