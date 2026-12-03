@@ -65,7 +65,7 @@ const RENDEZ_VOUS: {
   {
     ancre: 'signer',
     verbe: 'Signer sereinement',
-    situation: 'Vous souhaitez vous positionner sur un bien hors norme, et vous vous demandez quoi vérifier avant d’aller plus loin.',
+    situation: 'Vous souhaitez vous positionner sur un bien atypique, et vous vous demandez quoi vérifier avant d’aller plus loin.',
     recu: 'Notre notaire fait le point avec vous sur les documents du bien, avant votre offre.',
     prix: 'Premier échange offert',
     qui: 'avec le notaire',

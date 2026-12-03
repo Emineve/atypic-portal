@@ -44,7 +44,7 @@ const LECONS: [string, string][] = [
 const SITUATIONS = [
   'Vous rêvez d’un loft ou d’un atelier, sans savoir par où commencer.',
   'Vous avez repéré un bien atypique, le projet, le budget et la durée des travaux restent flous.',
-  'Vous souhaitez vous positionner sur un bien hors norme, et vous vous demandez quoi vérifier avant d’aller plus loin.',
+  'Vous souhaitez vous positionner sur un bien atypique, et vous vous demandez quoi vérifier avant d’aller plus loin.',
 ];
 
 export default function ApercuPositionnement({ searchParams }: { searchParams?: { v?: string } }) {

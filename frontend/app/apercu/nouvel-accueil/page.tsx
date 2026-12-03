@@ -28,7 +28,7 @@ const JAUNE = '#F6CF4E';
 // Les trois rendez-vous, dans l'ordre d'un achat. Chaque panneau a son fond, pour qu'on les distingue d'un coup d'œil.
 const RENDEZ_VOUS: {
   ancre: string; verbe: string; situation: string; recu: string; prix: string; qui: string;
-  bouton: string; ecrit: string; href: string; etapes: [string, string][];
+  bouton: string; href: string; etapes: [string, string][];
   fond: string; texte: string; doux: string;
 }[] = [
   {
@@ -38,13 +38,12 @@ const RENDEZ_VOUS: {
     recu: 'Racontez-nous le bien que vous cherchez. Nous vous envoyons votre sélection, dès qu’un bien lui ressemble.',
     prix: 'Gratuit',
     qui: 'avec Loftissime',
-    bouton: 'Envoyer un vocal sur WhatsApp',
-    ecrit: 'ou décrire ma recherche par écrit',
+    bouton: 'Décrire ma recherche',
     href: '/annonces',
     etapes: [
-      ['Vous décrivez', 'Un vocal de deux minutes, avec vos mots : le lieu, le budget, ce qui vous fait envie.'],
+      ['Vous décrivez', 'Avec vos mots : le lieu, le budget, ce qui vous fait envie.'],
       ['Vous confirmez', 'Nous vous renvoyons votre recherche mise au propre. Vous corrigez si besoin.'],
-      ['Vous recevez', 'Votre sélection arrive par e-mail, dès qu’un bien correspond.'],
+      ['Vous recevez', 'Votre sélection arrive par e-mail, ou par WhatsApp pour plus de réactivité, dès qu’un bien correspond.'],
     ],
     fond: PAPIER, texte: ENCRE, doux: '#4a4843',
   },
@@ -55,8 +54,7 @@ const RENDEZ_VOUS: {
     recu: 'Notre architecte d’intérieur vous aide à imaginer le bien. Notre entrepreneur vous donne ensuite un ordre de prix et une durée de travaux.',
     prix: 'Premier échange offert',
     qui: 'avec l’architecte et l’entrepreneur',
-    bouton: 'Envoyer l’annonce sur WhatsApp',
-    ecrit: 'ou l’envoyer par écrit',
+    bouton: 'Envoyer l’annonce du bien',
     href: '/equipe',
     etapes: [
       ['Vous envoyez', 'L’annonce, le plan, vos photos, et ce que vous aimeriez faire du bien.'],
@@ -66,14 +64,13 @@ const RENDEZ_VOUS: {
     fond: BETON, texte: ENCRE, doux: '#3a3834',
   },
   {
-    ancre: 'signer',
-    verbe: 'Signer sereinement',
-    situation: 'Vous souhaitez vous positionner sur un bien hors norme, et vous vous demandez quoi vérifier avant d’aller plus loin.',
+    ancre: 'offre',
+    verbe: 'Faire une offre',
+    situation: 'Vous souhaitez vous positionner sur un bien atypique, et vous vous demandez quoi vérifier avant d’aller plus loin.',
     recu: 'Notre notaire fait le point avec vous sur les documents du bien, avant votre offre.',
     prix: 'Premier échange offert',
     qui: 'avec le notaire',
-    bouton: 'Poser ma question sur WhatsApp',
-    ecrit: 'ou la poser par écrit',
+    bouton: 'Poser ma question',
     href: '/equipe',
     etapes: [
       ['Vous envoyez', 'Votre question, et les documents que vous avez déjà : règlement de copropriété, diagnostics, procès-verbaux.'],
@@ -118,19 +115,7 @@ export default function ApercuNouvelAccueil() {
       <section className="px-6 pb-10 pt-14 md:pb-14 md:pt-20">
         <div className={LARGEUR}>
           <h2 className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Là où nous vous accompagnons</h2>
-          <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Trois rendez-vous, un pour chaque moment de votre achat.</p>
-          <nav aria-label="Les trois rendez-vous" className="mt-8 md:mt-10">
-            <ol className="grid border-[3px] border-[#1f1e1c] sm:grid-cols-3">
-              {RENDEZ_VOUS.map((r, i) => (
-                <li key={r.ancre} className="border-b-[3px] border-[#1f1e1c] last:border-b-0 sm:border-b-0 sm:border-r-[3px] sm:last:border-r-0">
-                  <a href={`#${r.ancre}`} className="flex h-full items-baseline gap-3 px-4 py-4 text-[1.5rem] leading-none md:px-5 md:py-5 md:text-[1.9rem] [@media(hover:hover)]:hover:bg-[#F6CF4E]" style={GRAS}>
-                    <span>{i + 1}</span>
-                    <span>{r.verbe}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">À chaque moment de votre achat.</p>
         </div>
       </section>
 
@@ -139,8 +124,7 @@ export default function ApercuNouvelAccueil() {
         <section key={r.ancre} id={r.ancre} className="scroll-mt-20 px-6 py-14 md:py-20" aria-labelledby={`rdv-${i + 1}`} style={{ backgroundColor: r.fond, color: r.texte }}>
           <div className={`${LARGEUR} grid gap-x-16 gap-y-8 md:grid-cols-[1fr_1fr]`}>
             <div>
-              <h2 id={`rdv-${i + 1}`} className="flex items-baseline gap-4 text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>
-                <span style={{ color: i === 2 ? JAUNE : undefined }}>{i + 1}</span>
+              <h2 id={`rdv-${i + 1}`} className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>
                 <span>{r.verbe}</span>
               </h2>
               <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>{r.situation}</p>
@@ -153,13 +137,12 @@ export default function ApercuNouvelAccueil() {
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Link
-                  href="/recevoir"
+                  href={r.href}
                   className="px-6 py-4 text-lg font-extrabold md:text-xl"
                   style={i === 2 ? { backgroundColor: JAUNE, color: ENCRE } : { backgroundColor: ENCRE, color: PAPIER }}
                 >
                   {r.bouton}
                 </Link>
-                <Link href={r.href} className="text-lg font-semibold underline decoration-2 underline-offset-4">{r.ecrit}</Link>
               </div>
               <details className="group mt-8 border-t-2" style={{ borderColor: r.texte }}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
