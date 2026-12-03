@@ -178,27 +178,36 @@ export default function ApercuNouvelAccueil() {
         </div>
       </section>
 
-      {/* l'agenda de la newsletter : douze lignes, un mois et son thème, à la place des grandes tuiles */}
-      <section className="px-6 py-14 md:py-20" aria-labelledby="agenda">
-        <div className={LARGEUR}>
-          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-            <div className="min-w-0 flex-[1_1_30rem]">
-              <h2 id="agenda" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>L’agenda de la newsletter</h2>
-              <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Un thème par mois. Premier numéro en janvier.</p>
-            </div>
-            <Link href="/recevoir" className="bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Recevoir la newsletter</Link>
+      {/* la newsletter : une phrase, un bouton, et le calendrier des douze thèmes à déplier (sans pastilles de couleur, demande d'Evrard) */}
+      <section className="px-6 py-14 md:py-20" aria-labelledby="newsletter">
+        <div className={`${LARGEUR} grid gap-x-16 gap-y-8 md:grid-cols-[1fr_1fr]`}>
+          <div>
+            <h2 id="newsletter" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>La newsletter</h2>
+            <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Chaque mois, un thème et un bien visité avec nos experts.</p>
           </div>
-          <ol className="mt-10 grid grid-cols-1 gap-x-10 border-t-[3px] border-[#1f1e1c] sm:grid-cols-2 lg:grid-cols-3">
-            {NEWSLETTERS.map((n) => (
-              <li key={n.slug} className="border-b border-[#c8c5be]">
-                <Link href={`/theme/${n.slug}`} className="group flex items-center gap-3 py-3.5">
-                  <span aria-hidden="true" className="h-7 w-7 shrink-0 border border-[#1f1e1c]" style={peauDe(n.slug).mur} />
-                  <span className="w-[6.2rem] shrink-0 text-lg text-[#4a4843]">{MOIS[n.mois - 1]}</span>
-                  <span className="text-xl font-bold leading-tight underline-offset-4 [@media(hover:hover)]:group-hover:underline">{sujetCourt(n.slug)}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <div className="md:pt-3">
+            <p className="text-xl leading-snug md:text-[1.45rem]">Premier numéro en janvier, sur les biens à rénover.</p>
+            <div className="mt-7">
+              <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Recevoir la newsletter</Link>
+            </div>
+            <details className="group mt-8 border-t-2 border-[#1f1e1c]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                <span>Voir le calendrier</span>
+                <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
+                <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">−</span>
+              </summary>
+              <ol className="pb-2">
+                {NEWSLETTERS.map((n) => (
+                  <li key={n.slug} className="border-t border-[#c8c5be]">
+                    <Link href={`/theme/${n.slug}`} className="group/l grid grid-cols-[7rem_1fr] gap-x-2 py-3 text-lg leading-snug">
+                      <span className="text-[#4a4843]">{MOIS[n.mois - 1]}</span>
+                      <span className="font-bold underline-offset-4 [@media(hover:hover)]:group-hover/l:underline">{sujetCourt(n.slug)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </div>
         </div>
       </section>
     </div>
