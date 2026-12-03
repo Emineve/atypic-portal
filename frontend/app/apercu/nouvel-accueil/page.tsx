@@ -99,8 +99,18 @@ export default function ApercuNouvelAccueil() {
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Vous souhaitez acheter un loft ou un atelier d’artiste ?<br />Nous vous accompagnons.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Trouver le bien, l’imaginer, chiffrer les travaux, signer : nous sommes à vos côtés à chaque étape, avec nos experts.</p>
-        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-11">
-          <Link href="/apercu/demarrer" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Commencer</Link>
+        <div className="mt-9 md:mt-11">
+          <Link href="/apercu/demarrer" className="inline-block bg-[#F6CF4E] px-8 py-5 text-xl font-extrabold text-[#1f1e1c] md:text-2xl [@media(hover:hover)]:hover:bg-[#ffdf6b]">Commencer gratuitement</Link>
+          <ul className="mt-4 flex flex-wrap gap-3 text-lg font-bold">
+            <li className="flex items-center gap-2.5 border-2 border-current px-4 py-2">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2.5" y="5" width="19" height="14" /><path d="M2.5 10h19" /></svg>
+              Aucuns frais
+            </li>
+            <li className="flex items-center gap-2.5 border-2 border-current px-4 py-2">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.200-8-4.500-8-9V6l8-3z" /></svg>
+              Aucun engagement
+            </li>
+          </ul>
         </div>
       </Ouverture>
 
