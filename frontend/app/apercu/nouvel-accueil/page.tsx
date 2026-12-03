@@ -83,13 +83,13 @@ const RENDEZ_VOUS: {
 
 // Les sept leçons de la masterclass, dans l'ordre d'un achat
 const LECONS: [string, string][] = [
-  ['Savoir ce que vous cherchez', 'Les grandes familles de biens et ce que chacune change au quotidien.'],
-  ['Trouver les biens', 'Où paraissent les annonces qui sortent de l’ordinaire.'],
+  ['Savoir ce que vous cherchez', 'Les bonnes questions à vous poser avant de commencer.'],
+  ['Trouver les biens', 'Comment être informé le premier des biens atypiques qui arrivent à la vente.'],
   ['Visiter', 'Ce qu’on regarde, et les questions à poser sur place.'],
   ['Chiffrer les travaux', 'Du premier devis au budget complet.'],
-  ['Financer', 'Présenter à la banque un bien qui ne rentre pas dans les cases.'],
-  ['Vérifier avant de signer', 'Les points à faire confirmer par le notaire.'],
-  ['Faire une offre et signer', 'De l’offre à l’acte, étape par étape.'],
+  ['Financer', 'Comment présenter à la banque un bien qui ne rentre pas dans les cases.'],
+  ['Préparer votre offre', 'Les points à faire confirmer par le notaire, et ce qui fait qu’une offre est prise au sérieux.'],
+  ['Faire une offre et signer', 'De l’offre écrite à l’acte, étape par étape.'],
 ];
 
 const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
@@ -164,34 +164,28 @@ export default function ApercuNouvelAccueil() {
         </section>
       ))}
 
-      {/* la masterclass : l'accompagnement gratuit, poussé le plus loin possible ; les sept leçons se déplient */}
+      {/* la masterclass : pour ceux qui veulent avoir tout de suite les bons réflexes ; les sept leçons sont visibles, numérotées parce qu'elles se suivent */}
       <section className="px-6 py-14 md:py-20" aria-labelledby="masterclass" style={{ backgroundColor: JAUNE, color: ENCRE }}>
-        <div className={`${LARGEUR} grid gap-x-16 gap-y-8 md:grid-cols-[1fr_1fr]`}>
+        <div className={`${LARGEUR} grid gap-x-16 gap-y-10 md:grid-cols-[1fr_1fr]`}>
           <div>
             <h2 id="masterclass" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>La masterclass</h2>
-            <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Il y a de fortes chances que nos experts aient déjà répondu à la question que vous vous posez.</p>
-          </div>
-          <div className="md:pt-3">
-            <p className="text-xl leading-snug md:text-[1.45rem]">Sept leçons gratuites, par e-mail, de la première visite à la signature.</p>
-            <div className="mt-7">
+            <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Prenez tout de suite les bons réflexes.</p>
+            <p className="mt-4 max-w-xl text-xl leading-snug md:text-[1.45rem]">Sept leçons gratuites, par e-mail, pour acheter un bien atypique en sachant quoi regarder, quoi demander et quoi vérifier.</p>
+            <div className="mt-8">
               <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Participer à la masterclass</Link>
             </div>
-            <details className="group mt-8 border-t-2 border-[#1f1e1c]">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
-                <span>Voir les sept leçons</span>
-                <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
-                <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">−</span>
-              </summary>
-              <ol className="pb-2">
-                {LECONS.map(([nom, texte], n) => (
-                  <li key={nom} className="grid grid-cols-[1.6rem_1fr] gap-x-2 border-t border-[#1f1e1c]/40 py-3 text-lg leading-snug">
-                    <span className="font-bold">{n + 1}</span>
-                    <span><span className="font-bold">{nom}.</span> {texte}</span>
-                  </li>
-                ))}
-              </ol>
-            </details>
           </div>
+          <ol className="border-t-[3px] border-[#1f1e1c]">
+            {LECONS.map(([nom, texte], n) => (
+              <li key={nom} className="grid grid-cols-[2rem_1fr] gap-x-2 border-b border-[#1f1e1c]/40 py-3.5">
+                <span className="text-[1.5rem] leading-none" style={GRAS}>{n + 1}</span>
+                <span>
+                  <span className="block text-[1.35rem] leading-tight" style={GRAS}>{nom}</span>
+                  <span className="mt-1 block text-lg leading-snug">{texte}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

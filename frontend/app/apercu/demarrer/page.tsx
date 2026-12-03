@@ -21,7 +21,7 @@ const COMPRIS: [string, string][] = [
   ['Choisir un architecte d’intérieur et lui confier votre projet', 'Un premier échange pour imaginer le bien que vous avez repéré.'],
   ['Chiffrer les travaux avec l’un de nos entrepreneurs partenaires', 'Vous recevez un ordre de prix et une durée de travaux.'],
   ['Faire le point avec un notaire avant de formuler votre offre', 'Sur les documents du bien.'],
-  ['Suivre la masterclass', 'Sept leçons, de la première visite à la signature.'],
+  ['Suivre la masterclass', 'Sept leçons pour prendre tout de suite les bons réflexes.'],
   ['Recevoir la newsletter', 'Chaque mois, un rendez-vous incontournable avec nos experts.'],
   ['Accéder à tous nos articles sur l’immobilier atypique', 'Plus de 140 articles pour préparer votre achat.'],
 ];
