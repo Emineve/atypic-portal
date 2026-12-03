@@ -12,15 +12,8 @@ import ModeEmploiBack from './ModeEmploiBack';
 import { useSiteMode } from './SiteMode';
 
 // Le menu du mode lettre : quatre entrées, à droite du logo sur ordinateur, sur une seconde ligne sur téléphone.
-const LETTER_LINKS: { href: string; label: string }[] = [
-  { href: '/annonces', label: 'Annonces' },
-  { href: '/guide', label: 'Ressources' },
-  { href: '/financement', label: 'Financement' },
-];
 // Menu et bouton dans la police des titres, aux proportions des boutons des pages
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
-const LETTER_LINK =
-  'whitespace-nowrap text-[1.2rem] text-stone-900 bg-[linear-gradient(#1F1E1C,#1F1E1C)] bg-[position:0_100%] pb-[3px] bg-no-repeat transition-[background-size,color] duration-300 bg-[length:0%_2px] hover:bg-[length:100%_2px] focus-visible:bg-[length:100%_2px]';
 
 const FAVORITES_KEY = 'singulier:favorites';
 
@@ -102,7 +95,8 @@ export default function SiteHeaderClient({
   }, [open]);
 
   const mode = useSiteMode();
-  // Mode lettre : trois entrées, pas de menu, pas d'alerte
+  // Mode lettre : le nom seul, sans lien de rubrique (demande d'Evrard, 3 décembre 2026), pas de menu, pas d'alerte ;
+  // le bouton de la newsletter n'apparaît qu'au défilement. Les rubriques restent dans le pied de page.
   if (mode === 'lettre')
     return (
       <>
@@ -114,11 +108,6 @@ export default function SiteHeaderClient({
           <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[80px] flex items-center justify-between gap-6">
             <Logo titre className="text-[2.2rem] md:text-[2.6rem]" />
             <div className="flex items-center gap-8">
-              <div className="hidden lg:flex items-center gap-8">
-                {LETTER_LINKS.map((l) => (
-                  <Link key={l.href} href={l.href} className={LETTER_LINK} style={GRAS}>{l.label}</Link>
-                ))}
-              </div>
               <a href="/recevoir" aria-hidden={!defile} tabIndex={defile ? 0 : -1} className={`${defile ? 'opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300 whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-base text-[#1F1E1C] md:px-6 md:py-3.5 md:text-[1.2rem] [@media(hover:hover)]:hover:bg-[#ffdf6b]`} style={GRAS}>
                 Recevoir la newsletter
               </a>

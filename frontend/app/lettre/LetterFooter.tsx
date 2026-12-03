@@ -20,7 +20,8 @@ export default function LetterFooter() {
           <a href="/agences" className={link}>Toutes les agences</a>
           <a href="/guide" className={link}>Ressources</a>
           <a href="/qui-sommes-nous" className={link}>Qui sommes-nous</a>
-          <a href="/equipe" className={link}>L’équipe</a>
+          {/* « L'équipe » en dur, sans lien (demande d'Evrard, 3 décembre 2026) */}
+          <span>L’équipe</span>
           <a href="/financement" className={link}>Financement</a>
           <a href="/partenaires" className={link}>Partenaires</a>
         </nav>

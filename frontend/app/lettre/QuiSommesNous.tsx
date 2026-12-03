@@ -76,7 +76,6 @@ export default function QuiSommesNous() {
               </li>
             ))}
           </ul>
-          <p className="mt-8"><Link href="/equipe" className="text-lg font-semibold underline decoration-2 underline-offset-4">Découvrir l’équipe</Link></p>
         </div>
       </section>
 
