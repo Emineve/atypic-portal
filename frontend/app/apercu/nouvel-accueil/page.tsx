@@ -34,8 +34,8 @@ const RENDEZ_VOUS: {
   {
     ancre: 'trouver',
     verbe: 'Trouver',
-    situation: 'Vous rêvez d’un loft ou d’un atelier, sans savoir par où commencer.',
-    recu: 'Racontez-nous le bien que vous cherchez. Nous vous envoyons votre sélection, dès qu’un bien lui ressemble.',
+    situation: 'Vous rêvez d’un loft ou d’un ancien atelier d’artiste, sans savoir par où commencer.',
+    recu: 'Racontez-nous le bien que vous cherchez. Nous vous envoyons une sélection, dès qu’un bien lui ressemble.',
     bouton: 'Décrire ma recherche',
     href: '/annonces',
     etapes: [
@@ -49,7 +49,7 @@ const RENDEZ_VOUS: {
     ancre: 'se-projeter',
     verbe: 'Se projeter',
     situation: 'Vous avez repéré un bien atypique, le projet, le budget et la durée des travaux restent flous.',
-    recu: 'Notre architecte d’intérieur vous aide à imaginer le bien. Notre entrepreneur vous donne ensuite un ordre de prix et une durée de travaux.',
+    recu: 'Un architecte d’intérieur vous aide à imaginer le bien. Un entrepreneur vous donne ensuite un ordre de prix et une durée de travaux.',
     bouton: 'Découvrir nos architectes',
     href: '/equipe',
     etapes: [
@@ -63,7 +63,7 @@ const RENDEZ_VOUS: {
     ancre: 'offre',
     verbe: 'Faire une offre',
     situation: 'Vous souhaitez vous positionner sur un bien atypique, et vous vous demandez quoi vérifier avant d’aller plus loin.',
-    recu: 'Notre notaire fait le tour des points de vigilance avec vous, avant de formuler votre offre.',
+    recu: 'Un notaire fait le tour des points de vigilance avec vous, avant de formuler votre offre.',
     bouton: 'Poser ma question',
     href: '/equipe',
     etapes: [

@@ -118,7 +118,7 @@ export const SUJET_DU_THEME: Record<string, string> = {
   pilotis: 'des maisons d’architecte',
   'cour-pavee': 'des fonds de cour',
   'teck': 'des jardins et des terrasses',
-  etabli: 'des lieux où travailler',
+  etabli: 'des lieux atypiques où travailler',
 };
 
 // Le sujet d'un thème en deux ou trois mots, pour une vignette : « Biens à rénover », « Péniches »
