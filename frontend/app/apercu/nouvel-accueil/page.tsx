@@ -5,10 +5,10 @@ import { sujetCourt } from '../../../lib/themeArticles';
 import { peauDe, photoAccueilDe, slugDuMoment } from '../../../lib/peaux';
 import Ouverture from '../../lettre/Ouverture';
 
-// Page de travail, cachée : le nouvel accueil, qui fond l'offre aux acheteurs et l'accueil actuel (demande d'Evrard, 3 décembre 2026).
-// De haut en bas : la promesse sur la photo du thème, les trois rendez-vous (un panneau chacun), la masterclass et ses sept leçons
+// Page de travail, cachée : le nouvel accueil, qui fond l'offre aux acheteurs et l'accueil actuel (demande d'Evrard, 3 décembre 2026).
+// De haut en bas : la promesse sur la photo du thème et un seul bouton vers la page de démarrage (/apercu/demarrer), les trois rendez-vous (un panneau chacun), la masterclass et ses sept leçons
 // à déplier, puis les douze thèmes comme sur l'accueil actuel. La suite de l'accueil actuel (annonces du moment, questions) viendrait dessous, inchangée.
-// Maquette seulement : le vocal WhatsApp, la sélection sur mesure, les échanges avec les partenaires et la masterclass n'existent pas encore.
+// Maquette seulement : le vocal WhatsApp, la sélection sur mesure, les échanges avec les partenaires et la masterclass n'existent pas encore.
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
@@ -102,24 +102,35 @@ export default function ApercuNouvelAccueil() {
     <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: PAPIER, color: ENCRE }}>
       <SiteHeader apparait />
 
-      {/* la promesse sur la photo du thème, puis le sommaire des trois rendez-vous : trois liens qui descendent au bon panneau */}
+      {/* la promesse sur la photo du thème, puis le sommaire des trois rendez-vous : trois liens qui descendent au bon panneau */}
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
-        <p className="text-lg font-semibold md:text-xl">loftissime accompagne les acheteurs de biens atypiques</p>
-        <h1 className="mt-4 max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien qui sort de l’ordinaire, bien accompagné.</h1>
-        <p className="mt-6 max-w-2xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Trois rendez-vous, un pour chaque moment de votre achat. Gratuits pour vous.</p>
-        <nav aria-label="Les trois rendez-vous" className="mt-8 md:mt-10">
-          <ol className="grid border-[3px] border-current sm:grid-cols-3">
-            {RENDEZ_VOUS.map((r, i) => (
-              <li key={r.ancre} className="border-b-[3px] border-current last:border-b-0 sm:border-b-0 sm:border-r-[3px] sm:last:border-r-0">
-                <a href={`#${r.ancre}`} className="flex h-full items-baseline gap-3 px-4 py-4 text-[1.5rem] leading-none md:px-5 md:py-5 md:text-[1.9rem] [@media(hover:hover)]:hover:bg-[#F6CF4E] [@media(hover:hover)]:hover:text-[#1f1e1c]" style={GRAS}>
-                  <span>{i + 1}</span>
-                  <span>{r.verbe}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Le plan pour acheter un bien atypique, étape par étape.</h1>
+        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Trouver le bien, l’imaginer, chiffrer les travaux, signer : un chemin à suivre, avec un expert à chaque étape.</p>
+        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-11">
+          <Link href="/apercu/demarrer" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Commencer gratuitement</Link>
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-lg font-semibold"><span>Gratuit</span><span>Sans engagement</span></p>
+        </div>
       </Ouverture>
+
+      {/* là où nous accompagnons : le titre, puis le sommaire des trois rendez-vous, trois liens qui descendent au bon panneau */}
+      <section className="px-6 pb-10 pt-14 md:pb-14 md:pt-20">
+        <div className={LARGEUR}>
+          <h2 className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Là où nous vous accompagnons</h2>
+          <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Trois rendez-vous, un pour chaque moment de votre achat.</p>
+          <nav aria-label="Les trois rendez-vous" className="mt-8 md:mt-10">
+            <ol className="grid border-[3px] border-[#1f1e1c] sm:grid-cols-3">
+              {RENDEZ_VOUS.map((r, i) => (
+                <li key={r.ancre} className="border-b-[3px] border-[#1f1e1c] last:border-b-0 sm:border-b-0 sm:border-r-[3px] sm:last:border-r-0">
+                  <a href={`#${r.ancre}`} className="flex h-full items-baseline gap-3 px-4 py-4 text-[1.5rem] leading-none md:px-5 md:py-5 md:text-[1.9rem] [@media(hover:hover)]:hover:bg-[#F6CF4E]" style={GRAS}>
+                    <span>{i + 1}</span>
+                    <span>{r.verbe}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </section>
 
       {/* un panneau par rendez-vous : à gauche le moment de l'acheteur, à droite ce qu'il reçoit et le geste à faire */}
       {RENDEZ_VOUS.map((r, i) => (
@@ -168,7 +179,7 @@ export default function ApercuNouvelAccueil() {
         </section>
       ))}
 
-      {/* la masterclass : l'accompagnement gratuit, poussé le plus loin possible ; les sept leçons se déplient */}
+      {/* la masterclass : l'accompagnement gratuit, poussé le plus loin possible ; les sept leçons se déplient */}
       <section className="px-6 py-14 md:py-20" aria-labelledby="masterclass" style={{ backgroundColor: JAUNE, color: ENCRE }}>
         <div className={`${LARGEUR} grid gap-x-16 gap-y-8 md:grid-cols-[1fr_1fr]`}>
           <div>
@@ -199,7 +210,7 @@ export default function ApercuNouvelAccueil() {
         </div>
       </section>
 
-      {/* les douze thèmes : inchangés */}
+      {/* les douze thèmes : inchangés */}
       <section aria-labelledby="douze-themes">
         <div className="px-6 pb-10 pt-14 md:pb-12 md:pt-20">
           <div className={LARGEUR}>
