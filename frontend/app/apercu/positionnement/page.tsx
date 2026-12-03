@@ -43,7 +43,7 @@ const LECONS: [string, string][] = [
 // Trois situations dans lesquelles un acheteur se reconnaît, dites sans inquiéter
 const SITUATIONS = [
   'Vous rêvez d’un loft ou d’un atelier, sans savoir par où commencer.',
-  'Vous avez repéré un bien atypique, et vous peinez à imaginer ce qu’il peut devenir, à quel prix et en combien de temps.',
+  'Vous avez repéré un bien atypique, le projet, le budget et la durée des travaux restent flous.',
   'Vous souhaitez vous positionner sur un bien hors norme, et vous vous demandez quoi vérifier avant d’aller plus loin.',
 ];
 
