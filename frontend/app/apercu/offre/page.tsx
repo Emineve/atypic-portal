@@ -158,7 +158,7 @@ export default function ApercuOffre() {
         <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-x-12 gap-y-8`}>
           <div className="min-w-0 flex-[1_1_32rem]">
             <h2 id="masterclass" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>La masterclass</h2>
-            <p className="mt-5 max-w-2xl text-[1.5rem] leading-[1.14] md:text-[1.9rem]" style={GRAS}>Il y a de fortes chances que nos experts aient déjà répondu à la question que vous vous posez.</p>
+            <p className="mt-5 max-w-2xl text-[1.5rem] leading-[1.14] md:text-[1.9rem]" style={GRAS}>Prenez tout de suite les bons réflexes.</p>
             <p className="mt-4 text-lg md:text-xl">Sept leçons gratuites, par e-mail, de la première visite à la signature.</p>
           </div>
           <Link href="/recevoir" className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Participer à la masterclass</Link>

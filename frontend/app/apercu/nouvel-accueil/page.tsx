@@ -27,7 +27,7 @@ const JAUNE = '#F6CF4E';
 
 // Les trois rendez-vous, dans l'ordre d'un achat. Chaque panneau a son fond, pour qu'on les distingue d'un coup d'œil.
 const RENDEZ_VOUS: {
-  ancre: string; verbe: string; situation: string; recu: string; prix: string; qui: string;
+  ancre: string; verbe: string; situation: string; recu: string;
   bouton: string; href: string; etapes: [string, string][];
   fond: string; texte: string; doux: string;
 }[] = [
@@ -36,8 +36,6 @@ const RENDEZ_VOUS: {
     verbe: 'Trouver',
     situation: 'Vous rêvez d’un loft ou d’un atelier, sans savoir par où commencer.',
     recu: 'Racontez-nous le bien que vous cherchez. Nous vous envoyons votre sélection, dès qu’un bien lui ressemble.',
-    prix: 'Gratuit',
-    qui: 'avec Loftissime',
     bouton: 'Décrire ma recherche',
     href: '/annonces',
     etapes: [
@@ -52,13 +50,11 @@ const RENDEZ_VOUS: {
     verbe: 'Se projeter',
     situation: 'Vous avez repéré un bien atypique, le projet, le budget et la durée des travaux restent flous.',
     recu: 'Notre architecte d’intérieur vous aide à imaginer le bien. Notre entrepreneur vous donne ensuite un ordre de prix et une durée de travaux.',
-    prix: 'Premier échange offert',
-    qui: 'avec l’architecte et l’entrepreneur',
-    bouton: 'Envoyer l’annonce du bien',
+    bouton: 'Découvrir nos architectes',
     href: '/equipe',
     etapes: [
-      ['Vous envoyez', 'L’annonce, le plan, vos photos, et ce que vous aimeriez faire du bien.'],
-      ['L’architecte vous rappelle', 'Il vous aide à imaginer ce que le bien peut devenir.'],
+      ['Vous choisissez', 'Un architecte d’intérieur parmi ceux que nous vous présentons.'],
+      ['Vous partagez votre projet', 'L’annonce, le plan, vos photos, et ce que vous aimeriez faire du bien.'],
       ['Vous y voyez clair', 'Une idée du projet, puis un ordre de prix et une durée de travaux.'],
     ],
     fond: BETON, texte: ENCRE, doux: '#3a3834',
@@ -67,9 +63,7 @@ const RENDEZ_VOUS: {
     ancre: 'offre',
     verbe: 'Faire une offre',
     situation: 'Vous souhaitez vous positionner sur un bien atypique, et vous vous demandez quoi vérifier avant d’aller plus loin.',
-    recu: 'Notre notaire fait le point avec vous sur les documents du bien, avant votre offre.',
-    prix: 'Premier échange offert',
-    qui: 'avec le notaire',
+    recu: 'Notre notaire fait le tour des points de vigilance avec vous, avant de formuler votre offre.',
     bouton: 'Poser ma question',
     href: '/equipe',
     etapes: [
@@ -106,8 +100,7 @@ export default function ApercuNouvelAccueil() {
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Vous cherchez un bien atypique ? Nous vous accompagnons.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Trouver le bien, l’imaginer, chiffrer les travaux, signer : nous sommes à vos côtés à chaque étape, avec nos experts.</p>
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-11">
-          <Link href="/apercu/demarrer" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Commencer gratuitement</Link>
-          <p className="flex flex-wrap gap-x-5 gap-y-1 text-lg font-semibold"><span>Gratuit</span><span>Sans engagement</span></p>
+          <Link href="/apercu/demarrer" className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Commencer</Link>
         </div>
       </Ouverture>
 
@@ -131,10 +124,6 @@ export default function ApercuNouvelAccueil() {
             </div>
             <div className="md:pt-3">
               <p className="text-xl leading-snug md:text-[1.45rem]">{r.recu}</p>
-              <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg">
-                <span className="bg-[#F6CF4E] px-2.5 py-1 font-bold text-[#1f1e1c]">{r.prix}</span>
-                <span style={{ color: r.doux }}>{r.qui}</span>
-              </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Link
                   href={r.href}
@@ -170,7 +159,7 @@ export default function ApercuNouvelAccueil() {
           <div>
             <h2 id="masterclass" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>La masterclass</h2>
             <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Prenez tout de suite les bons réflexes.</p>
-            <p className="mt-4 max-w-xl text-xl leading-snug md:text-[1.45rem]">Sept leçons gratuites, par e-mail, pour acheter un bien atypique en sachant quoi regarder, quoi demander et quoi vérifier.</p>
+            <p className="mt-4 max-w-xl text-xl leading-snug md:text-[1.45rem]">Sept leçons par e-mail, pour acheter un bien atypique en sachant quoi regarder, quoi demander et quoi vérifier.</p>
             <div className="mt-8">
               <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Participer à la masterclass</Link>
             </div>
