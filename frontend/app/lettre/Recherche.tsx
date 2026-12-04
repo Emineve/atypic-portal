@@ -201,7 +201,7 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
                 value={texte}
                 maxLength={1500}
                 onChange={(e) => setTexte(e.target.value)}
-                placeholder="Je cherche un loft, un atelier, une maison d’architecte…"
+                placeholder="Je cherche un loft, un atelier…"
                 className={`${champ} block resize-none ${dicteePossible ? 'pr-14' : ''}`}
               />
               {dicteePossible && (
