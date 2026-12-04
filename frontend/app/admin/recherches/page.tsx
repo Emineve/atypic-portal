@@ -1,0 +1,263 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import { getSupabase } from '../../../lib/supabase';
+
+// Les recherches des acheteurs, et les biens à leur envoyer (demande d'Evrard, 4 décembre 2026).
+// Pour chaque recherche : ce que l'acheteur a écrit, les biens proposés (avec la raison du choix), ceux déjà envoyés.
+// On coche les biens à garder, on ajoute un mot si l'on veut, on regarde l'aperçu, puis on envoie : le mail part à l'acheteur.
+// Les propositions sont déposées par la veille des sélections ; rien ne part sans validation ici.
+// Même clé que la page d'administration : on se connecte d'abord sur /admin.
+const KEY = 'singulier:admin-token';
+
+interface Proposition {
+  id: string;
+  statut: 'proposee' | 'ecartee' | 'envoyee';
+  raison: string | null;
+  envoyee: string | null;
+  type: string;
+  lieu: string | null;
+  surface: string | null;
+  prix: string | null;
+  agence: string | null;
+  url: string | null;
+  enLigne: boolean;
+}
+interface Recherche {
+  id: string;
+  email: string;
+  texte: string;
+  precisions: string | null;
+  statut: 'active' | 'archivee';
+  cree: string;
+  propositions: Proposition[];
+}
+
+const jour = (s: string) => {
+  const [a, m, j] = s.slice(0, 10).split('-');
+  return `${j}/${m}/${a}`;
+};
+
+export default function Recherches() {
+  const [token, setToken] = useState<string | null>(null);
+  const [liste, setListe] = useState<Recherche[] | null>(null);
+  const [error, setError] = useState('');
+  const [info, setInfo] = useState('');
+  const [busy, setBusy] = useState('');
+  const [onglet, setOnglet] = useState<'active' | 'archivee'>('active');
+  const [coche, setCoche] = useState<Record<string, boolean>>({}); // par proposition ; cochée d'office tant qu'on n'y touche pas
+  const [mots, setMots] = useState<Record<string, string>>({}); // le mot d'accompagnement, par recherche
+  const [apercu, setApercu] = useState<{ id: string; html: string } | null>(null);
+
+  useEffect(() => {
+    try {
+      setToken(sessionStorage.getItem(KEY) || '');
+    } catch {
+      setToken('');
+    }
+  }, []);
+
+  const load = useCallback(async (t: string) => {
+    setError('');
+    const { data, error: e } = await getSupabase().rpc('admin_recherches_bo', { p_token: t });
+    if (e) {
+      setError('Accès refusé ou erreur. Reconnectez-vous sur la page Administration.');
+      setListe(null);
+      return;
+    }
+    setListe((data as Recherche[]) || []);
+  }, []);
+
+  useEffect(() => {
+    if (token) load(token);
+  }, [token, load]);
+
+  const retenues = (r: Recherche) => r.propositions.filter((p) => p.statut === 'proposee' && p.enLigne && p.url && coche[p.id] !== false).map((p) => p.id);
+
+  async function ranger(r: Recherche, statut: 'active' | 'archivee') {
+    if (!token || busy) return;
+    setBusy(r.id);
+    await getSupabase().rpc('admin_recherche_statut', { p_token: token, p_id: r.id, p_statut: statut });
+    await load(token);
+    setBusy('');
+  }
+
+  async function ecarter(p: Proposition, statut: 'proposee' | 'ecartee') {
+    if (!token || busy) return;
+    setBusy(p.id);
+    await getSupabase().rpc('admin_proposition_statut', { p_token: token, p_id: p.id, p_statut: statut });
+    await load(token);
+    setBusy('');
+  }
+
+  async function voir(r: Recherche) {
+    if (!token) return;
+    const { data, error: e } = await getSupabase().rpc('admin_apercu_selection', { p_token: token, p_recherche: r.id, p_propositions: retenues(r), p_mot: mots[r.id] || null });
+    if (e || typeof data !== 'string') return setError('L’aperçu n’a pas pu être préparé.');
+    setApercu({ id: r.id, html: data });
+  }
+
+  async function envoyer(r: Recherche) {
+    if (!token || busy) return;
+    const ids = retenues(r);
+    if (!ids.length) return;
+    if (!window.confirm(`Envoyer ${ids.length > 1 ? `ces ${ids.length} biens` : 'ce bien'} à ${r.email} ?`)) return;
+    setBusy(r.id);
+    setError('');
+    setInfo('');
+    const { data, error: e } = await getSupabase().rpc('admin_envoyer_selection', { p_token: token, p_recherche: r.id, p_propositions: ids, p_mot: mots[r.id] || null });
+    if (e || !data) setError('La sélection n’est pas partie. Réessayez.');
+    else {
+      setInfo(`Sélection envoyée à ${r.email} (${data} bien${Number(data) > 1 ? 's' : ''}).`);
+      setApercu(null);
+      setMots((m) => ({ ...m, [r.id]: '' }));
+    }
+    await load(token);
+    setBusy('');
+  }
+
+  const visibles = (liste || []).filter((r) => r.statut === onglet);
+  const nombre = (s: 'active' | 'archivee') => (liste || []).filter((r) => r.statut === s).length;
+
+  return (
+    <main className="min-h-screen bg-stone-50 text-stone-900">
+      <div className="border-b border-stone-200 bg-white">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+          <h1 className="font-serif text-xl">Recherches des acheteurs</h1>
+          <a href="/admin" className="text-sm text-stone-500 underline underline-offset-4 hover:text-stone-900">Retour à l’administration</a>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-6 py-8">
+        {!token && (
+          <p className="text-sm text-stone-600">
+            Connectez-vous d’abord sur la page <a href="/admin" className="underline">Administration</a>, puis revenez ici.
+          </p>
+        )}
+        {error && <p role="alert" className="mb-4 text-sm text-red-700">{error}</p>}
+        {info && <p role="status" className="mb-4 border-l-4 border-[#F6CF4E] bg-white px-4 py-3 text-sm font-medium">{info}</p>}
+
+        {liste && (
+          <>
+            <p className="max-w-3xl text-sm leading-relaxed text-stone-600">
+              Cochez les biens à envoyer, ajoutez un mot si vous le souhaitez, regardez l’aperçu, puis envoyez. Rien ne part sans vous. Les nouveaux biens qui correspondent à une recherche arrivent ici, en attente de votre validation.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {(['active', 'archivee'] as const).map((o) => (
+                <button key={o} type="button" onClick={() => setOnglet(o)} aria-pressed={onglet === o} className={`h-11 rounded-full border px-4 text-sm ${onglet === o ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-stone-900'}`}>
+                  {o === 'active' ? 'En cours' : 'Rangées'} ({nombre(o)})
+                </button>
+              ))}
+            </div>
+
+            {visibles.length === 0 && <p className="mt-8 text-sm text-stone-600">{onglet === 'active' ? 'Aucune recherche en cours.' : 'Aucune recherche rangée.'}</p>}
+
+            <ul className="mt-6 space-y-6">
+              {visibles.map((r) => {
+                const aValider = r.propositions.filter((p) => p.statut === 'proposee');
+                const envoyees = r.propositions.filter((p) => p.statut === 'envoyee');
+                const ecartees = r.propositions.filter((p) => p.statut === 'ecartee');
+                const ids = retenues(r);
+                return (
+                  <li key={r.id} className="border border-stone-200 bg-white">
+                    <div className="border-b border-stone-200 p-5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                        <p className="font-medium">
+                          <a href={`mailto:${r.email}`} className="underline underline-offset-2">{r.email}</a>
+                        </p>
+                        <p className="text-sm text-stone-500">reçue le {jour(r.cree)}</p>
+                      </div>
+                      <p className="mt-3 leading-relaxed">{r.texte}</p>
+                      {r.precisions && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-600">{r.precisions}</p>}
+                      <p className="mt-3 text-sm">
+                        <button type="button" disabled={busy === r.id} onClick={() => ranger(r, r.statut === 'active' ? 'archivee' : 'active')} className="text-stone-500 underline underline-offset-2 hover:text-stone-900">
+                          {r.statut === 'active' ? 'Ranger cette recherche' : 'Remettre en cours'}
+                        </button>
+                      </p>
+                    </div>
+
+                    {r.statut === 'active' && (
+                      <div className="p-5">
+                        <h2 className="text-sm font-semibold">À valider ({aValider.length})</h2>
+                        {aValider.length === 0 && <p className="mt-2 text-sm text-stone-600">Rien à valider pour l’instant. Les prochains biens qui correspondent apparaîtront ici.</p>}
+                        <ul className="mt-3 space-y-3">
+                          {aValider.map((p) => {
+                            const envoyable = p.enLigne && !!p.url;
+                            return (
+                              <li key={p.id} className="flex gap-3 border border-stone-200 p-3">
+                                <input type="checkbox" aria-label="Envoyer ce bien" disabled={!envoyable} checked={envoyable && coche[p.id] !== false} onChange={(e) => setCoche((c) => ({ ...c, [p.id]: e.target.checked }))} className="mt-1 h-5 w-5 shrink-0 accent-stone-900" />
+                                <div className="min-w-0 flex-1">
+                                  <p className="font-medium">{p.type}</p>
+                                  <p className="text-sm text-stone-600">{[p.lieu, p.surface, p.prix, p.agence].filter(Boolean).join(' · ')}</p>
+                                  {p.raison && <p className="mt-1 text-sm text-stone-500">Pourquoi : {p.raison}</p>}
+                                  {!envoyable && <p className="mt-1 text-sm text-red-700">Ce bien n’est plus en ligne : il ne sera pas envoyé.</p>}
+                                  <p className="mt-1.5 flex flex-wrap gap-x-5 text-sm">
+                                    {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Voir l’annonce</a>}
+                                    <button type="button" disabled={busy === p.id} onClick={() => ecarter(p, 'ecartee')} className="text-stone-500 underline underline-offset-2 hover:text-stone-900">Écarter</button>
+                                  </p>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+
+                        {aValider.length > 0 && (
+                          <div className="mt-4">
+                            <label htmlFor={`mot-${r.id}`} className="block text-sm font-semibold">Un mot pour l’accompagner</label>
+                            <textarea id={`mot-${r.id}`} rows={3} maxLength={1200} value={mots[r.id] || ''} onChange={(e) => setMots((m) => ({ ...m, [r.id]: e.target.value }))} placeholder="Par exemple : Bonjour Marine, voici une première sélection. Dites-moi ce qui vous parle, et ce qui ne va pas." className="mt-1.5 block w-full border border-stone-300 bg-white px-3 py-2 text-sm leading-relaxed outline-none focus:border-stone-900" />
+                            <div className="mt-3 flex flex-wrap items-center gap-3">
+                              <button type="button" disabled={!ids.length} onClick={() => voir(r)} className="h-11 border border-stone-300 bg-white px-4 text-sm font-medium hover:border-stone-900 disabled:opacity-40">Voir l’aperçu du mail</button>
+                              <button type="button" disabled={!ids.length || busy === r.id} onClick={() => envoyer(r)} className="h-11 bg-[#F6CF4E] px-5 text-sm font-semibold text-stone-900 hover:bg-[#EFC22F] disabled:opacity-40">
+                                {busy === r.id ? 'Envoi…' : `Envoyer ${ids.length > 1 ? `les ${ids.length} biens cochés` : ids.length === 1 ? 'le bien coché' : 'la sélection'}`}
+                              </button>
+                            </div>
+                            {apercu?.id === r.id && (
+                              <div className="mt-4 border border-stone-300">
+                                <div className="flex items-center justify-between border-b border-stone-200 bg-stone-50 px-3 py-2 text-sm">
+                                  <span>Aperçu du mail qui partira à {r.email}</span>
+                                  <button type="button" onClick={() => setApercu(null)} className="underline underline-offset-2">Fermer</button>
+                                </div>
+                                <iframe title="Aperçu du mail" srcDoc={apercu.html} sandbox="" className="h-[640px] w-full bg-white" />
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {envoyees.length > 0 && (
+                          <details className="mt-5 text-sm">
+                            <summary className="cursor-pointer font-semibold">Déjà envoyés ({envoyees.length})</summary>
+                            <ul className="mt-2 space-y-1 text-stone-600">
+                              {envoyees.map((p) => (
+                                <li key={p.id}>
+                                  {p.envoyee ? `${jour(p.envoyee)} : ` : ''}
+                                  {p.type}, {[p.lieu, p.prix].filter(Boolean).join(', ')}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                        {ecartees.length > 0 && (
+                          <details className="mt-3 text-sm">
+                            <summary className="cursor-pointer font-semibold">Écartés ({ecartees.length})</summary>
+                            <ul className="mt-2 space-y-1 text-stone-600">
+                              {ecartees.map((p) => (
+                                <li key={p.id}>
+                                  {p.type}, {[p.lieu, p.prix].filter(Boolean).join(', ')}{' '}
+                                  <button type="button" disabled={busy === p.id} onClick={() => ecarter(p, 'proposee')} className="underline underline-offset-2">Reprendre</button>
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

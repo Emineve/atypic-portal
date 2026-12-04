@@ -7,6 +7,7 @@ const ITEMS = [
   { href: '/admin', label: 'Tableau de bord' },
   { href: '/admin/avant-premiere', label: 'La newsletter' },
   { href: '/admin/contacts', label: 'Contacts' },
+  { href: '/admin/recherches', label: 'Recherches' },
   { href: '/admin/veille', label: 'Annonces repérées' },
   { href: '/admin/annonces', label: 'Annonces' },
   { href: '/admin/agences', label: 'Agences' },
