@@ -110,7 +110,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Décrivez le bien dont vous rêvez, nos experts vous accompagnent étape par étape.</p>
         <div className="mt-8 max-w-2xl md:mt-10">
-          <Recherche />
+          <Recherche repli />
         </div>
       </Ouverture>
 

@@ -34,7 +34,10 @@ type Etape = 'saisie' | 'email' | 'envoi' | 'questions' | 'fait' | 'erreur';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Dictee = any;
 
-export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; preciser?: string }) {
+// « repli » : sur l'accueil, on ne montre d'abord qu'un bouton (« Je me lance ») ; le champ, l'exemple et la suite s'ouvrent au clic
+// (demande d'Evrard, 4 décembre 2026). Un lien vers #recherche l'ouvre aussi.
+export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: string; preciser?: string; repli?: boolean }) {
+  const [ouvert, setOuvert] = useState(!repli);
   const [texte, setTexte] = useState('');
   const [reponses, setReponses] = useState<string[]>(QUESTIONS.map(() => ''));
   const [q, setQ] = useState(0);
@@ -98,6 +101,15 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
       setEcoute(false);
     }
   }
+
+  // un lien « Décrire ma recherche » (#recherche) ouvre le champ
+  useEffect(() => {
+    if (!repli) return;
+    const voir = () => { if (window.location.hash === '#recherche') setOuvert(true); };
+    voir();
+    window.addEventListener('hashchange', voir);
+    return () => window.removeEventListener('hashchange', voir);
+  }, [repli]);
 
   function suite(e: React.FormEvent) {
     e.preventDefault();
@@ -188,6 +200,13 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
       </div>
     );
 
+  if (!ouvert)
+    return (
+      <div id="recherche" className="scroll-mt-24">
+        <button type="button" onClick={() => setOuvert(true)} className="bg-[#F6CF4E] px-8 py-4 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Je me lance</button>
+      </div>
+    );
+
   return (
     <div id="recherche" className="scroll-mt-24">
       {etape === 'saisie' ? (
@@ -197,6 +216,7 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
             <div className="relative flex-1">
               <textarea
                 id="recherche-texte"
+                autoFocus={Boolean(repli)}
                 rows={texte.length > 110 ? 3 : texte.length > 50 ? 2 : 1}
                 value={texte}
                 maxLength={1500}
