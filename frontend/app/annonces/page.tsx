@@ -27,7 +27,6 @@ const base = PHOTO.src.split('?')[0];
 export default async function ToutesLesAnnonces() {
   const annonces = await getToutesAnnonces();
   const themes = NEWSLETTERS.filter((t) => annonces.some((a) => a.theme === t.slug)).map((t) => ({ slug: t.slug, nom: t.nom }));
-  const agences = new Set(annonces.filter((a) => a.agence.trim().toLowerCase() !== 'particulier').map((a) => a.agence)).size;
   const maj = jourEnClair(annonces.map((a) => a.maj || '').sort().pop());
 
   return (
@@ -55,7 +54,7 @@ export default async function ToutesLesAnnonces() {
               à vendre
             </h1>
             <p className="mt-7 max-w-xl text-lg font-semibold leading-snug md:text-xl">
-              Chez {agences} agences et entre particuliers{maj ? `, mis à jour le ${maj}` : ''}.
+              {maj ? `Mis à jour le ${maj}.` : ''}
             </p>
           </div>
         </div>

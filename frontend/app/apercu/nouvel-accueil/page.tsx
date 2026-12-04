@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { getToutesAnnonces } from '../../../lib/toutesAnnonces';
+import { jourEnClair } from '../../../lib/themeAnnonces';
 import SiteHeader from '../../SiteHeader';
 import { NEWSLETTERS } from '../../../lib/newsletters';
 import { sujetCourt } from '../../../lib/themeArticles';
@@ -37,7 +39,7 @@ const sujet = (t: string) => `${CONTACT}?subject=${encodeURIComponent(t)}`;
 
 // Ce qui est difficile pour un acheteur, et qui y répond. Le texte de gauche est celui d'Evrard ; à droite, l'apport de chacun.
 const DIFFICILE: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
-  { quoi: 'de trouver un bien qui vous correspond,', qui: 'Sélection Loftissime', apport: 'Nous suivons les biens atypiques des agences et vous envoyons ceux qui ressemblent à votre recherche, déjà publiés ou en avant-première.', lien: 'Décrire ma recherche', href: '#recherche' },
+  { quoi: 'de trouver un bien qui vous correspond,', qui: 'Sélection Loftissime', apport: 'Nous suivons tous les biens atypiques à la vente et vous envoyons ceux qui ressemblent à votre recherche, déjà publiés ou en avant-première.', lien: 'Décrire ma recherche', href: '#recherche' },
   { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir,', qui: 'Nos architectes d’intérieur', apport: 'Ils ont l’expérience de la rénovation de lofts et l’amour des beaux volumes. L’un d’eux vous aide à imaginer le bien que vous avez repéré.', lien: 'Imaginer mon bien avec un architecte', href: '/experts/architecte' },
   { quoi: 'de chiffrer les travaux,', qui: 'Nos entrepreneurs', apport: 'Des entreprises qui ont l’habitude des chantiers atypiques : verrières, mezzanines, anciens locaux. L’une d’elles vous donne un ordre de prix et une durée de travaux.', lien: 'Faire chiffrer mes travaux', href: '/experts/entrepreneur' },
   { quoi: 'de savoir comment le financer,', qui: 'Nos courtiers', apport: 'Ils savent présenter à une banque un bien qui sort des cases. L’un d’eux vous dit ce qu’elle peut suivre, travaux compris.', lien: 'Étudier mon financement', href: '/experts/courtier' },
@@ -88,6 +90,8 @@ export default async function ApercuNouvelAccueil() {
   const slug = slugDuMoment();
   const peau = peauDe(slug);
   const une = await getAnnoncesUne();
+  // la date de la dernière annonce entrée sur le site, comme sur la page des annonces
+  const maj = jourEnClair((await getToutesAnnonces()).map((a) => a.maj || '').sort().pop());
   return (
     <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: '#f4f2ee', color: ENCRE }}>
       <SiteHeader apparait />
@@ -140,8 +144,8 @@ export default async function ApercuNouvelAccueil() {
           <div className={LARGEUR}>
             <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
               <div className="min-w-0 flex-[1_1_30rem]">
-                <h2 id="a-vendre" className={H2} style={TITRE}>À vendre en ce moment</h2>
-                <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Trois biens atypiques, parmi ceux que nous suivons.</p>
+                <h2 id="a-vendre" className={H2} style={TITRE}>Nos coups de cœur du moment</h2>
+                <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">{maj ? `Mis à jour le ${maj}.` : 'Trois biens atypiques, parmi ceux que nous suivons.'}</p>
               </div>
               <Link href="/annonces" className="bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Voir toutes les annonces</Link>
             </div>
