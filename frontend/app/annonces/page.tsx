@@ -48,10 +48,8 @@ export default async function ToutesLesAnnonces() {
         <div className="relative w-full px-6 pb-12 pt-36 md:pb-16">
           <div className="mx-auto max-w-6xl">
             {/* le nombre de biens fait le titre : c'est l'information, et elle se met à jour toute seule */}
-            <h1 className="text-[3.6rem] leading-[0.86] sm:text-7xl md:text-8xl lg:text-[9.5rem]" style={TITRE}>
-              <span className="text-[#F6CF4E]">{annonces.length}</span> biens atypiques
-              <br />
-              à vendre
+            <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>
+              {annonces.length} biens atypiques à vendre
             </h1>
             <p className="mt-7 max-w-xl text-lg font-semibold leading-snug md:text-xl">
               {maj ? `Mis à jour le ${maj}.` : ''}

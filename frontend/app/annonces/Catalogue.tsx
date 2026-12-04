@@ -50,7 +50,10 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
 
   const dansLieu = dansLieux;
   const chezAgence = (a: AnnonceDuCatalogue) => !agence || cle(a.agence) === cle(agence);
-  const dansTheme = (a: AnnonceDuCatalogue, t: string) => !t || a.theme === t;
+  // plusieurs sujets à la fois : « theme » les garde séparés par des virgules (?theme=brique,verriere)
+  const choisis = theme.split(',').filter(Boolean);
+  const dansTheme = (a: AnnonceDuCatalogue, t: string) => !t || t.split(',').includes(a.theme);
+  const basculer = (slug: string) => (choisis.includes(slug) ? choisis.filter((x) => x !== slug) : [...choisis, slug]).join(',');
 
   const visibles = useMemo(() => annonces.filter((a) => chezAgence(a) && dansTheme(a, theme) && dansLieu(a, loc)), [annonces, theme, loc, agence]);
 
@@ -71,7 +74,7 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
       .slice(0, 5);
   }, [annonces, theme, loc]);
 
-  const nomTheme = theme ? sujetCourt(theme) || themes.find((t) => t.slug === theme)?.nom : undefined;
+  const nomTheme = choisis.length ? choisis.map((c) => sujetCourt(c) || themes.find((t) => t.slug === c)?.nom || c).join(', ') : undefined;
   const nomLieu = loc.join(', ');
   const n = visibles.length;
 
@@ -82,13 +85,13 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
             <fieldset>
-              <legend className={libelleFiltre}>Le thème</legend>
+              <legend className={libelleFiltre}>Le type de bien (plusieurs choix possibles)</legend>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <Pastille actif={!theme} onClick={() => choisir('', loc)} nombre={annonces.filter((a) => chezAgence(a) && dansLieu(a, loc)).length}>
                   Tous
                 </Pastille>
                 {themes.map((t) => (
-                  <Pastille key={t.slug} actif={theme === t.slug} onClick={() => choisir(theme === t.slug ? '' : t.slug, loc)} nombre={parTheme[t.slug] || 0} matiere={t.slug}>
+                  <Pastille key={t.slug} actif={choisis.includes(t.slug)} onClick={() => choisir(basculer(t.slug), loc)} nombre={parTheme[t.slug] || 0} matiere={t.slug}>
                     {sujetCourt(t.slug) || t.nom}
                   </Pastille>
                 ))}
@@ -221,7 +224,7 @@ function Alerte({ theme, loc, resume }: { theme: string; loc: string[]; resume: 
     e.preventDefault();
     setEtat('busy');
     try {
-      const { data, error } = await getSupabase().rpc('subscribe_annonces', { p_email: email, p_consent: true, p_themes: theme ? [theme] : [], p_locations: loc, p_source: 'annonces' });
+      const { data, error } = await getSupabase().rpc('subscribe_annonces', { p_email: email, p_consent: true, p_themes: theme ? theme.split(',').filter(Boolean) : [], p_locations: loc, p_source: 'annonces' });
       setEtat(!error && data === true ? 'done' : 'error');
     } catch {
       setEtat('error');
