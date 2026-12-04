@@ -111,8 +111,10 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
     setEtape('email');
   }
 
+  // Les montants se lisent mieux avec une espace entre les milliers : 1000000 devient 1 000 000 (question du budget)
   function repondre(i: number, v: string) {
-    setReponses((r) => r.map((x, n) => (n === i ? v : x)));
+    const propre = i === 0 ? v.replace(/\d(?:[ \u00a0]?\d)+/g, (m) => m.replace(/[ \u00a0]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')) : v;
+    setReponses((r) => r.map((x, n) => (n === i ? propre : x)));
   }
 
   // Question suivante ; après la dernière, les réponses données complètent la recherche déjà enregistrée
