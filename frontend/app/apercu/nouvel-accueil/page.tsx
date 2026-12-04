@@ -257,27 +257,25 @@ export default async function ApercuNouvelAccueil({ searchParams }: { searchPara
         </div>
       </section>
 
-      {/* la newsletter : une phrase, un bouton, et le calendrier des douze thèmes à déplier (sans pastilles de couleur, demande d'Evrard) */}
-      <section className="px-6 py-14 md:py-20" aria-labelledby="newsletter">
-        <div className={`${LARGEUR} grid gap-x-16 gap-y-8 md:grid-cols-[1fr_1fr]`}>
-          <div>
-            <h2 id="newsletter" className={H2} style={TITRE}>La newsletter</h2>
-            <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Chaque mois, un thème et un bien visité avec nos experts.</p>
-          </div>
-          <div className="md:pt-3">
-            <p className="text-xl leading-snug md:text-[1.45rem]">En janvier, un loft à rénover intégralement.</p>
-            <div className="mt-7">
-              <Link href="/recevoir" className="inline-block border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Recevoir la newsletter</Link>
+      {/* la newsletter, en bandeau : une ligne de texte et un bouton ; le calendrier des douze thèmes se déplie dessous (demande d'Evrard) */}
+      <section className="px-6 py-12 md:py-16" aria-labelledby="newsletter">
+        <div className={`${LARGEUR} bg-white px-6 md:px-10`}>
+          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 py-7 md:py-8">
+            <div className="min-w-0 flex-[1_1_28rem]">
+              <h2 id="newsletter" className="text-[1.7rem] leading-tight md:text-[2.1rem]" style={GRAS}>La newsletter</h2>
+              <p className="mt-1.5 text-lg leading-snug md:text-xl">Chaque mois, un thème et un bien visité avec nos experts. En janvier, un loft à rénover intégralement.</p>
             </div>
-            <details className="group mt-8 border-t-2 border-[#1f1e1c]">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
-                <span>Voir le calendrier</span>
-                <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
-                <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">−</span>
-              </summary>
-              <ol className="pb-2">
+            <Link href="/recevoir" className="inline-block bg-[#F6CF4E] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Recevoir la newsletter</Link>
+          </div>
+          <details className="group border-t border-[#1f1e1c]/25">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-bold [&::-webkit-details-marker]:hidden">
+              <span>Voir le calendrier</span>
+              <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
+              <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">−</span>
+            </summary>
+              <ol className="pb-4 md:columns-2 md:gap-x-12">
                 {NEWSLETTERS.map((n) => (
-                  <li key={n.slug} className="border-t border-[#c8c5be]">
+                  <li key={n.slug} className="break-inside-avoid border-t border-[#c8c5be]">
                     <Link href={`/theme/${n.slug}`} className="group/l grid grid-cols-[7rem_1fr] gap-x-2 py-3 text-lg leading-snug">
                       <span className="text-[#4a4843]">{MOIS[n.mois - 1]}</span>
                       <span className="font-bold underline-offset-4 [@media(hover:hover)]:group-hover/l:underline">{sujetCourt(n.slug)}</span>
@@ -285,8 +283,7 @@ export default async function ApercuNouvelAccueil({ searchParams }: { searchPara
                   </li>
                 ))}
               </ol>
-            </details>
-          </div>
+          </details>
         </div>
       </section>
 
