@@ -37,6 +37,16 @@ export default function Page() {
           que vous pouvez retirer à tout moment.
         </li>
         <li>
+          <strong>Votre recherche de bien</strong> : la description que vous écrivez ou dictez, votre adresse e-mail et, si vous les donnez,
+          vos précisions (budget, secteur, travaux, délai). Finalité : vous envoyer les biens qui correspondent à votre recherche. Base
+          légale : votre consentement. Pour arrêter, répondez à l’un de nos messages. La dictée est assurée par votre navigateur : nous ne
+          recevons que le texte.
+        </li>
+        <li>
+          <strong>Formulaire de contact</strong> : votre adresse e-mail, votre nom si vous l’indiquez, l’objet de votre demande et votre
+          message. Finalité : vous répondre. Base légale : votre consentement.
+        </li>
+        <li>
           <strong>Liens de la newsletter</strong> : nous comptons le nombre de clics par rubrique dans chaque numéro. Ce comptage est global :
           il n’est rattaché ni à votre adresse ni à un identifiant. Nous ne mesurons pas l’ouverture des e-mails.
         </li>
@@ -71,6 +81,7 @@ export default function Page() {
       <h2>Combien de temps nous gardons vos données</h2>
       <ul>
         <li>Newsletter : jusqu’à votre désinscription, puis 30 jours.</li>
+        <li>Recherche de bien : jusqu’à ce que vous nous demandiez d’arrêter, et 12 mois au plus sans échange.</li>
         <li>Questions et demandes envoyées par un formulaire : 12 mois.</li>
         <li>Mesure d’audience : 25 mois au plus.</li>
       </ul>

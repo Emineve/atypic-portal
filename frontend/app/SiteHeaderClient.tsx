@@ -87,7 +87,7 @@ export default function SiteHeaderClient({
         <DemoBand />
         <nav
           aria-label="Navigation principale"
-          className={`${apparait ? `fixed inset-x-0 transition-transform duration-300 ${visible ? 'translate-y-0' : '-translate-y-full'}` : 'sticky'} top-0 z-50 border-b-[3px] border-[#1F1E1C] bg-[#F4F2EE]`}
+          className={`${apparait ? `fixed inset-x-0 transition-transform duration-300 ${visible ? 'translate-y-0' : '-translate-y-full'}` : 'sticky'} top-0 z-50 border-b border-[#1F1E1C]/30 bg-[#F4F2EE]`}
         >
           <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[80px] flex items-center justify-between gap-6">
             <Logo titre className="text-[2.2rem] md:text-[2.6rem]" />

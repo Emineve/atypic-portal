@@ -138,7 +138,7 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
           <Alerte theme={theme} loc={loc} resume={[nomTheme || 'Tous les thèmes', nomLieu || 'partout en France'].join(' · ')} />
 
           {n === 0 ? (
-            <div className="mt-10 border-[3px] px-6 py-12 text-center md:py-16" style={{ borderColor: ENCRE }}>
+            <div className="mt-10 border px-6 py-12 text-center md:py-16" style={{ borderColor: ENCRE }}>
               <p className="text-3xl md:text-4xl" style={TITRE}>Rien pour l’instant, ici.</p>
               <p className="mt-3 text-lg" style={{ color: GRIS }}>La sélection s’enrichit chaque semaine. Essayez un autre lieu ou un autre thème.</p>
             </div>
@@ -175,11 +175,11 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
         href={a.url}
         target="_blank"
         rel="noopener noreferrer nofollow"
-        className="group flex w-full flex-col border-[3px] bg-white transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1"
+        className="group flex w-full flex-col border bg-white transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1"
         style={{ borderColor: ENCRE, color: ENCRE }}
       >
         {/* la bande reprend la matière du thème ; le sujet est écrit en clair sur une étiquette pleine, lisible sur toutes les matières */}
-        <span className="flex min-h-12 items-center border-b-[3px] px-3 py-2" style={{ ...peau.mur, borderColor: ENCRE }}>
+        <span className="flex min-h-12 items-center border-b px-3 py-2" style={{ ...peau.mur, borderColor: ENCRE }}>
           <span className="px-2.5 py-1.5 text-lg leading-none text-white" style={{ ...TITRE, backgroundColor: ENCRE }}>{nomTheme}</span>
         </span>
         <span className="flex flex-1 flex-col p-5 md:p-6">
@@ -230,7 +230,7 @@ function Alerte({ theme, loc, resume }: { theme: string; loc: string[]; resume: 
 
   if (etat === 'done') {
     return (
-      <p role="status" className="mt-6 border-[3px] bg-[#F6CF4E] px-5 py-4 text-lg font-semibold" style={{ borderColor: ENCRE }}>
+      <p role="status" className="mt-6 bg-[#F6CF4E] px-5 py-4 text-lg font-semibold">
         Alerte créée : {resume}. Vous recevrez un mail dès qu’un nouveau bien correspond.
       </p>
     );
@@ -246,7 +246,7 @@ function Alerte({ theme, loc, resume }: { theme: string; loc: string[]; resume: 
     );
   }
   return (
-    <form onSubmit={creer} className="mt-6 border-[3px] bg-white px-5 py-5 md:px-6" style={{ borderColor: ENCRE }}>
+    <form onSubmit={creer} className="mt-6 border bg-white px-5 py-5 md:px-6" style={{ borderColor: ENCRE }}>
       <p className="text-2xl leading-tight" style={GRAS}>Créer une alerte</p>
       <p className="mt-2 text-lg leading-snug">
         Pour : <strong>{resume}</strong>. <span style={{ color: GRIS }}>Changez les filtres ci-dessus pour ajuster.</span>

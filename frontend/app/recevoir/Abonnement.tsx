@@ -10,6 +10,9 @@ import { sujetCourt } from '../../lib/themeArticles';
 // La page d'abonnement : les thèmes qui intéressent le plus, puis l'e-mail juste au-dessus du bouton. On reçoit les douze numéros dans tous les cas ;
 // les thèmes cochés nous disent quoi creuser. Un seul envoi, un seul bouton.
 
+// même dessin que le reste du site : titres étroits, angles droits, filets fins (harmonisation du 4 décembre 2026)
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+
 export default function Abonnement() {
   const [email, setEmail] = useState('');
   const [choix, setChoix] = useState<string[]>([]);
@@ -50,15 +53,15 @@ export default function Abonnement() {
   if (etat === 'done') {
     const retenus = NEWSLETTERS.filter((n) => choix.includes(n.slug));
     return (
-      <div ref={merci} tabIndex={-1} role="status" className="scroll-mt-28 outline-none md:scroll-mt-36 mt-10 rounded-[18px] border-2 border-stone-900 bg-white p-6 shadow-[6px_6px_0_#1F1E1C] md:mt-14 md:p-10">
-        <p className="font-serif text-4xl italic leading-none text-stone-900 md:text-5xl">Bienvenue à bord !</p>
-        <p className="mt-4 font-serif text-2xl leading-snug text-stone-900">Vous êtes des nôtres. Le premier numéro arrivera dans votre boîte mail en janvier.</p>
+      <div ref={merci} tabIndex={-1} role="status" className="scroll-mt-28 outline-none md:scroll-mt-36 mt-10 border-l-4 border-[#F6CF4E] bg-white p-6 md:mt-14 md:p-10">
+        <p className="text-4xl leading-none text-stone-900 md:text-5xl" style={GRAS}>Bienvenue à bord !</p>
+        <p className="mt-4 text-2xl font-semibold leading-snug text-stone-900">Vous êtes des nôtres. Rendez-vous en janvier, dans votre boîte mail.</p>
         {retenus.length > 0 && (
           <p className="mt-5 text-lg leading-relaxed text-stone-700">
             Vos thèmes : {retenus.map((n, i) => (
               <span key={n.slug}>
                 {i > 0 && (i === retenus.length - 1 ? ' et ' : ', ')}
-                <span className="italic text-stone-900">{n.nom}</span>
+                <span className="font-bold text-stone-900">{n.nom}</span>
               </span>
             ))}
             .
@@ -66,7 +69,7 @@ export default function Abonnement() {
         )}
         {annonces && <p className="mt-5 text-lg leading-relaxed text-stone-700">Vous recevrez aussi les nouvelles annonces de vos thèmes, dès qu’un bien correspond.</p>}
         <p className="mt-7 text-lg">
-          <a href="/" className="underline decoration-stone-900 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Voir les douze thèmes →</a>
+          <a href="/" className="underline decoration-stone-900 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Revenir à l’accueil</a>
         </p>
       </div>
     );
@@ -77,9 +80,7 @@ export default function Abonnement() {
       <fieldset id="themes" className="scroll-mt-24 border-t border-stone-900 pt-4 md:mt-16">
         <legend className="sr-only">Les thèmes qui vous intéressent le plus</legend>
         <div className="grid gap-x-12 gap-y-3 md:grid-cols-[1fr_1.2fr]">
-          <h2 aria-hidden className="font-serif text-3xl leading-[1.1] md:text-4xl">
-            Les thèmes <span className="italic text-stone-500">qui vous intéressent le plus.</span>
-          </h2>
+          <h2 aria-hidden className="text-3xl leading-[1.1] md:text-4xl" style={GRAS}>Les thèmes qui vous intéressent le plus</h2>
           <p className="text-lg leading-relaxed text-stone-700">Vous recevrez les douze numéros. Touchez vos préférés : ils nous disent quoi creuser pour vous.</p>
         </div>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -91,14 +92,14 @@ export default function Abonnement() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => basculer(n.slug)}
-                  className={`flex w-full items-center gap-4 rounded-[14px] border-2 p-3 text-left transition ${on ? 'border-stone-900 bg-[#F6CF4E] shadow-[4px_4px_0_#1F1E1C]' : 'border-stone-200 bg-white [@media(hover:hover)]:hover:border-stone-900'}`}
+                  className={`flex w-full items-center gap-4 border p-3 text-left transition ${on ? 'border-[#F6CF4E] bg-[#F6CF4E]' : 'border-stone-300 bg-white [@media(hover:hover)]:hover:border-stone-900'}`}
                 >
-                  <span aria-hidden className="block h-16 w-14 flex-none rounded-[8px] border-2 border-stone-900" style={n.matiere} />
+                  <span aria-hidden className="block h-16 w-14 flex-none border border-stone-900/40" style={n.matiere} />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-serif text-xl italic leading-tight text-stone-900">{n.nom}</span>
+                    <span className="block text-xl leading-tight text-stone-900" style={GRAS}>{n.nom}</span>
                     <span className="mt-0.5 block text-[15px] leading-snug text-stone-700">{sujetCourt(n.slug)}</span>
                   </span>
-                  <span aria-hidden className={`flex h-7 w-7 flex-none items-center justify-center rounded-full border-2 ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 text-transparent'}`}>
+                  <span aria-hidden className={`flex h-7 w-7 flex-none items-center justify-center border ${on ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 text-transparent'}`}>
                     <Check className="h-4 w-4" strokeWidth={2.5} />
                   </span>
                 </button>
@@ -109,7 +110,7 @@ export default function Abonnement() {
       </fieldset>
 
       {/* l'alerte annonces, en plus de la newsletter : une case à cocher, jamais cochée d'office */}
-      <label className="mt-10 flex cursor-pointer items-start gap-4 border-2 border-stone-900 bg-white p-4 md:max-w-2xl">
+      <label className="mt-10 flex cursor-pointer items-start gap-4 border border-stone-900/40 bg-white p-4 md:max-w-2xl">
         <input type="checkbox" checked={annonces} onChange={(e) => setAnnonces(e.target.checked)} className="mt-1 h-6 w-6 flex-none accent-[#1F1E1C]" />
         <span>
           <span className="block text-lg font-bold leading-snug text-stone-900">Recevoir aussi les nouvelles annonces de mes thèmes</span>
@@ -123,7 +124,7 @@ export default function Abonnement() {
           Votre e-mail <span aria-hidden="true">*</span>
           <input type="email" required autoComplete="email" inputMode="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} className={`${FIELD} !h-14`} />
         </label>
-        <button type="submit" disabled={etat === 'busy'} className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-stone-900 bg-[#F6CF4E] px-8 text-base font-semibold text-stone-900 shadow-[4px_4px_0_#1F1E1C] transition [@media(hover:hover)]:hover:bg-[#EFC22F] active:bg-[#EFC22F] disabled:opacity-50 sm:w-auto mt-5">
+        <button type="submit" disabled={etat === 'busy'} className="inline-flex h-14 w-full items-center justify-center gap-2 bg-[#F6CF4E] px-8 text-lg font-bold text-stone-900 transition [@media(hover:hover)]:hover:bg-[#EFC22F] active:bg-[#EFC22F] disabled:opacity-50 sm:w-auto mt-5">
           {etat === 'busy' ? 'Inscription…' : 'Je m’abonne'}
           <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
         </button>

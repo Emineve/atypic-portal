@@ -139,6 +139,8 @@ export const photoDe = (slug: string): PhotoOuverture | undefined => PHOTOS[slug
 // L'accueil, pendant le mois d'un thème, peut ouvrir sur une autre photo que la page du thème (choix d'Evrard, 1er décembre).
 // Sans photo d'accueil propre, l'accueil reprend celle de la page.
 export const PHOTOS_ACCUEIL: Record<string, PhotoOuverture> = {
+  // l'accueil du site, quel que soit le mois : un loft clair et habité (choix d'Evrard, 4 décembre 2026)
+  'accueil': { src: 'https://images.unsplash.com/photo-1704428381312-0579346a779c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft clair sous une grande baie vitrée, avec une cheminée, une table en bois et un canapé', credit: 'Suzanne Rushton / Unsplash' },
   'teck': { src: 'https://images.unsplash.com/photo-1493246318656-5bfd4cfb29b8?w=2400&q=80&auto=format&fit=crop', alt: 'Un salon de terrasse sur un toit, face à la ville au coucher du soleil', credit: '@garrettpsystems / Unsplash' },
   'beton-cire': { src: 'https://images.unsplash.com/photo-1791763259248-dc41a1e9f84c?w=2400&q=80&auto=format&fit=crop', alt: 'Un atelier industriel vide, ses grandes verrières et un sol de béton dans la lumière rasante', credit: 'Jason Leung / Unsplash' },
   'verriere': { src: 'https://images.unsplash.com/photo-1625987108223-3b038bd134f9?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft habité sous une grande verrière d’atelier' },

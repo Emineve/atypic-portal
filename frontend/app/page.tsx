@@ -4,7 +4,7 @@ import HomeClient, { Listing } from './HomeClient';
 import { articlesCount, publishedArticles } from '../lib/guide';
 import { StoryCard } from './StoryCards';
 import { getSiteMode } from '../lib/siteMode';
-import LetterHome from './lettre/LetterHome';
+import Accueil from './lettre/Accueil';
 
 // Page rendue côté serveur : les annonces sont dans le HTML (lisible par Google)
 export const dynamic = 'force-dynamic';
@@ -23,8 +23,8 @@ async function getListings(): Promise<Listing[]> {
 }
 
 export default async function Page() {
-  // Mode lettre : l'accueil présente la lettre, les annonces restent en coulisses
-  if ((await getSiteMode()) === 'lettre') return <LetterHome />;
+  // Mode lettre : l'accueil accompagne l'acheteur (recherche, experts, coups de cœur, masterclass, newsletter)
+  if ((await getSiteMode()) === 'lettre') return <Accueil />;
 
   const listings = await getListings();
 

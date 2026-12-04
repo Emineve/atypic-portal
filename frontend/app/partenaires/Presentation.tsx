@@ -42,7 +42,7 @@ export const FICHES: Record<Role, Fiche> = {
     role: 'Vous l’aidez à imaginer ce que le bien peut devenir.',
     demandes: [
       ['Un premier échange avec l’acheteur qui vous sollicite', 'quand il a repéré un bien'],
-      ['Votre leçon de la masterclass', 'enregistrée une fois'],
+      ['Votre thème de la masterclass', 'enregistré une fois'],
       ['Votre regard sur le bien du mois, dans la newsletter', 'une fois par mois'],
     ],
     regle: ['Des idées, jamais un engagement de résultat.', 'Le premier échange donne une direction. La mission, si l’acheteur vous la confie, se décide ensuite entre vous et lui.'],
@@ -59,7 +59,7 @@ export const FICHES: Record<Role, Fiche> = {
     role: 'Vous lui donnez un ordre de prix et une durée de travaux.',
     demandes: [
       ['Un ordre de grandeur pour l’acheteur qui vous sollicite', 'quand il a un projet'],
-      ['Votre leçon de la masterclass', 'enregistrée une fois'],
+      ['Votre thème de la masterclass', 'enregistré une fois'],
       ['Votre chiffre pour le bien du mois, dans la newsletter', 'une fois par mois'],
     ],
     regle: ['Un ordre de grandeur, jamais un devis.', 'Nous le disons en toutes lettres à l’acheteur. Votre chiffre n’engage ni vous ni nous sur un chantier précis.'],
@@ -76,7 +76,7 @@ export const FICHES: Record<Role, Fiche> = {
     role: 'Vous lui dites ce qu’une banque peut suivre, travaux compris.',
     demandes: [
       ['Un premier échange avec l’acheteur qui vous sollicite', 'quand il a un projet'],
-      ['Votre leçon de la masterclass', 'enregistrée une fois'],
+      ['Votre thème de la masterclass', 'enregistré une fois'],
       ['Une mensualité pour le bien du mois, dans la newsletter', 'une fois par mois'],
     ],
     regle: ['Une simulation, jamais une offre de prêt.', 'Chaque chiffre publié porte la durée, le taux et les mentions légales que vous nous fournissez. Sans elles, il ne paraît pas.'],
@@ -93,7 +93,7 @@ export const FICHES: Record<Role, Fiche> = {
     role: 'Vous faites le tour des points de vigilance avec lui, avant son offre.',
     demandes: [
       ['Un point avec l’acheteur qui vous sollicite', 'avant son offre'],
-      ['Votre leçon de la masterclass', 'enregistrée une fois'],
+      ['Votre thème de la masterclass', 'enregistré une fois'],
       ['Le point à vérifier pour le bien du mois, dans la newsletter', 'une fois par mois'],
     ],
     regle: ['Une information générale, jamais une consultation à distance.', 'L’acheteur est toujours invité à confier son dossier à un notaire, le sien ou vous.'],
@@ -117,7 +117,7 @@ export const PARCOURS: [string, string][] = [
 const APPORTS: [string, string][] = [
   ['Un réseau trié sur le volet', 'Nous ne présentons aux acheteurs que des professionnels qui connaissent l’immobilier atypique. En faire partie vous distingue.'],
   ['Des acheteurs au bon moment', 'Ils nous ont décrit leur recherche et ils ont repéré un bien. Quand ils vous sollicitent, c’est avec un projet réel.'],
-  ['Votre leçon dans la masterclass', 'Sept leçons pour acheter un bien atypique. La vôtre est enregistrée avec vous, à votre nom.'],
+  ['Votre thème dans la masterclass', 'Sept thèmes pour acheter un bien atypique. Le vôtre est enregistré avec vous, à votre nom.'],
   ['Votre rubrique dans la newsletter', 'Chaque mois, un bien visité avec nos experts. Votre regard y est signé.'],
   ['Votre place sur le site', 'Votre nom et votre métier, là où l’acheteur cherche de l’aide. Si vous le souhaitez.'],
 ];
@@ -125,9 +125,10 @@ const APPORTS: [string, string][] = [
 export const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
 export const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const LARGEUR = 'mx-auto max-w-6xl';
-const H2 = 'text-[2.6rem] leading-[0.95] md:text-[3.6rem] lg:text-[4.4rem]';
+const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
 
-export const contact = (metier: string) => `mailto:contact@loftissime.fr?subject=${encodeURIComponent(`Partenariat, ${metier}`)}`;
+// tout passe par le formulaire de contact, avec « devenir partenaire » déjà choisi
+export const contact = (_metier: string) => '/contact?sujet=partenaire';
 
 export default function Presentation({ role }: { role: Role }) {
   const f = FICHES[role];
@@ -142,47 +143,47 @@ export default function Presentation({ role }: { role: Role }) {
             <p className="text-xl font-semibold md:text-2xl">
               <Link href="/partenaires" className="underline decoration-2 underline-offset-4">Partenaires</Link>, {f.metier}
             </p>
-            <h1 className="mt-4 text-[3rem] leading-[0.92] md:text-[4.6rem] lg:text-[5.8rem]" style={TITRE}>{f.titre}</h1>
+            <h1 className="mt-4 text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>{f.titre}</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">{f.accroche}</p>
             <div className="mt-9">
-              <a href={contact(f.metier)} className="inline-block bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Parlons-en</a>
+              <a href={contact(f.metier)} className="inline-block bg-[#F6CF4E] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Parlons-en</a>
             </div>
           </div>
-          <span className="hidden overflow-hidden border-[3px] border-[#1f1e1c] md:block">
+          <span className="hidden overflow-hidden border border-[#1f1e1c]/30 md:block">
             <Croquis kind={f.fusain} className="block w-full" />
           </span>
         </div>
       </section>
 
       {/* le parcours de l'acheteur : cinq étapes dans l'ordre, la sienne en jaune */}
-      <section className="bg-[#1f1e1c] px-6 py-14 text-[#f4f2ee] md:py-20" aria-labelledby="parcours">
+      <section className="bg-white px-6 py-14 text-[#1f1e1c] md:py-20" aria-labelledby="parcours">
         <div className={LARGEUR}>
           <h2 id="parcours" className={H2} style={TITRE}>Votre moment dans le parcours</h2>
           <p className="mt-4 max-w-3xl text-2xl font-semibold leading-tight md:text-3xl">Loftissime accompagne l’acheteur d’un bien atypique, étape par étape. Chaque étape a son expert.</p>
-          <ol className="mt-10 grid border-[3px] border-[#f4f2ee] md:grid-cols-5">
+          <ol className="mt-10 grid border border-[#1f1e1c]/40 md:grid-cols-5">
             {PARCOURS.map(([quoi, qui], i) => {
               const lui = i + 1 === f.etape;
               return (
                 <li
                   key={quoi}
                   aria-current={lui ? 'step' : undefined}
-                  className={`border-b-[3px] border-[#f4f2ee] px-4 py-4 last:border-b-0 md:border-b-0 md:border-r-[3px] md:px-5 md:py-6 md:last:border-r-0 ${lui ? 'bg-[#F6CF4E] text-[#1f1e1c]' : ''}`}
+                  className={`border-b border-[#1f1e1c]/40 px-4 py-4 last:border-b-0 md:border-b-0 md:border-r md:px-5 md:py-6 md:last:border-r-0 ${lui ? 'bg-[#F6CF4E] text-[#1f1e1c]' : ''}`}
                 >
                   <span className="block text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
                   <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{quoi}</span>
-                  <span className={`mt-1 block text-base ${lui ? '' : 'text-[#c8c5be]'}`}>{lui ? 'Vous' : qui}</span>
+                  <span className={`mt-1 block text-base ${lui ? '' : 'text-[#4a4843]'}`}>{lui ? 'Vous' : qui}</span>
                 </li>
               );
             })}
           </ol>
           <div className="mt-10 grid gap-x-12 gap-y-6 md:grid-cols-2">
             <div>
-              <p className="text-lg text-[#c8c5be]">L’acheteur, à ce moment-là</p>
+              <p className="text-lg text-[#4a4843]">L’acheteur, à ce moment-là</p>
               <p className="mt-2 text-[1.6rem] leading-[1.12] md:text-[2rem]" style={GRAS}>{f.moment}</p>
             </div>
             <div>
-              <p className="text-lg text-[#c8c5be]">Votre rôle</p>
-              <p className="mt-2 text-[1.6rem] leading-[1.12] text-[#F6CF4E] md:text-[2rem]" style={GRAS}>{f.role}</p>
+              <p className="text-lg text-[#4a4843]">Votre rôle</p>
+              <p className="mt-2 text-[1.6rem] leading-[1.25] md:text-[2rem]"><span style={{ ...GRAS, backgroundImage: 'linear-gradient(transparent 58%, #F6CF4E 58%)' }}>{f.role}</span></p>
             </div>
           </div>
         </div>
@@ -193,7 +194,7 @@ export default function Presentation({ role }: { role: Role }) {
         <div className={`${LARGEUR} grid gap-x-16 gap-y-14 md:grid-cols-2`}>
           <div>
             <h2 className={H2} style={TITRE}>Ce que vous y gagnez</h2>
-            <ul className="mt-8 border-t-[3px] border-[#1f1e1c]">
+            <ul className="mt-8 border-t-2 border-[#1f1e1c]">
               {APPORTS.map(([quoi, texte]) => (
                 <li key={quoi} className="border-b border-[#c8c5be] py-5">
                   <p className="text-[1.5rem] leading-tight md:text-[1.7rem]" style={GRAS}>{quoi}</p>
@@ -204,7 +205,7 @@ export default function Presentation({ role }: { role: Role }) {
           </div>
           <div>
             <h2 className={H2} style={TITRE}>Ce que nous vous demandons</h2>
-            <ul className="mt-8 border-t-[3px] border-[#1f1e1c]">
+            <ul className="mt-8 border-t-2 border-[#1f1e1c]">
               {f.demandes.map(([quoi, quand]) => (
                 <li key={quoi} className="border-b border-[#c8c5be] py-5">
                   <p className="text-[1.5rem] leading-tight md:text-[1.7rem]" style={GRAS}>{quoi}</p>
@@ -218,7 +219,7 @@ export default function Presentation({ role }: { role: Role }) {
 
       {/* la règle du métier, et la façon de travailler ensemble */}
       <section className="px-6 pb-14 md:pb-20">
-        <div className={`${LARGEUR} grid gap-x-16 gap-y-8 border-t-[3px] border-[#1f1e1c] pt-8 md:grid-cols-2`}>
+        <div className={`${LARGEUR} grid gap-x-16 gap-y-8 border-t-2 border-[#1f1e1c] pt-8 md:grid-cols-2`}>
           {[f.regle, f.accord].map(([t, texte]) => (
             <div key={t}>
               <h2 className="text-[1.9rem] leading-[1.05] md:text-[2.3rem]" style={GRAS}>{t}</h2>
@@ -233,9 +234,9 @@ export default function Presentation({ role }: { role: Role }) {
         <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-x-12 gap-y-8`}>
           <div className="min-w-0 flex-[1_1_30rem]">
             <h2 className={H2} style={TITRE}>Parlons-en</h2>
-            <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Le site est en préparation, le premier numéro de la newsletter paraît en janvier. C’est le bon moment pour en discuter.</p>
+            <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Le site est en préparation : c’est le bon moment pour en discuter.</p>
           </div>
-          <a href={contact(f.metier)} className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Écrire à Loftissime</a>
+          <a href={contact(f.metier)} className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Écrire à Loftissime</a>
         </div>
       </section>
     </div>

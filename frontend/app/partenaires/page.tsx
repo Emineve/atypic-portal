@@ -12,7 +12,7 @@ export const metadata = {
 
 const ORDRE: Role[] = ['architecte', 'entrepreneur', 'courtier', 'notaire'];
 const LARGEUR = 'mx-auto max-w-6xl';
-const H2 = 'text-[2.6rem] leading-[0.95] md:text-[3.6rem] lg:text-[4.4rem]';
+const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
 
 export default function Partenaires() {
   return (
@@ -22,7 +22,7 @@ export default function Partenaires() {
       <section className="px-6 pb-14 pt-12 md:pb-20 md:pt-20">
         <div className={LARGEUR}>
           <p className="text-xl font-semibold md:text-2xl">Partenaires</p>
-          <h1 className="mt-4 max-w-5xl text-[3rem] leading-[0.92] md:text-[4.6rem] lg:text-[5.8rem]" style={TITRE}>Accompagnez avec nous ceux qui achètent un bien atypique.</h1>
+          <h1 className="mt-4 max-w-5xl text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>Accompagnez avec nous ceux qui achètent un bien atypique.</h1>
           <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">
             Un loft, un ancien atelier, une péniche, un bien à rénover : l’acheteur a besoin d’un expert à chaque étape. Loftissime les réunit en un réseau trié sur le volet, et vous présente au moment où il a besoin de vous.
           </p>
@@ -30,15 +30,15 @@ export default function Partenaires() {
       </section>
 
       {/* le parcours de l'acheteur, dans l'ordre */}
-      <section className="bg-[#1f1e1c] px-6 py-14 text-[#f4f2ee] md:py-20" aria-labelledby="parcours">
+      <section className="bg-white px-6 py-14 text-[#1f1e1c] md:py-20" aria-labelledby="parcours">
         <div className={LARGEUR}>
           <h2 id="parcours" className={H2} style={TITRE}>Cinq étapes, un expert pour chacune</h2>
-          <ol className="mt-10 grid border-[3px] border-[#f4f2ee] md:grid-cols-5">
+          <ol className="mt-10 grid border border-[#1f1e1c]/40 md:grid-cols-5">
             {PARCOURS.map(([quoi, qui], i) => (
-              <li key={quoi} className="border-b-[3px] border-[#f4f2ee] px-4 py-4 last:border-b-0 md:border-b-0 md:border-r-[3px] md:px-5 md:py-6 md:last:border-r-0">
-                <span className="block text-[2rem] leading-none text-[#F6CF4E] md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
+              <li key={quoi} className="border-b border-[#1f1e1c]/40 px-4 py-4 last:border-b-0 md:border-b-0 md:border-r md:px-5 md:py-6 md:last:border-r-0">
+                <span className="block text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
                 <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{quoi}</span>
-                <span className="mt-1 block text-base text-[#c8c5be]">{qui}</span>
+                <span className="mt-1 block text-base text-[#4a4843]">{qui}</span>
               </li>
             ))}
           </ol>
@@ -54,8 +54,8 @@ export default function Partenaires() {
               const f = FICHES[role];
               return (
                 <li key={role} className="flex">
-                  <a href={`/partenaires/${role}`} className="group flex w-full flex-col border-[3px] border-[#1f1e1c] bg-white">
-                    <span className="block overflow-hidden border-b-[3px] border-[#1f1e1c]">
+                  <a href={`/partenaires/${role}`} className="group flex w-full flex-col border border-[#1f1e1c]/30 bg-white">
+                    <span className="block overflow-hidden border-b border-[#1f1e1c]/30">
                       <Croquis kind={f.fusain} className="block w-full" />
                     </span>
                     <span className="flex flex-1 flex-col p-5">
@@ -77,7 +77,7 @@ export default function Partenaires() {
             <h2 className={H2} style={TITRE}>Un autre métier ?</h2>
             <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Diagnostiqueur, géomètre, assureur : si vous pensez que votre métier aide l’acheteur d’un bien atypique, écrivez-nous.</p>
           </div>
-          <a href={contact('autre métier')} className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Écrire à Loftissime</a>
+          <a href={contact('autre métier')} className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Écrire à Loftissime</a>
         </div>
       </section>
     </div>

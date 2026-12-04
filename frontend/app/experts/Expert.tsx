@@ -28,7 +28,7 @@ export const EXPERTS: Record<Metier, Fiche> = {
     fusain: 'architecte',
     titre: 'Imaginer votre bien avec un architecte d’intérieur.',
     moment: 'Vous avez repéré un loft, un ancien atelier, un volume brut, et vous peinez à voir ce qu’il peut devenir.',
-    reseau: 'Nos architectes d’intérieur sont triés sur le volet, pour leur pratique des lofts, des ateliers et des grands volumes. Ils savent lire un plan qui ne ressemble à aucun autre.',
+    reseau: 'Nos architectes d’intérieur sont triés sur le volet, pour leur expérience de la rénovation de lofts et leur amour des beaux volumes. Ils savent lire un plan qui ne ressemble à aucun autre.',
     apports: [
       ['Il regarde le bien avec vous', 'L’annonce, le plan, vos photos de visite.'],
       ['Il vous dit ce qu’on peut en faire', 'La distribution, la lumière, la hauteur, ce qui se garde et ce qui se transforme.'],
@@ -108,13 +108,14 @@ export const EXPERTS: Record<Metier, Fiche> = {
 const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const LARGEUR = 'mx-auto max-w-6xl';
-const H2 = 'text-[2.6rem] leading-[0.95] md:text-[3.6rem] lg:text-[4.4rem]';
+const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
 
 const ORDRE: Metier[] = ['architecte', 'entrepreneur', 'courtier', 'notaire'];
 
 export default function Expert({ metier }: { metier: Metier }) {
   const f = EXPERTS[metier];
-  const ecrire = `mailto:contact@loftissime.fr?subject=${encodeURIComponent(f.objet)}`;
+  // le bouton ouvre le formulaire de contact, avec le bon sujet déjà choisi
+  const ecrire = `/contact?sujet=${metier}`;
   return (
     <div className="min-h-screen overflow-x-clip bg-[#f4f2ee] font-sans text-[#1f1e1c]">
       <SiteHeader />
@@ -124,23 +125,23 @@ export default function Expert({ metier }: { metier: Metier }) {
         <div className={`${LARGEUR} grid items-end gap-x-12 gap-y-8 md:grid-cols-[1fr_15rem]`}>
           <div>
             <p className="text-xl font-semibold md:text-2xl">{f.nom}</p>
-            <h1 className="mt-4 text-[3rem] leading-[0.92] md:text-[4.6rem] lg:text-[5.8rem]" style={TITRE}>{f.titre}</h1>
+            <h1 className="mt-4 text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>{f.titre}</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">{f.moment}</p>
             <div className="mt-9">
-              <a href={ecrire} className="inline-block bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">{f.bouton}</a>
+              <a href={ecrire} className="inline-block bg-[#F6CF4E] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">{f.bouton}</a>
             </div>
           </div>
-          <span className="hidden overflow-hidden border-[3px] border-[#1f1e1c] md:block">
+          <span className="hidden overflow-hidden border border-[#1f1e1c]/30 md:block">
             <Croquis kind={f.fusain} className="block w-full" />
           </span>
         </div>
       </section>
 
       {/* le réseau : ce qui distingue ces experts */}
-      <section className="bg-[#1f1e1c] px-6 py-14 text-[#f4f2ee] md:py-20" aria-labelledby="reseau">
+      <section className="bg-white px-6 py-14 text-[#1f1e1c] md:py-20" aria-labelledby="reseau">
         <div className={LARGEUR}>
           <h2 id="reseau" className={H2} style={TITRE}>Un réseau trié sur le volet</h2>
-          <p className="mt-6 max-w-4xl text-[1.7rem] leading-[1.14] md:text-[2.3rem]" style={GRAS}>{f.reseau}</p>
+          <p className="mt-5 max-w-4xl text-[1.4rem] font-semibold leading-[1.25] md:text-[1.8rem]">{f.reseau}</p>
         </div>
       </section>
 
@@ -149,7 +150,7 @@ export default function Expert({ metier }: { metier: Metier }) {
         <div className={`${LARGEUR} grid gap-x-16 gap-y-14 md:grid-cols-2`}>
           <div>
             <h2 className={H2} style={TITRE}>Ce qu’il fait pour vous</h2>
-            <ul className="mt-8 border-t-[3px] border-[#1f1e1c]">
+            <ul className="mt-8 border-t-2 border-[#1f1e1c]">
               {f.apports.map(([quoi, texte]) => (
                 <li key={quoi} className="border-b border-[#c8c5be] py-5">
                   <p className="text-[1.5rem] leading-tight md:text-[1.7rem]" style={GRAS}>{quoi}</p>
@@ -160,7 +161,7 @@ export default function Expert({ metier }: { metier: Metier }) {
           </div>
           <div>
             <h2 className={H2} style={TITRE}>Comment ça se passe</h2>
-            <ol className="mt-8 border-t-[3px] border-[#1f1e1c]">
+            <ol className="mt-8 border-t-2 border-[#1f1e1c]">
               {f.etapes.map(([quoi, texte], i) => (
                 <li key={quoi} className="grid grid-cols-[2.4rem_1fr] gap-x-2 border-b border-[#c8c5be] py-5">
                   <span className="text-[1.7rem] leading-none" style={TITRE}>{i + 1}</span>
@@ -182,7 +183,7 @@ export default function Expert({ metier }: { metier: Metier }) {
             <h2 className={H2} style={TITRE}>{f.regle[0]}</h2>
             <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">{f.regle[1]}</p>
           </div>
-          <a href={ecrire} className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">{f.bouton}</a>
+          <a href={ecrire} className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">{f.bouton}</a>
         </div>
       </section>
 
@@ -193,7 +194,7 @@ export default function Expert({ metier }: { metier: Metier }) {
           <ul className="mt-6 flex flex-wrap gap-3">
             {ORDRE.filter((m) => m !== metier).map((m) => (
               <li key={m}>
-                <Link href={`/experts/${m}`} className="inline-block border-2 border-[#1f1e1c] px-4 py-2.5 text-lg font-bold [@media(hover:hover)]:hover:bg-[#F6CF4E]">{EXPERTS[m].nom}</Link>
+                <Link href={`/experts/${m}`} className="inline-block border border-[#1f1e1c]/50 px-4 py-2.5 text-lg font-bold [@media(hover:hover)]:hover:bg-[#F6CF4E]">{EXPERTS[m].nom}</Link>
               </li>
             ))}
           </ul>
