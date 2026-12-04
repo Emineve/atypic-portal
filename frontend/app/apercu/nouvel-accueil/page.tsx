@@ -6,6 +6,7 @@ import { peauDe, photoAccueilDe, slugDuMoment } from '../../../lib/peaux';
 import { prixCourt, type AnnonceReperee } from '../../../lib/themeAnnonces';
 import Ouverture from '../../lettre/Ouverture';
 import Recherche from '../../lettre/Recherche';
+import Mesure from '../../lettre/Mesure';
 
 // Page de travail, cachée : le nouvel accueil, repensé le 4 décembre 2026 sur les demandes d'Evrard pour que la proposition
 // de valeur soit évidente. De haut en bas :
@@ -67,7 +68,8 @@ const LECONS: [string, string][] = [
 
 const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 
-type AnnonceUne = AnnonceReperee & { theme: string; accroche?: string | null };
+// accroche : la mesure qui présente le bien (« 6 m ») ; accrocheDetail : son complément (« sous plafond ») ; croquis : le dessin qui l'illustre
+type AnnonceUne = AnnonceReperee & { theme: string; accroche?: string | null; accrocheDetail?: string | null; croquis?: string | null; croquisValeur?: number | null };
 
 // Trois biens pour l'accueil : ceux mis en avant depuis le back-office, tirés au hasard à chaque visite ; si la base ne répond pas, le bloc disparaît
 async function getAnnoncesUne(): Promise<AnnonceUne[]> {
@@ -89,6 +91,13 @@ export default async function ApercuNouvelAccueil() {
   return (
     <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: '#f4f2ee', color: ENCRE }}>
       <SiteHeader apparait />
+      {/* le filtre qui donne aux croquis des vignettes leur trait à main levée */}
+      <svg aria-hidden="true" width="0" height="0" className="absolute">
+        <filter id="main-levee" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="bruit" />
+          <feDisplacementMap in="SourceGraphic" in2="bruit" scale="3.4" />
+        </filter>
+      </svg>
 
       {/* la promesse, puis le geste principal : décrire sa recherche, au clavier ou à la voix */}
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
@@ -136,29 +145,33 @@ export default async function ApercuNouvelAccueil() {
               </div>
               <Link href="/annonces" className="bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Voir toutes les annonces</Link>
             </div>
+            {/* les vignettes au croquis de l'ancienne lettre (choix d'Evrard) : le dessin sur papier quadrillé, la mesure en titre, puis le lieu et le prix */}
             <ul className="mt-10 grid gap-5 md:grid-cols-3">
-              {une.map((a) => {
-                const p = peauDe(a.theme);
-                return (
-                  <li key={a.url} className="flex">
-                    <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex w-full flex-col border-[3px] border-[#1f1e1c] bg-white">
-                      <span className="flex min-h-[11rem] flex-col justify-end border-b-[3px] border-[#1f1e1c] p-5 md:min-h-[13rem]" style={p.mur}>
-                        <span className="text-[2.1rem] leading-[1.28] md:text-[2.5rem]" style={TITRE}>
-                          <span className="box-decoration-clone bg-[#1f1e1c] px-3 py-1 text-white [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{a.accroche || a.type}</span>
+              {une.map((a) => (
+                <li key={a.url} className="flex">
+                  <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex w-full flex-col border-2 border-[#1f1e1c] bg-white">
+                    <span
+                      className="flex aspect-[3/2] items-center justify-center border-b-2 border-[#1f1e1c] bg-white"
+                      style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 23px, rgba(31,30,28,0.07) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(31,30,28,0.07) 23px 24px)' }}
+                    >
+                      {a.croquis && a.croquis !== 'aucun' ? (
+                        <span className="block h-[82%]" style={{ filter: 'url(#main-levee) grayscale(1) contrast(1.2)' }}>
+                          <Mesure kind={a.croquis} valeur={a.croquisValeur} className="block h-full w-auto" />
                         </span>
-                      </span>
-                      <span className="flex flex-1 flex-col p-5">
-                        <span className="text-[1.5rem] leading-tight" style={GRAS}>{a.lieu}</span>
-                        <span className="mt-1 text-lg leading-snug text-[#4a4843]">{[a.accroche ? a.type : '', a.surface].filter(Boolean).join(' · ')}</span>
-                        <span className="mt-auto flex items-end justify-between gap-4 pt-6">
-                          <span className="text-[1.6rem] leading-none" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix || 'Prix sur demande'}</span>
-                          <span className="text-base font-bold underline decoration-2 underline-offset-4">Voir le bien <span aria-hidden="true">↗</span></span>
-                        </span>
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
+                      ) : (
+                        <span className="px-6 text-center text-[1.6rem] leading-tight" style={GRAS}>{a.accroche || a.type}</span>
+                      )}
+                    </span>
+                    <span className="flex flex-1 flex-col p-5">
+                      <span className="text-[1.9rem] leading-[1.05]" style={GRAS}>{a.accroche || a.type}</span>
+                      {a.accrocheDetail && <span className="mt-0.5 text-xl leading-tight text-[#4a4843]">{a.accrocheDetail}</span>}
+                      <span className="mt-3 text-base text-[#4a4843]">{[a.lieu, a.surface].filter(Boolean).join(', ')}</span>
+                      <span className="mt-auto pt-5 text-[1.5rem] leading-none" style={{ ...GRAS, wordSpacing: '0.12em' }}>{a.prix || 'Prix sur demande'}</span>
+                      <span className="mt-3 text-base font-semibold underline decoration-1 underline-offset-4 [@media(hover:hover)]:group-hover:decoration-2">Voir l’annonce</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
