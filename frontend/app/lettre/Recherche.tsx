@@ -125,7 +125,7 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
     return (
       <div id="recherche" className="scroll-mt-24 border-l-4 border-[#F6CF4E] pl-4" role="status">
         <p className="text-2xl md:text-[1.7rem]" style={GRAS}>C’est noté.</p>
-        <p className="mt-2 text-lg leading-relaxed">Nous avons bien reçu votre recherche. Vous recevrez à l’adresse {email.trim()} les biens qui lui ressemblent.</p>
+        <p className="mt-2 text-lg leading-relaxed">Nous avons bien reçu votre recherche. Vous recevrez régulièrement, à l’adresse {email.trim()}, les biens qui lui ressemblent.</p>
       </div>
     );
 
