@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { cle, dansLieux, estParticulier, iconeAgence, type AnnonceDuCatalogue } from '../../lib/toutesAnnonces';
-import { Matiere, libelleFiltre, pastilleFiltre } from '../Filtres';
+import { libelleFiltre } from '../Filtres';
 import LocationPicker from '../LocationPicker';
 
 // L'annuaire des agences dont nous publions des biens : mêmes filtres que la page Annonces (le thème, le lieu).
@@ -57,13 +57,6 @@ export default function Annuaire({ annonces, themes }: { annonces: AnnonceDuCata
     return Array.from(m.values()).sort((x, y) => cleTri(x.nom).localeCompare(cleTri(y.nom), 'fr'));
   }, [pro, theme, loc]);
 
-  // pour chaque thème : combien d'agences y ont un bien, compte tenu des lieux choisis
-  const parTheme = useMemo(() => {
-    const c: Record<string, Set<string>> = {};
-    for (const a of pro) if (dansLieux(a, loc)) (c[a.theme] ||= new Set()).add(cle(a.agence));
-    return c;
-  }, [pro, loc]);
-  const toutes = useMemo(() => new Set(pro.filter((a) => dansLieux(a, loc)).map((a) => cle(a.agence))).size, [pro, loc]);
 
   const suggestions = useMemo(() => {
     const c = new Map<string, Set<string>>();
@@ -85,30 +78,10 @@ export default function Annuaire({ annonces, themes }: { annonces: AnnonceDuCata
 
   return (
     <>
-      <section aria-label="Filtrer les agences" className="border-b-[3px] px-6 pb-10 pt-12 md:pt-16" style={{ borderColor: ENCRE }}>
+      <section aria-label="Filtrer les agences" className="px-6 pb-2 pt-12 md:pt-16">
         <div className="mx-auto max-w-6xl">
-          <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
-            <fieldset>
-              <legend className={libelleFiltre}>Le thème</legend>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                <button type="button" aria-pressed={!theme} onClick={() => choisir('', loc)} className={`${pastilleFiltre(!theme)} pl-2`}>
-                  <Matiere />
-                  <span>Toutes</span>
-                  <span className="text-sm font-semibold tabular-nums opacity-60">{toutes}</span>
-                </button>
-                {themes.map((t) => {
-                  const nb = parTheme[t.slug]?.size || 0;
-                  const on = theme === t.slug;
-                  return (
-                    <button key={t.slug} type="button" aria-pressed={on} disabled={!nb && !on} onClick={() => choisir(on ? '' : t.slug, loc)} className={`${pastilleFiltre(on)} pl-2`}>
-                      <Matiere slug={t.slug} />
-                      <span>{t.nom}</span>
-                      <span className="text-sm font-semibold tabular-nums opacity-60">{nb}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
+          {/* un seul filtre, le lieu : les noms des thèmes de la newsletter ne disaient rien à qui arrive ici (demande d'Evrard, 4 décembre 2026) */}
+          <div className="max-w-md">
             <div>
               <span className={libelleFiltre}>Où</span>
               <div className="mt-4">
@@ -149,14 +122,14 @@ export default function Annuaire({ annonces, themes }: { annonces: AnnonceDuCata
           </div>
 
           {n === 0 ? (
-            <div className="mt-10 border-[3px] px-6 py-12 text-center md:py-16" style={{ borderColor: ENCRE }}>
+            <div className="mt-10 border border-[#1f1e1c]/30 px-6 py-12 text-center md:py-16">
               <p className="text-3xl md:text-4xl" style={TITRE}>Aucune agence ici pour l’instant.</p>
               <p className="mt-3 text-lg" style={{ color: GRIS }}>La liste s’enrichit chaque semaine. Essayez un autre lieu ou un autre thème.</p>
             </div>
           ) : (
             <ol className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {agences.map((g) => (
-                <Carte key={g.nom} g={g} themes={themes} filtre={{ theme, loc }} />
+                <Carte key={g.nom} g={g} filtre={{ theme, loc }} />
               ))}
             </ol>
           )}
@@ -166,12 +139,8 @@ export default function Annuaire({ annonces, themes }: { annonces: AnnonceDuCata
   );
 }
 
-function Carte({ g, themes, filtre }: { g: Agence; themes: ThemeOption[]; filtre: { theme: string; loc: string[] } }) {
+function Carte({ g, filtre }: { g: Agence; filtre: { theme: string; loc: string[] } }) {
   const nb = g.biens.length;
-  // ses thèmes, du plus fourni au moins fourni
-  const sesThemes = Object.entries(
-    g.biens.reduce<Record<string, number>>((c, a) => ((c[a.theme] = (c[a.theme] || 0) + 1), c), {}),
-  ).sort((x, y) => y[1] - x[1]);
   // ses lieux, sans doublon : « Paris 11e, Pantin, Montreuil »
   const lieux = Array.from(new Set(g.biens.map((a) => a.ville)));
   const icone = iconeAgence(g.site);
@@ -181,41 +150,32 @@ function Carte({ g, themes, filtre }: { g: Agence; themes: ThemeOption[]; filtre
 
   return (
     <li className="flex">
-      <article className="flex w-full flex-col border-[3px] bg-white" style={{ borderColor: ENCRE, color: ENCRE }}>
-        <div className="flex items-center gap-4 border-b-[3px] p-5" style={{ borderColor: ENCRE }}>
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center border-[3px] bg-white" style={{ borderColor: ENCRE }}>
+      <article className="flex w-full flex-col border border-[#1f1e1c]/30 bg-white" style={{ color: ENCRE }}>
+        <div className="flex items-center gap-3 border-b border-[#1f1e1c]/30 p-4">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#1f1e1c]/30 bg-white">
             {icone ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={icone} alt="" width={36} height={36} loading="lazy" className="h-9 w-9 object-contain" />
+              <img src={icone} alt="" width={36} height={36} loading="lazy" className="h-7 w-7 object-contain" />
             ) : (
               <span className="text-2xl" style={TITRE}>{g.nom.replace(/^l['’]\s*/i, '').charAt(0)}</span>
             )}
           </span>
-          <h2 className="min-w-0 text-[1.6rem] leading-[1.05]" style={GRAS}>{g.nom}</h2>
+          <h2 className="min-w-0 text-[1.35rem] leading-[1.05]" style={GRAS}>{g.nom}</h2>
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
-          <div className="flex flex-wrap gap-2">
-            {sesThemes.map(([slug, k]) => (
-              <span key={slug} className="inline-flex items-center gap-2 border-2 py-1 pl-1.5 pr-2.5 text-sm font-bold" style={{ borderColor: ENCRE }}>
-                <Matiere slug={slug} petit />
-                {themes.find((t) => t.slug === slug)?.nom || slug}
-                <span className="font-semibold tabular-nums opacity-60">{k}</span>
-              </span>
-            ))}
-          </div>
-          <p className="mt-4 text-base leading-snug" style={{ color: GRIS }}>
+        <div className="flex flex-1 flex-col p-4">
+          <p className="text-base leading-snug" style={{ color: GRIS }}>
             {lieux.slice(0, 4).join(', ')}
             {lieux.length > 4 ? ` et ${lieux.length - 4} autre${lieux.length - 4 > 1 ? 's' : ''} lieu${lieux.length - 4 > 1 ? 'x' : ''}` : ''}
           </p>
 
-          <div className="mt-auto pt-7">
+          <div className="mt-auto pt-4">
             <p className="flex items-baseline gap-2.5">
-              <span className="text-[2.6rem] leading-none" style={TITRE}>{nb}</span>
+              <span className="text-[2rem] leading-none" style={TITRE}>{nb}</span>
               <span className="text-base font-semibold" style={{ color: GRIS }}>{nb > 1 ? 'biens repérés en ce moment' : 'bien repéré en ce moment'}</span>
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t-2 pt-4" style={{ borderColor: ENCRE }}>
-              <a href={`/annonces?${p.toString()}`} className="border-2 px-3.5 py-2 text-base font-bold transition-colors [@media(hover:hover)]:hover:bg-[#F6CF4E]" style={{ borderColor: ENCRE }}>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#1f1e1c]/30 pt-3">
+              <a href={`/annonces?${p.toString()}`} className="border border-[#1f1e1c]/50 px-3 py-1.5 text-base font-bold transition-colors [@media(hover:hover)]:hover:bg-[#F6CF4E]">
                 Voir {nb > 1 ? 'ses biens' : 'son bien'} <span aria-hidden>→</span>
               </a>
               {g.site && (
