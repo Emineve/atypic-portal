@@ -1,7 +1,7 @@
 // Illustrations de « L'état des lieux » : des coupes d'architecte dessinées pour Loftissime.
 // Dessins originaux (aucune photo, aucun droit à demander), aux couleurs du site.
 
-export type GuideArtKey = 'souplex' | 'loft' | 'plans' | 'peniche' | 'mezzanine' | 'visite' | 'terrasse' | 'dpe' | 'credit' | 'duplex' | 'charges' | 'marche' | 'negociation' | 'ventes' | 'offre' | 'annonce' | 'horsmarche' | 'temps' | 'revendre' | 'atypique' | 'mur' | 'monument' | 'architecte' | 'clim' | 'verriere' | 'eglise' | 'atelier' | 'meuble' | 'amiante' | 'bureau' | 'cheminee' | 'assurance' | 'conditions' | 'hotel' | 'dernieretage' | 'chauffage' | 'surelever' | 'plateforme' | 'balance' | 'vue' | 'hauteur' | 'garage' | 'veranda' | 'voieprivee' | 'ascenseur' | 'expertise' | 'rdc' | 'chambres' | 'bruit' | 'division' | 'moulin' | 'loge' | 'spa' | 'plusieurs' | 'cave' | 'avion' | 'souterrain' | 'train' | 'phare' | 'arbre' | 'silo' | 'ile' | 'cabane' | 'paquebot' | 'dome' | 'troglo' | 'chateaudeau' | 'conteneur' | 'yourte' | 'van' | 'bunker' | 'prison' | 'tiny' | 'bulle' | 'wagon' | 'flottant' | 'ecole' | 'hameau' | 'chateau' | 'etroite';
+export type GuideArtKey = 'golf' | 'souplex' | 'loft' | 'plans' | 'peniche' | 'mezzanine' | 'visite' | 'terrasse' | 'dpe' | 'credit' | 'duplex' | 'charges' | 'marche' | 'negociation' | 'ventes' | 'offre' | 'annonce' | 'horsmarche' | 'temps' | 'revendre' | 'atypique' | 'mur' | 'monument' | 'architecte' | 'clim' | 'verriere' | 'eglise' | 'atelier' | 'meuble' | 'amiante' | 'bureau' | 'cheminee' | 'assurance' | 'conditions' | 'hotel' | 'dernieretage' | 'chauffage' | 'surelever' | 'plateforme' | 'balance' | 'vue' | 'hauteur' | 'garage' | 'veranda' | 'voieprivee' | 'ascenseur' | 'expertise' | 'rdc' | 'chambres' | 'bruit' | 'division' | 'moulin' | 'loge' | 'spa' | 'plusieurs' | 'cave' | 'avion' | 'souterrain' | 'train' | 'phare' | 'arbre' | 'silo' | 'ile' | 'cabane' | 'paquebot' | 'dome' | 'troglo' | 'chateaudeau' | 'conteneur' | 'yourte' | 'van' | 'bunker' | 'prison' | 'tiny' | 'bulle' | 'wagon' | 'flottant' | 'ecole' | 'hameau' | 'chateau' | 'etroite';
 
 const INK = '#1c1917';
 const SUN = '#F6CF4E';
@@ -971,6 +971,31 @@ function Vue() {
       <path d="M870 280 V180 M848 206 L870 180 L892 206" {...thin} />
       <rect x={810} y={330} width={40} height={50} fill={SUN} stroke={INK} strokeWidth={2} />
       <rect x={890} y={330} width={40} height={50} fill={SUN} stroke={INK} strokeWidth={2} />
+    </>
+  );
+}
+
+// Habiter sur un golf : la maison, sa baie, et le green au bout du jardin
+function Golf() {
+  return (
+    <>
+      <path d="M160 440 H1040" {...line} />
+      {/* la maison au bord du parcours */}
+      <path d="M350 310 L445 240 L540 310" fill={PAPER} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+      <rect x={366} y={310} width={158} height={130} fill={PAPER} stroke={INK} strokeWidth={3} />
+      <rect x={388} y={344} width={96} height={96} fill={SHADE} stroke={INK} strokeWidth={2} />
+      <path d="M436 344 V440" {...thin} />
+      {/* le green, le drapeau, la balle */}
+      <path d="M560 440 C620 398 790 398 850 440 Z" fill={SHADE} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+      <ellipse cx={730} cy={420} rx={16} ry={5} fill={INK} />
+      <path d="M730 418 V200" {...line} />
+      <path d="M730 202 L810 228 L730 256 Z" fill={PAPER} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+      <circle cx={650} cy={418} r={9} fill={PAPER} stroke={INK} strokeWidth={2} />
+      <path d="M596 330 q22 -34 48 64" {...dash} />
+      {/* un arbre, le soleil */}
+      <path d="M940 440 V352" {...line} />
+      <circle cx={940} cy={322} r={44} fill={PAPER} stroke={INK} strokeWidth={3} />
+      <circle cx={600} cy={130} r={26} fill={PAPER} stroke={INK} strokeWidth={2} />
     </>
   );
 }
@@ -1997,7 +2022,7 @@ function Etroite() {
   );
 }
 
-const ART: Record<GuideArtKey, () => JSX.Element> = { souplex: Souplex, loft: Loft, plans: Plans, peniche: Peniche, mezzanine: Mezzanine, visite: Visite, terrasse: Terrasse, dpe: Dpe, credit: Credit, duplex: Duplex, charges: Charges, marche: Marche, negociation: Negociation, ventes: Ventes, offre: Offre, annonce: Annonce, horsmarche: HorsMarche, temps: Temps, revendre: Revendre, atypique: Atypique, mur: Mur, monument: Monument, architecte: Architecte, clim: Clim, verriere: Verriere, eglise: Eglise, atelier: Atelier, meuble: Meuble, amiante: Amiante, bureau: Bureau, cheminee: Cheminee, assurance: Assurance, conditions: Conditions, hotel: Hotel, dernieretage: DernierEtage, chauffage: Chauffage, surelever: Surelever, plateforme: Plateforme, balance: Balance, vue: Vue, hauteur: Hauteur, garage: Garage, veranda: Veranda, voieprivee: VoiePrivee, ascenseur: Ascenseur, expertise: Expertise, rdc: Rdc, chambres: Chambres, bruit: Bruit, division: Division, moulin: Moulin, loge: Loge, spa: Spa, plusieurs: Plusieurs, cave: Cave, avion: Avion, souterrain: Souterrain, train: Train, phare: Phare, arbre: Arbre, silo: Silo, ile: Ile, cabane: Cabane, paquebot: Paquebot, dome: Dome, troglo: Troglo, chateaudeau: ChateauDeau, conteneur: Conteneur, yourte: Yourte, van: Van, bunker: Bunker, prison: Prison, tiny: Tiny, bulle: Bulle, wagon: Wagon, flottant: Flottant, ecole: Ecole, hameau: Hameau, chateau: Chateau, etroite: Etroite };
+const ART: Record<GuideArtKey, () => JSX.Element> = { golf: Golf, souplex: Souplex, loft: Loft, plans: Plans, peniche: Peniche, mezzanine: Mezzanine, visite: Visite, terrasse: Terrasse, dpe: Dpe, credit: Credit, duplex: Duplex, charges: Charges, marche: Marche, negociation: Negociation, ventes: Ventes, offre: Offre, annonce: Annonce, horsmarche: HorsMarche, temps: Temps, revendre: Revendre, atypique: Atypique, mur: Mur, monument: Monument, architecte: Architecte, clim: Clim, verriere: Verriere, eglise: Eglise, atelier: Atelier, meuble: Meuble, amiante: Amiante, bureau: Bureau, cheminee: Cheminee, assurance: Assurance, conditions: Conditions, hotel: Hotel, dernieretage: DernierEtage, chauffage: Chauffage, surelever: Surelever, plateforme: Plateforme, balance: Balance, vue: Vue, hauteur: Hauteur, garage: Garage, veranda: Veranda, voieprivee: VoiePrivee, ascenseur: Ascenseur, expertise: Expertise, rdc: Rdc, chambres: Chambres, bruit: Bruit, division: Division, moulin: Moulin, loge: Loge, spa: Spa, plusieurs: Plusieurs, cave: Cave, avion: Avion, souterrain: Souterrain, train: Train, phare: Phare, arbre: Arbre, silo: Silo, ile: Ile, cabane: Cabane, paquebot: Paquebot, dome: Dome, troglo: Troglo, chateaudeau: ChateauDeau, conteneur: Conteneur, yourte: Yourte, van: Van, bunker: Bunker, prison: Prison, tiny: Tiny, bulle: Bulle, wagon: Wagon, flottant: Flottant, ecole: Ecole, hameau: Hameau, chateau: Chateau, etroite: Etroite };
 
 // fit « meet » : le dessin entier reste visible (article à la une) ; « slice » : il remplit le cadre, quitte à être rogné
 export default function GuideArt({ art, className = '', fit = 'slice' }: { art: GuideArtKey; className?: string; fit?: 'slice' | 'meet' }) {

@@ -71,7 +71,7 @@ export const EXPERTS: Record<Metier, Fiche> = {
     reseau: 'Nos courtiers sont triés sur le volet, parce qu’ils savent présenter à une banque un bien qui ne rentre pas dans ses cases.',
     apports: [
       ['Il regarde votre projet en entier', 'Le prix, les frais, les travaux.'],
-      ['Il vous dit ce qu’une banque peut suivre', 'Et comment lui présenter le bien.'],
+      ['Il vous dit ce qu’une banque peut vous prêter', 'Et comment lui présenter le bien.'],
       ['Il vous donne une mensualité', 'Pour savoir ce que le bien vous coûterait chaque mois.'],
     ],
     etapes: [

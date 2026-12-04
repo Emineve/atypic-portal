@@ -71,9 +71,9 @@ export const FICHES: Record<Role, Fiche> = {
     fusain: 'courtier',
     etape: 4,
     titre: 'Un bien qui sort des cases se finance aussi.',
-    accroche: 'Une péniche, un local à transformer, un bien avec de gros travaux : l’acheteur ne sait pas ce qu’une banque peut suivre. C’est là que nous vous présentons.',
+    accroche: 'Une péniche, un local à transformer, un bien avec de gros travaux : l’acheteur ne sait pas ce qu’une banque peut prêter. C’est là que nous vous présentons.',
     moment: 'Il a un bien et un budget de travaux en tête, et il se demande comment financer l’ensemble.',
-    role: 'Vous lui dites ce qu’une banque peut suivre, travaux compris.',
+    role: 'Vous lui dites ce qu’une banque peut prêter, travaux compris.',
     demandes: [
       ['Un premier échange avec l’acheteur qui vous sollicite', 'quand il a un projet'],
       ['Votre thème de la masterclass', 'enregistré une fois'],

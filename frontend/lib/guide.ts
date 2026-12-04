@@ -214,7 +214,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   },
   {
     slug: 'habiter-sur-un-golf',
-    art: 'vue',
+    art: 'golf',
     title: 'Habiter sur un golf : le fairway pour jardin',
     description: 'Villas en bord de parcours, domaines fermés, appartements face au green : où l’on habite sur un golf en France, ce que cela change au quotidien, et qui vend ces biens.',
     category: 'Insolite',

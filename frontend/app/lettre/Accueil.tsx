@@ -37,7 +37,7 @@ const PARCOURS: { quoi: string; qui: string; apport: string; lien: string; href:
   { quoi: 'Trouver le bien', qui: 'Loftissime', apport: 'Vous décrivez votre recherche, nous vous envoyons les biens qui correspondent.', lien: 'Décrire ma recherche', href: '#recherche' },
   { quoi: 'L’imaginer', qui: 'L’architecte d’intérieur', apport: 'Il vous aide à voir ce que le bien peut devenir.', lien: 'Voir', href: '/experts/architecte' },
   { quoi: 'Chiffrer les travaux', qui: 'L’entrepreneur', apport: 'Un ordre de prix et une durée de travaux.', lien: 'Voir', href: '/experts/entrepreneur' },
-  { quoi: 'Le financer', qui: 'Le courtier', apport: 'Ce qu’une banque peut suivre, travaux compris.', lien: 'Voir', href: '/experts/courtier' },
+  { quoi: 'Le financer', qui: 'Le courtier', apport: 'Ce qu’une banque peut vous prêter, travaux compris.', lien: 'Voir', href: '/experts/courtier' },
   { quoi: 'Lever les incertitudes', qui: 'Le notaire', apport: 'Le tour des points de vigilance, avant votre offre.', lien: 'Voir', href: '/experts/notaire' },
 ];
 
@@ -147,7 +147,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
             <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
               <div className="min-w-0 flex-[1_1_30rem]">
                 <h2 id="a-vendre" className={H2} style={TITRE}>Nos coups de cœur du moment</h2>
-                <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">{maj ? `Mis à jour le ${maj}.` : 'Trois biens atypiques, parmi ceux que nous suivons.'}</p>
+                <p className="mt-2 max-w-2xl text-base text-[#4a4843]">{maj ? `Mis à jour le ${maj}.` : 'Trois biens atypiques, parmi ceux que nous suivons.'}</p>
               </div>
               <Link href="/annonces" className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Voir toutes les annonces</Link>
             </div>

@@ -31,7 +31,7 @@ const GROUPES: { titre: string; italique: string; membres: Membre[] }[] = [
     membres: [
       ['L’architecte', 'Le projet', 'Il dessine ce que le lieu peut devenir.', 'architecte'],
       ['L’entrepreneur du bâtiment', 'Les travaux', 'Il chiffre le chantier, poste par poste.', 'entrepreneur'],
-      ['Damien', 'Le financement', 'Courtier en crédit, il calcule la mensualité et dit ce qu’une banque peut suivre.', 'courtier'],
+      ['Damien', 'Le financement', 'Courtier en crédit, il calcule la mensualité et dit ce qu’une banque peut prêter.', 'courtier'],
       ['Kim', 'Avant la promesse', 'Notaire, elle signale le point à vérifier avant de s’engager.', 'notaire'],
     ],
   },
