@@ -24,7 +24,7 @@ export default function Partenaires() {
           <p className="text-xl font-semibold md:text-2xl">Partenaires</p>
           <h1 className="mt-4 max-w-5xl text-[3rem] leading-[0.92] md:text-[4.6rem] lg:text-[5.8rem]" style={TITRE}>Accompagnez avec nous ceux qui achètent un bien atypique.</h1>
           <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">
-            Un loft, un ancien atelier, une péniche, un bien à rénover : l’acheteur a besoin d’un expert à chaque étape. Loftissime les réunit, et vous présente au moment où il a besoin de vous.
+            Un loft, un ancien atelier, une péniche, un bien à rénover : l’acheteur a besoin d’un expert à chaque étape. Loftissime les réunit en un réseau trié sur le volet, et vous présente au moment où il a besoin de vous.
           </p>
         </div>
       </section>

@@ -115,6 +115,7 @@ export const PARCOURS: [string, string][] = [
 
 // Ce que Loftissime apporte, le même pour tous
 const APPORTS: [string, string][] = [
+  ['Un réseau trié sur le volet', 'Nous ne présentons aux acheteurs que des professionnels qui connaissent l’immobilier atypique. En faire partie vous distingue.'],
   ['Des acheteurs au bon moment', 'Ils nous ont décrit leur recherche et ils ont repéré un bien. Quand ils vous sollicitent, c’est avec un projet réel.'],
   ['Votre leçon dans la masterclass', 'Sept leçons pour acheter un bien atypique. La vôtre est enregistrée avec vous, à votre nom.'],
   ['Votre rubrique dans la newsletter', 'Chaque mois, un bien visité avec nos experts. Votre regard y est signé.'],

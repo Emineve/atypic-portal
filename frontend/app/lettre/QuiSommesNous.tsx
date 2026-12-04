@@ -65,6 +65,7 @@ export default function QuiSommesNous() {
       <section className="px-6 py-14 md:py-20" aria-labelledby="equipe">
         <div className={LARGEUR}>
           <h2 id="equipe" className="max-w-4xl text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Des experts pour vous accompagner, étape par étape</h2>
+          <p className="mt-5 max-w-3xl text-2xl font-semibold leading-tight md:text-3xl">Un réseau trié sur le volet, qui connaît parfaitement l’immobilier atypique.</p>
           <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">
             {METIERS.map(([nom, apport, kind]) => (
               <li key={kind}>

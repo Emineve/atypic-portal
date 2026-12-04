@@ -37,17 +37,17 @@ const sujet = (t: string) => `${CONTACT}?subject=${encodeURIComponent(t)}`;
 // Ce qui est difficile pour un acheteur, et qui y répond. Le texte de gauche est celui d'Evrard ; à droite, l'apport de chacun.
 const DIFFICILE: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
   { quoi: 'de trouver un bien qui vous correspond,', qui: 'Loftissime', apport: 'Nous suivons les biens atypiques des agences et vous envoyons ceux qui ressemblent à votre recherche, déjà publiés ou en avant-première.', lien: 'Décrire ma recherche', href: '#recherche' },
-  { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir,', qui: 'L’architecte d’intérieur', apport: 'Il vous aide à imaginer le bien que vous avez repéré.', lien: 'Solliciter l’architecte', href: sujet('Imaginer un bien avec l’architecte d’intérieur') },
-  { quoi: 'de chiffrer les travaux,', qui: 'L’entrepreneur', apport: 'Il vous donne un ordre de prix et une durée de travaux.', lien: 'Solliciter l’entrepreneur', href: sujet('Chiffrer des travaux avec l’entrepreneur') },
-  { quoi: 'de savoir comment le financer,', qui: 'Le courtier', apport: 'Il vous dit ce qu’une banque peut suivre, travaux compris.', lien: 'Solliciter le courtier', href: sujet('Financer un bien avec le courtier') },
-  { quoi: 'de lever les incertitudes avant de vous engager.', qui: 'Le notaire', apport: 'Il fait le tour des points de vigilance avec vous, avant de formuler votre offre.', lien: 'Solliciter le notaire', href: sujet('Faire le point avec le notaire') },
+  { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir,', qui: 'Nos architectes d’intérieur', apport: 'Choisis pour leur pratique des lofts, des ateliers et des grands volumes. L’un d’eux vous aide à imaginer le bien que vous avez repéré.', lien: 'Solliciter un architecte', href: sujet('Imaginer un bien avec l’architecte d’intérieur') },
+  { quoi: 'de chiffrer les travaux,', qui: 'Nos entrepreneurs', apport: 'Des entreprises qui ont l’habitude des chantiers atypiques : verrières, mezzanines, anciens locaux. L’une d’elles vous donne un ordre de prix et une durée de travaux.', lien: 'Solliciter un entrepreneur', href: sujet('Chiffrer des travaux avec l’entrepreneur') },
+  { quoi: 'de savoir comment le financer,', qui: 'Nos courtiers', apport: 'Ils savent présenter à une banque un bien qui sort des cases. L’un d’eux vous dit ce qu’elle peut suivre, travaux compris.', lien: 'Solliciter un courtier', href: sujet('Financer un bien avec le courtier') },
+  { quoi: 'de lever les incertitudes avant de vous engager.', qui: 'Nos notaires', apport: 'Ils connaissent les questions que pose un bien atypique : destination, copropriété, travaux non déclarés. L’un d’eux fait le tour des points de vigilance avec vous, avant votre offre.', lien: 'Solliciter un notaire', href: sujet('Faire le point avec le notaire') },
 ];
 
 // Les questions fréquentes, réécrites pour le nouveau positionnement
 const QUESTIONS: [string, string][] = [
   ['Qu’est-ce que Loftissime ?', 'Loftissime accompagne ceux qui veulent acheter un bien atypique : un loft, un ancien atelier, une péniche, un bien à rénover. Nous vous aidons à le trouver, à l’imaginer, à chiffrer les travaux, à le financer et à lever les incertitudes avant de vous engager.'],
   ['Comment ça marche ?', 'Vous décrivez le bien que vous cherchez, par écrit ou à la voix. Nous vous envoyons les biens qui lui ressemblent. Et à tout moment, vous pouvez solliciter l’un de nos experts.'],
-  ['Qui sont vos experts ?', 'Un architecte d’intérieur, un entrepreneur du bâtiment, un courtier en crédit et un notaire. Chacun intervient dans son domaine et s’engage sur ce qu’il avance.'],
+  ['Qui sont vos experts ?', 'Un réseau d’architectes d’intérieur, d’entrepreneurs du bâtiment, de courtiers en crédit et de notaires, triés sur le volet. Tous connaissent l’immobilier atypique : ses volumes, ses contraintes, ses règles. Ce sont des sujets sur lesquels l’agence qui vend le bien n’a pas vocation à vous accompagner.'],
   ['D’où viennent les annonces ?', 'Des sites des agences, que nous suivons chaque jour, et des biens qu’elles nous confient avant de les publier. Chaque annonce renvoie vers l’agence qui vend.'],
   ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime n’est pas une agence. Chaque bien présenté est vendu en direct par son propriétaire ou par l’intermédiaire d’une agence.'],
   ['Est-ce payant ?', 'Non. Loftissime est rémunéré par ses partenaires, pas par vous.'],
@@ -115,7 +115,10 @@ export default async function ApercuNouvelAccueil() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-12">
+          <p className="mt-10 max-w-4xl text-2xl font-semibold leading-tight md:mt-12 md:text-3xl">
+            Un réseau d’experts triés sur le volet, qui connaissent parfaitement l’immobilier atypique. Sur ces sujets, l’agence qui vend le bien n’a pas vocation à vous accompagner.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-10">
             <p className={H2} style={TITRE}>Nous sommes là.</p>
             <a href={sujet('Mon projet d’achat')} className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Nous contacter</a>
           </div>
