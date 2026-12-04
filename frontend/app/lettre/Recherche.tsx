@@ -22,12 +22,32 @@ const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-s
 // chacune. Les réponses complètent la recherche déjà enregistrée (fonction preciser_recherche).
 // Avec la prop « preciser » (l'identifiant d'une recherche), le bloc commence directement aux questions : c'est la page
 // vers laquelle un lien d'e-mail pourra renvoyer.
-const QUESTIONS: { court: string; question: string; exemple: string; tags?: string[] }[] = [
-  { court: 'Budget', question: 'Quel est votre budget, travaux compris ?', exemple: 'Autour de 900 000 €' },
+// « unique » : une seule étiquette à la fois (budget, travaux, délai) ; sans lui, on peut en cocher plusieurs (les villes).
+// Les étiquettes évitent de taper : un toucher suffit (demande d'Evrard, 4 décembre 2026).
+const QUESTIONS: { court: string; question: string; exemple: string; tags?: string[]; unique?: boolean }[] = [
+  { court: 'Budget', question: 'Quel est votre budget, travaux compris ?', exemple: 'Autour de 900 000 €', unique: true, tags: ['Moins de 500 000 €', '500 000 à 800 000 €', '800 000 € à 1,2 M€', '1,2 à 2 M€', 'Plus de 2 M€'] },
   { court: 'Secteur', question: 'Où cherchez-vous ?', exemple: 'Une ville, un quartier, un code postal', tags: ['Proche de chez moi', 'Paris', 'Montreuil', 'Pantin', 'Saint-Ouen', 'Vincennes', 'Boulogne-Billancourt', 'Neuilly-sur-Seine', 'Levallois-Perret'] },
-  { court: 'Travaux', question: 'Des travaux, cela vous va ?', exemple: 'Oui, même importants' },
-  { court: 'Délai', question: 'Quand aimeriez-vous acheter ?', exemple: 'Dans les six mois' },
+  { court: 'Travaux', question: 'Des travaux, cela vous va ?', exemple: 'Oui, même importants', unique: true, tags: ['Sans travaux', 'Un rafraîchissement, pas plus', 'Oui, même importants', 'Tout à refaire, pourquoi pas'] },
+  { court: 'Délai', question: 'Quand aimeriez-vous acheter ?', exemple: 'Dans les six mois', unique: true, tags: ['Tout de suite', 'Dans les trois mois', 'Dans les six mois', 'Dans l’année', 'Rien ne presse'] },
 ];
+
+// Ce que la phrase de départ dit déjà : on le reprend dans les questions, l'acheteur n'a plus qu'à confirmer ou corriger.
+// Rien n'est inventé : seuls des mots présents dans sa phrase sont repris.
+function deviner(phrase: string): string[] {
+  const t = phrase.replace(/\u00a0/g, ' ');
+  const budget = t.match(/(?:(?:moins de|autour de|environ|jusqu['’]à|maximum|max\.?|sous les?)\s+)?\d[\d .,]*\s?(?:M€|millions?(?: d['’]euros)?|k€|K€|€|euros?)/i)?.[0].trim() || '';
+  const villes = (QUESTIONS[1].tags || []).filter((v) => v !== 'Proche de chez moi' && t.toLowerCase().includes(v.toLowerCase()));
+  const arr = Array.from(t.matchAll(/\b(\d{1,2})\s?(?:er|e|è|ème|eme)\b(?!\s*étage)/gi)).map((m) => Number(m[1])).filter((n) => n >= 1 && n <= 20).map((n) => `Paris ${n}e`);
+  const secteur = Array.from(new Set([...villes.filter((v) => !(v === 'Paris' && arr.length)), ...arr])).join(', ');
+  const travaux = /sans travaux|pas de travaux|aucuns? travaux|refait à neuf/i.test(t) ? 'Sans travaux'
+    : /tout à refaire|à rénover|gros travaux|travaux importants|ok pour (?:des |les )?travaux|travaux ne (?:me|nous) font pas peur/i.test(t) ? 'Oui, même importants'
+    : /rafra[iî]ch/i.test(t) ? 'Un rafraîchissement, pas plus' : '';
+  const mois = t.match(/(?:dans|sous|d['’]ici)\s+(?:les\s+)?(\d{1,2}|trois|six)\s+mois/i)?.[1];
+  const delai = /tout de suite|rapidement|urgent|dès que possible|au plus vite/i.test(t) ? 'Tout de suite'
+    : /dans l['’]année|d['’]ici (?:la )?fin (?:de l['’])?année/i.test(t) ? 'Dans l’année'
+    : mois ? `Dans les ${mois} mois` : '';
+  return [budget, secteur, travaux, delai];
+}
 
 type Etape = 'saisie' | 'email' | 'envoi' | 'questions' | 'fait' | 'erreur';
 
@@ -41,6 +61,7 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
   const [texte, setTexte] = useState('');
   const [reponses, setReponses] = useState<string[]>(QUESTIONS.map(() => ''));
   const [q, setQ] = useState(0);
+  const [repris, setRepris] = useState<string[]>(QUESTIONS.map(() => ''));
   const [email, setEmail] = useState('');
   const [accord, setAccord] = useState(false);
   const [etape, setEtape] = useState<Etape>(preciser ? 'questions' : 'saisie');
@@ -166,9 +187,11 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
     setReponses((r) => r.map((x, n) => (n === i ? propre : x)));
   }
 
+  const pareil = (a: string, b: string) => a.replace(/\u00a0/g, ' ').trim().toLowerCase() === b.replace(/\u00a0/g, ' ').trim().toLowerCase();
   // Les étiquettes d'une question (les villes, « Proche de chez moi ») : on touche pour ajouter à la réponse, on retouche pour retirer
   const choisis = reponses[q].split(',').map((x) => x.trim()).filter(Boolean);
   function basculer(tag: string) {
+    if (QUESTIONS[q].unique) return repondre(q, pareil(reponses[q], tag) ? '' : tag);
     const reste = choisis.filter((x) => x.toLowerCase() !== tag.toLowerCase());
     repondre(q, (reste.length === choisis.length ? [...choisis, tag] : reste).join(', '));
   }
@@ -216,6 +239,9 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
       setId(data);
       marquerFaite();
       setQ(0);
+      const vus = deviner(texte);
+      setRepris(vus);
+      vus.forEach((v, n) => { if (v) repondre(n, v); });
       setEtape('questions');
     } catch {
       setEtape('erreur');
@@ -350,11 +376,12 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
             <button type="submit" className={bouton}>{q < QUESTIONS.length - 1 ? 'Suivant' : 'Terminer'}</button>
           </div>
           {ecoute && <p className="mt-2 text-base font-semibold" role="status">Je vous écoute. Touchez le micro pour arrêter.</p>}
+          {repris[q] && pareil(reponses[q], repris[q]) && <p className="mt-2 text-base">Repris de votre recherche. Corrigez si besoin.</p>}
           {QUESTIONS[q].tags && (
             <div className="mt-3">
               <ul className="flex flex-wrap gap-2">
                 {QUESTIONS[q].tags.map((tag) => {
-                  const pris = choisis.some((x) => x.toLowerCase() === tag.toLowerCase());
+                  const pris = QUESTIONS[q].unique ? pareil(reponses[q], tag) : choisis.some((x) => x.toLowerCase() === tag.toLowerCase());
                   return (
                     <li key={tag}>
                       <button type="button" aria-pressed={pris} onClick={() => basculer(tag)} className={`border px-3 py-1.5 text-base font-semibold ${pris ? 'border-[#F6CF4E] bg-[#F6CF4E] text-[#1f1e1c]' : 'border-current bg-transparent'}`}>
