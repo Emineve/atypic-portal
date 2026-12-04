@@ -170,6 +170,7 @@ export default async function ApercuNouvelAccueil() {
                       <span className="text-[1.9rem] leading-[1.05]" style={GRAS}>{a.accroche || a.type}</span>
                       {a.accrocheDetail && <span className="mt-0.5 text-xl leading-tight text-[#4a4843]">{a.accrocheDetail}</span>}
                       <span className="mt-3 text-base text-[#4a4843]">{[a.lieu, a.surface].filter(Boolean).join(', ')}</span>
+                      {a.agence && a.agence.trim().toLowerCase() !== 'particulier' && <span className="text-base text-[#4a4843]">Chez {a.agence}</span>}
                       <span className="mt-auto pt-5 text-[1.5rem] leading-none" style={{ ...GRAS, wordSpacing: '0.12em' }}>{a.prix || 'Prix sur demande'}</span>
                       <span className="mt-3 text-base font-semibold underline decoration-1 underline-offset-4 [@media(hover:hover)]:group-hover:decoration-2">Voir l’annonce</span>
                     </span>
