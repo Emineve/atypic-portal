@@ -12,9 +12,9 @@ import { getSupabase } from '../../lib/supabase';
 
 // Des exemples courts, cités en ligne sous le champ : on en touche un pour le reprendre
 const EXEMPLES = [
-  'Un loft de 80 m² à Montreuil, moins de 700 000 €',
-  'Un ancien atelier d’artiste à rénover',
-  'Une péniche en Île-de-France',
+  'Une famille avec trois enfants en bas âge, une maison avec jardin près de Paris',
+  'Un couple amoureux des belles pierres, dans l’Ouest parisien',
+  'Un bien atypique d’environ 120 m², proche des commerces',
 ];
 
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
@@ -168,7 +168,7 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
             {EXEMPLES.map((ex, i) => (
               <span key={ex}>
                 <button type="button" onClick={() => { setTexte(ex); setMessage(''); }} className={`inline text-left ${petit}`}>{ex.charAt(0).toLowerCase() + ex.slice(1)}</button>
-                {i < EXEMPLES.length - 1 ? ', ' : '.'}
+                {i < EXEMPLES.length - 1 ? ' ; ' : '.'}
               </span>
             ))}
           </p>
