@@ -230,7 +230,10 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
   if (!ouvert)
     return (
       <div id="recherche" className="scroll-mt-24">
-        <button type="button" onClick={() => setOuvert(true)} className="bg-[#F6CF4E] px-8 py-4 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Je me lance</button>
+        <button type="button" onClick={() => setOuvert(true)} className="group inline-flex items-center gap-3 bg-[#F6CF4E] px-8 py-4 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
+          Je me lance
+          <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5 transition-transform [@media(hover:hover)]:group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
+        </button>
       </div>
     );
 
