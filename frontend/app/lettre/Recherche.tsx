@@ -5,15 +5,16 @@ import { getSupabase } from '../../lib/supabase';
 
 // La recherche de l'accueil : l'acheteur décrit le bien qu'il cherche avec ses mots, au clavier ou à la voix
 // (dictée du navigateur, quand il la propose), puis laisse son e-mail pour recevoir les biens qui lui ressemblent.
-// Des exemples à toucher montrent ce qu'on peut écrire. La demande est enregistrée par la fonction
+// Le bloc est volontairement discret (une ligne, pas de carte blanche) : Loftissime n'est pas un portail d'annonces
+// (demande d'Evrard, 4 décembre 2026). Des exemples à toucher montrent ce qu'on peut écrire. La demande est enregistrée par la fonction
 // enregistrer_recherche de la base, qui prévient aussi l'administrateur.
 // Règles des formulaires du site : l'e-mail est obligatoire (astérisque), le téléphone n'est jamais demandé.
 
+// Des exemples courts, cités en ligne sous le champ : on en touche un pour le reprendre
 const EXEMPLES = [
-  'Un loft de 80 m² à Paris ou à Montreuil, moins de 700 000 €',
-  'Un ancien atelier d’artiste avec verrière, à rénover',
-  'Un dernier étage avec terrasse, dans l’est de Paris',
-  'Une péniche habitable en Île-de-France',
+  'Un loft de 80 m² à Montreuil, moins de 700 000 €',
+  'Un ancien atelier d’artiste à rénover',
+  'Une péniche en Île-de-France',
 ];
 
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
@@ -116,33 +117,33 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
     }
   }
 
-  const champ = 'w-full border-2 border-[#1f1e1c] bg-white px-4 py-3 text-lg text-[#1f1e1c] placeholder:text-[#8a877f] focus:outline-none focus:ring-4 focus:ring-[#F6CF4E]';
-  const bouton = 'bg-[#F6CF4E] px-6 py-4 text-lg font-extrabold text-[#1f1e1c] disabled:opacity-60 md:text-xl [@media(hover:hover)]:hover:bg-[#ffdf6b]';
+  const champ = 'w-full border-2 border-[#1f1e1c] bg-white px-4 py-3 text-lg leading-snug text-[#1f1e1c] placeholder:text-[#6b6862] focus:outline-none focus:ring-4 focus:ring-[#F6CF4E]';
+  const bouton = 'bg-[#F6CF4E] px-6 py-3 text-lg font-extrabold text-[#1f1e1c] disabled:opacity-60 [@media(hover:hover)]:hover:bg-[#ffdf6b]';
+  const petit = 'underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:decoration-2';
 
   if (etape === 'fait')
     return (
-      <div id="recherche" className="scroll-mt-24 border-[3px] border-[#1f1e1c] bg-white p-5 text-[#1f1e1c] md:p-7" role="status">
-        <p className="text-[1.7rem] leading-tight md:text-[2rem]" style={GRAS}>C’est noté.</p>
-        <p className="mt-3 text-lg leading-relaxed">Nous avons bien reçu votre recherche. Vous recevrez à l’adresse {email.trim()} les biens qui lui ressemblent.</p>
-        <p className="mt-4 border-l-4 border-[#F6CF4E] pl-4 text-lg leading-relaxed text-[#4a4843]">« {texte.trim()} »</p>
+      <div id="recherche" className="scroll-mt-24 border-l-4 border-[#F6CF4E] pl-4" role="status">
+        <p className="text-2xl md:text-[1.7rem]" style={GRAS}>C’est noté.</p>
+        <p className="mt-2 text-lg leading-relaxed">Nous avons bien reçu votre recherche. Vous recevrez à l’adresse {email.trim()} les biens qui lui ressemblent.</p>
       </div>
     );
 
   return (
-    <div id="recherche" className="scroll-mt-24 border-[3px] border-[#1f1e1c] bg-white p-4 text-[#1f1e1c] md:p-6">
+    <div id="recherche" className="scroll-mt-24">
       {etape === 'saisie' ? (
         <form onSubmit={suite} noValidate>
-          <label htmlFor="recherche-texte" className="block text-lg font-bold md:text-xl">Décrivez le bien que vous cherchez</label>
-          <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-stretch">
+          <label htmlFor="recherche-texte" className="sr-only">Décrivez le bien que vous cherchez</label>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <div className="relative flex-1">
               <textarea
                 id="recherche-texte"
-                rows={2}
+                rows={texte.length > 110 ? 3 : texte.length > 50 ? 2 : 1}
                 value={texte}
                 maxLength={1500}
                 onChange={(e) => setTexte(e.target.value)}
-                placeholder={`Ex. : ${EXEMPLES[0]}`}
-                className={`${champ} block h-full min-h-[4.5rem] resize-none ${dicteePossible ? 'pr-14' : ''}`}
+                placeholder="Décrivez le bien que vous cherchez"
+                className={`${champ} block resize-none ${dicteePossible ? 'pr-14' : ''}`}
               />
               {dicteePossible && (
                 <button
@@ -150,7 +151,7 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
                   onClick={dicter}
                   aria-pressed={ecoute}
                   aria-label={ecoute ? 'Arrêter la dictée' : 'Dicter ma recherche'}
-                  className={`absolute right-2 top-2 flex h-11 w-11 items-center justify-center border-2 border-[#1f1e1c] ${ecoute ? 'bg-[#F6CF4E]' : 'bg-white [@media(hover:hover)]:hover:bg-[#F6CF4E]'}`}
+                  className={`absolute right-1.5 top-1.5 flex h-10 w-10 items-center justify-center text-[#1f1e1c] ${ecoute ? 'bg-[#F6CF4E]' : '[@media(hover:hover)]:hover:bg-[#F6CF4E]'}`}
                 >
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                     <rect x="9" y="3" width="6" height="11" rx="3" />
@@ -159,29 +160,36 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
                 </button>
               )}
             </div>
-            <button type="submit" className={bouton}>Recevoir ma sélection</button>
+            <button type="submit" className={bouton}>Envoyer</button>
           </div>
           {ecoute && <p className="mt-2 text-base font-semibold" role="status">Je vous écoute. Touchez le micro pour arrêter.</p>}
-          <div className="mt-4">
-            <p className="text-base text-[#4a4843]">Par exemple :</p>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {EXEMPLES.map((ex) => (
-                <li key={ex}>
-                  <button type="button" onClick={() => { setTexte(ex); setMessage(''); }} className="border border-[#1f1e1c] px-3 py-1.5 text-left text-base [@media(hover:hover)]:hover:bg-[#F6CF4E]">
-                    {ex}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="mt-3 text-base leading-relaxed">
+            Par exemple{' '}:{' '}
+            {EXEMPLES.map((ex, i) => (
+              <span key={ex}>
+                <button type="button" onClick={() => { setTexte(ex); setMessage(''); }} className={`inline text-left ${petit}`}>{ex.charAt(0).toLowerCase() + ex.slice(1)}</button>
+                {i < EXEMPLES.length - 1 ? ', ' : '.'}
+              </span>
+            ))}
+          </p>
+          <p className="mt-1 text-base leading-relaxed">
+            {whatsapp ? (
+              <>
+                Vous préférez parler{' '}? <a href={`https://wa.me/${whatsapp}`} className={petit}>Envoyez-nous un vocal sur WhatsApp</a>.
+              </>
+            ) : (
+              <>Vous préférez parler{' '}? Bientôt, vous pourrez aussi nous envoyer un vocal sur WhatsApp.</>
+            )}
+          </p>
         </form>
       ) : (
         <form onSubmit={envoyer} noValidate>
-          <p className="text-base text-[#4a4843]">Votre recherche</p>
-          <p className="mt-1 border-l-4 border-[#F6CF4E] pl-4 text-lg leading-relaxed">« {texte.trim()} »</p>
-          <button type="button" onClick={() => { setEtape('saisie'); setMessage(''); }} className="mt-2 text-base font-semibold underline decoration-2 underline-offset-4">Modifier</button>
-          <label htmlFor="recherche-email" className="mt-5 block text-lg font-bold md:text-xl">Où vous envoyer les biens ? *</label>
-          <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-stretch">
+          <p className="border-l-4 border-[#F6CF4E] pl-4 text-lg leading-relaxed">
+            « {texte.trim()} »{' '}
+            <button type="button" onClick={() => { setEtape('saisie'); setMessage(''); }} className={`text-base ${petit}`}>Modifier</button>
+          </p>
+          <label htmlFor="recherche-email" className="mt-4 block text-lg font-bold">Où vous envoyer les biens{' '}? *</label>
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <input
               id="recherche-email"
               type="email"
@@ -195,24 +203,13 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
             />
             <button type="submit" disabled={etape === 'envoi'} className={bouton}>{etape === 'envoi' ? 'Envoi…' : 'Recevoir ma sélection'}</button>
           </div>
-          <label className="mt-4 flex items-start gap-3 text-base leading-snug">
+          <label className="mt-3 flex items-start gap-3 text-base leading-snug">
             <input type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
             <span>J’accepte que Loftissime m’écrive à cette adresse pour m’envoyer des biens qui correspondent à ma recherche. Je peux arrêter à tout moment.</span>
           </label>
         </form>
       )}
-      {message && <p className="mt-3 text-base font-semibold text-[#9a3412]" role="alert">{message}</p>}
-      {etape === 'saisie' && (
-        <p className="mt-4 border-t border-[#c8c5be] pt-3 text-base text-[#4a4843]">
-          {whatsapp ? (
-            <>
-              Vous préférez parler ? <a href={`https://wa.me/${whatsapp}`} className="font-semibold text-[#1f1e1c] underline decoration-2 underline-offset-4">Envoyez-nous un vocal sur WhatsApp</a>
-            </>
-          ) : (
-            'Vous préférez parler ? Bientôt, vous pourrez aussi nous envoyer un vocal sur WhatsApp.'
-          )}
-        </p>
-      )}
+      {message && <p className="mt-3 inline-block bg-white px-3 py-1.5 text-base font-semibold text-[#9a3412]" role="alert">{message}</p>}
     </div>
   );
 }

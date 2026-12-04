@@ -37,10 +37,10 @@ const sujet = (t: string) => `${CONTACT}?subject=${encodeURIComponent(t)}`;
 // Ce qui est difficile pour un acheteur, et qui y répond. Le texte de gauche est celui d'Evrard ; à droite, l'apport de chacun.
 const DIFFICILE: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
   { quoi: 'de trouver un bien qui vous correspond,', qui: 'Loftissime', apport: 'Nous suivons les biens atypiques des agences et vous envoyons ceux qui ressemblent à votre recherche, déjà publiés ou en avant-première.', lien: 'Décrire ma recherche', href: '#recherche' },
-  { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir,', qui: 'Nos architectes d’intérieur', apport: 'Choisis pour leur pratique des lofts, des ateliers et des grands volumes. L’un d’eux vous aide à imaginer le bien que vous avez repéré.', lien: 'Solliciter un architecte', href: sujet('Imaginer un bien avec l’architecte d’intérieur') },
-  { quoi: 'de chiffrer les travaux,', qui: 'Nos entrepreneurs', apport: 'Des entreprises qui ont l’habitude des chantiers atypiques : verrières, mezzanines, anciens locaux. L’une d’elles vous donne un ordre de prix et une durée de travaux.', lien: 'Solliciter un entrepreneur', href: sujet('Chiffrer des travaux avec l’entrepreneur') },
-  { quoi: 'de savoir comment le financer,', qui: 'Nos courtiers', apport: 'Ils savent présenter à une banque un bien qui sort des cases. L’un d’eux vous dit ce qu’elle peut suivre, travaux compris.', lien: 'Solliciter un courtier', href: sujet('Financer un bien avec le courtier') },
-  { quoi: 'de lever les incertitudes avant de vous engager.', qui: 'Nos notaires', apport: 'Ils connaissent les questions que pose un bien atypique : destination, copropriété, travaux non déclarés. L’un d’eux fait le tour des points de vigilance avec vous, avant votre offre.', lien: 'Solliciter un notaire', href: sujet('Faire le point avec le notaire') },
+  { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir,', qui: 'Nos architectes d’intérieur', apport: 'Choisis pour leur pratique des lofts, des ateliers et des grands volumes. L’un d’eux vous aide à imaginer le bien que vous avez repéré.', lien: 'Imaginer mon bien avec un architecte', href: '/experts/architecte' },
+  { quoi: 'de chiffrer les travaux,', qui: 'Nos entrepreneurs', apport: 'Des entreprises qui ont l’habitude des chantiers atypiques : verrières, mezzanines, anciens locaux. L’une d’elles vous donne un ordre de prix et une durée de travaux.', lien: 'Faire chiffrer mes travaux', href: '/experts/entrepreneur' },
+  { quoi: 'de savoir comment le financer,', qui: 'Nos courtiers', apport: 'Ils savent présenter à une banque un bien qui sort des cases. L’un d’eux vous dit ce qu’elle peut suivre, travaux compris.', lien: 'Étudier mon financement', href: '/experts/courtier' },
+  { quoi: 'de lever les incertitudes avant de vous engager.', qui: 'Nos notaires', apport: 'Ils connaissent les questions que pose un bien atypique : destination, copropriété, travaux non déclarés. L’un d’eux fait le tour des points de vigilance avec vous, avant votre offre.', lien: 'Poser mes questions à un notaire', href: '/experts/notaire' },
 ];
 
 // Les questions fréquentes, réécrites pour le nouveau positionnement
@@ -94,7 +94,7 @@ export default async function ApercuNouvelAccueil() {
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Décrivez le bien que vous cherchez. Nous vous envoyons ceux qui lui ressemblent, et nos experts vous accompagnent jusqu’à la signature.</p>
-        <div className="mt-8 max-w-4xl md:mt-10">
+        <div className="mt-8 max-w-2xl md:mt-10">
           <Recherche />
         </div>
       </Ouverture>
