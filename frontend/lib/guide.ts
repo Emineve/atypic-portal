@@ -50,6 +50,67 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'los-angeles-bureaux-de-hancock-park-convertis-en-64-logements-ateliers',
+    art: 'bureau',
+    title: 'Los Angeles : des bureaux de 1970 à Hancock Park deviendront 64 logements-ateliers',
+    description: 'À Hancock Park, un immeuble de bureaux de 1970 a obtenu son permis pour devenir 64 logements-ateliers, avec une part de chaque surface réservée au travail.',
+    category: 'À l’étranger',
+    tags: ['Seconde vie', 'Établi'],
+    published: '2026-12-04',
+    updated: '2026-12-04',
+    readMinutes: 3,
+    intro: 'À Los Angeles, un immeuble de bureaux de six étages construit en 1970 dans le quartier de Hancock Park va changer d’usage. Le service municipal de la construction a délivré début décembre le permis qui autorise sa transformation en 64 logements-ateliers, deux médias locaux spécialisés l’ont rapporté les 2 et 3 décembre 2026.',
+    takeaways: [
+      'L’immeuble, six étages et environ 80 000 pieds carrés, passe du bureau au logement.',
+      'Le projet prévoit 64 logements de type live/work, où l’on habite et travaille au même endroit.',
+      'Chaque logement doit consacrer entre 25 et 50 % de sa surface à un espace de travail.',
+      'Aucune date de début ni de fin de chantier n’a été annoncée.',
+    ],
+    sections: [
+      {
+        title: 'Que prévoit le permis délivré à Hancock Park ?',
+        paragraphs: [
+          'Le Department of Building and Safety de Los Angeles a approuvé les plans de conversion de l’immeuble. Les étages de bureaux deviendront 64 logements, tandis que les deux niveaux de stationnement en sous-sol sont conservés.',
+          'Le permis s’accompagne d’un renforcement parasismique obligatoire, une exigence courante pour les bâtiments anciens de la ville.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce qu’un logement-atelier dans ce projet ?',
+        paragraphs: [
+          'Le projet s’appuie sur les dispositions de Los Angeles qui encadrent la réutilisation des bâtiments existants, l’adaptive reuse. Ces logements dits live/work associent habitation et activité professionnelle sous le même toit.',
+          'Selon LA YIMBY, chaque logement devra réserver entre 25 et 50 % de sa surface à un espace de travail. C’est ce qui distingue ces biens d’un appartement classique : une partie de la surface reste dédiée à l’activité.',
+        ],
+      },
+      {
+        title: 'Qui porte la transformation ?',
+        paragraphs: [
+          'Le propriétaire est une société liée à Hankey Capital, qui travaille avec Jamison Services. La conception est confiée à l’agence Rockefeller Partners Architects.',
+          'Urbanize LA rappelle que, juste en face, l’ancien siège de Farmers Insurance a lui aussi été converti en logements par CIM Group. Le quartier compte ainsi plusieurs immeubles de bureaux passés au résidentiel.',
+        ],
+      },
+      {
+        title: 'Que ne disent pas encore les sources ?',
+        paragraphs: [
+          'Ni le calendrier des travaux ni la date de livraison ne sont connus. Les deux articles ne donnent pas non plus de prix ni de loyers pour les futurs logements.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Où se trouve l’immeuble converti ?',
+        a: 'Dans le quartier de Hancock Park, à Los Angeles. Il s’agit d’un immeuble de bureaux de six étages construit en 1970.',
+      },
+      {
+        q: 'Quand les logements seront-ils livrés ?',
+        a: 'Aucune date n’a été annoncée. Le permis de construire a été délivré, mais ni le début ni la fin du chantier ne sont précisés par les sources.',
+      },
+    ],
+    sources: [
+      { label: 'LA YIMBY, permis de reconversion de 64 logements à Hancock Park, 3 décembre 2026', url: 'https://layimby.com/2026/12/adaptive-reuse-permit-issued-for-64-residences-at-4727-wilshire-boulevard-hancock-park.html' },
+      { label: 'Urbanize LA, conversion de bureaux en logements à Hancock Park, 2 décembre 2026', url: 'https://la.urbanize.city/post/office-housing-conversion-underway-4727-wilshire-blvd-hancock-park' },
+    ],
+  },
+  {
     slug: 'loi-logement-echec-de-la-commission-mixte-paritaire-2-decembre-2026',
     art: 'dpe',
     title: 'Loi logement : la commission mixte paritaire a échoué, rien ne change pour l’instant',
