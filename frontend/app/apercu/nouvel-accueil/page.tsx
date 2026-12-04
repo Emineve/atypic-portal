@@ -183,7 +183,7 @@ export default async function ApercuNouvelAccueil() {
           <div>
             <h2 id="masterclass" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>La masterclass</h2>
             <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Prenez tout de suite les bons réflexes.</p>
-            <p className="mt-4 max-w-xl text-xl leading-snug md:text-[1.45rem]">Sept leçons par e-mail, pour acheter un bien atypique en sachant quoi regarder, quoi demander et quoi vérifier.</p>
+            <p className="mt-4 max-w-xl text-xl leading-snug md:text-[1.45rem]">Sept thèmes abordés par nos experts, pour que l’immobilier atypique n’ait plus de secret pour vous.</p>
             <div className="mt-8">
               <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Participer à la masterclass</Link>
             </div>
@@ -230,7 +230,7 @@ export default async function ApercuNouvelAccueil() {
             <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Chaque mois, un thème et un bien visité avec nos experts.</p>
           </div>
           <div className="md:pt-3">
-            <p className="text-xl leading-snug md:text-[1.45rem]">Premier numéro en janvier, sur les biens à rénover.</p>
+            <p className="text-xl leading-snug md:text-[1.45rem]">En janvier, un loft à rénover intégralement.</p>
             <div className="mt-7">
               <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Recevoir la newsletter</Link>
             </div>
