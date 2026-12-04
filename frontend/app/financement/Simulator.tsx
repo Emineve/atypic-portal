@@ -61,7 +61,7 @@ export default function Simulator() {
 
   const total = principal + interest + insTotal || 1;
 
-  const box = 'no-autofill-tint h-16 w-full border-2 border-stone-900 bg-white pl-4 pr-10 font-sans text-2xl tabular-nums [word-spacing:0] text-stone-900 placeholder:text-stone-300 focus:border-stone-900 focus:outline-none';
+  const box = 'no-autofill-tint h-16 w-full border border-[#1f1e1c]/50 bg-white pl-4 pr-10 font-sans text-2xl tabular-nums [word-spacing:0] text-stone-900 placeholder:text-stone-300 focus:border-stone-900 focus:outline-none';
   const label = 'block text-base font-semibold text-stone-900';
   const more = 'cursor-pointer list-none text-sm font-medium text-stone-900 underline underline-offset-4 decoration-stone-300 hover:decoration-stone-900 [&::-webkit-details-marker]:hidden';
 
@@ -96,8 +96,8 @@ export default function Simulator() {
               type="button"
               onClick={() => pickYears(o.years)}
               aria-pressed={years === o.years}
-              className={`h-14 border-2 border-stone-900 text-lg transition ${
-                years === o.years ? 'bg-stone-900 font-bold text-[#F6CF4E]' : 'bg-white text-stone-900 [@media(hover:hover)]:hover:bg-stone-100'
+              className={`h-14 border text-lg transition ${
+                years === o.years ? 'border-[#F6CF4E] bg-[#F6CF4E] font-bold text-[#1f1e1c]' : 'border-[#1f1e1c]/50 bg-white text-stone-900 [@media(hover:hover)]:hover:border-[#1f1e1c]'
               }`}
             >
               {o.years} ans
@@ -130,9 +130,9 @@ export default function Simulator() {
       </details>
       </div>
       <div>
-      <div className="bg-[#F6CF4E] px-6 py-9 md:px-10 md:py-12" aria-live="polite">
+      <div className={`px-6 py-9 md:px-10 md:py-12 ${principal <= 0 ? 'border border-[#1f1e1c]/30 bg-white' : 'bg-[#F6CF4E]'}`} aria-live="polite">
         {principal <= 0 ? (
-          <p className="text-2xl font-semibold leading-snug text-stone-900 md:text-3xl">Indiquez le prix du bien et votre apport : votre mensualité s&apos;affiche ici.</p>
+          <p className="text-xl font-semibold leading-snug text-[#4a4843] md:text-2xl">Indiquez le prix du bien et votre apport : votre mensualité s&apos;affiche ici.</p>
         ) : (
           <>
             <p className="text-lg font-semibold text-stone-900">Votre mensualité</p>

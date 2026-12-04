@@ -10,6 +10,9 @@ export const metadata = {
   alternates: { canonical: '/financement' },
 };
 
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em' };
+const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
+
 function pct(n: number) {
   return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
@@ -20,31 +23,31 @@ export default function FinancementPage() {
       {/* Sur téléphone, le retour à l'annonce passe sous l'en-tête, qui n'a pas la place de l'accueillir */}
       <SiteHeader back={<BackLink className="hidden sm:inline-flex" />} />
 
-      {/* l'ouverture : un bloc sombre, le titre en très grand */}
-      <header className="bg-[#1F1E1C] px-6 pb-12 pt-8 text-[#F4F2EE] md:pb-16 md:pt-12">
+      {/* l'ouverture, claire comme sur les autres pages (4 décembre 2026) */}
+      <header className="px-6 pb-2 pt-10 md:pt-20">
         <div className="mx-auto max-w-6xl">
           <BackLink className="mb-8 flex sm:hidden" />
-          <p className="text-lg font-semibold md:text-xl">Financement</p>
-          <h1 className="mt-3 font-serif text-[15vw] leading-[0.88] md:text-[7.5rem] lg:text-[9.5rem]">Combien par mois ?</h1>
-          <p className="mt-7 max-w-2xl text-2xl font-semibold leading-tight md:text-[2rem]">
+          <p className="text-xl font-semibold md:text-2xl">Financement</p>
+          <h1 className="mt-4 text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>Combien par mois ?</h1>
+          <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">
             Estimez la mensualité d’un bien atypique, puis faites étudier votre projet par un courtier.
           </p>
         </div>
       </header>
 
       <main>
-        <section id="simulateur" className="scroll-mt-24 px-6 py-14 md:py-20">
+        <section id="simulateur" className="scroll-mt-24 px-6 py-12 md:py-16">
           <div className="mx-auto max-w-6xl">
             <Simulator />
           </div>
         </section>
 
         {RATES.publies && (
-          <div className="bg-[#C8C5BE] px-6 py-14 md:py-20">
+          <div className="bg-white px-6 py-14 md:py-20">
             <div className="mx-auto max-w-6xl">
         <section>
-          <h2 className="font-serif text-[2.6rem] leading-[0.95] text-stone-900 md:text-6xl">Les taux du mois</h2>
-          <div className="mt-8 max-w-3xl overflow-hidden border-2 border-stone-900 bg-white">
+          <h2 className={H2} style={TITRE}>Les taux du mois</h2>
+          <div className="mt-8 max-w-3xl overflow-hidden border border-[#1f1e1c]/40 bg-white">
             <table className="w-full table-fixed text-center">
               <thead>
                 <tr className="text-sm text-stone-500">
@@ -76,12 +79,12 @@ export default function FinancementPage() {
 
         <section className="px-6 py-14 md:py-20" aria-labelledby="reperes">
           <div className="mx-auto max-w-6xl">
-            <h2 id="reperes" className="font-serif text-[2.6rem] leading-[0.95] text-stone-900 md:text-6xl">À garder en tête</h2>
-            <ul className="mt-8 max-w-3xl border-t-[3px] border-stone-900 text-lg leading-relaxed text-stone-700">
-              <li className="border-b border-stone-900 py-4">La mensualité comprend une estimation de l’assurance emprunteur. Elle ne comprend ni les frais de notaire, ni les frais de dossier.</li>
-              <li className="border-b border-stone-900 py-4">Les banques limitent en général l’endettement à 35 % des revenus, assurance comprise, sur 25 ans au plus.</li>
-              <li className="border-b border-stone-900 py-4">Un apport d’au moins 10 % du prix est le plus souvent attendu.</li>
-              {RATES.publies && <li className="border-b border-stone-900 py-4">Le taux d’usure, plafond légal assurance et frais compris, est de {pct(RATES.usury.rate)} % pour les {RATES.usury.label}.</li>}
+            <h2 id="reperes" className={H2} style={TITRE}>À garder en tête</h2>
+            <ul className="mt-8 max-w-3xl border-t-2 border-[#1f1e1c] text-lg leading-relaxed text-stone-700">
+              <li className="border-b border-[#c8c5be] py-4">La mensualité comprend une estimation de l’assurance emprunteur. Elle ne comprend ni les frais de notaire, ni les frais de dossier.</li>
+              <li className="border-b border-[#c8c5be] py-4">Les banques limitent en général l’endettement à 35 % des revenus, assurance comprise, sur 25 ans au plus.</li>
+              <li className="border-b border-[#c8c5be] py-4">Un apport d’au moins 10 % du prix est le plus souvent attendu.</li>
+              {RATES.publies && <li className="border-b border-[#c8c5be] py-4">Le taux d’usure, plafond légal assurance et frais compris, est de {pct(RATES.usury.rate)} % pour les {RATES.usury.label}.</li>}
             </ul>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-stone-600">
               Simulation indicative, sans valeur contractuelle : elle ne constitue ni une offre de prêt ni un conseil en financement. Un crédit vous

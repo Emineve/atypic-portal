@@ -5,6 +5,8 @@ import { getSupabase } from '../../lib/supabase';
 import { formatPhone } from '../../lib/phone';
 import { FIELD, LABEL } from '../../lib/form';
 
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em' };
+
 type Props = { price: number; down: number; years: number; monthly: number };
 
 // Mise en relation avec un courtier : la demande arrive à Loftissime, qui la transmet au courtier, avec le bien et la simulation en cours.
@@ -60,16 +62,16 @@ export default function BrokerRequest({ price, down, years, monthly }: Props) {
   ];
 
   return (
-    <section id="courtier" aria-live="polite" className="scroll-mt-24 mt-14 border-t-[3px] border-stone-900 pt-10">
+    <section id="courtier" aria-live="polite" className="scroll-mt-24 mt-14 border-t border-[#1f1e1c]/30 pt-10">
       {status === 'done' ? (
         <div className="max-w-2xl">
-          <h2 className="font-serif text-3xl leading-[1.02] text-stone-900 md:text-5xl">Votre demande est bien envoyée.</h2>
+          <h2 className="text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]" style={TITRE}>Votre demande est bien envoyée.</h2>
           <p className="mt-4 text-lg text-stone-600">Un courtier vous recontacte très vite pour étudier votre projet.</p>
         </div>
       ) : (
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="font-serif text-3xl leading-[1.02] text-stone-900 md:text-5xl">
+            <h2 className="text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]" style={TITRE}>
               {listing ? 'Faites étudier le financement de ce bien.' : 'Faites étudier votre projet par un courtier.'}
             </h2>
             <p className="mt-4 text-lg text-stone-600">Laissez vos coordonnées, un courtier vous recontacte.</p>
@@ -109,7 +111,7 @@ export default function BrokerRequest({ price, down, years, monthly }: Props) {
           </div>
           <ul className="self-start border-t-2 border-stone-900">
             {points.map((t) => (
-              <li key={t} className="border-b-2 border-stone-900 py-5 text-xl font-semibold leading-snug text-stone-900 md:text-2xl">
+              <li key={t} className="border-b border-[#c8c5be] py-5 text-xl font-semibold leading-snug text-stone-900 md:text-2xl">
                 {t}
               </li>
             ))}
