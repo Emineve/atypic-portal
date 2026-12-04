@@ -37,7 +37,7 @@ const sujet = (t: string) => `${CONTACT}?subject=${encodeURIComponent(t)}`;
 
 // Ce qui est difficile pour un acheteur, et qui y répond. Le texte de gauche est celui d'Evrard ; à droite, l'apport de chacun.
 const DIFFICILE: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
-  { quoi: 'de trouver un bien qui vous correspond,', qui: 'Loftissime', apport: 'Nous suivons les biens atypiques des agences et vous envoyons ceux qui ressemblent à votre recherche, déjà publiés ou en avant-première.', lien: 'Décrire ma recherche', href: '#recherche' },
+  { quoi: 'de trouver un bien qui vous correspond,', qui: 'Sélection Loftissime', apport: 'Nous suivons les biens atypiques des agences et vous envoyons ceux qui ressemblent à votre recherche, déjà publiés ou en avant-première.', lien: 'Décrire ma recherche', href: '#recherche' },
   { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir,', qui: 'Nos architectes d’intérieur', apport: 'Choisis pour leur pratique des lofts, des ateliers et des grands volumes. L’un d’eux vous aide à imaginer le bien que vous avez repéré.', lien: 'Imaginer mon bien avec un architecte', href: '/experts/architecte' },
   { quoi: 'de chiffrer les travaux,', qui: 'Nos entrepreneurs', apport: 'Des entreprises qui ont l’habitude des chantiers atypiques : verrières, mezzanines, anciens locaux. L’une d’elles vous donne un ordre de prix et une durée de travaux.', lien: 'Faire chiffrer mes travaux', href: '/experts/entrepreneur' },
   { quoi: 'de savoir comment le financer,', qui: 'Nos courtiers', apport: 'Ils savent présenter à une banque un bien qui sort des cases. L’un d’eux vous dit ce qu’elle peut suivre, travaux compris.', lien: 'Étudier mon financement', href: '/experts/courtier' },
