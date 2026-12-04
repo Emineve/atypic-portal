@@ -12,7 +12,7 @@ import { getSupabase } from '../../lib/supabase';
 // Le filtrage se fait dans le navigateur, sans recharger la page ; l'adresse garde le choix (?theme=brique&loc=paris-11e),
 // pour qu'un lien partagé ouvre la même sélection.
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const ENCRE = '#1f1e1c';
 const GRIS = '#4a4843';

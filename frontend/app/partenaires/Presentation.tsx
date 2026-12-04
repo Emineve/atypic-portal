@@ -122,7 +122,7 @@ const APPORTS: [string, string][] = [
   ['Votre place sur le site', 'Votre nom et votre métier, là où l’acheteur cherche de l’aide. Si vous le souhaitez.'],
 ];
 
-export const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+export const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
 export const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const LARGEUR = 'mx-auto max-w-6xl';
 const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';

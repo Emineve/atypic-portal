@@ -10,7 +10,7 @@ export const metadata = {
   alternates: { canonical: '/financement' },
 };
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em', wordSpacing: '0.12em' };
 const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
 
 function pct(n: number) {

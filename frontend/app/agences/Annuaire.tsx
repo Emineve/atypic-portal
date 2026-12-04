@@ -9,7 +9,7 @@ import LocationPicker from '../LocationPicker';
 // Une agence apparaît dès qu'un de ses biens est publié ; ses chiffres sont ceux des biens repérés en ce moment.
 // Toutes les agences sont traitées de la même façon : ordre alphabétique, même carte pour toutes.
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const ENCRE = '#1f1e1c';
 const GRIS = '#4a4843';

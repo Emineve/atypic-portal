@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 // même dessin que le reste du site : titres étroits, angles droits, filets fins (harmonisation du 4 décembre 2026)
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
 
 export default function Page() {
   return (

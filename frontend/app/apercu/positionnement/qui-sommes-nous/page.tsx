@@ -9,7 +9,7 @@ export const metadata = { title: 'Aperçu : qui sommes-nous · loftissime.', ro
 // pour un acheteur (trouver, se projeter, imaginer, s'entourer) et sont là pour ça.
 // Maquette seulement, dans le dessin « matière » du nouvel accueil (/apercu/nouvel-accueil).
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const LARGEUR = 'mx-auto max-w-6xl';
 

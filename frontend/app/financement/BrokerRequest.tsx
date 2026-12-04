@@ -5,7 +5,7 @@ import { getSupabase } from '../../lib/supabase';
 import { formatPhone } from '../../lib/phone';
 import { FIELD, LABEL } from '../../lib/form';
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em', wordSpacing: '0.12em' };
 
 type Props = { price: number; down: number; years: number; monthly: number };
 

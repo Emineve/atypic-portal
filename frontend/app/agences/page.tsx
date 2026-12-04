@@ -9,7 +9,7 @@ import { partage } from '../../lib/partage';
 // Les annonces viennent de la base : la page se rafraîchit toutes les dix minutes
 export const revalidate = 600;
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
 
 export const metadata = {
   title: 'Toutes les agences de l’immobilier atypique · Loftissime',
