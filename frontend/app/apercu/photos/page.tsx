@@ -140,6 +140,7 @@ export default function ApercuPhotos() {
                   </div>
                   <figcaption className="mt-1.5 text-sm text-white/60">
                     <a href={U(c.p, 2400)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">voir en grand</a>
+                    {' · '}<a href={`/apercu/nouvel-accueil?photo=${c.p}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">essayer sur l’accueil</a>
                     {c.credit && <> · photo : {c.credit}</>}
                   </figcaption>
                 </figure>

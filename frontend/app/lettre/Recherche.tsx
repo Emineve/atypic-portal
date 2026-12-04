@@ -23,9 +23,9 @@ const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-s
 // chacune. Les réponses complètent la recherche déjà enregistrée (fonction preciser_recherche).
 // Avec la prop « preciser » (l'identifiant d'une recherche), le bloc commence directement aux questions : c'est la page
 // vers laquelle un lien d'e-mail pourra renvoyer.
-const QUESTIONS: { court: string; question: string; exemple: string }[] = [
+const QUESTIONS: { court: string; question: string; exemple: string; tags?: string[] }[] = [
   { court: 'Budget', question: 'Quel est votre budget, travaux compris ?', exemple: 'Autour de 900 000 €' },
-  { court: 'Secteur', question: 'Dans quels quartiers ou quelles villes ?', exemple: 'Paris 10e, 11e, ou Montreuil' },
+  { court: 'Secteur', question: 'Où cherchez-vous ?', exemple: 'Une ville, un quartier, un code postal', tags: ['Proche de chez moi', 'Paris', 'Montreuil', 'Pantin', 'Saint-Ouen', 'Vincennes', 'Boulogne-Billancourt', 'Neuilly-sur-Seine', 'Levallois-Perret'] },
   { court: 'Travaux', question: 'Des travaux, cela vous va ?', exemple: 'Oui, même importants' },
   { court: 'Délai', question: 'Quand aimeriez-vous acheter ?', exemple: 'Dans les six mois' },
 ];
@@ -115,6 +115,13 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
   function repondre(i: number, v: string) {
     const propre = i === 0 ? v.replace(/\d(?:[ \u00a0]?\d)+/g, (m) => m.replace(/[ \u00a0]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')) : v;
     setReponses((r) => r.map((x, n) => (n === i ? propre : x)));
+  }
+
+  // Les étiquettes d'une question (les villes, « Proche de chez moi ») : on touche pour ajouter à la réponse, on retouche pour retirer
+  const choisis = reponses[q].split(',').map((x) => x.trim()).filter(Boolean);
+  function basculer(tag: string) {
+    const reste = choisis.filter((x) => x.toLowerCase() !== tag.toLowerCase());
+    repondre(q, (reste.length === choisis.length ? [...choisis, tag] : reste).join(', '));
   }
 
   // Question suivante ; après la dernière, les réponses données complètent la recherche déjà enregistrée
@@ -272,6 +279,23 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
             <button type="submit" className={bouton}>{q < QUESTIONS.length - 1 ? 'Suivant' : 'Terminer'}</button>
           </div>
           {ecoute && <p className="mt-2 text-base font-semibold" role="status">Je vous écoute. Touchez le micro pour arrêter.</p>}
+          {QUESTIONS[q].tags && (
+            <div className="mt-3">
+              <ul className="flex flex-wrap gap-2">
+                {QUESTIONS[q].tags.map((tag) => {
+                  const pris = choisis.some((x) => x.toLowerCase() === tag.toLowerCase());
+                  return (
+                    <li key={tag}>
+                      <button type="button" aria-pressed={pris} onClick={() => basculer(tag)} className={`border px-3 py-1.5 text-base font-semibold ${pris ? 'border-[#F6CF4E] bg-[#F6CF4E] text-[#1f1e1c]' : 'border-current bg-transparent'}`}>
+                        {tag}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {choisis.some((x) => x.toLowerCase() === 'proche de chez moi') && <p className="mt-2 text-base">Ajoutez votre ville ou votre code postal, pour que nous sachions où chercher.</p>}
+            </div>
+          )}
           <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-base">
             {q > 0 && <button type="button" onClick={() => { if (ecoute) dictee.current?.stop(); setQ(q - 1); }} className={petit}>Question précédente</button>}
             <button type="button" onClick={() => avancer(null, true)} className={petit}>Passer cette question</button>

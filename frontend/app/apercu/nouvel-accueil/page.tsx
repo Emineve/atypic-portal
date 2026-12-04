@@ -87,8 +87,12 @@ async function getAnnoncesUne(): Promise<AnnonceUne[]> {
   }
 }
 
-export default async function ApercuNouvelAccueil() {
+export default async function ApercuNouvelAccueil({ searchParams }: { searchParams?: { photo?: string } }) {
   const slug = slugDuMoment();
+  // pour essayer une autre photo d'ouverture : ?photo=photo-… (l'identifiant Unsplash, tel qu'affiché sur /apercu/photos)
+  const essai = typeof searchParams?.photo === 'string' && /^photo-[0-9a-z-]{8,40}$/i.test(searchParams.photo)
+    ? { src: `https://images.unsplash.com/${searchParams.photo}?w=2400&q=80&auto=format&fit=crop`, alt: '' }
+    : undefined;
   const peau = peauDe(slug);
   const une = await getAnnoncesUne();
   // la date de la dernière annonce entrée sur le site, comme sur la page des annonces
@@ -105,7 +109,7 @@ export default async function ApercuNouvelAccueil() {
       </svg>
 
       {/* la promesse, puis le geste principal : décrire sa recherche, au clavier ou à la voix */}
-      <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
+      <Ouverture peau={peau} photo={essai || photoAccueilDe(slug)}>
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Dites-nous ce que vous cherchez. Nous vous envoyons les biens qui correspondent et nos experts vous accompagnent jusqu’à la signature.</p>
         <div className="mt-8 max-w-2xl md:mt-10">
