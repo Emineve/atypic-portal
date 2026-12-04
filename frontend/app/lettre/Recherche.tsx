@@ -19,13 +19,24 @@ const EXEMPLES = [
 
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 
-type Etape = 'saisie' | 'email' | 'envoi' | 'fait' | 'erreur';
+// Après la première phrase, quatre questions de relance, une à la fois. On répond en écrivant ou en dictant,
+// et on peut passer chacune : rien n'est obligatoire. Les réponses partent avec la recherche.
+const QUESTIONS: { court: string; question: string; exemple: string }[] = [
+  { court: 'Budget', question: 'Quel est votre budget, travaux compris ?', exemple: 'Autour de 900 000 €' },
+  { court: 'Secteur', question: 'Dans quels quartiers ou quelles villes ?', exemple: 'Paris 10e, 11e, ou Montreuil' },
+  { court: 'Travaux', question: 'Des travaux, cela vous va ?', exemple: 'Oui, même importants' },
+  { court: 'Délai', question: 'Quand aimeriez-vous acheter ?', exemple: 'Dans les six mois' },
+];
+
+type Etape = 'saisie' | 'questions' | 'email' | 'envoi' | 'fait' | 'erreur';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Dictee = any;
 
 export default function Recherche({ whatsapp }: { whatsapp?: string }) {
   const [texte, setTexte] = useState('');
+  const [reponses, setReponses] = useState<string[]>(QUESTIONS.map(() => ''));
+  const [q, setQ] = useState(0);
   const [email, setEmail] = useState('');
   const [accord, setAccord] = useState(false);
   const [etape, setEtape] = useState<Etape>('saisie');
@@ -49,7 +60,8 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
     };
   }, []);
 
-  function dicter() {
+  // La dictée écrit dans le champ du moment : la recherche, ou la réponse à une question
+  function dicter(depart: string, ecrire: (v: string) => void, max = 1500) {
     if (ecoute) {
       dictee.current?.stop();
       return;
@@ -62,12 +74,12 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
     r.lang = 'fr-FR';
     r.interimResults = true;
     r.continuous = true;
-    avant.current = texte.trim();
+    avant.current = depart.trim();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     r.onresult = (e: any) => {
       let dit = '';
       for (let i = 0; i < e.results.length; i += 1) dit += e.results[i][0].transcript;
-      setTexte([avant.current, dit.trim()].filter(Boolean).join(' ').slice(0, 1500));
+      ecrire([avant.current, dit.trim()].filter(Boolean).join(' ').slice(0, max));
     };
     r.onend = () => setEcoute(false);
     r.onerror = () => {
@@ -92,8 +104,27 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
       return;
     }
     setMessage('');
-    setEtape('email');
+    setQ(0);
+    setEtape('questions');
   }
+
+  function repondre(i: number, v: string) {
+    setReponses((r) => r.map((x, n) => (n === i ? v : x)));
+  }
+
+  // Question suivante, ou l'e-mail après la dernière ; « Passer » efface la réponse en cours
+  function avancer(e: React.FormEvent | null, passer = false) {
+    e?.preventDefault();
+    if (ecoute) dictee.current?.stop();
+    if (passer) repondre(q, '');
+    setMessage('');
+    if (q < QUESTIONS.length - 1) setQ(q + 1);
+    else setEtape('email');
+  }
+
+  // Ce qui part : la phrase de départ, puis les réponses données
+  const precisions = QUESTIONS.map((x, i) => (reponses[i].trim() ? `${x.court} : ${reponses[i].trim()}` : '')).filter(Boolean);
+  const complet = [texte.trim(), ...precisions].join('\n').slice(0, 1500);
 
   async function envoyer(e: React.FormEvent) {
     e.preventDefault();
@@ -108,7 +139,7 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
     setMessage('');
     setEtape('envoi');
     try {
-      const { data, error } = await getSupabase().rpc('enregistrer_recherche', { p_email: email.trim(), p_texte: texte.trim(), p_consent: true, p_source: 'accueil' });
+      const { data, error } = await getSupabase().rpc('enregistrer_recherche', { p_email: email.trim(), p_texte: complet, p_consent: true, p_source: 'accueil' });
       if (error || data !== true) throw new Error('refus');
       setEtape('fait');
     } catch {
@@ -148,7 +179,7 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
               {dicteePossible && (
                 <button
                   type="button"
-                  onClick={dicter}
+                  onClick={() => dicter(texte, setTexte)}
                   aria-pressed={ecoute}
                   aria-label={ecoute ? 'Arrêter la dictée' : 'Dicter ma recherche'}
                   className={`absolute right-1.5 top-1.5 flex h-10 w-10 items-center justify-center text-[#1f1e1c] ${ecoute ? 'bg-[#F6CF4E]' : '[@media(hover:hover)]:hover:bg-[#F6CF4E]'}`}
@@ -179,12 +210,57 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
             )}
           </p>
         </form>
+      ) : etape === 'questions' ? (
+        <form onSubmit={avancer} noValidate>
+          <p className="border-l-4 border-[#F6CF4E] pl-4 text-base leading-relaxed">
+            « {texte.trim()} »{' '}
+            <button type="button" onClick={() => { setEtape('saisie'); setMessage(''); }} className={petit}>Modifier</button>
+          </p>
+          <p className="mt-4 text-base">Pour affiner, question {q + 1} sur {QUESTIONS.length}</p>
+          <label htmlFor="recherche-question" className="mt-1 block text-2xl leading-tight md:text-[1.7rem]" style={GRAS}>{QUESTIONS[q].question}</label>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-stretch">
+            <div className="relative flex-1">
+              <input
+                id="recherche-question"
+                key={q}
+                type="text"
+                autoFocus
+                value={reponses[q]}
+                maxLength={300}
+                onChange={(e) => repondre(q, e.target.value)}
+                placeholder={QUESTIONS[q].exemple}
+                className={`${champ} block ${dicteePossible ? 'pr-14' : ''}`}
+              />
+              {dicteePossible && (
+                <button
+                  type="button"
+                  onClick={() => dicter(reponses[q], (v) => repondre(q, v), 300)}
+                  aria-pressed={ecoute}
+                  aria-label={ecoute ? 'Arrêter la dictée' : 'Dicter ma réponse'}
+                  className={`absolute right-1.5 top-1.5 flex h-10 w-10 items-center justify-center text-[#1f1e1c] ${ecoute ? 'bg-[#F6CF4E]' : '[@media(hover:hover)]:hover:bg-[#F6CF4E]'}`}
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    <rect x="9" y="3" width="6" height="11" rx="3" />
+                    <path d="M5.500 11a6.500 6.500 0 0013 0M12 17.500V21M8.500 21h7" />
+                  </svg>
+                </button>
+              )}
+            </div>
+            <button type="submit" className={bouton}>{q < QUESTIONS.length - 1 ? 'Suivant' : 'Terminer'}</button>
+          </div>
+          {ecoute && <p className="mt-2 text-base font-semibold" role="status">Je vous écoute. Touchez le micro pour arrêter.</p>}
+          <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-base">
+            {q > 0 && <button type="button" onClick={() => { if (ecoute) dictee.current?.stop(); setQ(q - 1); }} className={petit}>Question précédente</button>}
+            <button type="button" onClick={() => avancer(null, true)} className={petit}>Passer cette question</button>
+          </p>
+        </form>
       ) : (
         <form onSubmit={envoyer} noValidate>
-          <p className="border-l-4 border-[#F6CF4E] pl-4 text-lg leading-relaxed">
-            « {texte.trim()} »{' '}
-            <button type="button" onClick={() => { setEtape('saisie'); setMessage(''); }} className={`text-base ${petit}`}>Modifier</button>
-          </p>
+          <div className="border-l-4 border-[#F6CF4E] pl-4 text-lg leading-relaxed">
+            <p>« {texte.trim()} »</p>
+            {precisions.length > 0 && <p className="text-base">{precisions.join(' ; ')}</p>}
+            <button type="button" onClick={() => { setQ(0); setEtape('questions'); setMessage(''); }} className={`text-base ${petit}`}>Modifier</button>
+          </div>
           <label htmlFor="recherche-email" className="mt-4 block text-lg font-bold">Où vous envoyer les biens{' '}? *</label>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <input
