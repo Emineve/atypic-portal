@@ -1,315 +1,242 @@
+import Link from 'next/link';
 import SiteHeader from '../SiteHeader';
-import { MOIS, NEWSLETTERS, themeDe } from '../../lib/newsletters';
+import Fusain, { type FusainKind } from '../equipe/Fusain';
 
-// La présentation de Loftissime à un futur partenaire, écrite pour son métier : notaire, courtier, entrepreneur.
-// Elle prend la forme du numéro lui-même : la carte, le ticket, la frise des matières. Hors menu, hors moteurs de recherche.
-// Rien n'y est promis qui ne soit décidé : pas de chiffre d'audience, pas de tarif. Les blocs montrés sont des maquettes.
+// La présentation de Loftissime à un futur partenaire, écrite pour son métier : architecte d'intérieur, entrepreneur,
+// courtier, notaire. Refaite le 4 décembre 2026 sur le nouveau positionnement : Loftissime accompagne l'acheteur d'un
+// bien atypique, étape par étape, et chaque partenaire tient une de ces étapes. Hors menu, hors moteurs de recherche.
+// Rien n'y est promis qui ne soit décidé : pas de chiffre d'audience, pas de tarif. Le principe seul est dit
+// (ce sont les partenaires qui financent Loftissime, par un forfait et sans commission) ; pour le notaire, dont la
+// profession encadre la rémunération et la communication, la page renvoie à ce que ses règles permettent.
 
-export type Role = 'notaire' | 'courtier' | 'entrepreneur';
+export type Role = 'architecte' | 'entrepreneur' | 'courtier' | 'notaire';
 
 type Fiche = {
-  metier: string; // « notaire »
-  matiere: string; // le thème dont la page prend la matière
+  metier: string; // « architecte d'intérieur »
+  court: string; // « l'architecte d'intérieur », pour le parcours
+  fusain: FusainKind;
+  etape: number; // sa place dans le parcours de l'acheteur (de 1 à 5)
   titre: string;
-  titreItalique: string;
   accroche: string;
-  rubrique: string; // la rubrique du numéro où il intervient
-  rubriqueTexte: string;
-  demandes: [string, string][]; // ce qu'on lui demande : quoi, comment
-  gains: [string, string][];
-  etape: string; // sa part dans le mois
+  moment: string; // ce que vit l'acheteur quand il le sollicite
+  role: string; // ce que nous attendons de lui à ce moment
+  demandes: [string, string][]; // ce que nous lui demandons : quoi, quand
   regle: [string, string]; // la règle propre à son métier
+  accord: [string, string]; // comment nous travaillons ensemble
 };
 
+const FORFAIT: [string, string] = [
+  'Un forfait, pas de commission.',
+  'Loftissime ne coûte rien aux acheteurs : ce sont ses partenaires qui le financent, par un forfait. Nous ne prenons aucune commission sur vos dossiers. Notre intérêt est que l’acheteur soit bien conseillé, pas qu’il signe.',
+];
+
 export const FICHES: Record<Role, Fiche> = {
-  notaire: {
-    metier: 'notaire',
-    matiere: 'laiton',
-    titre: 'Avant la signature du compromis,',
-    titreItalique: 'il y a vous.',
-    accroche: 'Dans chaque numéro de notre newsletter, une rubrique dit à l’acheteur ce qu’il doit vérifier avant de s’engager. Nous aimerions qu’elle porte votre regard.',
-    rubrique: 'Avant la promesse',
-    rubriqueTexte: 'Un seul point par numéro, celui qui compte pour ce bien-là : une question, deux phrases, et le lien vers l’article qui le développe.',
+  architecte: {
+    metier: 'architecte d’intérieur',
+    court: 'L’architecte d’intérieur',
+    fusain: 'architecte',
+    etape: 2,
+    titre: 'L’acheteur a trouvé le bien. Il lui manque le projet.',
+    accroche: 'Un loft brut, un atelier à reprendre, un plan qui ne ressemble à rien : beaucoup d’acheteurs renoncent faute de voir ce que le lieu peut devenir. C’est là que nous vous présentons.',
+    moment: 'Il a repéré un bien atypique et il hésite : il n’arrive pas à s’y projeter.',
+    role: 'Vous l’aidez à imaginer ce que le bien peut devenir.',
     demandes: [
-      ['Le point à vérifier pour le bien du mois', 'choisi avec vous'],
-      ['Une relecture de la rubrique', 'par e-mail, avant l’envoi'],
-      ['Un œil sur nos articles juridiques', 'quand vous le pouvez'],
+      ['Un premier échange avec l’acheteur qui vous sollicite', 'quand il a repéré un bien'],
+      ['Votre leçon de la masterclass', 'enregistrée une fois'],
+      ['Votre regard sur le bien du mois, dans la newsletter', 'une fois par mois'],
     ],
-    gains: [
-      ['Votre regard, là où l’acheteur en a besoin', 'avant la promesse'],
-      ['Votre nom parmi ceux qui ont fait le numéro', 'si vous le souhaitez'],
-      ['Votre place sur la page L’équipe', 'si vous le souhaitez'],
-    ],
-    etape: 'Vous nous dites le point à vérifier pour ce bien. Nous rédigeons, vous relisez.',
-    regle: ['Une information générale, jamais une consultation.', 'La rubrique invite toujours le lecteur à voir son propre notaire. Et votre profession a ses règles de communication : dites-nous ce qu’elles permettent, nous nous y tenons.'],
-  },
-  courtier: {
-    metier: 'courtier',
-    matiere: 'zinc',
-    titre: 'Par mois, tout compris :',
-    titreItalique: 'c’est vous qui comptez.',
-    accroche: 'Dans chaque numéro de notre newsletter, nous disons ce qu’un bien atypique coûte vraiment, chaque mois. Ce calcul, nous aimerions qu’il soit le vôtre.',
-    rubrique: 'Qui pourrait l’acheter ?',
-    rubriqueTexte: 'Nous imaginons un acheteur pour le bien du mois. Vous dites ce que vous négocieriez pour lui, et ce qu’il paierait chaque mois, travaux compris.',
-    demandes: [
-      ['Une mensualité pour l’acheteur imaginé', 'une fois par mois'],
-      ['Trois lignes sur ce que vous négocieriez', 'avec vos mots'],
-      ['La durée, le taux et vos mentions légales', 'tels que vous les écrivez'],
-    ],
-    gains: [
-      ['Vos mots et votre calcul, signés', 'dans chaque numéro'],
-      ['Votre nom parmi ceux qui ont fait le numéro', 'et sur la page L’équipe'],
-      ['Les demandes de rappel de notre page Financement', 'à cadrer ensemble'],
-    ],
-    etape: 'Vous recevez le prix, les travaux et le profil de l’acheteur. Vous calculez la mensualité et vous écrivez vos trois lignes.',
-    regle: ['Une simulation, jamais une offre de prêt.', 'Chaque mensualité publiée porte la durée, le taux et les mentions légales que vous nous fournissez. Sans elles, elle ne paraît pas.'],
+    regle: ['Des idées, jamais un engagement de résultat.', 'Le premier échange donne une direction. La mission, si l’acheteur vous la confie, se décide ensuite entre vous et lui.'],
+    accord: FORFAIT,
   },
   entrepreneur: {
     metier: 'entrepreneur du bâtiment',
-    matiere: 'parpaing',
-    titre: 'Le chiffre des travaux,',
-    titreItalique: 'c’est le vôtre.',
-    accroche: 'Dans chaque numéro de notre newsletter, nous disons ce qu’un bien atypique coûte une fois habitable. Entre le prix et le vrai prix, il y a les travaux : il nous faut quelqu’un dont c’est le métier.',
-    rubrique: 'L’addition',
-    rubriqueTexte: 'Le prix affiché, les frais de notaire, puis les travaux. Votre chiffre est la ligne que tout le monde attend, et il est donné à votre nom.',
+    court: 'L’entrepreneur',
+    fusain: 'entrepreneur',
+    etape: 3,
+    titre: 'Avant de faire une offre, il lui faut un chiffre.',
+    accroche: 'Entre le prix affiché et le prix du bien une fois habitable, il y a les travaux. Sans ordre de grandeur, l’acheteur d’un bien à rénover n’avance pas. C’est là que nous vous présentons.',
+    moment: 'Il sait ce qu’il veut faire du bien, mais le budget et la durée des travaux restent flous.',
+    role: 'Vous lui donnez un ordre de prix et une durée de travaux.',
     demandes: [
-      ['Un ordre de grandeur pour le bien du mois', 'une fois par mois'],
-      ['D’après la visite filmée et le projet de l’architecte', 'sans vous déplacer'],
-      ['Deux lignes sur ce qui pèse dans le chiffre', 'avec vos mots'],
+      ['Un ordre de grandeur pour l’acheteur qui vous sollicite', 'quand il a un projet'],
+      ['Votre leçon de la masterclass', 'enregistrée une fois'],
+      ['Votre chiffre pour le bien du mois, dans la newsletter', 'une fois par mois'],
     ],
-    gains: [
-      ['Votre chiffre, signé de votre nom', 'dans chaque numéro'],
-      ['Votre nom parmi ceux qui ont fait le numéro', 'et sur la page L’équipe'],
-      ['Des lecteurs qui ont un chantier en tête', 'c’est le thème de janvier'],
+    regle: ['Un ordre de grandeur, jamais un devis.', 'Nous le disons en toutes lettres à l’acheteur. Votre chiffre n’engage ni vous ni nous sur un chantier précis.'],
+    accord: FORFAIT,
+  },
+  courtier: {
+    metier: 'courtier en crédit',
+    court: 'Le courtier',
+    fusain: 'courtier',
+    etape: 4,
+    titre: 'Un bien qui sort des cases se finance aussi.',
+    accroche: 'Une péniche, un local à transformer, un bien avec de gros travaux : l’acheteur ne sait pas ce qu’une banque peut suivre. C’est là que nous vous présentons.',
+    moment: 'Il a un bien et un budget de travaux en tête, et il se demande comment financer l’ensemble.',
+    role: 'Vous lui dites ce qu’une banque peut suivre, travaux compris.',
+    demandes: [
+      ['Un premier échange avec l’acheteur qui vous sollicite', 'quand il a un projet'],
+      ['Votre leçon de la masterclass', 'enregistrée une fois'],
+      ['Une mensualité pour le bien du mois, dans la newsletter', 'une fois par mois'],
     ],
-    etape: 'Vous recevez la visite filmée et le projet de l’architecte. Vous donnez votre ordre de grandeur, et ce qui le fait monter ou descendre.',
-    regle: ['Un ordre de grandeur, jamais un devis.', 'Le numéro le dit en toutes lettres. Votre chiffre n’engage ni vous ni nous sur un chantier précis.'],
+    regle: ['Une simulation, jamais une offre de prêt.', 'Chaque chiffre publié porte la durée, le taux et les mentions légales que vous nous fournissez. Sans elles, il ne paraît pas.'],
+    accord: FORFAIT,
+  },
+  notaire: {
+    metier: 'notaire',
+    court: 'Le notaire',
+    fusain: 'notaire',
+    etape: 5,
+    titre: 'Avant de s’engager, il veut être sûr.',
+    accroche: 'Destination du local, règlement de copropriété, travaux non déclarés : un bien atypique pose des questions qu’un appartement classique ne pose pas. C’est là que nous vous présentons.',
+    moment: 'Il est prêt à faire une offre, et il lui reste des incertitudes sur le bien.',
+    role: 'Vous faites le tour des points de vigilance avec lui, avant son offre.',
+    demandes: [
+      ['Un point avec l’acheteur qui vous sollicite', 'avant son offre'],
+      ['Votre leçon de la masterclass', 'enregistrée une fois'],
+      ['Le point à vérifier pour le bien du mois, dans la newsletter', 'une fois par mois'],
+    ],
+    regle: ['Une information générale, jamais une consultation à distance.', 'L’acheteur est toujours invité à confier son dossier à un notaire, le sien ou vous.'],
+    accord: [
+      'Dans le cadre de votre profession.',
+      'Loftissime ne coûte rien aux acheteurs et ne prend aucune commission. Votre profession a ses règles de communication et de rémunération : dites-nous ce qu’elles permettent, nous nous y tenons.',
+    ],
   },
 };
 
-const INK = '#1F1E1C';
+// Le parcours de l'acheteur, dans l'ordre : c'est lui qui dit à chaque partenaire où il intervient
+export const PARCOURS: [string, string][] = [
+  ['Trouver le bien', 'Loftissime'],
+  ['L’imaginer', 'L’architecte d’intérieur'],
+  ['Chiffrer les travaux', 'L’entrepreneur'],
+  ['Le financer', 'Le courtier'],
+  ['Lever les incertitudes', 'Le notaire'],
+];
 
-// Le bord dentelé d'un ticket
-function Dents({ bas = false }: { bas?: boolean }) {
-  return (
-    <svg aria-hidden viewBox="0 0 600 10" preserveAspectRatio="none" className={`block h-[10px] w-full ${bas ? 'rotate-180' : ''}`}>
-      <path d={`M0 10${Array.from({ length: 40 }, (_, i) => `L${i * 15 + 7.5} 0L${(i + 1) * 15} 10`).join('')}Z`} fill="#fff" />
-    </svg>
-  );
-}
+// Ce que Loftissime apporte, le même pour tous
+const APPORTS: [string, string][] = [
+  ['Des acheteurs au bon moment', 'Ils nous ont décrit leur recherche et ils ont repéré un bien. Quand ils vous sollicitent, c’est avec un projet réel.'],
+  ['Votre leçon dans la masterclass', 'Sept leçons pour acheter un bien atypique. La vôtre est enregistrée avec vous, à votre nom.'],
+  ['Votre rubrique dans la newsletter', 'Chaque mois, un bien visité avec nos experts. Votre regard y est signé.'],
+  ['Votre place sur le site', 'Votre nom et votre métier, là où l’acheteur cherche de l’aide. Si vous le souhaitez.'],
+];
 
-function Ticket({ titre, sous, lignes, total }: { titre: string; sous: string; lignes: [string, string][]; total: [string, string] }) {
-  return (
-    <div>
-      <Dents />
-      <div className="bg-white px-6 pb-6 pt-4 sm:px-7">
-        <h3 className="font-serif text-2xl leading-tight">{titre}</h3>
-        <p className="mt-0.5 text-sm text-stone-500">{sous}</p>
-        <ul className="mt-3">
-          {lignes.map(([quoi, comment]) => (
-            <li key={quoi} className="flex items-baseline gap-2 border-b border-dotted border-stone-400 py-3">
-              <span className="text-[17px] leading-snug">{quoi}</span>
-              <span aria-hidden className="flex-1" />
-              <span className="shrink-0 text-right font-serif text-[17px] italic text-stone-500">{comment}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-4 flex items-baseline justify-between gap-4 rounded-md bg-[#F6CF4E] px-4 py-3.5">
-          <span className="font-serif text-xl">{total[0]}</span>
-          <span className="text-right font-serif text-2xl leading-none">{total[1]}</span>
-        </div>
-      </div>
-      <Dents bas />
-    </div>
-  );
-}
+export const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
+export const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const LARGEUR = 'mx-auto max-w-6xl';
+const H2 = 'text-[2.6rem] leading-[0.95] md:text-[3.6rem] lg:text-[4.4rem]';
 
-const Trait = () => <div aria-hidden className="mb-3.5 h-1.5 w-11 bg-[#F6CF4E]" />;
-const h2 = 'font-serif text-3xl leading-[1.1] md:text-4xl';
-
-// La rubrique du numéro où le partenaire intervient, en maquette
-function Maquette({ role }: { role: Role }) {
-  if (role === 'notaire')
-    return (
-      <div className="rounded-[14px] border-2 border-stone-900 bg-[#FCF1C9] p-6 shadow-[5px_5px_0_#1F1E1C]">
-        <p className="font-serif text-2xl leading-snug">Cet ancien atelier en rez-de-chaussée est-il un logement, ou encore un local ?</p>
-        <p className="mt-3 text-[17px] leading-relaxed">C’est la première chose à vérifier pour ce bien, avant toute offre : elle se lit dans le règlement de copropriété et se confirme auprès de la mairie.</p>
-        <p className="mt-4 text-sm text-stone-600">Relu par <span className="rounded bg-white px-1.5 py-0.5 font-medium text-stone-900">votre nom, notaire</span></p>
-      </div>
-    );
-  const lignes: [string, string, boolean][] =
-    role === 'courtier'
-      ? [['Mensualité du crédit', 'votre calcul', true], ['Charges de copropriété', 'données par l’annonce', false], ['Énergie', 'd’après le diagnostic', false], ['Taxe foncière', 'ramenée au mois', false]]
-      : [['Prix de vente affiché', '440 000 €', false], ['Frais de notaire', '35 000 €', false], ['Travaux', 'votre chiffre', true]];
-  return (
-    <div>
-      <Dents />
-      <div className="bg-white px-6 pb-6 pt-4 sm:px-7">
-        <h3 className="font-serif text-2xl leading-tight">{role === 'courtier' ? 'Par mois, tout compris' : 'L’atelier du Panthéon'}</h3>
-        <p className="mt-0.5 text-sm text-stone-500">{role === 'courtier' ? 'Ce que cet acheteur paierait chaque mois pour y vivre.' : 'Ce que coûte ce bien une fois habitable.'}</p>
-        {role === 'entrepreneur' && (
-          <div className="mt-4 flex h-3 w-full overflow-hidden rounded-sm border" style={{ borderColor: INK }} aria-hidden>
-            <span className="w-[68%] bg-[#1F1E1C]" />
-            <span className="w-[6%] bg-[#F6CF4E]" />
-            <span className="flex-1" style={{ background: 'repeating-linear-gradient(135deg,#fff 0 4px,#1F1E1C 4px 5px)' }} />
-          </div>
-        )}
-        <ul className="mt-3">
-          {lignes.map(([label, valeur, vous]) => (
-            <li key={label} className="flex items-baseline gap-2 border-b border-dotted border-stone-400 py-3">
-              <span className="text-[17px]">
-                {label}
-                {vous && <span className="block text-sm text-stone-500">{role === 'courtier' ? 'Travaux compris, calculée par vous' : 'Ordre de grandeur donné par vous'}</span>}
-              </span>
-              <span aria-hidden className="flex-1" />
-              {vous ? (
-                <span className="shrink-0 rounded-md bg-[#F6CF4E] px-2.5 py-1 font-serif text-xl">{valeur}</span>
-              ) : (
-                <span className={`shrink-0 font-serif ${role === 'courtier' ? 'text-[17px] italic text-stone-500' : 'text-xl lining-nums'}`}>{valeur}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-        {role === 'courtier' && <p className="mt-3 text-sm leading-relaxed text-stone-500">Durée, taux et mentions légales : tels que vous nous les fournissez.</p>}
-      </div>
-      <Dents bas />
-    </div>
-  );
-}
+export const contact = (metier: string) => `mailto:contact@loftissime.fr?subject=${encodeURIComponent(`Partenariat, ${metier}`)}`;
 
 export default function Presentation({ role }: { role: Role }) {
   const f = FICHES[role];
-  const matiere = themeDe(f.matiere).matiere;
-  const premier = NEWSLETTERS[0];
-  const mois: [string, string][] = [
-    ['Nous choisissons le bien du mois', 'Un bien atypique à vendre, dans le thème du numéro.'],
-    ['Nous le visitons, caméra à la main', 'La visite filmée ouvre le numéro.'],
-    ['Votre part', f.etape],
-    ['Vous relisez', 'Rien ne paraît sans votre accord.'],
-    ['Le numéro part', 'Par e-mail, aux abonnés, et sur le site.'],
-  ];
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F4F2EE] font-sans text-stone-900">
+    <div className="min-h-screen overflow-x-clip bg-[#f4f2ee] font-sans text-[#1f1e1c]">
       <SiteHeader />
-      {/* le haut de page est posé sur une matière : chaque métier a la sienne */}
-      <div className="relative -mt-7 overflow-hidden rounded-t-[28px] md:-mt-9 md:rounded-t-[36px]" style={matiere}>
-        <section className="mx-auto max-w-6xl px-6 py-10 md:py-16">
-          <div className="max-w-3xl rounded-[18px] border-2 border-stone-900 bg-[#F4F2EE] p-7 shadow-[6px_6px_0_#1F1E1C] md:p-12">
-            <p className="text-sm text-stone-500">
-              <a href="/partenaires" className="underline underline-offset-4 decoration-stone-400">Partenaires</a>, pour vous qui êtes {f.metier}
+
+      {/* à qui l'on parle, et le moment où l'on a besoin de lui */}
+      <section className="px-6 pb-14 pt-12 md:pb-20 md:pt-20">
+        <div className={`${LARGEUR} grid items-end gap-x-12 gap-y-8 md:grid-cols-[1fr_15rem]`}>
+          <div>
+            <p className="text-xl font-semibold md:text-2xl">
+              <Link href="/partenaires" className="underline decoration-2 underline-offset-4">Partenaires</Link>, {f.metier}
             </p>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.02] tracking-tight md:text-7xl">
-              {f.titre} <span className="italic text-stone-500">{f.titreItalique}</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 md:text-xl md:leading-relaxed">{f.accroche}</p>
+            <h1 className="mt-4 text-[3rem] leading-[0.92] md:text-[4.6rem] lg:text-[5.8rem]" style={TITRE}>{f.titre}</h1>
+            <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">{f.accroche}</p>
+            <div className="mt-9">
+              <a href={contact(f.metier)} className="inline-block bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Parlons-en</a>
+            </div>
           </div>
-        </section>
-      </div>
+          <span className="hidden overflow-hidden border-[3px] border-[#1f1e1c] bg-[#faf7f0] md:block">
+            <Fusain kind={f.fusain} className="block w-full" />
+          </span>
+        </div>
+      </section>
 
-      <main className="mx-auto max-w-6xl px-6 pb-24">
-        <section className="mt-16 grid gap-x-12 gap-y-5 border-t border-stone-900 pt-4 md:mt-24 md:grid-cols-[1fr_1.4fr]">
-          <h2 className={h2}>Loftissime, <span className="italic text-stone-500">en trois lignes.</span></h2>
-          <div className="space-y-4 text-lg leading-relaxed text-stone-700 md:text-xl md:leading-relaxed">
-            <p>Loftissime accompagne les acheteurs de biens atypiques : lofts, ateliers d’artistes, derniers étages, péniches, biens à rénover.</p>
-            <p>Une newsletter, un thème par mois, douze numéros par an. Dans chacun, des professionnels ouvrent les portes d’un bien atypique : la visite, le projet, le prix tout compris.</p>
-            <p>Le premier numéro, <em>{premier.nom}</em>, paraît en {MOIS[premier.mois - 1]}. Il est consacré aux biens à rénover. Le site est en préparation.</p>
-          </div>
-        </section>
-
-        <section className="mt-16 md:mt-24">
-          <div className="grid gap-x-12 gap-y-8 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
+      {/* le parcours de l'acheteur : cinq étapes dans l'ordre, la sienne en jaune */}
+      <section className="bg-[#1f1e1c] px-6 py-14 text-[#f4f2ee] md:py-20" aria-labelledby="parcours">
+        <div className={LARGEUR}>
+          <h2 id="parcours" className={H2} style={TITRE}>Votre moment dans le parcours</h2>
+          <p className="mt-4 max-w-3xl text-2xl font-semibold leading-tight md:text-3xl">Loftissime accompagne l’acheteur d’un bien atypique, étape par étape. Chaque étape a son expert.</p>
+          <ol className="mt-10 grid border-[3px] border-[#f4f2ee] md:grid-cols-5">
+            {PARCOURS.map(([quoi, qui], i) => {
+              const lui = i + 1 === f.etape;
+              return (
+                <li
+                  key={quoi}
+                  aria-current={lui ? 'step' : undefined}
+                  className={`border-b-[3px] border-[#f4f2ee] px-4 py-4 last:border-b-0 md:border-b-0 md:border-r-[3px] md:px-5 md:py-6 md:last:border-r-0 ${lui ? 'bg-[#F6CF4E] text-[#1f1e1c]' : ''}`}
+                >
+                  <span className="block text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
+                  <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{quoi}</span>
+                  <span className={`mt-1 block text-base ${lui ? '' : 'text-[#c8c5be]'}`}>{lui ? 'Vous' : qui}</span>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="mt-10 grid gap-x-12 gap-y-6 md:grid-cols-2">
             <div>
-              <h2 className={h2}>Votre place dans le numéro, <span className="italic text-stone-500">« {f.rubrique.replace(/ \?$/, ' ?')} ».</span></h2>
-              <p className="mt-5 text-lg leading-relaxed text-stone-700">{f.rubriqueTexte}</p>
-              <p className="mt-4 text-sm text-stone-500">À droite, la rubrique telle qu’elle apparaît dans le numéro. C’est une maquette, sur le bien du premier numéro.</p>
+              <p className="text-lg text-[#c8c5be]">L’acheteur, à ce moment-là</p>
+              <p className="mt-2 text-[1.6rem] leading-[1.12] md:text-[2rem]" style={GRAS}>{f.moment}</p>
             </div>
-            <div className="bg-[#E6DFD0] p-6 md:p-9">
-              <Trait />
-              <p className="mb-5 font-serif text-[27px] leading-tight">
-                {role === 'notaire' ? <>Avant la promesse, <span className="italic text-stone-500">un point de vigilance.</span></> : role === 'courtier' ? <>Qui pourrait l’acheter ? <span className="italic text-stone-500">On a imaginé quelqu’un.</span></> : <>L’addition, <span className="italic text-stone-500">sans rien oublier.</span></>}
-              </p>
-              <Maquette role={role} />
+            <div>
+              <p className="text-lg text-[#c8c5be]">Votre rôle</p>
+              <p className="mt-2 text-[1.6rem] leading-[1.12] text-[#F6CF4E] md:text-[2rem]" style={GRAS}>{f.role}</p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="mt-16 md:mt-24">
-          <h2 className={`${h2} border-t border-stone-900 pt-4`}>L’addition, <span className="italic text-stone-500">pour vous cette fois.</span></h2>
-          <div className="mt-8 grid gap-8 bg-[#E6DFD0] p-6 md:grid-cols-2 md:p-9">
-            <Ticket titre="Ce que nous vous demandons" sous="Peu de choses, mais à chaque numéro." lignes={f.demandes} total={['Rien ne paraît', 'sans votre accord']} />
-            <Ticket titre="Ce que vous y gagnez" sous="Votre métier, montré en situation." lignes={f.gains} total={['Vos mots', 'restent les vôtres']} />
-          </div>
-        </section>
-
-        <section className="mt-16 md:mt-24">
-          <div className="grid gap-x-12 gap-y-5 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
-            <h2 className={h2}>Un numéro, <span className="italic text-stone-500">en cinq étapes.</span></h2>
-            <ol>
-              {mois.map(([t, x], i) => (
-                <li key={t} className={`flex gap-5 border-b border-stone-200 py-5 first:pt-1 ${i === 2 ? '-mx-4 rounded-[12px] border-b-0 bg-[#FCF1C9] px-4 first:pt-5' : ''}`}>
-                  <span className="w-7 shrink-0 font-serif text-2xl italic text-stone-500">{i + 1}.</span>
-                  <span>
-                    <span className="block font-serif text-2xl leading-tight">{t}</span>
-                    <span className="mt-1 block text-lg leading-relaxed text-stone-700">{x}</span>
-                  </span>
+      {/* ce que nous apportons, ce que nous demandons */}
+      <section className="px-6 py-14 md:py-20">
+        <div className={`${LARGEUR} grid gap-x-16 gap-y-14 md:grid-cols-2`}>
+          <div>
+            <h2 className={H2} style={TITRE}>Ce que vous y gagnez</h2>
+            <ul className="mt-8 border-t-[3px] border-[#1f1e1c]">
+              {APPORTS.map(([quoi, texte]) => (
+                <li key={quoi} className="border-b border-[#c8c5be] py-5">
+                  <p className="text-[1.5rem] leading-tight md:text-[1.7rem]" style={GRAS}>{quoi}</p>
+                  <p className="mt-1.5 text-lg leading-snug text-[#4a4843]">{texte}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
-        </section>
-
-        <section className="mt-16 md:mt-24">
-          <div className="grid gap-x-12 gap-y-5 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
-            <h2 className={h2}>Nos règles, <span className="italic text-stone-500">les mêmes pour tous.</span></h2>
-            <dl className="space-y-6 text-lg leading-relaxed text-stone-700">
-              {(
-                [
-                  f.regle,
-                  ['Vos mots et vos chiffres sont les vôtres.', 'Ils paraissent à votre nom, tels que vous les avez écrits. Nous ne les réécrivons pas sans vous.'],
-                  ['Nous ne notons jamais un bien.', 'Nous le montrons, nous faisons les comptes, et le lecteur décide.'],
-                  ['Loftissime n’est pas une agence.', 'Chaque bien est vendu par son propriétaire ou par une agence. Nous n’intervenons pas dans la vente.'],
-                ] as [string, string][]
-              ).map(([t, x]) => (
-                <div key={t}>
-                  <dt className="font-serif text-2xl leading-tight text-stone-900">{t}</dt>
-                  <dd className="mt-1">{x}</dd>
-                </div>
+          <div>
+            <h2 className={H2} style={TITRE}>Ce que nous vous demandons</h2>
+            <ul className="mt-8 border-t-[3px] border-[#1f1e1c]">
+              {f.demandes.map(([quoi, quand]) => (
+                <li key={quoi} className="border-b border-[#c8c5be] py-5">
+                  <p className="text-[1.5rem] leading-tight md:text-[1.7rem]" style={GRAS}>{quoi}</p>
+                  <p className="mt-1.5 text-lg leading-snug text-[#4a4843]">{quand.charAt(0).toUpperCase() + quand.slice(1)}.</p>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="mt-16 md:mt-24">
-          <h2 className={`${h2} border-t border-stone-900 pt-4`}>L’année, <span className="italic text-stone-500">douze thèmes, un par mois.</span></h2>
-          {/* le calendrier en petit : la matière, le numéro, le nom du thème et son sujet */}
-          <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-            {NEWSLETTERS.map((n) => (
-              <li key={n.slug}>
-                <a href={`/theme/${n.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-white shadow-[0_0_0_1px_#e7e0d3]">
-                  <span aria-hidden className="block h-10" style={n.matiere} />
-                  <span className="flex flex-1 flex-col px-4 pb-4 pt-3">
-                    <span className="text-sm font-semibold">N° {n.mois}</span>
-                    <span className="mt-0.5 font-serif text-2xl italic leading-tight underline-offset-4 [@media(hover:hover)]:group-hover:underline">{n.nom}</span>
-                    <span className="mt-1.5 text-sm leading-snug text-stone-600">{n.sujet}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-16 md:mt-24">
-          <div className="grid gap-x-12 gap-y-4 border-t border-stone-900 pt-4 md:grid-cols-[1fr_1.4fr]">
-            <h2 className={h2}>Partant ?</h2>
-            <div>
-              <p className="text-lg leading-relaxed text-stone-700 md:text-xl md:leading-relaxed">Répondez simplement au message qui vous a mené ici.</p>
-              <p className="mt-4 text-sm leading-relaxed text-stone-500">
-                Cette page est une présentation. Le site est en préparation et n’est pas encore ouvert au public ; les rubriques montrées sont des maquettes.
-              </p>
+      {/* la règle du métier, et la façon de travailler ensemble */}
+      <section className="px-6 pb-14 md:pb-20">
+        <div className={`${LARGEUR} grid gap-x-16 gap-y-8 border-t-[3px] border-[#1f1e1c] pt-8 md:grid-cols-2`}>
+          {[f.regle, f.accord].map(([t, texte]) => (
+            <div key={t}>
+              <h2 className="text-[1.9rem] leading-[1.05] md:text-[2.3rem]" style={GRAS}>{t}</h2>
+              <p className="mt-4 text-xl leading-relaxed text-[#4a4843]">{texte}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* la suite */}
+      <section className="bg-[#F6CF4E] px-6 py-14 md:py-20">
+        <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-x-12 gap-y-8`}>
+          <div className="min-w-0 flex-[1_1_30rem]">
+            <h2 className={H2} style={TITRE}>Parlons-en</h2>
+            <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Le site est en préparation, le premier numéro de la newsletter paraît en janvier. C’est le bon moment pour en discuter.</p>
           </div>
-        </section>
-      </main>
+          <a href={contact(f.metier)} className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Écrire à Loftissime</a>
+        </div>
+      </section>
     </div>
   );
 }
