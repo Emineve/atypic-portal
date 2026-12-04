@@ -141,7 +141,6 @@ export default function Expert({ metier }: { metier: Metier }) {
         <div className={LARGEUR}>
           <h2 id="reseau" className={H2} style={TITRE}>Un réseau trié sur le volet</h2>
           <p className="mt-6 max-w-4xl text-[1.7rem] leading-[1.14] md:text-[2.3rem]" style={GRAS}>{f.reseau}</p>
-          <p className="mt-6 max-w-3xl text-xl leading-relaxed text-[#c8c5be]">Sur ces sujets, l’agence qui vend le bien n’a pas vocation à vous accompagner. C’est notre rôle.</p>
         </div>
       </section>
 

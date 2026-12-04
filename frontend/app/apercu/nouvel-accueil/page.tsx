@@ -48,7 +48,7 @@ const DIFFICILE: { quoi: string; qui: string; apport: string; lien: string; href
 const QUESTIONS: [string, string][] = [
   ['Qu’est-ce que Loftissime ?', 'Loftissime accompagne ceux qui veulent acheter un bien atypique : un loft, un ancien atelier, une péniche, un bien à rénover. Nous vous aidons à le trouver, à l’imaginer, à chiffrer les travaux, à le financer et à lever les incertitudes avant de vous engager.'],
   ['Comment ça marche ?', 'Vous décrivez le bien que vous cherchez, par écrit ou à la voix. Nous vous envoyons les biens qui lui ressemblent. Et à tout moment, vous pouvez solliciter l’un de nos experts.'],
-  ['Qui sont vos experts ?', 'Un réseau d’architectes d’intérieur, d’entrepreneurs du bâtiment, de courtiers en crédit et de notaires, triés sur le volet. Tous connaissent l’immobilier atypique : ses volumes, ses contraintes, ses règles. Ce sont des sujets sur lesquels l’agence qui vend le bien n’a pas vocation à vous accompagner.'],
+  ['Qui sont vos experts ?', 'Un réseau d’architectes d’intérieur, d’entrepreneurs du bâtiment, de courtiers en crédit et de notaires, triés sur le volet. Tous connaissent l’immobilier atypique : ses volumes, ses contraintes, ses règles.'],
   ['D’où viennent les annonces ?', 'Des sites des agences, que nous suivons chaque jour, et des biens qu’elles nous confient avant de les publier. Chaque annonce renvoie vers l’agence qui vend.'],
   ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime n’est pas une agence. Chaque bien présenté est vendu en direct par son propriétaire ou par l’intermédiaire d’une agence.'],
   ['Est-ce payant ?', 'Non. Loftissime est rémunéré par ses partenaires, pas par vous.'],
@@ -125,7 +125,7 @@ export default async function ApercuNouvelAccueil() {
             ))}
           </ul>
           <p className="mt-10 max-w-4xl text-2xl font-semibold leading-tight md:mt-12 md:text-3xl">
-            Un réseau d’experts triés sur le volet, qui connaissent parfaitement l’immobilier atypique. Sur ces sujets, l’agence qui vend le bien n’a pas vocation à vous accompagner.
+            Un réseau d’experts triés sur le volet, qui connaissent parfaitement l’immobilier atypique.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-10">
             <p className={H2} style={TITRE}>Nous sommes là.</p>
