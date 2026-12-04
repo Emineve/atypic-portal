@@ -18,7 +18,7 @@ import Mesure from './Mesure';
 //    que l'on peut solliciter à tout moment ;
 // 3. trois biens mis en avant depuis le back-office, présentés par leur accroche, et un lien vers toutes les annonces ;
 // 4. la masterclass, la newsletter et son calendrier, puis les questions fréquentes, réécrites.
-// Loftissime n'est plus présenté comme un média. Pas de mention « gratuit » dans les panneaux, pas de bouton « Commencer gratuitement ».
+// Loftissime n'est plus présenté comme un média. Pas de mention « gratuit » dans les panneaux, pas de bouton « Commencer gratuitement » ; seule la phrase sous le parcours dit que les experts répondent gratuitement (texte d'Evrard, 4 décembre 2026).
 // Ce qui reste à construire : l'envoi des sélections (à la main au début), le numéro WhatsApp, la masterclass, les accords des partenaires.
 const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
@@ -141,7 +141,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
               </li>
             ))}
           </ol>
-          <p className="mt-6 max-w-3xl text-lg leading-snug text-[#4a4843] md:text-xl">D’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, connaissent l’immobilier atypique. <a href="/contact" className="font-semibold text-[#1f1e1c] underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Contactez nos experts.</a></p>
+          <p className="mt-6 max-w-3xl text-lg leading-snug text-[#4a4843] md:text-xl">D’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, répondent gratuitement à vos questions. <a href="/contact" className="font-semibold text-[#1f1e1c] underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Contactez nos experts.</a></p>
         </div>
       </section>
 
