@@ -20,7 +20,7 @@ const titreFont = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--fon
 // Texte repris par Google, par les assistants IA et par les aperçus de partage
 const TITLE = 'Loftissime · Acheter un bien atypique, simplement';
 const DESCRIPTION =
-  'Loftissime accompagne les acheteurs de biens atypiques : chaque mois, dans sa newsletter, des experts vous ouvrent les portes d’un bien atypique : la visite, le projet, le prix tout compris. Douze numéros par an, un thème par mois.';
+  'Loftissime accompagne les acheteurs de biens atypiques : lofts, ateliers d’artistes, péniches, maisons d’architecte. Décrivez le bien dont vous rêvez : nous le cherchons, et nos experts (architecte d’intérieur, entrepreneur, courtier, notaire) vous accompagnent étape par étape.';
 
 // Présentation plus complète, pour la carte d'identité lue par les moteurs et les assistants IA
 const ORG_DESCRIPTION =
@@ -29,7 +29,7 @@ const ORG_DESCRIPTION =
 // Aperçu de partage (WhatsApp, SMS, réseaux) : la signature et la promesse du site
 const SHARE_TITLE = 'Loftissime · Acheter un bien atypique, simplement';
 const SHARE_DESCRIPTION =
-  'Chaque mois, nous vous ouvrons les portes d’un bien atypique : un bien à la une, ce qu’il coûte vraiment, et les questions à poser avant de signer.';
+  'Décrivez le bien dont vous rêvez, nos experts vous accompagnent étape par étape : le trouver, l’imaginer, chiffrer les travaux, le financer.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
