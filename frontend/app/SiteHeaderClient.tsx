@@ -39,22 +39,6 @@ export default function SiteHeaderClient({
   alert?: boolean; // bouton « Créer mon alerte » (masqué sur les pages destinées aux agences)
 }) {
   const [open, setOpen] = useState(false);
-  // « Recevoir la newsletter » est toujours dans l'en-tête, sauf en haut des pages qui ouvrent sur la carte d'inscription :
-  // là, il n'apparaît qu'une fois la page défilée, pour ne pas proposer deux fois la même chose.
-  const [defile, setDefile] = useState(false);
-  useEffect(() => {
-    // sur la page d'abonnement elle-même, le lien ne s'affiche jamais
-    // et tant qu'un bouton identique de la page est à l'écran (data-recevoir), celui de l'en-tête s'efface : jamais deux fois le même bouton
-    const double = () =>
-      Array.from(document.querySelectorAll('[data-recevoir]')).some((e) => {
-        const r = e.getBoundingClientRect();
-        return r.bottom > 64 && r.top < window.innerHeight;
-      });
-    const voir = () => setDefile(window.location.pathname !== '/recevoir' && (!document.getElementById('recevoir') || window.scrollY > 480) && !double());
-    voir();
-    window.addEventListener('scroll', voir, { passive: true });
-    return () => window.removeEventListener('scroll', voir);
-  }, []);
   const [visible, setVisible] = useState(!apparait);
   useEffect(() => {
     if (!apparait) return;
@@ -108,8 +92,9 @@ export default function SiteHeaderClient({
           <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[80px] flex items-center justify-between gap-6">
             <Logo titre className="text-[2.2rem] md:text-[2.6rem]" />
             <div className="flex items-center gap-8">
-              <a href="/recevoir" aria-hidden={!defile} tabIndex={defile ? 0 : -1} className={`${defile ? 'opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300 whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-base text-[#1F1E1C] md:px-6 md:py-3.5 md:text-[1.2rem] [@media(hover:hover)]:hover:bg-[#ffdf6b]`} style={GRAS}>
-                Recevoir la newsletter
+              {/* un seul bouton dans l'en-tête : le contact (demande d'Evrard, 4 décembre 2026) */}
+              <a href="/contact" className="whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-base text-[#1F1E1C] md:px-6 md:py-3.5 md:text-[1.2rem] [@media(hover:hover)]:hover:bg-[#ffdf6b]" style={GRAS}>
+                Contactez-nous
               </a>
             </div>
           </div>

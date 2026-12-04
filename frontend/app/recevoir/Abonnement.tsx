@@ -64,7 +64,7 @@ export default function Abonnement() {
             .
           </p>
         )}
-        {annonces && <p className="mt-5 text-lg leading-relaxed text-stone-700">Vous recevrez aussi, une fois par semaine, les nouvelles annonces de vos thèmes.</p>}
+        {annonces && <p className="mt-5 text-lg leading-relaxed text-stone-700">Vous recevrez aussi les nouvelles annonces de vos thèmes, dès qu’un bien correspond.</p>}
         <p className="mt-7 text-lg">
           <a href="/" className="underline decoration-stone-900 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Voir les douze thèmes →</a>
         </p>
@@ -113,7 +113,7 @@ export default function Abonnement() {
         <input type="checkbox" checked={annonces} onChange={(e) => setAnnonces(e.target.checked)} className="mt-1 h-6 w-6 flex-none accent-[#1F1E1C]" />
         <span>
           <span className="block text-lg font-bold leading-snug text-stone-900">Recevoir aussi les nouvelles annonces de mes thèmes</span>
-          <span className="mt-1 block text-base leading-snug text-stone-700">Un mail par semaine, seulement quand il y a du nouveau. {choix.length === 0 ? 'Sans thème coché, vous recevrez les annonces de tous les thèmes.' : 'Vous pouvez l’arrêter à tout moment, sans quitter la newsletter.'}</span>
+          <span className="mt-1 block text-base leading-snug text-stone-700">Un mail dès qu’un nouveau bien correspond. {choix.length === 0 ? 'Sans thème coché, vous recevrez les annonces de tous les thèmes.' : 'Vous pouvez l’arrêter à tout moment, sans quitter la newsletter.'}</span>
         </span>
       </label>
 

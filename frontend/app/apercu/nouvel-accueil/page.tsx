@@ -36,7 +36,6 @@ const ENCRE = '#1f1e1c';
 const JAUNE = '#F6CF4E';
 
 const CONTACT = 'mailto:contact@loftissime.fr';
-const sujet = (t: string) => `${CONTACT}?subject=${encodeURIComponent(t)}`;
 
 // Ce qui est difficile pour un acheteur, et qui y répond. Le texte de gauche est celui d'Evrard ; à droite, l'apport de chacun.
 const DIFFICILE: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
@@ -158,10 +157,6 @@ export default async function ApercuNouvelAccueil({ searchParams }: { searchPara
           <p className="mt-10 text-2xl font-semibold leading-tight md:hidden">
             Un réseau d’experts triés sur le volet, qui connaissent parfaitement l’immobilier atypique.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-10">
-            <p className={`${H2} whitespace-nowrap`} style={TITRE}>Nous sommes là.</p>
-            <a href={sujet('Mon projet d’achat')} className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#F6CF4E]">Nous contacter</a>
-          </div>
         </div>
       </section>
 

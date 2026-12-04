@@ -211,7 +211,7 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
 }
 
 // L'alerte : être prévenu par mail des nouveaux biens de la sélection en cours (le type de bien et les lieux, rien d'autre).
-// Un mail par semaine, seulement s'il y a du nouveau. Ce n'est pas un abonnement à la newsletter.
+// Un mail dès qu'un nouveau bien correspond (texte du 4 décembre 2026 ; l'envoi des alertes est encore coupé). Ce n'est pas un abonnement à la newsletter.
 function Alerte({ theme, loc, resume }: { theme: string; loc: string[]; resume: string }) {
   const [ouvert, setOuvert] = useState(false);
   const [email, setEmail] = useState('');
@@ -231,7 +231,7 @@ function Alerte({ theme, loc, resume }: { theme: string; loc: string[]; resume: 
   if (etat === 'done') {
     return (
       <p role="status" className="mt-6 border-[3px] bg-[#F6CF4E] px-5 py-4 text-lg font-semibold" style={{ borderColor: ENCRE }}>
-        Alerte créée : {resume}. Vous recevrez un mail par semaine, seulement quand il y a du nouveau.
+        Alerte créée : {resume}. Vous recevrez un mail dès qu’un nouveau bien correspond.
       </p>
     );
   }
@@ -261,7 +261,7 @@ function Alerte({ theme, loc, resume }: { theme: string; loc: string[]; resume: 
         </button>
       </div>
       <p className="mt-3 text-sm leading-relaxed" style={{ color: GRIS }}>
-        Un mail par semaine, seulement quand il y a du nouveau. Votre adresse ne sert qu’à cela, et chaque mail permet d’arrêter l’alerte en un clic.
+        Un mail dès qu’un nouveau bien correspond. Votre adresse ne sert qu’à cela, et chaque mail permet d’arrêter l’alerte en un clic.
       </p>
       {etat === 'error' && <p role="alert" className="mt-2 text-sm text-red-700">L’alerte n’a pas pu être créée. Vérifiez votre adresse et réessayez.</p>}
     </form>

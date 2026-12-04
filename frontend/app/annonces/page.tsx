@@ -62,17 +62,32 @@ export default async function ToutesLesAnnonces() {
 
       <Catalogue annonces={annonces} themes={themes} />
 
+      {/* après les annonces : ce que nos experts font pour un acheteur qui a repéré un bien (bloc clair, refait le 4 décembre 2026) */}
       <section className="px-6 pb-20 md:pb-28">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 bg-[#1f1e1c] px-6 py-8 text-[#f4f2ee] md:px-10 md:py-10">
-          <div className="max-w-2xl">
-            <p className="text-3xl leading-tight md:text-4xl" style={TITRE}>Un bien vous plaît ?</p>
-            <p className="mt-3 text-lg leading-relaxed text-stone-300">
-              Chaque bien est vendu par son agence ou par son propriétaire : le lien vous emmène sur l’annonce d’origine. Avant de visiter, voyez ce qu’il représenterait chaque mois.
-            </p>
+        <div className="mx-auto max-w-6xl border-t-2 border-[#1f1e1c] pt-8 md:pt-10">
+          <div className="grid gap-x-16 gap-y-6 md:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p className="text-3xl leading-tight md:text-4xl" style={TITRE}>Un bien vous plaît{' '}?</p>
+              <p className="mt-3 max-w-md text-lg leading-relaxed text-[#4a4843]">Avant de vous décider, nos experts vous aident à y voir clair.</p>
+            </div>
+            <ul className="border-t border-[#1f1e1c]/25">
+              {[
+                ['L’imaginer', 'avec un architecte d’intérieur', '/experts/architecte'],
+                ['Chiffrer les travaux', 'avec un entrepreneur', '/experts/entrepreneur'],
+                ['Le financer', 'avec un courtier', '/experts/courtier'],
+                ['Lever les incertitudes', 'avec un notaire', '/experts/notaire'],
+              ].map(([quoi, qui, href]) => (
+                <li key={href} className="border-b border-[#1f1e1c]/25">
+                  <a href={href} className="group flex items-baseline justify-between gap-4 py-4">
+                    <span className="text-xl font-bold md:text-2xl">
+                      {quoi} <span className="font-normal text-[#4a4843]">{qui}</span>
+                    </span>
+                    <span className="shrink-0 text-base font-semibold underline decoration-1 underline-offset-4 [@media(hover:hover)]:group-hover:decoration-2">Voir</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <a href="/financement" className="bg-[#F6CF4E] px-6 py-4 text-lg font-bold text-[#1f1e1c]">
-            Faire mes comptes →
-          </a>
         </div>
       </section>
     </div>
