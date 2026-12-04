@@ -1,4 +1,3 @@
-import { Caveat } from 'next/font/google';
 import SiteHeader from '../SiteHeader';
 import Croquis, { type CroquisKind } from '../experts/Croquis';
 
@@ -6,9 +5,6 @@ import Croquis, { type CroquisKind } from '../experts/Croquis';
 // des spécialistes de l'immobilier atypique depuis quinze ans, qui aiment ces biens, savent ce qui est difficile
 // pour un acheteur (trouver, se projeter, imaginer, s'entourer) et sont là pour ça. Dessin « matière », comme l'accueil.
 // Loftissime ne se présente plus comme un média. La liste des douze thèmes vit sur l'accueil et n'est plus répétée ici.
-
-// L'écriture au feutre de « Notre conviction » (variante A choisie par Evrard, sans signature)
-const feutre = Caveat({ subsets: ['latin'], weight: ['500', '700'], display: 'swap' });
 
 const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
@@ -93,7 +89,7 @@ export default function QuiSommesNous() {
       <section className="bg-[#F6CF4E] px-6 py-14 md:py-20">
         <div className={LARGEUR}>
           <p className="text-lg font-semibold">Notre conviction</p>
-          <p className={`mt-4 max-w-4xl text-[2.3rem] leading-[1.15] md:text-[3.4rem] ${feutre.className}`}>
+          <p className="mt-4 max-w-4xl text-[1.8rem] font-semibold leading-[1.2] md:text-[2.6rem]">
             Habiter un lieu qui ne ressemble à aucun autre n’est pas réservé à quelques-uns. Il faut oser, faire ses comptes et être bien accompagné. Alors on y arrive.
           </p>
         </div>
