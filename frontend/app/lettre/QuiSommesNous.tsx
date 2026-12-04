@@ -40,9 +40,18 @@ export default function QuiSommesNous() {
         <div className={LARGEUR}>
           <p className="text-xl font-semibold md:text-2xl">Qui sommes-nous ?</p>
           <h1 className="mt-4 max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Spécialistes de l’immobilier atypique depuis quinze ans.</h1>
-          <p className="mt-8 max-w-3xl text-2xl font-semibold leading-tight md:mt-10 md:text-3xl">
-            Nous aimons les lieux de vie qui ne ressemblent à aucun autre : pour leurs volumes, qui donnent des idées, et pour leur histoire, qui n’appartient qu’à eux.
-          </p>
+          {/* le texte d'ouverture : ce que nous aimons, pourquoi c'est difficile, ce que nous avons choisi de faire */}
+          <div className="mt-8 max-w-4xl space-y-6 text-xl leading-relaxed md:mt-12 md:text-2xl md:leading-relaxed">
+            <p>
+              Un loft, un atelier d’artiste, une ancienne fabrique, une péniche : ces lieux n’ont pas été dessinés pour qu’on y vive, et c’est ce qui les rend si attachants. On y trouve de la hauteur, de la lumière, une histoire, et la liberté de tout réinventer. Ce sont des lieux de vie qui ne ressemblent à aucun autre.
+            </p>
+            <p>
+              Ce qui fait leur charme demande aussi plus d’attention. Un bien atypique ne se cherche pas, ne se visite pas, ne se chiffre pas et ne se finance pas tout à fait comme un autre. Devant ces questions, l’acheteur se retrouve souvent seul, alors que le lieu était peut-être fait pour lui.
+            </p>
+            <p>
+              Nous avons choisi de nous consacrer à ces lieux, et à celles et ceux qui veulent y vivre. Loftissime réunit autour de l’acheteur des experts qui connaissent l’immobilier atypique, de la première recherche jusqu’à la signature.
+            </p>
+          </div>
         </div>
       </section>
 

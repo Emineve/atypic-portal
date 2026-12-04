@@ -75,7 +75,7 @@ export default function Partenaires() {
         <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-x-12 gap-y-8`}>
           <div className="min-w-0 flex-[1_1_30rem]">
             <h2 className={H2} style={TITRE}>Un autre métier ?</h2>
-            <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Diagnostiqueur, géomètre, assureur : si votre métier aide l’acheteur d’un bien atypique, écrivez-nous.</p>
+            <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Diagnostiqueur, géomètre, assureur : si vous pensez que votre métier aide l’acheteur d’un bien atypique, écrivez-nous.</p>
           </div>
           <a href={contact('autre métier')} className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE]">Écrire à Loftissime</a>
         </div>
