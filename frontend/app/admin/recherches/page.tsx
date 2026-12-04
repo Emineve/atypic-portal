@@ -23,12 +23,19 @@ interface Proposition {
   url: string | null;
   enLigne: boolean;
 }
+type Statut = 'active' | 'a_qualifier' | 'archivee';
+const ONGLETS: [Statut, string][] = [['active', 'En cours'], ['a_qualifier', 'À qualifier'], ['archivee', 'Rangées']];
+
 interface Recherche {
   id: string;
   email: string;
   texte: string;
   precisions: string | null;
-  statut: 'active' | 'archivee';
+  statut: Statut;
+  nom: string | null;
+  telephone: string | null;
+  note: string | null;
+  source: string | null;
   cree: string;
   propositions: Proposition[];
 }
@@ -44,7 +51,7 @@ export default function Recherches() {
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
   const [busy, setBusy] = useState('');
-  const [onglet, setOnglet] = useState<'active' | 'archivee'>('active');
+  const [onglet, setOnglet] = useState<Statut>('active');
   const [coche, setCoche] = useState<Record<string, boolean>>({}); // par proposition ; cochée d'office tant qu'on n'y touche pas
   const [mots, setMots] = useState<Record<string, string>>({}); // le mot d'accompagnement, par recherche
   const [apercu, setApercu] = useState<{ id: string; html: string } | null>(null);
@@ -74,7 +81,7 @@ export default function Recherches() {
 
   const retenues = (r: Recherche) => r.propositions.filter((p) => p.statut === 'proposee' && p.enLigne && p.url && coche[p.id] !== false).map((p) => p.id);
 
-  async function ranger(r: Recherche, statut: 'active' | 'archivee') {
+  async function ranger(r: Recherche, statut: Statut) {
     if (!token || busy) return;
     setBusy(r.id);
     await getSupabase().rpc('admin_recherche_statut', { p_token: token, p_id: r.id, p_statut: statut });
@@ -117,7 +124,7 @@ export default function Recherches() {
   }
 
   const visibles = (liste || []).filter((r) => r.statut === onglet);
-  const nombre = (s: 'active' | 'archivee') => (liste || []).filter((r) => r.statut === s).length;
+  const nombre = (s: Statut) => (liste || []).filter((r) => r.statut === s).length;
 
   return (
     <main className="min-h-screen bg-stone-50 text-stone-900">
@@ -143,14 +150,19 @@ export default function Recherches() {
               Cochez les biens à envoyer, ajoutez un mot si vous le souhaitez, regardez l’aperçu, puis envoyez. Rien ne part sans vous. Les nouveaux biens qui correspondent à une recherche arrivent ici, en attente de votre validation.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {(['active', 'archivee'] as const).map((o) => (
+              {ONGLETS.map(([o, nom]) => (
                 <button key={o} type="button" onClick={() => setOnglet(o)} aria-pressed={onglet === o} className={`h-11 rounded-full border px-4 text-sm ${onglet === o ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-stone-900'}`}>
-                  {o === 'active' ? 'En cours' : 'Rangées'} ({nombre(o)})
+                  {nom} ({nombre(o)})
                 </button>
               ))}
             </div>
 
-            {visibles.length === 0 && <p className="mt-8 text-sm text-stone-600">{onglet === 'active' ? 'Aucune recherche en cours.' : 'Aucune recherche rangée.'}</p>}
+            {onglet === 'a_qualifier' && (
+              <p className="mt-5 max-w-3xl border-l-4 border-[#F6CF4E] bg-white px-4 py-3 text-sm leading-relaxed">
+                Ces acheteurs viennent de votre boîte mail : ils se sont positionnés sur un de vos biens. Leur profil est déduit de cette demande, ils n’ont rien écrit à Loftissime. Aucun envoi n’est possible d’ici, et aucun bien ne leur est proposé.
+              </p>
+            )}
+            {visibles.length === 0 && <p className="mt-8 text-sm text-stone-600">{onglet === 'active' ? 'Aucune recherche en cours.' : onglet === 'a_qualifier' ? 'Aucun acheteur à qualifier.' : 'Aucune recherche rangée.'}</p>}
 
             <ul className="mt-6 space-y-6">
               {visibles.map((r) => {
@@ -163,15 +175,18 @@ export default function Recherches() {
                     <div className="border-b border-stone-200 p-5">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                         <p className="font-medium">
+                          {r.nom ? `${r.nom} · ` : ''}
                           <a href={`mailto:${r.email}`} className="underline underline-offset-2">{r.email}</a>
+                          {r.telephone ? <> · <a href={`tel:${r.telephone.replace(/\s/g, '')}`} className="underline underline-offset-2">{r.telephone}</a></> : null}
                         </p>
-                        <p className="text-sm text-stone-500">reçue le {jour(r.cree)}</p>
+                        <p className="text-sm text-stone-500">{r.source === 'mail-ea' ? 'demande du' : 'reçue le'} {jour(r.cree)}</p>
                       </div>
                       <p className="mt-3 leading-relaxed">{r.texte}</p>
+                      {r.note && <p className="mt-2 text-sm leading-relaxed text-stone-500">{r.note}</p>}
                       {r.precisions && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-600">{r.precisions}</p>}
                       <p className="mt-3 text-sm">
-                        <button type="button" disabled={busy === r.id} onClick={() => ranger(r, r.statut === 'active' ? 'archivee' : 'active')} className="text-stone-500 underline underline-offset-2 hover:text-stone-900">
-                          {r.statut === 'active' ? 'Ranger cette recherche' : 'Remettre en cours'}
+                        <button type="button" disabled={busy === r.id} onClick={() => ranger(r, r.statut !== 'archivee' ? 'archivee' : r.source === 'mail-ea' ? 'a_qualifier' : 'active')} className="text-stone-500 underline underline-offset-2 hover:text-stone-900">
+                          {r.statut !== 'archivee' ? 'Ranger cette recherche' : r.source === 'mail-ea' ? 'Remettre à qualifier' : 'Remettre en cours'}
                         </button>
                       </p>
                     </div>
