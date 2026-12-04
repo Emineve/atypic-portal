@@ -120,7 +120,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
         <div className={LARGEUR}>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
             <h2 id="parcours" className={H2} style={TITRE}>Cinq étapes, un expert à chacune</h2>
-            <p className="max-w-md text-lg leading-snug text-[#4a4843] md:text-xl">Un réseau trié sur le volet, qui connaît parfaitement l’immobilier atypique.</p>
+            <p className="max-w-xl text-lg leading-snug text-[#4a4843] md:text-xl">Nous vous accompagnons d’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, connaissent parfaitement l’immobilier atypique.</p>
           </div>
           <ol className="mt-8 grid border border-[#1f1e1c]/40 md:mt-10 md:grid-cols-5">
             {PARCOURS.map((e, i) => (
