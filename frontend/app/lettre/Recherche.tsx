@@ -13,7 +13,6 @@ import { getSupabase } from '../../lib/supabase';
 // Des exemples courts, cités en ligne sous le champ : on en touche un pour le reprendre
 const EXEMPLES = [
   'Nous sommes une famille avec trois enfants en bas âge et nous cherchons une maison d’architecte avec jardin, à l’ouest de Paris.',
-  'Couple sans enfant, amoureux des belles pierres, nous cherchons un ancien atelier ou un loft dans Paris, à rénover s’il le faut.',
 ];
 
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
