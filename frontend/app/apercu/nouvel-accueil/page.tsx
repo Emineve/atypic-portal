@@ -4,7 +4,7 @@ import { jourEnClair } from '../../../lib/themeAnnonces';
 import SiteHeader from '../../SiteHeader';
 import { NEWSLETTERS } from '../../../lib/newsletters';
 import { sujetCourt } from '../../../lib/themeArticles';
-import { peauDe, photoAccueilDe, slugDuMoment } from '../../../lib/peaux';
+import { peauDe, slugDuMoment } from '../../../lib/peaux';
 import { prixCourt, type AnnonceReperee } from '../../../lib/themeAnnonces';
 import Ouverture from '../../lettre/Ouverture';
 import Recherche from '../../lettre/Recherche';
@@ -86,6 +86,10 @@ async function getAnnoncesUne(): Promise<AnnonceUne[]> {
   }
 }
 
+// La photo d'ouverture du nouvel accueil, choisie par Evrard le 4 décembre 2026 : un loft clair et habité, sous une grande baie
+// (Unsplash, licence gratuite). Elle ne dépend plus du thème du mois.
+const PHOTO_ACCUEIL = { src: 'https://images.unsplash.com/photo-1704428381312-0579346a779c?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft clair sous une grande baie vitrée, avec une cheminée, une table en bois et un canapé', credit: 'Suzanne Rushton / Unsplash' };
+
 export default async function ApercuNouvelAccueil({ searchParams }: { searchParams?: { photo?: string } }) {
   const slug = slugDuMoment();
   // pour essayer une autre photo d'ouverture : ?photo=photo-… (l'identifiant Unsplash, tel qu'affiché sur /apercu/photos)
@@ -108,7 +112,7 @@ export default async function ApercuNouvelAccueil({ searchParams }: { searchPara
       </svg>
 
       {/* la promesse, puis le geste principal : décrire sa recherche, au clavier ou à la voix */}
-      <Ouverture peau={peau} photo={essai || photoAccueilDe(slug)}>
+      <Ouverture peau={peau} photo={essai || PHOTO_ACCUEIL} voile="bg-gradient-to-r from-black/70 via-black/50 to-black/35 md:to-black/15">
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Dites-nous ce que vous cherchez. Nous vous envoyons les biens qui correspondent et nos experts vous accompagnent jusqu’à la signature.</p>
         <div className="mt-8 max-w-2xl md:mt-10">

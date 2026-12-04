@@ -18,7 +18,8 @@ function jeu(src: string): { srcSet?: string; local: boolean } {
 const prioritaire = { fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>;
 const prioritaireLien = { fetchpriority: 'high' } as React.LinkHTMLAttributes<HTMLLinkElement>;
 
-export default function Ouverture({ peau, photo, children }: { peau: Peau; photo?: PhotoOuverture; children: React.ReactNode }) {
+// « voile » : la classe du voile posé sur la photo, quand celui par défaut (noir à 50 %) ne convient pas, par exemple sur une photo claire
+export default function Ouverture({ peau, photo, voile, children }: { peau: Peau; photo?: PhotoOuverture; voile?: string; children: React.ReactNode }) {
   if (!photo) {
     return (
       <header className="px-6 pb-14 pt-16 md:pb-20 md:pt-28" style={{ ...peau.mur, color: peau.surMur }}>
@@ -41,7 +42,7 @@ export default function Ouverture({ peau, photo, children }: { peau: Peau; photo
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo.src} srcSet={srcSet} sizes="100vw" alt={photo.alt} loading="eager" decoding="async" {...prioritaire} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: photo.position || 'center' }} />
         )}
-        <div aria-hidden className="absolute inset-0 bg-black/50" />
+        <div aria-hidden className={`absolute inset-0 ${voile || 'bg-black/50'}`} />
         <div className="relative w-full px-6 pb-12 pt-40 md:pb-16">
           <div className="mx-auto max-w-6xl">{children}</div>
         </div>
