@@ -26,6 +26,8 @@ interface Ligne {
   portail: string | null;
   image: string | null;
   statut: Statut;
+  une?: boolean; // mise en avant sur l'accueil
+  accroche?: string | null; // la phrase qui présente le bien sur l'accueil
   cree: string | null;
   maj: string | null;
 }
@@ -116,6 +118,20 @@ export default function Veille() {
     );
   }
 
+  // Mise en avant sur l'accueil : trois annonces y tournent, tirées parmi celles qui sont cochées ici
+  async function mettreEnAvant(l: Ligne, une: boolean, accroche: string) {
+    if (!token || busy) return;
+    setBusy(l.id);
+    setError('');
+    const { error: e } = await getSupabase().rpc('admin_une_theme_listing', { p_token: token, p_id: l.id, p_une: une, p_accroche: accroche.trim() || null });
+    setBusy('');
+    if (e) {
+      setError('La mise en avant n’a pas pu être enregistrée : ' + e.message);
+      return;
+    }
+    setLignes((prev) => (prev || []).map((x) => (x.id === l.id ? { ...x, une, accroche: accroche.trim() || null } : x)));
+  }
+
   if (token === null) return null;
 
   const toutes = lignes || [];
@@ -185,6 +201,28 @@ export default function Veille() {
                 inputMode="url"
                 className="h-11 rounded-[10px] border border-stone-300 px-3 text-base"
               />
+            </div>
+          )}
+
+          {l.statut === 'publie' && (
+            <div className="flex flex-col gap-2 rounded-[10px] bg-stone-50 p-3">
+              <label className="text-xs font-medium uppercase tracking-wide text-stone-500" htmlFor={`accroche-${l.id}`}>
+                Accroche pour l’accueil (ex. « 6 m sous plafond »)
+              </label>
+              <input
+                id={`accroche-${l.id}`}
+                defaultValue={l.accroche || ''}
+                maxLength={80}
+                onBlur={(e) => {
+                  if ((e.target.value.trim() || null) !== (l.accroche || null)) mettreEnAvant(l, !!l.une, e.target.value);
+                }}
+                placeholder="Sans accroche, l’accueil affiche le type de bien"
+                className="h-11 rounded-[10px] border border-stone-300 bg-white px-3 text-base"
+              />
+              <label className="flex items-center gap-2 text-sm font-medium text-stone-800">
+                <input type="checkbox" checked={!!l.une} disabled={occupe} onChange={(e) => mettreEnAvant(l, e.target.checked, l.accroche || '')} className="h-5 w-5" />
+                Mettre en avant sur l’accueil
+              </label>
             </div>
           )}
 

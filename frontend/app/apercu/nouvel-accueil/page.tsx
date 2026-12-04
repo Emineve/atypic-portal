@@ -3,12 +3,19 @@ import SiteHeader from '../../SiteHeader';
 import { NEWSLETTERS } from '../../../lib/newsletters';
 import { sujetCourt } from '../../../lib/themeArticles';
 import { peauDe, photoAccueilDe, slugDuMoment } from '../../../lib/peaux';
+import { prixCourt, type AnnonceReperee } from '../../../lib/themeAnnonces';
 import Ouverture from '../../lettre/Ouverture';
+import Recherche from '../../lettre/Recherche';
 
-// Page de travail, cachée : le nouvel accueil, qui fond l'offre aux acheteurs et l'accueil actuel (demande d'Evrard, 3 décembre 2026).
-// De haut en bas : la promesse sur la photo du thème et un seul bouton vers la page de démarrage (/apercu/demarrer), les trois rendez-vous (un panneau chacun), la masterclass et ses sept leçons
-// à déplier, puis les douze thèmes comme sur l'accueil actuel. La suite de l'accueil actuel (annonces du moment, questions) viendrait dessous, inchangée.
-// Maquette seulement : le vocal WhatsApp, la sélection sur mesure, les échanges avec les partenaires et la masterclass n'existent pas encore.
+// Page de travail, cachée : le nouvel accueil, repensé le 4 décembre 2026 sur les demandes d'Evrard pour que la proposition
+// de valeur soit évidente. De haut en bas :
+// 1. la promesse sur la photo du thème, et la recherche à écrire ou à dicter (avec des exemples) : c'est le geste principal ;
+// 2. « Nous savons à quel point il est parfois difficile » : chaque difficulté d'un acheteur, et l'expert qui y répond,
+//    que l'on peut solliciter à tout moment ;
+// 3. trois biens mis en avant depuis le back-office, présentés par leur accroche, et un lien vers toutes les annonces ;
+// 4. la masterclass, la newsletter et son calendrier, puis les questions fréquentes, réécrites.
+// Loftissime n'est plus présenté comme un média. Pas de mention « gratuit » dans les panneaux, pas de bouton « Commencer gratuitement ».
+// Ce qui reste à construire : l'envoi des sélections (à la main au début), le numéro WhatsApp, la masterclass, les accords des partenaires.
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
@@ -19,60 +26,32 @@ export const metadata = {
 const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const LARGEUR = 'mx-auto max-w-6xl';
+const H2 = 'text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]';
 
 const ENCRE = '#1f1e1c';
-const PAPIER = '#f4f2ee';
-const BETON = '#c8c5be';
 const JAUNE = '#F6CF4E';
 
-// Les trois rendez-vous, dans l'ordre d'un achat. Chaque panneau a son fond, pour qu'on les distingue d'un coup d'œil.
-const RENDEZ_VOUS: {
-  ancre: string; verbe: string; situation: string; recu: string;
-  bouton: string; href: string; etapes: [string, string][];
-  fond: string; texte: string; doux: string;
-}[] = [
-  {
-    ancre: 'trouver',
-    verbe: 'Trouver',
-    situation: 'Vous rêvez d’un loft ou d’un ancien atelier d’artiste, sans savoir par où commencer.',
-    recu: 'Racontez-nous le bien que vous cherchez. Nous vous envoyons une sélection, dès qu’un bien lui ressemble.',
-    bouton: 'Décrire ma recherche',
-    href: '/annonces',
-    etapes: [
-      ['Vous décrivez', 'Avec vos mots : le lieu, le budget, ce qui vous fait envie.'],
-      ['Vous confirmez', 'Nous vous renvoyons votre recherche mise au propre. Vous corrigez si besoin.'],
-      ['Vous recevez', 'Votre sélection arrive par e-mail, ou par WhatsApp pour plus de réactivité, dès qu’un bien correspond.'],
-    ],
-    fond: PAPIER, texte: ENCRE, doux: '#4a4843',
-  },
-  {
-    ancre: 'se-projeter',
-    verbe: 'Se projeter',
-    situation: 'Vous avez repéré un bien atypique, le projet, le budget et la durée des travaux restent flous.',
-    recu: 'Un architecte d’intérieur vous aide à imaginer le bien. Un entrepreneur vous donne ensuite un ordre de prix et une durée de travaux.',
-    bouton: 'Découvrir nos architectes',
-    href: '',
-    etapes: [
-      ['Vous choisissez', 'Un architecte d’intérieur parmi ceux que nous vous présentons.'],
-      ['Vous partagez votre projet', 'L’annonce, le plan, vos photos, et ce que vous aimeriez faire du bien.'],
-      ['Vous y voyez clair', 'Une idée du projet, puis un ordre de prix et une durée de travaux.'],
-    ],
-    fond: BETON, texte: ENCRE, doux: '#3a3834',
-  },
-  {
-    ancre: 'offre',
-    verbe: 'Faire une offre',
-    situation: 'Vous souhaitez vous positionner sur un bien atypique, et vous vous demandez quoi vérifier avant d’aller plus loin.',
-    recu: 'Un notaire fait le tour des points de vigilance avec vous, avant de formuler votre offre.',
-    bouton: 'Poser ma question',
-    href: '',
-    etapes: [
-      ['Vous envoyez', 'Votre question, et les documents que vous avez déjà : règlement de copropriété, diagnostics, procès-verbaux.'],
-      ['Le notaire vous rappelle', 'Il fait le point avec vous sur ce bien.'],
-      ['Vous savez quoi vérifier', 'Les points à faire confirmer et les pièces à demander au vendeur, avant de signer.'],
-    ],
-    fond: ENCRE, texte: PAPIER, doux: BETON,
-  },
+const CONTACT = 'mailto:contact@loftissime.fr';
+const sujet = (t: string) => `${CONTACT}?subject=${encodeURIComponent(t)}`;
+
+// Ce qui est difficile pour un acheteur, et qui y répond. Le texte de gauche est celui d'Evrard ; à droite, l'apport de chacun.
+const DIFFICILE: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
+  { quoi: 'de trouver un bien qui vous correspond,', qui: 'Loftissime', apport: 'Nous suivons les biens atypiques des agences et vous envoyons ceux qui ressemblent à votre recherche, déjà publiés ou en avant-première.', lien: 'Décrire ma recherche', href: '#recherche' },
+  { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir,', qui: 'L’architecte d’intérieur', apport: 'Il vous aide à imaginer le bien que vous avez repéré.', lien: 'Solliciter l’architecte', href: sujet('Imaginer un bien avec l’architecte d’intérieur') },
+  { quoi: 'de chiffrer les travaux,', qui: 'L’entrepreneur', apport: 'Il vous donne un ordre de prix et une durée de travaux.', lien: 'Solliciter l’entrepreneur', href: sujet('Chiffrer des travaux avec l’entrepreneur') },
+  { quoi: 'de savoir comment le financer,', qui: 'Le courtier', apport: 'Il vous dit ce qu’une banque peut suivre, travaux compris.', lien: 'Solliciter le courtier', href: sujet('Financer un bien avec le courtier') },
+  { quoi: 'de lever les incertitudes avant de vous engager.', qui: 'Le notaire', apport: 'Il fait le tour des points de vigilance avec vous, avant de formuler votre offre.', lien: 'Solliciter le notaire', href: sujet('Faire le point avec le notaire') },
+];
+
+// Les questions fréquentes, réécrites pour le nouveau positionnement
+const QUESTIONS: [string, string][] = [
+  ['Qu’est-ce que Loftissime ?', 'Loftissime accompagne ceux qui veulent acheter un bien atypique : un loft, un ancien atelier, une péniche, un bien à rénover. Nous vous aidons à le trouver, à l’imaginer, à chiffrer les travaux, à le financer et à lever les incertitudes avant de vous engager.'],
+  ['Comment ça marche ?', 'Vous décrivez le bien que vous cherchez, par écrit ou à la voix. Nous vous envoyons les biens qui lui ressemblent. Et à tout moment, vous pouvez solliciter l’un de nos experts.'],
+  ['Qui sont vos experts ?', 'Un architecte d’intérieur, un entrepreneur du bâtiment, un courtier en crédit et un notaire. Chacun intervient dans son domaine et s’engage sur ce qu’il avance.'],
+  ['D’où viennent les annonces ?', 'Des sites des agences, que nous suivons chaque jour, et des biens qu’elles nous confient avant de les publier. Chaque annonce renvoie vers l’agence qui vend.'],
+  ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime n’est pas une agence. Chaque bien présenté est vendu en direct par son propriétaire ou par l’intermédiaire d’une agence.'],
+  ['Est-ce payant ?', 'Non. Loftissime est rémunéré par ses partenaires, pas par vous.'],
+  ['Que faites-vous de mon adresse e-mail ?', 'Elle sert à vous envoyer les biens qui correspondent à votre recherche et, si vous le souhaitez, la newsletter. Elle n’est ni vendue ni transmise sans votre accord, et vous pouvez tout arrêter en un clic.'],
 ];
 
 // Les sept leçons de la masterclass, dans l'ordre d'un achat
@@ -88,83 +67,99 @@ const LECONS: [string, string][] = [
 
 const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 
-export default function ApercuNouvelAccueil() {
+type AnnonceUne = AnnonceReperee & { theme: string; accroche?: string | null };
+
+// Trois biens pour l'accueil : ceux mis en avant depuis le back-office, tirés au hasard à chaque visite ; si la base ne répond pas, le bloc disparaît
+async function getAnnoncesUne(): Promise<AnnonceUne[]> {
+  try {
+    const { getSupabase } = await import('../../../lib/supabase');
+    const { data } = await getSupabase().rpc('theme_listings_une_public');
+    return Array.isArray(data)
+      ? (data as AnnonceUne[]).filter((a) => a && typeof a.url === 'string' && a.url.startsWith('https://')).map((a) => ({ ...a, prix: prixCourt(a.prix) }))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export default async function ApercuNouvelAccueil() {
   const slug = slugDuMoment();
   const peau = peauDe(slug);
+  const une = await getAnnoncesUne();
   return (
-    <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: PAPIER, color: ENCRE }}>
+    <div className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: '#f4f2ee', color: ENCRE }}>
       <SiteHeader apparait />
 
-      {/* la promesse sur la photo du thème, puis le sommaire des trois rendez-vous : trois liens qui descendent au bon panneau */}
+      {/* la promesse, puis le geste principal : décrire sa recherche, au clavier ou à la voix */}
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
-        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Nous vous accompagnons pour trouver le bien, l’imaginer, chiffrer les travaux et signer. Nous sommes à vos côtés à chaque étape, avec nos experts.</p>
-        <div className="mt-9 md:mt-11">
-          <Link href="/apercu/demarrer" className="inline-block bg-[#F6CF4E] px-8 py-5 text-xl font-extrabold text-[#1f1e1c] md:text-2xl [@media(hover:hover)]:hover:bg-[#ffdf6b]">Commencer gratuitement</Link>
-          <ul className="mt-4 flex flex-wrap gap-2 text-[15px] font-semibold">
-            <li className="flex items-center gap-2 border border-current px-2.5 py-1">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2.5" y="5" width="19" height="14" /><path d="M2.5 10h19" /></svg>
-              Sans frais
-            </li>
-            <li className="flex items-center gap-2 border border-current px-2.5 py-1">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.200-8-4.500-8-9V6l8-3z" /></svg>
-              Sans engagement
-            </li>
-          </ul>
+        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Décrivez le bien que vous cherchez. Nous vous envoyons ceux qui lui ressemblent, et nos experts vous accompagnent jusqu’à la signature.</p>
+        <div className="mt-8 max-w-4xl md:mt-10">
+          <Recherche />
         </div>
       </Ouverture>
 
-      {/* là où nous accompagnons : le titre, puis le sommaire des trois rendez-vous, trois liens qui descendent au bon panneau */}
-      <section className="px-6 pb-10 pt-14 md:pb-14 md:pt-20">
+      {/* la proposition de valeur : chaque difficulté, et l'expert qui y répond ; on peut le solliciter à tout moment */}
+      <section className="px-6 py-14 md:py-20" aria-labelledby="difficile" style={{ backgroundColor: ENCRE, color: '#f4f2ee' }}>
         <div className={LARGEUR}>
-          <h2 className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Là où nous vous accompagnons</h2>
-          <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">À chaque moment de votre achat.</p>
+          <h2 id="difficile" className="max-w-4xl text-2xl font-semibold leading-tight md:text-3xl">Nous vous accompagnons parce que nous savons à quel point il est parfois difficile</h2>
+          <ul className="mt-8 border-t-[3px] border-[#F6CF4E] md:mt-10">
+            {DIFFICILE.map((d) => (
+              <li key={d.qui} className="grid gap-x-12 gap-y-3 border-b border-[#c8c5be]/50 py-6 md:grid-cols-[1.1fr_1fr] md:py-8">
+                <p className="text-[1.7rem] leading-[1.08] md:text-[2.4rem]" style={GRAS}>{d.quoi}</p>
+                <div>
+                  <p className="text-xl md:text-2xl" style={{ ...GRAS, color: JAUNE }}>{d.qui}</p>
+                  <p className="mt-1 text-lg leading-snug text-[#c8c5be] md:text-xl">{d.apport}</p>
+                  <a href={d.href} className="mt-3 inline-block text-lg font-semibold underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:text-[#F6CF4E]">{d.lien}</a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-12">
+            <p className={H2} style={TITRE}>Nous sommes là.</p>
+            <a href={sujet('Mon projet d’achat')} className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Nous contacter</a>
+          </div>
         </div>
       </section>
 
-      {/* un panneau par rendez-vous : à gauche le moment de l'acheteur, à droite ce qu'il reçoit et le geste à faire */}
-      {RENDEZ_VOUS.map((r, i) => (
-        <section key={r.ancre} id={r.ancre} className="scroll-mt-20 px-6 py-14 md:py-20" aria-labelledby={`rdv-${i + 1}`} style={{ backgroundColor: r.fond, color: r.texte }}>
-          <div className={`${LARGEUR} grid gap-x-16 gap-y-8 md:grid-cols-[1fr_1fr]`}>
-            <div>
-              <h2 id={`rdv-${i + 1}`} className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>
-                <span>{r.verbe}</span>
-              </h2>
-              <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>{r.situation}</p>
-            </div>
-            <div className="md:pt-3">
-              <p className="text-xl leading-snug md:text-[1.45rem]">{r.recu}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                {/* sans page à ouvrir pour l'instant, le bouton est affiché en dur, non cliquable (demande d'Evrard) */}
-                {r.href ? (
-                  <Link href={r.href} className="px-6 py-4 text-lg font-extrabold md:text-xl" style={{ backgroundColor: ENCRE, color: PAPIER }}>
-                    {r.bouton}
-                  </Link>
-                ) : (
-                  <span className="px-6 py-4 text-lg font-extrabold md:text-xl" style={i === 2 ? { backgroundColor: JAUNE, color: ENCRE } : { backgroundColor: ENCRE, color: PAPIER }}>
-                    {r.bouton}
-                  </span>
-                )}
+      {/* trois biens mis en avant depuis le back-office, présentés par leur accroche */}
+      {une.length > 0 && (
+        <section className="px-6 py-14 md:py-20" aria-labelledby="a-vendre">
+          <div className={LARGEUR}>
+            <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+              <div className="min-w-0 flex-[1_1_30rem]">
+                <h2 id="a-vendre" className={H2} style={TITRE}>À vendre en ce moment</h2>
+                <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">Trois biens atypiques, parmi ceux que nous suivons.</p>
               </div>
-              <details className="group mt-8 border-t-2" style={{ borderColor: r.texte }}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
-                  <span>Comment ça se passe</span>
-                  <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
-                  <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">−</span>
-                </summary>
-                <ol className="pb-2">
-                  {r.etapes.map(([nom, texte], n) => (
-                    <li key={nom} className="grid grid-cols-[1.6rem_1fr] gap-x-2 border-t py-3 text-lg leading-snug" style={{ borderColor: r.doux }}>
-                      <span className="font-bold">{n + 1}</span>
-                      <span><span className="font-bold">{nom}.</span> <span style={{ color: r.doux }}>{texte}</span></span>
-                    </li>
-                  ))}
-                </ol>
-              </details>
+              <Link href="/annonces" className="bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Voir toutes les annonces</Link>
             </div>
+            <ul className="mt-10 grid gap-5 md:grid-cols-3">
+              {une.map((a) => {
+                const p = peauDe(a.theme);
+                return (
+                  <li key={a.url} className="flex">
+                    <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex w-full flex-col border-[3px] border-[#1f1e1c] bg-white">
+                      <span className="flex min-h-[11rem] flex-col justify-end border-b-[3px] border-[#1f1e1c] p-5 md:min-h-[13rem]" style={p.mur}>
+                        <span className="text-[2.1rem] leading-[1.28] md:text-[2.5rem]" style={TITRE}>
+                          <span className="box-decoration-clone bg-[#1f1e1c] px-3 py-1 text-white [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{a.accroche || a.type}</span>
+                        </span>
+                      </span>
+                      <span className="flex flex-1 flex-col p-5">
+                        <span className="text-[1.5rem] leading-tight" style={GRAS}>{a.lieu}</span>
+                        <span className="mt-1 text-lg leading-snug text-[#4a4843]">{[a.accroche ? a.type : '', a.surface].filter(Boolean).join(' · ')}</span>
+                        <span className="mt-auto flex items-end justify-between gap-4 pt-6">
+                          <span className="text-[1.6rem] leading-none" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix || 'Prix sur demande'}</span>
+                          <span className="text-base font-bold underline decoration-2 underline-offset-4">Voir le bien <span aria-hidden="true">↗</span></span>
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
-      ))}
+      )}
 
       {/* la masterclass : pour ceux qui veulent avoir tout de suite les bons réflexes ; les sept leçons sont visibles, numérotées parce qu'elles se suivent */}
       <section className="px-6 py-14 md:py-20" aria-labelledby="masterclass" style={{ backgroundColor: JAUNE, color: ENCRE }}>
@@ -220,6 +215,25 @@ export default function ApercuNouvelAccueil() {
                 ))}
               </ol>
             </details>
+          </div>
+        </div>
+      </section>
+
+      {/* les questions fréquentes, réécrites : ce qu'est Loftissime, comment ça marche, qui paie */}
+      <section className="px-6 pb-20 pt-4 md:pb-28" aria-labelledby="questions">
+        <div className={LARGEUR}>
+          <h2 id="questions" className={H2} style={TITRE}>Vos questions fréquentes</h2>
+          <div className="mt-8 max-w-4xl border-t-[3px] border-[#1f1e1c]">
+            {QUESTIONS.map(([q, r]) => (
+              <details key={q} className="group border-b border-[#1f1e1c]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.4rem] leading-tight md:text-[1.7rem] [&::-webkit-details-marker]:hidden" style={GRAS}>
+                  <span>{q}</span>
+                  <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
+                  <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">−</span>
+                </summary>
+                <p className="pb-6 text-lg leading-relaxed text-[#4a4843] md:text-xl">{r}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

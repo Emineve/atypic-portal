@@ -217,7 +217,7 @@ export default function LetterView({ issue, items, articles, photosInternes = fa
           ))}
           <div className="col-span-2 border-b border-r border-[#1F1E1C] p-2.5 sm:col-span-4">
             <span className="font-[Poppins,Helvetica,Arial,sans-serif] text-[15px] font-semibold tracking-[-0.4px]">loftissime.</span>{' '}
-            <span className="font-serif text-[15px] italic text-[#6F6C66]">Acheter un bien atypique, étape par étape</span>
+            <span className="font-serif text-[15px] italic text-[#6F6C66]">Acheter un bien atypique, simplement</span>
           </div>
         </div>
         <p className="mt-3.5 text-[11px] leading-relaxed text-[#6F6C66]">

@@ -18,7 +18,7 @@ const serifFont = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], 
 const titreFont = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-titre', display: 'swap' });
 
 // Texte repris par Google, par les assistants IA et par les aperçus de partage
-const TITLE = 'Loftissime · Acheter un bien atypique, étape par étape';
+const TITLE = 'Loftissime · Acheter un bien atypique, simplement';
 const DESCRIPTION =
   'Loftissime accompagne les acheteurs de biens atypiques : chaque mois, dans sa newsletter, des experts vous ouvrent les portes d’un bien atypique : la visite, le projet, le prix tout compris. Douze numéros par an, un thème par mois.';
 
@@ -27,7 +27,7 @@ const ORG_DESCRIPTION =
   'Loftissime accompagne les acheteurs de biens atypiques : lofts, ateliers d’artistes, derniers étages, péniches, biens à rénover. Il édite une newsletter mensuelle, douze numéros par an et un thème par mois, où un bien atypique est visité avec des professionnels (architecte, entrepreneur, courtier, notaire, négociateur), et des articles pour acheter en connaissance de cause. Loftissime n’est pas une agence et ne vend pas les biens.';
 
 // Aperçu de partage (WhatsApp, SMS, réseaux) : la signature et la promesse du site
-const SHARE_TITLE = 'Loftissime · Acheter un bien atypique, étape par étape';
+const SHARE_TITLE = 'Loftissime · Acheter un bien atypique, simplement';
 const SHARE_DESCRIPTION =
   'Chaque mois, nous vous ouvrons les portes d’un bien atypique : un bien à la une, ce qu’il coûte vraiment, et les questions à poser avant de signer.';
 

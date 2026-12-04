@@ -1,5 +1,4 @@
 import { Caveat } from 'next/font/google';
-import Link from 'next/link';
 import SiteHeader from '../SiteHeader';
 import Fusain, { type FusainKind } from '../equipe/Fusain';
 
@@ -23,12 +22,12 @@ const DIFFICILE = [
   'de trouver des professionnels sur qui vous appuyer.',
 ];
 
-const METIERS: [string, FusainKind][] = [
-  ['L’architecte', 'architecte'],
-  ['L’entrepreneur', 'entrepreneur'],
-  ['Le courtier', 'courtier'],
-  ['Le notaire', 'notaire'],
-  ['Le négociateur', 'negociateur'],
+// Les experts, avec ce que chacun apporte à l'acheteur
+const METIERS: [string, string, FusainKind][] = [
+  ['L’architecte d’intérieur', 'Vous aide à imaginer ce que le bien peut devenir.', 'architecte'],
+  ['L’entrepreneur', 'Chiffre les travaux et leur durée.', 'entrepreneur'],
+  ['Le courtier', 'Vous dit ce qu’une banque peut financer.', 'courtier'],
+  ['Le notaire', 'Lève les incertitudes avant votre offre.', 'notaire'],
 ];
 
 export default function QuiSommesNous() {
@@ -57,39 +56,26 @@ export default function QuiSommesNous() {
             ))}
           </ul>
           <p className="mt-10 md:mt-12">
-            <span className="inline-block whitespace-nowrap bg-[#F6CF4E] px-3 py-2 text-[2.5rem] leading-none text-[#1f1e1c] md:px-4 md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Nous sommes là.</span>
+            <a href="mailto:contact@loftissime.fr?subject=Mon%20projet%20d%E2%80%99achat" className="inline-block whitespace-nowrap bg-[#F6CF4E] px-5 py-3 text-[2.2rem] leading-none text-[#1f1e1c] md:px-7 md:py-4 md:text-[3.4rem] [@media(hover:hover)]:hover:bg-[#ffdf6b]" style={TITRE}>Nous contacter</a>
           </p>
         </div>
       </section>
 
-      {/* les gens de métier */}
+      {/* les experts, et ce que chacun apporte */}
       <section className="px-6 py-14 md:py-20" aria-labelledby="equipe">
         <div className={LARGEUR}>
-          <h2 id="equipe" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Avec des gens de métier</h2>
-          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-5 md:gap-x-5">
-            {METIERS.map(([nom, kind]) => (
+          <h2 id="equipe" className="max-w-4xl text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Des experts pour vous accompagner, étape par étape</h2>
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">
+            {METIERS.map(([nom, apport, kind]) => (
               <li key={kind}>
                 <span className="block overflow-hidden border-2 border-[#1f1e1c]">
                   <Fusain kind={kind} className="block w-full" />
                 </span>
-                <span className="mt-3 block text-xl" style={GRAS}>{nom}</span>
+                <span className="mt-3 block text-xl md:text-2xl" style={GRAS}>{nom}</span>
+                <span className="mt-1 block text-lg leading-snug text-[#4a4843]">{apport}</span>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* notre rôle, dit simplement */}
-      <section className="px-6 pb-14 md:pb-20">
-        <div className={`${LARGEUR} grid gap-x-16 gap-y-8 border-t-[3px] border-[#1f1e1c] pt-8 md:grid-cols-2`}>
-          <div>
-            <h2 className="text-[1.9rem] leading-none md:text-[2.3rem]" style={GRAS}>Nous ne vendons aucun bien</h2>
-            <p className="mt-4 text-xl leading-relaxed text-[#4a4843]">Loftissime n’est pas une agence. Chaque bien reste vendu par son propriétaire ou par son agence. Nous, nous sommes à vos côtés.</p>
-          </div>
-          <div>
-            <h2 className="text-[1.9rem] leading-none md:text-[2.3rem]" style={GRAS}>Votre adresse reste chez nous</h2>
-            <p className="mt-4 text-xl leading-relaxed text-[#4a4843]">Elle ne sert qu’à vous écrire.</p>
-          </div>
         </div>
       </section>
 

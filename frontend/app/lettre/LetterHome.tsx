@@ -124,7 +124,7 @@ export default async function LetterHome() {
       </svg>
 
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
-        <p className="text-lg font-semibold md:text-xl">Acheter un bien atypique, étape par étape</p>
+        <p className="text-lg font-semibold md:text-xl">Acheter un bien atypique, simplement</p>
         <h1 className="mt-3 text-[19vw] leading-[0.84] md:text-[10.5rem] lg:text-[14.5rem]" style={{ ...TITRE, fontStretch: '68%', letterSpacing: '-0.03em' }}>loftissime.</h1>
         <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">
           Une newsletter, douze thèmes, un par mois. En {mois} : {theme.nom}, {sujetCourt(slug).toLowerCase()}.
