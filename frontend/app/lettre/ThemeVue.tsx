@@ -83,7 +83,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
             </Link>
             {annonces.length > 0 && (
               <a href="#annonces" className="px-6 py-4 text-lg font-bold" style={{ backgroundColor: peau.encre, color: peau.papier }}>
-                {annonces.length} {annonces.length > 1 ? 'annonces' : 'annonce'} du moment
+                {annonces.length} {annonces.length > 1 ? 'biens' : 'bien'} à découvrir
               </a>
             )}
             {articles.length > 0 && (
@@ -97,7 +97,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
       {annonces.length > 0 && (
         <section id="annonces" className={`${BLOC} scroll-mt-20`} aria-labelledby="titre-annonces">
           <div className={LARGEUR}>
-            <h2 id="titre-annonces" className={H2} style={TITRE}>Les annonces du moment</h2>
+            <h2 id="titre-annonces" className={H2} style={TITRE}>Les biens à découvrir</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: peau.gris }}>
               Des biens repérés pour ce thème, que nous n’avons pas visités. Chaque lien mène à l’annonce d’origine.
               {maj ? ` Dernière mise à jour, le ${maj}.` : ''}
