@@ -88,7 +88,7 @@ export const EXPERTS: Record<Metier, Fiche> = {
     fusain: 'notaire',
     titre: 'Lever les incertitudes avant de vous engager.',
     moment: 'Vous êtes prêt à faire une offre, et il vous reste des questions sur le bien.',
-    reseau: 'Nos notaires sont triés sur le volet, pour leur connaissance des questions que pose un bien atypique : destination du local, copropriété, travaux non déclarés.',
+    reseau: 'Nos notaires sont triés sur le volet, pour leur connaissance des questions que pose un bien atypique : destination du bien, copropriété, travaux non déclarés.',
     apports: [
       ['Il fait le tour des points de vigilance', 'Ceux qui comptent pour ce bien-là.'],
       ['Il vous dit quoi demander au vendeur', 'Les pièces et les réponses à obtenir avant votre offre.'],
@@ -130,18 +130,14 @@ export default function Expert({ metier }: { metier: Metier }) {
             <div className="mt-9">
               <a href={ecrire} className="inline-block bg-[#F6CF4E] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">{f.bouton}</a>
             </div>
+            {/* le réseau, en une note sous le bouton plutôt qu'en bandeau séparé (demande d'Evrard) */}
+            <p className="mt-9 max-w-3xl border-l-4 border-[#F6CF4E] pl-4 text-lg leading-snug text-[#4a4843] md:text-xl">
+              <strong className="text-[#1f1e1c]">Un réseau trié sur le volet.</strong> {f.reseau.replace(/^Nos [^,]+ sont triés sur le volet, /, 'Nous les avons choisis ')}
+            </p>
           </div>
           <span className="hidden overflow-hidden border border-[#1f1e1c]/30 md:block">
             <Croquis kind={f.fusain} className="block w-full" />
           </span>
-        </div>
-      </section>
-
-      {/* le réseau : ce qui distingue ces experts */}
-      <section className="bg-white px-6 py-14 text-[#1f1e1c] md:py-20" aria-labelledby="reseau">
-        <div className={LARGEUR}>
-          <h2 id="reseau" className={H2} style={TITRE}>Un réseau trié sur le volet</h2>
-          <p className="mt-5 max-w-4xl text-[1.4rem] font-semibold leading-[1.25] md:text-[1.8rem]">{f.reseau}</p>
         </div>
       </section>
 

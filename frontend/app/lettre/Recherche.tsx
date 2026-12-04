@@ -192,7 +192,7 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
     <div id="recherche" className="scroll-mt-24">
       {etape === 'saisie' ? (
         <form onSubmit={suite} noValidate>
-          <label htmlFor="recherche-texte" className="sr-only">Décrivez le bien que vous cherchez</label>
+          <label htmlFor="recherche-texte" className="sr-only">Que cherchez-vous ?</label>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <div className="relative flex-1">
               <textarea
@@ -201,7 +201,7 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
                 value={texte}
                 maxLength={1500}
                 onChange={(e) => setTexte(e.target.value)}
-                placeholder="Décrivez le bien que vous cherchez"
+                placeholder="Je cherche un loft, un atelier, une maison d’architecte…"
                 className={`${champ} block resize-none ${dicteePossible ? 'pr-14' : ''}`}
               />
               {dicteePossible && (
@@ -219,7 +219,7 @@ export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; p
                 </button>
               )}
             </div>
-            <button type="submit" className={bouton}>Envoyer</button>
+            <button type="submit" className={`${bouton} whitespace-nowrap`}>Lancer ma recherche</button>
           </div>
           {ecoute && <p className="mt-2 text-base font-semibold" role="status">Je vous écoute. Touchez le micro pour arrêter.</p>}
           <p className="mt-3 text-base leading-relaxed">

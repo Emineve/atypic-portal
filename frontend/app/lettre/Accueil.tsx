@@ -108,7 +108,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
       {/* la promesse, puis le geste principal : décrire sa recherche, au clavier ou à la voix */}
       <Ouverture peau={peau} photo={essai || PHOTO_ACCUEIL} voile="bg-gradient-to-r from-black/70 via-black/50 to-black/35 md:to-black/15">
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
-        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Dites-nous ce que vous cherchez. Nous vous envoyons les biens qui correspondent et nos experts vous accompagnent jusqu’à la signature.</p>
+        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Décrivez le bien dont vous rêvez, en une phrase ou à voix haute. Nous le cherchons pour vous, et nos experts vous accompagnent jusqu’à la signature.</p>
         <div className="mt-8 max-w-2xl md:mt-10">
           <Recherche />
         </div>

@@ -88,7 +88,7 @@ export const FICHES: Record<Role, Fiche> = {
     fusain: 'notaire',
     etape: 5,
     titre: 'Avant de s’engager, il veut être sûr.',
-    accroche: 'Destination du local, règlement de copropriété, travaux non déclarés : un bien atypique pose des questions qu’un appartement classique ne pose pas. C’est là que nous vous présentons.',
+    accroche: 'Destination du bien, règlement de copropriété, travaux non déclarés : un bien atypique pose des questions qu’un appartement classique ne pose pas. C’est là que nous vous présentons.',
     moment: 'Il est prêt à faire une offre, et il lui reste des incertitudes sur le bien.',
     role: 'Vous faites le tour des points de vigilance avec lui, avant son offre.',
     demandes: [
