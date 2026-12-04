@@ -122,12 +122,12 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
       <section className="px-6 py-14 md:py-20" aria-labelledby="parcours" style={{ backgroundColor: '#ffffff', color: ENCRE }}>
         <div className={LARGEUR}>
           {/* la phrase d'Evrard ouvre la section, et chaque case la termine : la difficulté, puis l'expert qui y répond */}
-          <h2 id="parcours" className={`${H2} max-w-5xl`} style={TITRE}>Vous accompagner, parce que nous savons à quel point il est parfois difficile…</h2>
+          <h2 id="parcours" className={`${H2} max-w-5xl`} style={TITRE}>Vous accompagner, parce que nous savons qu’il est parfois difficile…</h2>
           <ol className="mt-8 grid border border-[#1f1e1c]/40 md:mt-10 md:grid-cols-5">
             {PARCOURS.map((e, i) => (
               <li key={e.quoi} className={`border-b border-[#1f1e1c]/40 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 ${i === 0 ? FAITE : ''}`}>
                 <a href={e.href} className="group flex h-full flex-col px-5 py-5 md:px-5 md:py-6 [@media(hover:hover)]:hover:bg-[#F6CF4E]">
-                  <span className="text-[1.35rem] leading-[1.12] md:min-h-[8rem] md:text-[1.4rem]" style={GRAS}>…{e.quoi}</span>
+                  <span className="text-[1.35rem] leading-[1.12] md:min-h-[5.6rem] md:text-[1.4rem]" style={GRAS}>…{e.quoi}</span>
                   <span className="mt-2 self-start text-base font-bold" style={{ backgroundImage: 'linear-gradient(transparent 55%, #F6CF4E 55%)' }}>{e.qui}</span>
                   <span className="mt-3 text-base leading-snug text-[#4a4843] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{e.apport}</span>
                   <span className={`mt-auto pt-4 text-base font-semibold underline decoration-1 underline-offset-4 ${i === 0 ? "[html[data-recherche=faite]_&]:hidden" : ''}`}>{e.lien}</span>

@@ -54,7 +54,7 @@ export default function QuiSommesNous() {
       {/* ce qui est difficile, puis la réponse */}
       <section className="bg-white px-6 py-14 text-[#1f1e1c] md:py-20">
         <div className={LARGEUR}>
-          <h2 className="max-w-3xl text-2xl font-semibold leading-tight md:text-3xl">Nous vous accompagnons parce que nous savons à quel point il est parfois difficile</h2>
+          <h2 className="max-w-3xl text-2xl font-semibold leading-tight md:text-3xl">Nous vous accompagnons parce que nous savons qu’il est parfois difficile</h2>
           <ul className="mt-8 border-t-2 border-[#1f1e1c] md:mt-10">
             {DIFFICILE.map((t) => (
               <li key={t} className="border-b border-[#1f1e1c]/25 py-4 text-[1.5rem] leading-[1.1] md:py-5 md:text-[1.9rem]" style={GRAS}>{t}</li>
