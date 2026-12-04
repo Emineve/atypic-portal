@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import SiteHeader from '../SiteHeader';
-import Fusain, { type FusainKind } from '../equipe/Fusain';
+import Croquis, { type CroquisKind } from '../experts/Croquis';
 
 // La présentation de Loftissime à un futur partenaire, écrite pour son métier : architecte d'intérieur, entrepreneur,
 // courtier, notaire. Refaite le 4 décembre 2026 sur le nouveau positionnement : Loftissime accompagne l'acheteur d'un
@@ -14,7 +14,7 @@ export type Role = 'architecte' | 'entrepreneur' | 'courtier' | 'notaire';
 type Fiche = {
   metier: string; // « architecte d'intérieur »
   court: string; // « l'architecte d'intérieur », pour le parcours
-  fusain: FusainKind;
+  fusain: CroquisKind;
   etape: number; // sa place dans le parcours de l'acheteur (de 1 à 5)
   titre: string;
   accroche: string;
@@ -148,8 +148,8 @@ export default function Presentation({ role }: { role: Role }) {
               <a href={contact(f.metier)} className="inline-block bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Parlons-en</a>
             </div>
           </div>
-          <span className="hidden overflow-hidden border-[3px] border-[#1f1e1c] bg-[#faf7f0] md:block">
-            <Fusain kind={f.fusain} className="block w-full" />
+          <span className="hidden overflow-hidden border-[3px] border-[#1f1e1c] md:block">
+            <Croquis kind={f.fusain} className="block w-full" />
           </span>
         </div>
       </section>

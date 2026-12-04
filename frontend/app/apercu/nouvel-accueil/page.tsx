@@ -188,8 +188,10 @@ export default async function ApercuNouvelAccueil() {
               <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Participer à la masterclass</Link>
             </div>
           </div>
-          <ol className="border-t-[3px] border-[#1f1e1c]">
-            {LECONS.map(([nom, texte], n) => (
+          {/* la première leçon est visible, les six autres se déplient (demande d'Evrard) */}
+          <div>
+            <ol className="border-t-[3px] border-[#1f1e1c]">
+              {LECONS.slice(0, 1).map(([nom, texte], n) => (
               <li key={nom} className="grid grid-cols-[2rem_1fr] gap-x-2 border-b border-[#1f1e1c]/40 py-3.5">
                 <span className="text-[1.5rem] leading-none" style={GRAS}>{n + 1}</span>
                 <span>
@@ -197,8 +199,26 @@ export default async function ApercuNouvelAccueil() {
                   <span className="mt-1 block text-lg leading-snug">{texte}</span>
                 </span>
               </li>
-            ))}
-          </ol>
+              ))}
+            </ol>
+            <details className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 border-b border-[#1f1e1c]/40 py-4 text-lg font-bold group-open:hidden [&::-webkit-details-marker]:hidden">
+                <span>Voir les six autres leçons</span>
+                <span aria-hidden="true" className="text-2xl leading-none">+</span>
+              </summary>
+              <ol start={2}>
+                {LECONS.slice(1).map(([nom, texte], n) => (
+                <li key={nom} className="grid grid-cols-[2rem_1fr] gap-x-2 border-b border-[#1f1e1c]/40 py-3.5">
+                <span className="text-[1.5rem] leading-none" style={GRAS}>{n + 2}</span>
+                <span>
+                  <span className="block text-[1.35rem] leading-tight" style={GRAS}>{nom}</span>
+                  <span className="mt-1 block text-lg leading-snug">{texte}</span>
+                </span>
+              </li>
+                ))}
+              </ol>
+            </details>
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import SiteHeader from '../SiteHeader';
-import Fusain, { type FusainKind } from '../equipe/Fusain';
+import Croquis, { type CroquisKind } from './Croquis';
 
 // Une page par métier, écrite pour l'acheteur (4 décembre 2026) : ce que l'expert fait pour lui, à quel moment
 // le solliciter, comment cela se passe. L'accueil y renvoie depuis chaque difficulté.
@@ -11,7 +11,7 @@ export type Metier = 'architecte' | 'entrepreneur' | 'courtier' | 'notaire';
 
 type Fiche = {
   nom: string; // « Nos architectes d'intérieur »
-  fusain: FusainKind;
+  fusain: CroquisKind;
   titre: string;
   moment: string; // la situation de l'acheteur
   reseau: string; // ce qui distingue ceux du réseau
@@ -130,8 +130,8 @@ export default function Expert({ metier }: { metier: Metier }) {
               <a href={ecrire} className="inline-block bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">{f.bouton}</a>
             </div>
           </div>
-          <span className="hidden overflow-hidden border-[3px] border-[#1f1e1c] bg-[#faf7f0] md:block">
-            <Fusain kind={f.fusain} className="block w-full" />
+          <span className="hidden overflow-hidden border-[3px] border-[#1f1e1c] md:block">
+            <Croquis kind={f.fusain} className="block w-full" />
           </span>
         </div>
       </section>

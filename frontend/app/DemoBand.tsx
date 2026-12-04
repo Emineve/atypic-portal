@@ -9,12 +9,8 @@ export const DEMO_MODE = true;
 export default function DemoBand() {
   const mode = useSiteMode();
   if (!DEMO_MODE) return null;
-  if (mode === 'lettre')
-    return (
-      <div className="overflow-hidden whitespace-nowrap bg-stone-900 px-4 py-2.5 text-center text-xs leading-none tracking-[0.1em] text-stone-100 md:text-[13px] md:tracking-[0.14em] print:hidden">
-        Site en préparation <span aria-hidden="true">|</span> Premier numéro en janvier
-      </div>
-    );
+  // En mode lettre, le bandeau « Site en préparation » est retiré à la demande d'Evrard (4 décembre 2026) ; le site reste hors moteurs de recherche.
+  if (mode === 'lettre') return null;
   return (
     <div className="overflow-hidden whitespace-nowrap bg-stone-900 px-4 py-2.5 text-center text-xs leading-none tracking-[0.1em] text-stone-100 md:text-[13px] md:tracking-[0.14em] print:hidden">
       {/* Sur téléphone, une seule ligne courte ; la version complète à partir de la tablette */}

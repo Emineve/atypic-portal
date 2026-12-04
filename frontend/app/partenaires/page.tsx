@@ -1,5 +1,5 @@
 import SiteHeader from '../SiteHeader';
-import Fusain from '../equipe/Fusain';
+import Croquis from '../experts/Croquis';
 import { FICHES, GRAS, PARCOURS, TITRE, contact, type Role } from './Presentation';
 
 // L'entrée des présentations aux partenaires, refaite le 4 décembre 2026 : ce que fait Loftissime pour l'acheteur,
@@ -55,8 +55,8 @@ export default function Partenaires() {
               return (
                 <li key={role} className="flex">
                   <a href={`/partenaires/${role}`} className="group flex w-full flex-col border-[3px] border-[#1f1e1c] bg-white">
-                    <span className="block overflow-hidden border-b-[3px] border-[#1f1e1c] bg-[#faf7f0]">
-                      <Fusain kind={f.fusain} className="block w-full" />
+                    <span className="block overflow-hidden border-b-[3px] border-[#1f1e1c]">
+                      <Croquis kind={f.fusain} className="block w-full" />
                     </span>
                     <span className="flex flex-1 flex-col p-5">
                       <span className="text-[1.6rem] leading-tight" style={GRAS}>{f.court}</span>

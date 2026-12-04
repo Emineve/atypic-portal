@@ -1,6 +1,6 @@
 import { Caveat } from 'next/font/google';
 import SiteHeader from '../SiteHeader';
-import Fusain, { type FusainKind } from '../equipe/Fusain';
+import Croquis, { type CroquisKind } from '../experts/Croquis';
 
 // « Qui sommes-nous ? » en mode lettre, refaite sur le texte d'Evrard du 3 décembre 2026 :
 // des spécialistes de l'immobilier atypique depuis quinze ans, qui aiment ces biens, savent ce qui est difficile
@@ -23,7 +23,7 @@ const DIFFICILE = [
 ];
 
 // Les experts, avec ce que chacun apporte à l'acheteur
-const METIERS: [string, string, FusainKind][] = [
+const METIERS: [string, string, CroquisKind][] = [
   ['L’architecte d’intérieur', 'Vous aide à imaginer ce que le bien peut devenir.', 'architecte'],
   ['L’entrepreneur', 'Chiffre les travaux et leur durée.', 'entrepreneur'],
   ['Le courtier', 'Vous dit ce qu’une banque peut financer.', 'courtier'],
@@ -70,7 +70,7 @@ export default function QuiSommesNous() {
             {METIERS.map(([nom, apport, kind]) => (
               <li key={kind}>
                 <span className="block overflow-hidden border-2 border-[#1f1e1c]">
-                  <Fusain kind={kind} className="block w-full" />
+                  <Croquis kind={kind} className="block w-full" />
                 </span>
                 <span className="mt-3 block text-xl md:text-2xl" style={GRAS}>{nom}</span>
                 <span className="mt-1 block text-lg leading-snug text-[#4a4843]">{apport}</span>
