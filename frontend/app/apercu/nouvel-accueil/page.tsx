@@ -194,8 +194,14 @@ export default async function ApercuNouvelAccueil() {
                       {a.accrocheDetail && <span className="mt-0.5 text-xl leading-tight text-[#4a4843]">{a.accrocheDetail}</span>}
                       <span className="mt-3 text-base text-[#4a4843]">{[a.lieu, a.surface].filter(Boolean).join(', ')}</span>
                       {a.agence && a.agence.trim().toLowerCase() !== 'particulier' && <span className="text-base text-[#4a4843]">Chez {a.agence}</span>}
-                      <span className="mt-auto pt-5 text-[1.5rem] leading-none" style={{ ...GRAS, wordSpacing: '0.12em' }}>{a.prix || 'Prix sur demande'}</span>
-                      <span className="mt-3 text-base font-semibold underline decoration-1 underline-offset-4 [@media(hover:hover)]:group-hover:decoration-2">Voir l’annonce</span>
+                      {/* le prix à gauche, la sortie vers le site de l'agence à droite */}
+                      <span className="mt-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pt-5">
+                        <span className="text-[1.5rem] leading-none" style={{ ...GRAS, wordSpacing: '0.12em' }}>{a.prix || 'Prix sur demande'}</span>
+                        <span className="inline-flex items-center gap-1.5 text-base font-semibold underline decoration-1 underline-offset-4 [@media(hover:hover)]:group-hover:decoration-2">
+                          Voir l’annonce
+                          <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12L12 4M6 4h6v6" /></svg>
+                        </span>
+                      </span>
                     </span>
                   </a>
                 </li>
@@ -231,7 +237,7 @@ export default async function ApercuNouvelAccueil() {
             </ol>
             <details className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 border-b border-[#1f1e1c]/40 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
-                <span className="group-open:hidden">Voir les deux derniers thèmes</span>
+                <span className="group-open:hidden">Voir tous les thèmes</span>
                 <span className="hidden group-open:inline">Replier</span>
                 <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
                 <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">−</span>

@@ -14,13 +14,15 @@ import { getSupabase } from '../../lib/supabase';
 const EXEMPLES = [
   'Nous sommes une famille avec trois enfants en bas âge et nous cherchons une maison d’architecte avec jardin, à l’ouest de Paris.',
   'Couple sans enfant, amoureux des belles pierres, nous cherchons un ancien atelier ou un loft dans Paris, à rénover s’il le faut.',
-  'Je recherche un bien atypique d’environ 120 m², lumineux, proche des commerces et d’un métro.',
 ];
 
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 
-// Après la première phrase, quatre questions de relance, une à la fois. On répond en écrivant ou en dictant,
-// et on peut passer chacune : rien n'est obligatoire. Les réponses partent avec la recherche.
+// L'e-mail d'abord (pour ne perdre personne en route, demande d'Evrard) : la recherche est enregistrée dès qu'il est donné.
+// Ensuite seulement, quatre questions de relance, une à la fois. On répond en écrivant ou en dictant, et on peut passer
+// chacune. Les réponses complètent la recherche déjà enregistrée (fonction preciser_recherche).
+// Avec la prop « preciser » (l'identifiant d'une recherche), le bloc commence directement aux questions : c'est la page
+// vers laquelle un lien d'e-mail pourra renvoyer.
 const QUESTIONS: { court: string; question: string; exemple: string }[] = [
   { court: 'Budget', question: 'Quel est votre budget, travaux compris ?', exemple: 'Autour de 900 000 €' },
   { court: 'Secteur', question: 'Dans quels quartiers ou quelles villes ?', exemple: 'Paris 10e, 11e, ou Montreuil' },
@@ -28,18 +30,20 @@ const QUESTIONS: { court: string; question: string; exemple: string }[] = [
   { court: 'Délai', question: 'Quand aimeriez-vous acheter ?', exemple: 'Dans les six mois' },
 ];
 
-type Etape = 'saisie' | 'questions' | 'email' | 'envoi' | 'fait' | 'erreur';
+type Etape = 'saisie' | 'email' | 'envoi' | 'questions' | 'fait' | 'erreur';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Dictee = any;
 
-export default function Recherche({ whatsapp }: { whatsapp?: string }) {
+export default function Recherche({ whatsapp, preciser }: { whatsapp?: string; preciser?: string }) {
   const [texte, setTexte] = useState('');
   const [reponses, setReponses] = useState<string[]>(QUESTIONS.map(() => ''));
   const [q, setQ] = useState(0);
   const [email, setEmail] = useState('');
   const [accord, setAccord] = useState(false);
-  const [etape, setEtape] = useState<Etape>('saisie');
+  const [etape, setEtape] = useState<Etape>(preciser ? 'questions' : 'saisie');
+  const [id, setId] = useState<string | null>(preciser || null);
+  const [precise, setPrecise] = useState(false);
   const [message, setMessage] = useState('');
   const [dicteePossible, setDicteePossible] = useState(false);
   const [ecoute, setEcoute] = useState(false);
@@ -104,27 +108,37 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
       return;
     }
     setMessage('');
-    setQ(0);
-    setEtape('questions');
+    setEtape('email');
   }
 
   function repondre(i: number, v: string) {
     setReponses((r) => r.map((x, n) => (n === i ? v : x)));
   }
 
-  // Question suivante, ou l'e-mail après la dernière ; « Passer » efface la réponse en cours
-  function avancer(e: React.FormEvent | null, passer = false) {
+  // Question suivante ; après la dernière, les réponses données complètent la recherche déjà enregistrée
+  async function avancer(e: React.FormEvent | null, passer = false) {
     e?.preventDefault();
     if (ecoute) dictee.current?.stop();
-    if (passer) repondre(q, '');
+    const r = reponses.map((x, n) => (n === q && passer ? '' : x));
+    if (passer) setReponses(r);
     setMessage('');
-    if (q < QUESTIONS.length - 1) setQ(q + 1);
-    else setEtape('email');
+    if (q < QUESTIONS.length - 1) {
+      setQ(q + 1);
+      return;
+    }
+    const lignes = QUESTIONS.map((x, i) => (r[i].trim() ? `${x.court} : ${r[i].trim()}` : '')).filter(Boolean);
+    if (lignes.length && id) {
+      try {
+        const { data, error } = await getSupabase().rpc('preciser_recherche', { p_id: id, p_precisions: lignes.join('\n') });
+        if (error || data !== true) throw new Error('refus');
+        setPrecise(true);
+      } catch {
+        setMessage('Vos précisions n’ont pas pu être enregistrées. Réessayez dans un instant.');
+        return;
+      }
+    }
+    setEtape('fait');
   }
-
-  // Ce qui part : la phrase de départ, puis les réponses données
-  const precisions = QUESTIONS.map((x, i) => (reponses[i].trim() ? `${x.court} : ${reponses[i].trim()}` : '')).filter(Boolean);
-  const complet = [texte.trim(), ...precisions].join('\n').slice(0, 1500);
 
   async function envoyer(e: React.FormEvent) {
     e.preventDefault();
@@ -139,9 +153,11 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
     setMessage('');
     setEtape('envoi');
     try {
-      const { data, error } = await getSupabase().rpc('enregistrer_recherche', { p_email: email.trim(), p_texte: complet, p_consent: true, p_source: 'accueil' });
-      if (error || data !== true) throw new Error('refus');
-      setEtape('fait');
+      const { data, error } = await getSupabase().rpc('enregistrer_recherche_id', { p_email: email.trim(), p_texte: texte.trim(), p_consent: true, p_source: 'accueil' });
+      if (error || typeof data !== 'string') throw new Error('refus');
+      setId(data);
+      setQ(0);
+      setEtape('questions');
     } catch {
       setEtape('erreur');
       setMessage('Votre recherche n’a pas pu être enregistrée. Réessayez dans un instant.');
@@ -155,8 +171,12 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
   if (etape === 'fait')
     return (
       <div id="recherche" className="scroll-mt-24 border-l-4 border-[#F6CF4E] pl-4" role="status">
-        <p className="text-2xl md:text-[1.7rem]" style={GRAS}>C’est noté.</p>
-        <p className="mt-2 text-lg leading-relaxed">Nous avons bien reçu votre recherche. Vous recevrez régulièrement, à l’adresse {email.trim()}, les biens qui lui correspondent.</p>
+        <p className="text-2xl md:text-[1.7rem]" style={GRAS}>{precise ? 'Merci, c’est précisé.' : 'C’est noté.'}</p>
+        <p className="mt-2 text-lg leading-relaxed">
+          {email.trim()
+            ? `Vous recevrez régulièrement, à l’adresse ${email.trim()}, les biens qui correspondent à votre recherche.`
+            : 'Vous recevrez régulièrement les biens qui correspondent à votre recherche.'}
+        </p>
       </div>
     );
 
@@ -212,11 +232,12 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
         </form>
       ) : etape === 'questions' ? (
         <form onSubmit={avancer} noValidate>
-          <p className="border-l-4 border-[#F6CF4E] pl-4 text-base leading-relaxed">
-            « {texte.trim()} »{' '}
-            <button type="button" onClick={() => { setEtape('saisie'); setMessage(''); }} className={petit}>Modifier</button>
-          </p>
-          <p className="mt-4 text-base">Pour affiner, question {q + 1} sur {QUESTIONS.length}</p>
+          {email.trim() ? (
+            <p className="border-l-4 border-[#F6CF4E] pl-4 text-lg leading-relaxed" role="status">
+              <strong>C’est noté.</strong> Vous recevrez régulièrement, à l’adresse {email.trim()}, les biens qui correspondent à votre recherche.
+            </p>
+          ) : null}
+          <p className="mt-4 text-base">Pour nous aider à mieux chercher, question {q + 1} sur {QUESTIONS.length}</p>
           <label htmlFor="recherche-question" className="mt-1 block text-2xl leading-tight md:text-[1.7rem]" style={GRAS}>{QUESTIONS[q].question}</label>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <div className="relative flex-1">
@@ -256,11 +277,10 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
         </form>
       ) : (
         <form onSubmit={envoyer} noValidate>
-          <div className="border-l-4 border-[#F6CF4E] pl-4 text-lg leading-relaxed">
-            <p>« {texte.trim()} »</p>
-            {precisions.length > 0 && <p className="text-base">{precisions.join(' ; ')}</p>}
-            <button type="button" onClick={() => { setQ(0); setEtape('questions'); setMessage(''); }} className={`text-base ${petit}`}>Modifier</button>
-          </div>
+          <p className="border-l-4 border-[#F6CF4E] pl-4 text-lg leading-relaxed">
+            « {texte.trim()} »{' '}
+            <button type="button" onClick={() => { setEtape('saisie'); setMessage(''); }} className={`text-base ${petit}`}>Modifier</button>
+          </p>
           <label htmlFor="recherche-email" className="mt-4 block text-lg font-bold">Où vous envoyer les biens{' '}? *</label>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <input
