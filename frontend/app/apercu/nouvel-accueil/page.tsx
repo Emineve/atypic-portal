@@ -29,7 +29,8 @@ export const metadata = {
 const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
 const LARGEUR = 'mx-auto max-w-6xl';
-const H2 = 'text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]';
+// des titres de section plus petits et moins serrés qu'ailleurs sur le site : Evrard trouvait la page dure (4 décembre 2026)
+const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
 
 const ENCRE = '#1f1e1c';
 const JAUNE = '#F6CF4E';
@@ -115,36 +116,47 @@ export default async function ApercuNouvelAccueil() {
       {/* la proposition de valeur : chaque difficulté, et l'expert qui y répond ; on peut le solliciter à tout moment */}
       <section className="px-6 py-14 md:py-20" aria-labelledby="difficile" style={{ backgroundColor: '#ffffff', color: ENCRE }}>
         <div className={LARGEUR}>
-          <h2 id="difficile" className="max-w-4xl text-2xl font-semibold leading-tight md:text-3xl">Nous vous accompagnons parce que nous savons à quel point il est parfois difficile</h2>
-          <ul className="mt-8 border-t-[3px] border-[#1f1e1c] md:mt-10">
+          {/* deux colonnes : la phrase en grand à gauche (elle reste en vue pendant qu'on lit), les cinq réponses à droite */}
+          <div className="grid gap-x-16 gap-y-8 md:grid-cols-[0.9fr_1.1fr]">
+          <div className="self-start md:sticky md:top-28">
+            <h2 id="difficile" className="text-[2.3rem] leading-[1] md:text-[3.4rem]" style={TITRE}>
+              Nous vous accompagnons parce que nous savons à quel point il est parfois difficile
+            </h2>
+            <p className="mt-6 hidden max-w-md border-l-4 border-[#F6CF4E] pl-4 text-xl font-semibold leading-snug md:block">
+              Un réseau d’experts triés sur le volet, qui connaissent parfaitement l’immobilier atypique.
+            </p>
+          </div>
+          <ul className="border-t-2 border-[#1f1e1c]">
             {DIFFICILE.map((d) => (
               <li key={d.qui} className="border-b border-[#1f1e1c]/25">
                 {/* la difficulté et l'expert restent visibles ; le détail se déplie (demande d'Evrard, pour raccourcir la page) */}
                 <details className="group">
-                  <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 md:grid-cols-[1.1fr_1fr_auto] md:gap-x-12 md:py-6 [&::-webkit-details-marker]:hidden">
-                    <span className="text-[1.6rem] leading-[1.08] md:text-[2.2rem]" style={GRAS}>{d.quoi}</span>
-                    <span className="col-start-1 row-start-2 justify-self-start bg-[#F6CF4E] px-2.5 py-0.5 text-xl md:col-start-2 md:row-start-1 md:text-2xl" style={GRAS}>{d.qui}</span>
-                    <span aria-hidden="true" className="col-start-2 row-span-2 row-start-1 self-center text-4xl leading-none md:col-start-3 md:row-span-1">
+                  <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-6 py-5 md:py-6 [&::-webkit-details-marker]:hidden">
+                    <span>
+                      <span className="block text-[1.5rem] leading-[1.1] md:text-[1.9rem]" style={GRAS}>{d.quoi}</span>
+                      {/* l'expert, passé au surligneur jaune */}
+                      <span className="mt-2 inline text-lg font-bold md:text-xl" style={{ backgroundImage: 'linear-gradient(transparent 55%, #F6CF4E 55%)' }}>{d.qui}</span>
+                    </span>
+                    <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center border border-[#1f1e1c]/50 text-2xl leading-none group-open:bg-[#F6CF4E]">
                       <span className="group-open:hidden">+</span>
                       <span className="hidden group-open:inline">−</span>
                     </span>
                   </summary>
-                  <div className="grid gap-x-12 pb-6 md:grid-cols-[1.1fr_1fr_auto] md:pb-8">
-                    <div className="md:col-start-2">
-                      <p className="text-lg leading-snug text-[#4a4843] md:text-xl">{d.apport}</p>
-                      <a href={d.href} className="mt-3 inline-block text-lg font-semibold underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">{d.lien}</a>
-                    </div>
+                  <div className="pb-6 pr-16 md:pb-8">
+                    <p className="text-lg leading-snug text-[#4a4843] md:text-xl">{d.apport}</p>
+                    <a href={d.href} className="mt-3 inline-block text-lg font-semibold underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">{d.lien}</a>
                   </div>
                 </details>
               </li>
             ))}
           </ul>
-          <p className="mt-10 max-w-4xl text-2xl font-semibold leading-tight md:mt-12 md:text-3xl">
+          </div>
+          <p className="mt-10 text-2xl font-semibold leading-tight md:hidden">
             Un réseau d’experts triés sur le volet, qui connaissent parfaitement l’immobilier atypique.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-10">
-            <p className={H2} style={TITRE}>Nous sommes là.</p>
-            <a href={sujet('Mon projet d’achat')} className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE] [@media(hover:hover)]:hover:bg-[#3a3835]">Nous contacter</a>
+            <p className={`${H2} whitespace-nowrap`} style={TITRE}>Nous sommes là.</p>
+            <a href={sujet('Mon projet d’achat')} className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#F6CF4E]">Nous contacter</a>
           </div>
         </div>
       </section>
@@ -158,15 +170,15 @@ export default async function ApercuNouvelAccueil() {
                 <h2 id="a-vendre" className={H2} style={TITRE}>Nos coups de cœur du moment</h2>
                 <p className="mt-4 max-w-2xl text-2xl font-semibold leading-tight md:text-3xl">{maj ? `Mis à jour le ${maj}.` : 'Trois biens atypiques, parmi ceux que nous suivons.'}</p>
               </div>
-              <Link href="/annonces" className="bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Voir toutes les annonces</Link>
+              <Link href="/annonces" className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Voir toutes les annonces</Link>
             </div>
             {/* les vignettes au croquis de l'ancienne lettre (choix d'Evrard) : le dessin sur papier quadrillé, la mesure en titre, puis le lieu et le prix */}
             <ul className="mt-10 grid gap-5 md:grid-cols-3">
               {une.map((a) => (
                 <li key={a.url} className="flex">
-                  <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex w-full flex-col border-2 border-[#1f1e1c] bg-white">
+                  <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="group flex w-full flex-col border border-[#1f1e1c]/30 bg-white">
                     <span
-                      className="flex aspect-[3/2] items-center justify-center border-b-2 border-[#1f1e1c] bg-white"
+                      className="flex aspect-[3/2] items-center justify-center border-b border-[#1f1e1c]/30 bg-white"
                       style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 23px, rgba(31,30,28,0.07) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(31,30,28,0.07) 23px 24px)' }}
                     >
                       {a.croquis && a.croquis !== 'aucun' ? (
@@ -197,16 +209,16 @@ export default async function ApercuNouvelAccueil() {
       <section className="px-6 py-14 md:py-20" aria-labelledby="masterclass" style={{ backgroundColor: JAUNE, color: ENCRE }}>
         <div className={`${LARGEUR} grid gap-x-16 gap-y-10 md:grid-cols-[1fr_1fr]`}>
           <div>
-            <h2 id="masterclass" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>La masterclass</h2>
+            <h2 id="masterclass" className={H2} style={TITRE}>La masterclass</h2>
             <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Prenez tout de suite les bons réflexes.</p>
             <p className="mt-4 max-w-xl text-xl leading-snug md:text-[1.45rem]">Sept thèmes abordés par nos experts, pour que l’immobilier atypique n’ait plus de secret pour vous.</p>
             <div className="mt-8">
-              <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Participer à la masterclass</Link>
+              <Link href="/recevoir" className="inline-block border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Participer à la masterclass</Link>
             </div>
           </div>
           {/* les cinq premiers thèmes sont visibles, les deux derniers se déplient et se replient (demande d'Evrard) */}
           <div>
-            <ol className="border-t-[3px] border-[#1f1e1c]">
+            <ol className="border-t-2 border-[#1f1e1c]">
               {LECONS.slice(0, 5).map(([nom, texte], n) => (
               <li key={nom} className="grid grid-cols-[2rem_1fr] gap-x-2 border-b border-[#1f1e1c]/40 py-3.5">
                 <span className="text-[1.5rem] leading-none" style={GRAS}>{n + 1}</span>
@@ -244,13 +256,13 @@ export default async function ApercuNouvelAccueil() {
       <section className="px-6 py-14 md:py-20" aria-labelledby="newsletter">
         <div className={`${LARGEUR} grid gap-x-16 gap-y-8 md:grid-cols-[1fr_1fr]`}>
           <div>
-            <h2 id="newsletter" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>La newsletter</h2>
+            <h2 id="newsletter" className={H2} style={TITRE}>La newsletter</h2>
             <p className="mt-5 text-[1.5rem] leading-[1.14] md:mt-7 md:text-[1.9rem]" style={GRAS}>Chaque mois, un thème et un bien visité avec nos experts.</p>
           </div>
           <div className="md:pt-3">
             <p className="text-xl leading-snug md:text-[1.45rem]">En janvier, un loft à rénover intégralement.</p>
             <div className="mt-7">
-              <Link href="/recevoir" className="inline-block bg-[#1f1e1c] px-6 py-4 text-lg font-extrabold text-[#F4F2EE] md:text-xl">Recevoir la newsletter</Link>
+              <Link href="/recevoir" className="inline-block border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Recevoir la newsletter</Link>
             </div>
             <details className="group mt-8 border-t-2 border-[#1f1e1c]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
@@ -277,7 +289,7 @@ export default async function ApercuNouvelAccueil() {
       <section className="px-6 pb-20 pt-4 md:pb-28" aria-labelledby="questions">
         <div className={LARGEUR}>
           <h2 id="questions" className={H2} style={TITRE}>Vos questions fréquentes</h2>
-          <div className="mt-8 max-w-4xl border-t-[3px] border-[#1f1e1c]">
+          <div className="mt-8 max-w-4xl border-t-2 border-[#1f1e1c]">
             {QUESTIONS.map(([q, r]) => (
               <details key={q} className="group border-b border-[#1f1e1c]">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.4rem] leading-tight md:text-[1.7rem] [&::-webkit-details-marker]:hidden" style={GRAS}>
