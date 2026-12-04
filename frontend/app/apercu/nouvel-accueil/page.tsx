@@ -113,26 +113,26 @@ export default async function ApercuNouvelAccueil() {
       </Ouverture>
 
       {/* la proposition de valeur : chaque difficulté, et l'expert qui y répond ; on peut le solliciter à tout moment */}
-      <section className="px-6 py-14 md:py-20" aria-labelledby="difficile" style={{ backgroundColor: ENCRE, color: '#f4f2ee' }}>
+      <section className="px-6 py-14 md:py-20" aria-labelledby="difficile" style={{ backgroundColor: '#ffffff', color: ENCRE }}>
         <div className={LARGEUR}>
           <h2 id="difficile" className="max-w-4xl text-2xl font-semibold leading-tight md:text-3xl">Nous vous accompagnons parce que nous savons à quel point il est parfois difficile</h2>
-          <ul className="mt-8 border-t-[3px] border-[#F6CF4E] md:mt-10">
+          <ul className="mt-8 border-t-[3px] border-[#1f1e1c] md:mt-10">
             {DIFFICILE.map((d) => (
-              <li key={d.qui} className="border-b border-[#c8c5be]/50">
+              <li key={d.qui} className="border-b border-[#1f1e1c]/25">
                 {/* la difficulté et l'expert restent visibles ; le détail se déplie (demande d'Evrard, pour raccourcir la page) */}
                 <details className="group">
                   <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 md:grid-cols-[1.1fr_1fr_auto] md:gap-x-12 md:py-6 [&::-webkit-details-marker]:hidden">
                     <span className="text-[1.6rem] leading-[1.08] md:text-[2.2rem]" style={GRAS}>{d.quoi}</span>
-                    <span className="col-start-1 row-start-2 text-xl md:col-start-2 md:row-start-1 md:text-2xl" style={{ ...GRAS, color: JAUNE }}>{d.qui}</span>
-                    <span aria-hidden="true" className="col-start-2 row-span-2 row-start-1 self-center text-4xl leading-none text-[#F6CF4E] md:col-start-3 md:row-span-1">
+                    <span className="col-start-1 row-start-2 justify-self-start bg-[#F6CF4E] px-2.5 py-0.5 text-xl md:col-start-2 md:row-start-1 md:text-2xl" style={GRAS}>{d.qui}</span>
+                    <span aria-hidden="true" className="col-start-2 row-span-2 row-start-1 self-center text-4xl leading-none md:col-start-3 md:row-span-1">
                       <span className="group-open:hidden">+</span>
                       <span className="hidden group-open:inline">−</span>
                     </span>
                   </summary>
                   <div className="grid gap-x-12 pb-6 md:grid-cols-[1.1fr_1fr_auto] md:pb-8">
                     <div className="md:col-start-2">
-                      <p className="text-lg leading-snug text-[#c8c5be] md:text-xl">{d.apport}</p>
-                      <a href={d.href} className="mt-3 inline-block text-lg font-semibold underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:text-[#F6CF4E]">{d.lien}</a>
+                      <p className="text-lg leading-snug text-[#4a4843] md:text-xl">{d.apport}</p>
+                      <a href={d.href} className="mt-3 inline-block text-lg font-semibold underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">{d.lien}</a>
                     </div>
                   </div>
                 </details>
@@ -144,7 +144,7 @@ export default async function ApercuNouvelAccueil() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-10">
             <p className={H2} style={TITRE}>Nous sommes là.</p>
-            <a href={sujet('Mon projet d’achat')} className="bg-[#F6CF4E] px-7 py-5 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Nous contacter</a>
+            <a href={sujet('Mon projet d’achat')} className="bg-[#1f1e1c] px-7 py-5 text-xl font-extrabold text-[#F4F2EE] [@media(hover:hover)]:hover:bg-[#3a3835]">Nous contacter</a>
           </div>
         </div>
       </section>
