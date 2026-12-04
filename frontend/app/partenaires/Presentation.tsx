@@ -141,7 +141,7 @@ export default function Presentation({ role }: { role: Role }) {
         <div className={`${LARGEUR} grid items-end gap-x-12 gap-y-8 md:grid-cols-[1fr_15rem]`}>
           <div>
             <p className="text-xl font-semibold md:text-2xl">
-              <Link href="/partenaires" className="underline decoration-2 underline-offset-4">Partenaires</Link>, {f.metier}
+              <Link href="/partenaires" className="underline decoration-2 underline-offset-4">Experts</Link>, {f.metier}
             </p>
             <h1 className="mt-4 text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>{f.titre}</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">{f.accroche}</p>

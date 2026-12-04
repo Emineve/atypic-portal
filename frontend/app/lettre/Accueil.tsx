@@ -37,11 +37,11 @@ const CONTACT = 'mailto:contact@loftissime.fr';
 const FAITE = "[html[data-recherche=faite]_&]:pointer-events-none [html[data-recherche=faite]_&]:opacity-40";
 
 const PARCOURS: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
-  { quoi: 'Trouver le bien', qui: 'Loftissime', apport: 'Vous décrivez votre recherche, nous vous envoyons les biens qui correspondent.', lien: 'Décrire ma recherche', href: '#recherche' },
-  { quoi: 'L’imaginer', qui: 'L’architecte d’intérieur', apport: 'Il vous aide à voir ce que le bien peut devenir.', lien: 'Voir', href: '/experts/architecte' },
-  { quoi: 'Chiffrer les travaux', qui: 'L’entrepreneur', apport: 'Un ordre de prix et une durée de travaux.', lien: 'Voir', href: '/experts/entrepreneur' },
-  { quoi: 'Le financer', qui: 'Le courtier', apport: 'Ce qu’une banque peut vous prêter, travaux compris.', lien: 'Voir', href: '/experts/courtier' },
-  { quoi: 'Lever les incertitudes', qui: 'Le notaire', apport: 'Le tour des points de vigilance, avant votre offre.', lien: 'Voir', href: '/experts/notaire' },
+  { quoi: 'de trouver un bien qui vous correspond', qui: 'Loftissime', apport: 'Vous décrivez votre recherche, nous vous envoyons les biens qui correspondent.', lien: 'Décrire ma recherche', href: '#recherche' },
+  { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir', qui: 'L’architecte d’intérieur', apport: 'Il vous aide à voir ce que le bien peut devenir.', lien: 'Voir', href: '/experts/architecte' },
+  { quoi: 'de chiffrer les travaux', qui: 'L’entrepreneur', apport: 'Un ordre de prix et une durée de travaux.', lien: 'Voir', href: '/experts/entrepreneur' },
+  { quoi: 'de savoir comment le financer', qui: 'Le courtier', apport: 'Ce qu’une banque peut vous prêter, travaux compris.', lien: 'Voir', href: '/experts/courtier' },
+  { quoi: 'de lever les incertitudes avant de vous engager', qui: 'Le notaire', apport: 'Le tour des points de vigilance, avant votre offre.', lien: 'Voir', href: '/experts/notaire' },
 ];
 
 // Les questions fréquentes, réécrites pour le nouveau positionnement
@@ -121,18 +121,13 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
           le parcours des pages partenaires remplace le texte à lire). Chaque case mène à la page de l'expert. */}
       <section className="px-6 py-14 md:py-20" aria-labelledby="parcours" style={{ backgroundColor: '#ffffff', color: ENCRE }}>
         <div className={LARGEUR}>
-          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
-            <h2 id="parcours" className={H2} style={TITRE}>Cinq étapes, un expert à chacune</h2>
-            <p className="max-w-xl text-lg leading-snug text-[#4a4843] md:text-xl">Nous vous accompagnons d’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, connaissent parfaitement l’immobilier atypique.</p>
-          </div>
+          {/* la phrase d'Evrard ouvre la section, et chaque case la termine : la difficulté, puis l'expert qui y répond */}
+          <h2 id="parcours" className={`${H2} max-w-5xl`} style={TITRE}>Nous vous accompagnons parce que nous savons à quel point il est parfois difficile…</h2>
           <ol className="mt-8 grid border border-[#1f1e1c]/40 md:mt-10 md:grid-cols-5">
             {PARCOURS.map((e, i) => (
               <li key={e.quoi} className={`border-b border-[#1f1e1c]/40 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 ${i === 0 ? FAITE : ''}`}>
                 <a href={e.href} className="group flex h-full flex-col px-5 py-5 md:px-5 md:py-6 [@media(hover:hover)]:hover:bg-[#F6CF4E]">
-                  <span className="flex items-baseline gap-3 md:block">
-                    <span className="text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
-                    <span className="text-[1.4rem] leading-tight md:mt-3 md:block md:text-[1.5rem]" style={GRAS}>{e.quoi}</span>
-                  </span>
+                  <span className="text-[1.35rem] leading-[1.12] md:min-h-[8rem] md:text-[1.4rem]" style={GRAS}>…{e.quoi}</span>
                   <span className="mt-2 self-start text-base font-bold" style={{ backgroundImage: 'linear-gradient(transparent 55%, #F6CF4E 55%)' }}>{e.qui}</span>
                   <span className="mt-3 text-base leading-snug text-[#4a4843] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{e.apport}</span>
                   <span className={`mt-auto pt-4 text-base font-semibold underline decoration-1 underline-offset-4 ${i === 0 ? "[html[data-recherche=faite]_&]:hidden" : ''}`}>{e.lien}</span>
@@ -141,6 +136,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
               </li>
             ))}
           </ol>
+          <p className="mt-6 max-w-3xl text-lg leading-snug text-[#4a4843] md:text-xl">Nous vous accompagnons d’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, connaissent parfaitement l’immobilier atypique.</p>
         </div>
       </section>
 

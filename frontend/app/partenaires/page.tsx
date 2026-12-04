@@ -5,7 +5,7 @@ import { FICHES, GRAS, PARCOURS, TITRE, contact, type Role } from './Presentatio
 // L'entrée des présentations aux partenaires, refaite le 4 décembre 2026 : ce que fait Loftissime pour l'acheteur,
 // le parcours en cinq étapes, puis une carte par métier (architecte d'intérieur, entrepreneur, courtier, notaire).
 export const metadata = {
-  title: 'Partenaires · Loftissime',
+  title: 'Experts · Loftissime',
   description: 'Architecte d’intérieur, entrepreneur du bâtiment, courtier, notaire : accompagnez avec Loftissime ceux qui achètent un bien atypique.',
   alternates: { canonical: '/partenaires' },
 };
@@ -21,7 +21,7 @@ export default function Partenaires() {
 
       <section className="px-6 pb-14 pt-12 md:pb-20 md:pt-20">
         <div className={LARGEUR}>
-          <p className="text-xl font-semibold md:text-2xl">Partenaires</p>
+          <p className="text-xl font-semibold md:text-2xl">Experts</p>
           <h1 className="mt-4 max-w-5xl text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>Accompagnez avec nous ceux qui achètent un bien atypique.</h1>
           <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">
             Un loft, un ancien atelier, une péniche, un bien à rénover : l’acheteur a besoin d’un expert à chaque étape. Loftissime les réunit en un réseau trié sur le volet, et vous présente au moment où il a besoin de vous.

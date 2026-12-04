@@ -50,6 +50,14 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
   const [dicteePossible, setDicteePossible] = useState(false);
   const [ecoute, setEcoute] = useState(false);
   const dictee = useRef<Dictee>(null);
+  // le champ de la recherche grandit avec le texte, sans barre de défilement (il était laid en s'agrandissant)
+  const zone = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const el = zone.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight + 4}px`;
+  });
   const avant = useRef(''); // le texte déjà saisi au moment où la dictée commence
 
   // La dictée n'existe pas dans tous les navigateurs : le micro ne s'affiche que là où elle marche
@@ -231,17 +239,18 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
       {etape === 'saisie' ? (
         <form onSubmit={suite} noValidate>
           <label htmlFor="recherche-texte" className="sr-only">Que cherchez-vous ?</label>
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
             <div className="relative flex-1">
               <textarea
                 id="recherche-texte"
                 autoFocus={Boolean(repli)}
-                rows={texte.length > 110 ? 3 : texte.length > 50 ? 2 : 1}
+                ref={zone}
+                rows={1}
                 value={texte}
                 maxLength={1500}
                 onChange={(e) => setTexte(e.target.value)}
                 placeholder="Je cherche un loft, un atelier…"
-                className={`${champ} block resize-none ${dicteePossible ? 'pr-14' : ''}`}
+                className={`${champ} block resize-none overflow-hidden ${dicteePossible ? 'pr-14' : ''}`}
               />
               {dicteePossible && (
                 <button
@@ -258,7 +267,7 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
                 </button>
               )}
             </div>
-            <button type="submit" className={`${bouton} whitespace-nowrap`}>Lancer ma recherche</button>
+            <button type="submit" className={`${bouton} whitespace-nowrap sm:py-[0.9rem]`}>Lancer ma recherche</button>
           </div>
           {ecoute && <p className="mt-2 text-base font-semibold" role="status">Je vous écoute. Touchez le micro pour arrêter.</p>}
           <p className="mt-3 text-base leading-relaxed">
