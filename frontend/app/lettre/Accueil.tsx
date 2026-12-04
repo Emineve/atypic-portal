@@ -141,7 +141,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
               </li>
             ))}
           </ol>
-          <p className="mt-6 max-w-3xl text-lg leading-snug text-[#4a4843] md:text-xl">D’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, connaissent l’immobilier atypique. <a href="/contact" className="font-semibold text-[#1f1e1c] underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Contactez gratuitement nos experts.</a></p>
+          <p className="mt-6 max-w-3xl text-lg leading-snug text-[#4a4843] md:text-xl">D’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, connaissent l’immobilier atypique. <a href="/contact" className="font-semibold text-[#1f1e1c] underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:decoration-[#F6CF4E]">Contactez nos experts.</a></p>
         </div>
       </section>
 
