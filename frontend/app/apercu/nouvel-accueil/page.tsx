@@ -97,7 +97,7 @@ export default function ApercuNouvelAccueil() {
 
       {/* la promesse sur la photo du thème, puis le sommaire des trois rendez-vous : trois liens qui descendent au bon panneau */}
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
-        <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Vous souhaitez acheter un bien atypique ?</h1>
+        <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Nous vous accompagnons pour trouver le bien, l’imaginer, chiffrer les travaux et signer. Nous sommes à vos côtés à chaque étape, avec nos experts.</p>
         <div className="mt-9 md:mt-11">
           <Link href="/apercu/demarrer" className="inline-block bg-[#F6CF4E] px-8 py-5 text-xl font-extrabold text-[#1f1e1c] md:text-2xl [@media(hover:hover)]:hover:bg-[#ffdf6b]">Commencer gratuitement</Link>
