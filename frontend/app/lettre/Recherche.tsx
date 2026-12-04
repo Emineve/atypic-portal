@@ -12,9 +12,9 @@ import { getSupabase } from '../../lib/supabase';
 
 // Des exemples courts, cités en ligne sous le champ : on en touche un pour le reprendre
 const EXEMPLES = [
-  'Une famille avec trois enfants en bas âge, une maison avec jardin près de Paris',
-  'Un couple amoureux des belles pierres, dans l’Ouest parisien',
-  'Un bien atypique d’environ 120 m², proche des commerces',
+  'Nous sommes une famille avec trois enfants en bas âge et nous cherchons une maison d’architecte avec jardin, à l’ouest de Paris.',
+  'Couple sans enfant, amoureux des belles pierres, nous cherchons un ancien atelier ou un loft dans Paris, à rénover s’il le faut.',
+  'Je recherche un bien atypique d’environ 120 m², lumineux, proche des commerces et d’un métro.',
 ];
 
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
@@ -164,12 +164,9 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
           </div>
           {ecoute && <p className="mt-2 text-base font-semibold" role="status">Je vous écoute. Touchez le micro pour arrêter.</p>}
           <p className="mt-3 text-base leading-relaxed">
-            Par exemple{' '}:{' '}
-            {EXEMPLES.map((ex, i) => (
-              <span key={ex}>
-                <button type="button" onClick={() => { setTexte(ex); setMessage(''); }} className={`inline text-left ${petit}`}>{ex.charAt(0).toLowerCase() + ex.slice(1)}</button>
-                {i < EXEMPLES.length - 1 ? ' ; ' : '.'}
-              </span>
+            Par exemple :
+            {EXEMPLES.map((ex) => (
+              <button key={ex} type="button" onClick={() => { setTexte(ex); setMessage(''); }} className="mt-1.5 block text-left italic underline decoration-1 underline-offset-4 hover:decoration-2">« {ex} »</button>
             ))}
           </p>
           <p className="mt-1 text-base leading-relaxed">
@@ -178,7 +175,7 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
                 Vous préférez parler{' '}? <a href={`https://wa.me/${whatsapp}`} className={petit}>Envoyez-nous un vocal sur WhatsApp</a>.
               </>
             ) : (
-              <>Vous préférez parler{' '}? Bientôt, vous pourrez aussi nous envoyer un vocal sur WhatsApp.</>
+              <>Bientôt, vous pourrez aussi nous envoyer un vocal sur WhatsApp.</>
             )}
           </p>
         </form>
