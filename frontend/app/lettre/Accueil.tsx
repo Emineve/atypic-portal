@@ -122,7 +122,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
       <section className="px-6 py-14 md:py-20" aria-labelledby="parcours" style={{ backgroundColor: '#ffffff', color: ENCRE }}>
         <div className={LARGEUR}>
           {/* la phrase d'Evrard ouvre la section, et chaque case la termine : la difficulté, puis l'expert qui y répond */}
-          <h2 id="parcours" className={`${H2} max-w-5xl`} style={TITRE}>Vous accompagner, parce que nous savons qu’il est parfois difficile…</h2>
+          <h2 id="parcours" className={`${H2} max-w-5xl scroll-mt-28`} style={TITRE}>Vous accompagner, parce que nous savons qu’il est parfois difficile…</h2>
           <ol className="mt-8 grid border border-[#1f1e1c]/40 md:mt-10 md:grid-cols-5">
             {PARCOURS.map((e, i) => (
               <li key={e.quoi} className={`border-b border-[#1f1e1c]/40 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 ${i === 0 ? FAITE : ''}`}>
@@ -131,7 +131,12 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
                   <span className="mt-2 self-start text-base font-bold" style={{ backgroundImage: 'linear-gradient(transparent 55%, #F6CF4E 55%)' }}>{e.qui}</span>
                   <span className="mt-3 text-base leading-snug text-[#4a4843] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{e.apport}</span>
                   <span className={`mt-auto pt-4 text-base font-semibold underline decoration-1 underline-offset-4 ${i === 0 ? "[html[data-recherche=faite]_&]:hidden" : ''}`}>{e.lien}</span>
-                  {i === 0 && <span className="mt-auto hidden pt-4 text-base font-semibold [html[data-recherche=faite]_&]:block">Recherche envoyée</span>}
+                  {i === 0 && (
+                    <span className="mt-auto hidden items-center gap-2 pt-4 text-base font-semibold [html[data-recherche=faite]_&]:flex">
+                      <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5l3.2 3.2L13 5" /></svg>
+                      Recherche envoyée
+                    </span>
+                  )}
                 </a>
               </li>
             ))}
@@ -146,7 +151,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
           <div className={LARGEUR}>
             <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
               <div className="min-w-0 flex-[1_1_30rem]">
-                <h2 id="a-vendre" className={H2} style={TITRE}>Nos coups de cœur du moment</h2>
+                <h2 id="a-vendre" className={`${H2} scroll-mt-28`} style={TITRE}>Nos coups de cœur du moment</h2>
                 <p className="mt-2 max-w-2xl text-base text-[#4a4843]">{maj ? `Mis à jour le ${maj}.` : 'Trois biens atypiques, parmi ceux que nous suivons.'}</p>
               </div>
               <Link href="/annonces" className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Voir toutes les annonces</Link>

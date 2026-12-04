@@ -128,6 +128,18 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
     }
   }
 
+  // À chaque changement d'étape (e-mail, questions, confirmation), le bloc revient sous l'en-tête :
+  // sans cela, sur mobile, la confirmation se retrouvait à moitié cachée (retour d'Evrard, 4 décembre 2026).
+  const premiere = useRef(true);
+  useEffect(() => {
+    if (premiere.current) {
+      premiere.current = false;
+      return;
+    }
+    if (etape === 'envoi' || etape === 'erreur') return;
+    document.getElementById('recherche')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [etape, q]);
+
   // un lien « Décrire ma recherche » (#recherche) ouvre le champ
   useEffect(() => {
     if (!repli) return;
@@ -217,19 +229,28 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
 
   if (etape === 'fait')
     return (
-      <div id="recherche" className="scroll-mt-24 border-l-4 border-[#F6CF4E] pl-4" role="status">
-        <p className="text-2xl md:text-[1.7rem]" style={GRAS}>{precise ? 'Merci, c’est précisé.' : 'C’est noté.'}</p>
-        <p className="mt-2 text-lg leading-relaxed">
-          {email.trim()
-            ? `Vous recevrez régulièrement, à l’adresse ${email.trim()}, les biens qui correspondent à votre recherche.`
-            : 'Vous recevrez régulièrement les biens qui correspondent à votre recherche.'}
-        </p>
+      <div id="recherche" className="scroll-mt-28 md:scroll-mt-32" role="status">
+        <div className="border-l-4 border-[#F6CF4E] pl-4">
+          <p className="text-2xl md:text-[1.7rem]" style={GRAS}>{precise ? 'Merci, c’est précisé.' : 'C’est noté.'}</p>
+          <p className="mt-2 text-lg leading-relaxed">
+            {email.trim()
+              ? `Vous recevrez régulièrement, à l’adresse ${email.trim()}, les biens qui correspondent à votre recherche.`
+              : 'Vous recevrez régulièrement les biens qui correspondent à votre recherche.'}
+          </p>
+        </div>
+        {/* la suite : ne pas laisser le visiteur sans rien à faire */}
+        {repli && (
+          <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
+            <a href="#a-vendre" className={petit}>Voir nos coups de cœur du moment</a>
+            <a href="#parcours" className={petit}>Découvrir nos experts</a>
+          </p>
+        )}
       </div>
     );
 
   if (!ouvert)
     return (
-      <div id="recherche" className="scroll-mt-24">
+      <div id="recherche" className="scroll-mt-28 md:scroll-mt-32">
         <button type="button" onClick={() => setOuvert(true)} className="group inline-flex items-center gap-3 bg-[#F6CF4E] px-8 py-4 text-xl font-extrabold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">
           Je me lance
           <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5 transition-transform [@media(hover:hover)]:group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
@@ -238,7 +259,7 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
     );
 
   return (
-    <div id="recherche" className="scroll-mt-24">
+    <div id="recherche" className="scroll-mt-28 md:scroll-mt-32">
       {etape === 'saisie' ? (
         <form onSubmit={suite} noValidate>
           <label htmlFor="recherche-texte" className="sr-only">Que cherchez-vous ?</label>
