@@ -14,6 +14,21 @@ type C = { p: string; credit: string };
 const U = (p: string, w = 1200, q = 75) => `https://images.unsplash.com/${p}?w=${w}&q=${q}&auto=format&fit=crop`;
 
 const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photos: C[] }[] = [
+  // pour l'ouverture du nouvel accueil : des intérieurs clairs et habités, dans l'esprit de « Parpaing D » qu'Evrard a aimé (4 décembre 2026)
+  { slug: 'accueil-clair', nom: 'Accueil', mois: 'nouvel accueil', vise: 'un intérieur clair et habité, dans l’esprit de Parpaing D', photos: [
+    { p: 'photo-1722942116102-0226bc5f5962', credit: 'Lisa Anna' },
+    { p: 'photo-1721742121300-12f6e5e160d6', credit: 'Lisa Anna' },
+    { p: 'photo-1721614666054-c6b614d443b8', credit: 'Lisa Anna' },
+    { p: 'photo-1723640587099-5ca8edb55d21', credit: 'Alex Tyson' },
+    { p: 'photo-1723257129578-a41a852d18ce', credit: 'Alex Tyson' },
+    { p: 'photo-1723257126205-4129ab13eff1', credit: 'Alex Tyson' },
+    { p: 'photo-1722348670841-06992f8f2011', credit: 'Alex Tyson' },
+    { p: 'photo-1721614462174-45441eb700f1', credit: 'Alex Tyson' },
+    { p: 'photo-1783628500870-d5380cf2fa5e', credit: 'Clay Banks' },
+    { p: 'photo-1704428381312-0579346a779c', credit: 'Suzanne Rushton' },
+    { p: 'photo-1704428381412-f748f49eb9a6', credit: 'Suzanne Rushton' },
+    { p: 'photo-1668438712649-ffd85f756de5', credit: 'Lotus Design N Print' },
+  ] },
   { slug: 'verriere', nom: 'Verrière', mois: 'mars', vise: 'la même verrière d’atelier que l’ancienne F, mais dans un loft habité (C est déjà prise)', photos: [
     { p: 'photo-1783990349147-906f62b882c1', credit: '' },
     { p: 'photo-1617817643768-8855fc457e3a', credit: '' },
@@ -135,7 +150,7 @@ export default function ApercuPhotos() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={U(c.p, 560, 55)} alt="" loading="lazy" decoding="async" width={560} height={420} className="absolute inset-0 h-full w-full object-cover" />
                     <div aria-hidden className="absolute inset-0 bg-black/40" />
-                    <span className="absolute left-0 top-0 bg-[#F6CF4E] px-3 py-1 text-2xl font-extrabold text-[#1f1e1c]">{'ABCDEFG'[i]}</span>
+                    <span className="absolute left-0 top-0 bg-[#F6CF4E] px-3 py-1 text-2xl font-extrabold text-[#1f1e1c]">{'ABCDEFGHIJKLMNOP'[i]}</span>
                     <p className="relative p-4 text-4xl leading-none md:text-5xl" style={TITRE}>{t.nom}</p>
                   </div>
                   <figcaption className="mt-1.5 text-sm text-white/60">
