@@ -122,7 +122,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
       <section className="px-6 py-14 md:py-20" aria-labelledby="parcours" style={{ backgroundColor: '#ffffff', color: ENCRE }}>
         <div className={LARGEUR}>
           {/* la phrase d'Evrard ouvre la section, et chaque case la termine : la difficulté, puis l'expert qui y répond */}
-          <h2 id="parcours" className={`${H2} max-w-5xl`} style={TITRE}>Nous vous accompagnons parce que nous savons à quel point il est parfois difficile…</h2>
+          <h2 id="parcours" className={`${H2} max-w-5xl`} style={TITRE}>Vous accompagner, parce que nous savons à quel point il est parfois difficile…</h2>
           <ol className="mt-8 grid border border-[#1f1e1c]/40 md:mt-10 md:grid-cols-5">
             {PARCOURS.map((e, i) => (
               <li key={e.quoi} className={`border-b border-[#1f1e1c]/40 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 ${i === 0 ? FAITE : ''}`}>
@@ -136,7 +136,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
               </li>
             ))}
           </ol>
-          <p className="mt-6 max-w-3xl text-lg leading-snug text-[#4a4843] md:text-xl">Nous vous accompagnons d’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, connaissent parfaitement l’immobilier atypique.</p>
+          <p className="mt-6 max-w-3xl text-lg leading-snug text-[#4a4843] md:text-xl">D’un bout à l’autre, ou seulement à l’étape où vous en avez besoin. Nos experts, triés sur le volet, connaissent parfaitement l’immobilier atypique.</p>
         </div>
       </section>
 
