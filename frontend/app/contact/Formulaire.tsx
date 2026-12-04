@@ -26,6 +26,7 @@ export default function Formulaire({ sujet }: { sujet?: string }) {
   const [nom, setNom] = useState('');
   const [email, setEmail] = useState('');
   const [texte, setTexte] = useState('');
+  const [fichiers, setFichiers] = useState<File[]>([]);
   const [accord, setAccord] = useState(false);
   const [etat, setEtat] = useState<'saisie' | 'envoi' | 'fait'>('saisie');
   const [message, setMessage] = useState('');
@@ -39,13 +40,26 @@ export default function Formulaire({ sujet }: { sujet?: string }) {
     setMessage('');
     setEtat('envoi');
     try {
+      // les pièces jointes partent d'abord dans le rangement du site ; le message porte ensuite leurs liens
+      const pieces: string[] = [];
+      if (fichiers.length) {
+        const dossier = crypto.randomUUID();
+        const rangement = getSupabase().storage.from('contact');
+        for (const f of fichiers) {
+          const nom = f.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(-100) || 'fichier';
+          const chemin = `${dossier}/${nom}`;
+          const { error: echec } = await rangement.upload(chemin, f, { contentType: f.type });
+          if (echec) throw new Error('fichier');
+          pieces.push(rangement.getPublicUrl(chemin).data.publicUrl);
+        }
+      }
       const libelle = SUJETS.find(([k]) => k === choix)?.[1] || choix;
-      const { data, error } = await getSupabase().rpc('envoyer_contact', { p_email: email.trim(), p_nom: nom.trim(), p_sujet: libelle, p_message: texte.trim(), p_consent: true });
+      const { data, error } = await getSupabase().rpc('envoyer_contact', { p_email: email.trim(), p_nom: nom.trim(), p_sujet: libelle, p_message: texte.trim(), p_consent: true, p_pieces: pieces });
       if (error || data !== true) throw new Error('refus');
       setEtat('fait');
-    } catch {
+    } catch (e) {
       setEtat('saisie');
-      setMessage('Votre message n’a pas pu être envoyé. Réessayez dans un instant.');
+      setMessage(e instanceof Error && e.message === 'fichier' ? 'Un fichier n’a pas pu être joint. Vérifiez son format (photo ou PDF) et sa taille (10 Mo au plus).' : 'Votre message n’a pas pu être envoyé. Réessayez dans un instant.');
     }
   }
 
@@ -75,6 +89,26 @@ export default function Formulaire({ sujet }: { sujet?: string }) {
       </fieldset>
       <label htmlFor="contact-message" className="mt-7 block text-xl font-bold">Votre message *</label>
       <textarea id="contact-message" rows={5} maxLength={3000} value={texte} onChange={(e) => setTexte(e.target.value)} className={`${champ} mt-2 block`} />
+      {/* des photos ou des PDF à joindre : un plan, une annonce, un devis (cinq fichiers, 10 Mo chacun) */}
+      <div className="mt-5">
+        <label htmlFor="contact-fichiers" className="block text-lg font-bold">Joindre des photos ou des PDF</label>
+        <input
+          id="contact-fichiers"
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"
+          onChange={(e) => {
+            const choisis = Array.from(e.target.files || []);
+            const trop = choisis.find((f) => f.size > 10 * 1024 * 1024);
+            setMessage(trop ? `« ${trop.name} » dépasse 10 Mo.` : choisis.length > 5 ? 'Cinq fichiers au plus : seuls les cinq premiers seront joints.' : '');
+            setFichiers(choisis.filter((f) => f.size <= 10 * 1024 * 1024).slice(0, 5));
+          }}
+          className="mt-2 block w-full text-base file:mr-4 file:cursor-pointer file:border file:border-[#1f1e1c]/50 file:bg-white file:px-4 file:py-2.5 file:text-base file:font-semibold file:text-[#1f1e1c]"
+        />
+        <p className="mt-1.5 text-base text-[#4a4843]">
+          {fichiers.length ? fichiers.map((f) => f.name).join(', ') : 'Un plan, une annonce, un devis. Cinq fichiers au plus, 10 Mo chacun.'}
+        </p>
+      </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-nom" className="block text-lg font-bold">Votre nom</label>

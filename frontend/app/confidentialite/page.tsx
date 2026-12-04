@@ -44,7 +44,7 @@ export default function Page() {
         </li>
         <li>
           <strong>Formulaire de contact</strong> : votre adresse e-mail, votre nom si vous l’indiquez, l’objet de votre demande et votre
-          message. Finalité : vous répondre. Base légale : votre consentement.
+          message, et les fichiers que vous choisissez de joindre. Finalité : vous répondre. Base légale : votre consentement.
         </li>
         <li>
           <strong>Liens de la newsletter</strong> : nous comptons le nombre de clics par rubrique dans chaque numéro. Ce comptage est global :
