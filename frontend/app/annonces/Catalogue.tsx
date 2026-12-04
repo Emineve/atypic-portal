@@ -78,7 +78,7 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
   return (
     <>
       {/* les filtres */}
-      <section aria-label="Filtrer les annonces" className="border-b-[3px] px-6 pb-10 pt-12 md:pt-16" style={{ borderColor: ENCRE }}>
+      <section aria-label="Filtrer les annonces" className="px-6 pb-2 pt-12 md:pt-16">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
             <fieldset>
