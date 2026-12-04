@@ -102,6 +102,24 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
     }
   }
 
+  // Une fois la recherche envoyée, la page le sait (attribut sur <html>, gardé d'une visite à l'autre) :
+  // l'étape 1 du parcours de l'accueil se grise.
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem('loftissime-recherche') === 'faite') document.documentElement.dataset.recherche = 'faite';
+    } catch {
+      // pas de stockage : l'étape reste simplement active
+    }
+  }, []);
+  function marquerFaite() {
+    document.documentElement.dataset.recherche = 'faite';
+    try {
+      window.localStorage.setItem('loftissime-recherche', 'faite');
+    } catch {
+      // sans stockage, l'étape se grise pour cette visite seulement
+    }
+  }
+
   // un lien « Décrire ma recherche » (#recherche) ouvre le champ
   useEffect(() => {
     if (!repli) return;
@@ -176,6 +194,7 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
       const { data, error } = await getSupabase().rpc('enregistrer_recherche_id', { p_email: email.trim(), p_texte: texte.trim(), p_consent: true, p_source: 'accueil' });
       if (error || typeof data !== 'string') throw new Error('refus');
       setId(data);
+      marquerFaite();
       setQ(0);
       setEtape('questions');
     } catch {

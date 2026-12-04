@@ -33,6 +33,9 @@ const CONTACT = 'mailto:contact@loftissime.fr';
 
 // Ce qui est difficile pour un acheteur, et qui y répond. Le texte de gauche est celui d'Evrard ; à droite, l'apport de chacun.
 // Le parcours d'un achat atypique : cinq étapes, et l'expert de chacune. Une ligne suffit par étape.
+// Quand le visiteur a envoyé sa recherche (attribut posé sur <html> par le bloc Recherche), l'étape 1 se grise
+const FAITE = "[html[data-recherche=faite]_&]:pointer-events-none [html[data-recherche=faite]_&]:opacity-40";
+
 const PARCOURS: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
   { quoi: 'Trouver le bien', qui: 'Loftissime', apport: 'Vous décrivez votre recherche, nous vous envoyons les biens qui correspondent.', lien: 'Décrire ma recherche', href: '#recherche' },
   { quoi: 'L’imaginer', qui: 'L’architecte d’intérieur', apport: 'Il vous aide à voir ce que le bien peut devenir.', lien: 'Voir', href: '/experts/architecte' },
@@ -124,7 +127,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
           </div>
           <ol className="mt-8 grid border border-[#1f1e1c]/40 md:mt-10 md:grid-cols-5">
             {PARCOURS.map((e, i) => (
-              <li key={e.quoi} className="border-b border-[#1f1e1c]/40 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
+              <li key={e.quoi} className={`border-b border-[#1f1e1c]/40 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 ${i === 0 ? FAITE : ''}`}>
                 <a href={e.href} className="group flex h-full flex-col px-5 py-5 md:px-5 md:py-6 [@media(hover:hover)]:hover:bg-[#F6CF4E]">
                   <span className="flex items-baseline gap-3 md:block">
                     <span className="text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
@@ -132,7 +135,8 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
                   </span>
                   <span className="mt-2 self-start text-base font-bold" style={{ backgroundImage: 'linear-gradient(transparent 55%, #F6CF4E 55%)' }}>{e.qui}</span>
                   <span className="mt-3 text-base leading-snug text-[#4a4843] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{e.apport}</span>
-                  <span className="mt-auto pt-4 text-base font-semibold underline decoration-1 underline-offset-4">{e.lien}</span>
+                  <span className={`mt-auto pt-4 text-base font-semibold underline decoration-1 underline-offset-4 ${i === 0 ? "[html[data-recherche=faite]_&]:hidden" : ''}`}>{e.lien}</span>
+                  {i === 0 && <span className="mt-auto hidden pt-4 text-base font-semibold [html[data-recherche=faite]_&]:block">Recherche envoyée</span>}
                 </a>
               </li>
             ))}
