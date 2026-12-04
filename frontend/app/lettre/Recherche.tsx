@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getSupabase } from '../../lib/supabase';
 
 // La recherche de l'accueil : l'acheteur décrit le bien qu'il cherche avec ses mots, au clavier ou à la voix
-// (dictée du navigateur, quand il la propose), puis laisse son e-mail pour recevoir les biens qui lui ressemblent.
+// (dictée du navigateur, quand il la propose), puis laisse son e-mail pour recevoir les biens qui lui correspondent.
 // Le bloc est volontairement discret (une ligne, pas de carte blanche) : Loftissime n'est pas un portail d'annonces
 // (demande d'Evrard, 4 décembre 2026). Des exemples à toucher montrent ce qu'on peut écrire. La demande est enregistrée par la fonction
 // enregistrer_recherche de la base, qui prévient aussi l'administrateur.
@@ -125,7 +125,7 @@ export default function Recherche({ whatsapp }: { whatsapp?: string }) {
     return (
       <div id="recherche" className="scroll-mt-24 border-l-4 border-[#F6CF4E] pl-4" role="status">
         <p className="text-2xl md:text-[1.7rem]" style={GRAS}>C’est noté.</p>
-        <p className="mt-2 text-lg leading-relaxed">Nous avons bien reçu votre recherche. Vous recevrez régulièrement, à l’adresse {email.trim()}, les biens qui lui ressemblent.</p>
+        <p className="mt-2 text-lg leading-relaxed">Nous avons bien reçu votre recherche. Vous recevrez régulièrement, à l’adresse {email.trim()}, les biens qui lui correspondent.</p>
       </div>
     );
 

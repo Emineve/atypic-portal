@@ -118,13 +118,24 @@ export default async function ApercuNouvelAccueil() {
           <h2 id="difficile" className="max-w-4xl text-2xl font-semibold leading-tight md:text-3xl">Nous vous accompagnons parce que nous savons à quel point il est parfois difficile</h2>
           <ul className="mt-8 border-t-[3px] border-[#F6CF4E] md:mt-10">
             {DIFFICILE.map((d) => (
-              <li key={d.qui} className="grid gap-x-12 gap-y-3 border-b border-[#c8c5be]/50 py-6 md:grid-cols-[1.1fr_1fr] md:py-8">
-                <p className="text-[1.7rem] leading-[1.08] md:text-[2.4rem]" style={GRAS}>{d.quoi}</p>
-                <div>
-                  <p className="text-xl md:text-2xl" style={{ ...GRAS, color: JAUNE }}>{d.qui}</p>
-                  <p className="mt-1 text-lg leading-snug text-[#c8c5be] md:text-xl">{d.apport}</p>
-                  <a href={d.href} className="mt-3 inline-block text-lg font-semibold underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:text-[#F6CF4E]">{d.lien}</a>
-                </div>
+              <li key={d.qui} className="border-b border-[#c8c5be]/50">
+                {/* la difficulté et l'expert restent visibles ; le détail se déplie (demande d'Evrard, pour raccourcir la page) */}
+                <details className="group">
+                  <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 md:grid-cols-[1.1fr_1fr_auto] md:gap-x-12 md:py-6 [&::-webkit-details-marker]:hidden">
+                    <span className="text-[1.6rem] leading-[1.08] md:text-[2.2rem]" style={GRAS}>{d.quoi}</span>
+                    <span className="col-start-1 row-start-2 text-xl md:col-start-2 md:row-start-1 md:text-2xl" style={{ ...GRAS, color: JAUNE }}>{d.qui}</span>
+                    <span aria-hidden="true" className="col-start-2 row-span-2 row-start-1 self-center text-4xl leading-none text-[#F6CF4E] md:col-start-3 md:row-span-1">
+                      <span className="group-open:hidden">+</span>
+                      <span className="hidden group-open:inline">−</span>
+                    </span>
+                  </summary>
+                  <div className="grid gap-x-12 pb-6 md:grid-cols-[1.1fr_1fr_auto] md:pb-8">
+                    <div className="md:col-start-2">
+                      <p className="text-lg leading-snug text-[#c8c5be] md:text-xl">{d.apport}</p>
+                      <a href={d.href} className="mt-3 inline-block text-lg font-semibold underline decoration-2 underline-offset-4 [@media(hover:hover)]:hover:text-[#F6CF4E]">{d.lien}</a>
+                    </div>
+                  </div>
+                </details>
               </li>
             ))}
           </ul>
