@@ -15,6 +15,7 @@ export const KINDS: [string, string][] = [
   ['etage', 'Étage'],
   ['fabrique', 'Ancien lieu de travail'],
   ['maison', 'Maison sur plusieurs niveaux, dans une cour'],
+  ['terrasse', 'Terrasse d’un ancien lieu de travail'],
   ['triplex', 'Duplex ou triplex avec terrasses, en haut d’un immeuble'],
   ['aucun', 'Sans dessin'],
 ];
@@ -292,6 +293,36 @@ function Triplex({ n }: { n: number }) {
   );
 }
 
+// Un ancien atelier aux toits en sheds, sur deux niveaux, et sa terrasse cotée
+function Terrasse({ m2, cote = true }: { m2: number; cote?: boolean }) {
+  const y0 = 150;
+  const mur = y0 - 72;
+  const xt = 118;
+  const xf = 188;
+  return (
+    <>
+      <path d={`M16 ${y0}V${mur}l34 -24v24l34 -24v24l34 -24V${y0}Z`} fill="#fff" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <g stroke={INK} strokeWidth={1}>
+        <path d={`M24 ${mur}l26 -18M58 ${mur}l26 -18M92 ${mur}l26 -18`} />
+        <path d={`M16 ${y0 - 36}H${xt - 30}`} />
+        <path d={`M${xt - 30} ${y0 - 36}v-10M${xt - 30} ${y0 - 46}H${xt - 46}`} />
+      </g>
+      {/* la baie qui ouvre sur la terrasse */}
+      <rect x={xt - 24} y={y0 - 34} width={24} height={34} fill={SUN} stroke={INK} strokeWidth={1.4} />
+      <path d={`M${xt - 12} ${y0 - 34}v34`} stroke={INK} strokeWidth={1} />
+      {/* la terrasse : son platelage, son garde-corps, un parasol et une table */}
+      <rect x={xt} y={y0 - 5} width={xf - xt} height={5} fill={PAPER} stroke={INK} strokeWidth={1.3} />
+      <path d={`M${xf} ${y0 - 5}v-18M${xf - 14} ${y0 - 23}H${xf}M${xf - 14} ${y0 - 5}v-18M${xf - 7} ${y0 - 5}v-18`} stroke={INK} strokeWidth={1.2} fill="none" />
+      <path d={`M${xt + 40} ${y0 - 5}V${y0 - 58}`} stroke={INK} strokeWidth={1.4} />
+      <path d={`M${xt + 16} ${y0 - 54}L${xt + 40} ${y0 - 68}L${xt + 64} ${y0 - 54}Z`} fill={SUN} stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+      <path d={`M${xt + 30} ${y0 - 19}h20M${xt + 34} ${y0 - 19}v14M${xt + 46} ${y0 - 19}v14`} stroke={INK} strokeWidth={1.3} fill="none" />
+      <path d={`M6 ${y0}H${W - 4}`} stroke={INK} strokeWidth={1.6} />
+      <Person x={xt + 14} y={y0 - 5} k={19} />
+      {cote && <CoteH x1={xt} x2={xf} y={y0 + 12} label={`${fr(m2)} m²`} />}
+    </>
+  );
+}
+
 export default function Mesure({ kind, valeur, className }: { kind: string; valeur?: number | null; className?: string }) {
   if (kind === 'aucun') return null;
   const v = typeof valeur === 'number' && valeur > 0 ? valeur : Number(valeur) > 0 ? Number(valeur) : null;
@@ -302,6 +333,7 @@ export default function Mesure({ kind, valeur, className }: { kind: string; vale
   else if (kind === 'jardin') inner = <Plan m2={v ?? 30} jardin cote={v != null} />;
   else if (kind === 'etage') inner = <Etage n={v ?? 6} label={v != null} />;
   else if (kind === 'fabrique') inner = <Fabrique />;
+  else if (kind === 'terrasse') inner = <Terrasse m2={v ?? 20} cote={v != null} />;
   else if (kind === 'maison') inner = <Maison n={v ?? 3} />;
   else if (kind === 'triplex') inner = <Triplex n={v ?? 3} />;
   else inner = <Vue />;

@@ -50,8 +50,8 @@ const DIFFICILE: { quoi: string; qui: string; apport: string; lien: string; href
 const QUESTIONS: [string, string][] = [
   ['Qu’est-ce que Loftissime ?', 'Loftissime accompagne ceux qui veulent acheter un bien atypique : un loft, un ancien atelier, une péniche, un bien à rénover. Nous vous aidons à le trouver, à l’imaginer, à chiffrer les travaux, à le financer et à lever les incertitudes avant de vous engager.'],
   ['Comment ça marche ?', 'Vous décrivez le bien que vous cherchez, par écrit ou à la voix. Nous vous envoyons les biens qui lui ressemblent. Et à tout moment, vous pouvez solliciter l’un de nos experts.'],
-  ['Qui sont vos experts ?', 'Un réseau d’architectes d’intérieur, d’entrepreneurs du bâtiment, de courtiers en crédit et de notaires, triés sur le volet. Tous connaissent l’immobilier atypique : ses volumes, ses contraintes, ses règles.'],
-  ['D’où viennent les annonces ?', 'Nous suivons chaque jour les sites des agences, pour ne passer à côté d’aucun bien atypique à vendre. Nos relations avec elles nous permettent en outre de vous proposer des biens en avant-première.'],
+  ['Qui sont les experts ?', 'Un réseau d’architectes d’intérieur, d’entrepreneurs du bâtiment, de courtiers en crédit et de notaires, triés sur le volet. Tous connaissent l’immobilier atypique : ses volumes, ses contraintes, ses règles.'],
+  ['D’où viennent les annonces ?', 'Nous suivons chaque jour les sites de dizaines d’agences, pour ne passer à côté d’aucun bien atypique à vendre. Nos relations avec elles nous permettent en outre de vous proposer des biens en avant-première.'],
   ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime n’est pas une agence. Les biens présentés sont vendus, pour l’essentiel, par l’intermédiaire d’une agence, et parfois en direct par leur propriétaire.'],
   ['Est-ce payant ?', 'Non. Loftissime est rémunéré par ses partenaires, pas par vous.'],
   ['Que faites-vous de mon adresse e-mail ?', 'Elle sert à vous envoyer les biens qui correspondent à votre recherche et, si vous le souhaitez, la newsletter. Elle n’est ni vendue ni transmise sans votre accord, et vous pouvez tout arrêter en un clic.'],
@@ -106,7 +106,7 @@ export default async function ApercuNouvelAccueil() {
       {/* la promesse, puis le geste principal : décrire sa recherche, au clavier ou à la voix */}
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
         <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
-        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Décrivez le bien que vous cherchez. Nous vous envoyons ceux qui lui ressemblent, et nos experts vous accompagnent jusqu’à la signature.</p>
+        <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Dites-nous ce que vous cherchez. Nous vous envoyons les biens qui correspondent et nos experts vous accompagnent jusqu’à la signature.</p>
         <div className="mt-8 max-w-2xl md:mt-10">
           <Recherche />
         </div>
