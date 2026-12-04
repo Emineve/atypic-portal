@@ -37,8 +37,9 @@ export default function Partenaires() {
             {PARCOURS.map(([quoi, qui], i) => (
               <li key={quoi} className="border-b border-[#1f1e1c]/40 px-4 py-4 last:border-b-0 md:border-b-0 md:border-r md:px-5 md:py-6 md:last:border-r-0">
                 <span className="block text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
-                <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{quoi}</span>
-                <span className="mt-1 block text-base text-[#4a4843]">{qui}</span>
+                {/* l'expert en titre, l'étape dessous ; à la première étape, pas d'expert : un lien vers la recherche (demande d'Evrard) */}
+                <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{qui || quoi}</span>
+                {qui ? <span className="mt-1 block text-base text-[#4a4843]">{quoi}</span> : <a href="/#recherche" className="mt-2 inline-block text-base font-semibold underline decoration-1 underline-offset-4">Voir la recherche</a>}
               </li>
             ))}
           </ol>

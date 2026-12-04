@@ -106,7 +106,7 @@ export const FICHES: Record<Role, Fiche> = {
 
 // Le parcours de l'acheteur, dans l'ordre : c'est lui qui dit à chaque partenaire où il intervient
 export const PARCOURS: [string, string][] = [
-  ['Trouver le bien', 'Loftissime'],
+  ['Trouver le bien', ''], // pas d'expert à cette étape : c'est la recherche du site
   ['L’imaginer', 'L’architecte d’intérieur'],
   ['Chiffrer les travaux', 'L’entrepreneur'],
   ['Le financer', 'Le courtier'],
@@ -170,8 +170,10 @@ export default function Presentation({ role }: { role: Role }) {
                   className={`border-b border-[#1f1e1c]/40 px-4 py-4 last:border-b-0 md:border-b-0 md:border-r md:px-5 md:py-6 md:last:border-r-0 ${lui ? 'bg-[#F6CF4E] text-[#1f1e1c]' : ''}`}
                 >
                   <span className="block text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
-                  <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{quoi}</span>
-                  <span className={`mt-1 block text-base ${lui ? '' : 'text-[#4a4843]'}`}>{lui ? 'Vous' : qui}</span>
+                  {/* sur les pages des partenaires, l'expert passe en titre et l'étape dessous */}
+                  <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{lui ? 'Vous' : qui || quoi}</span>
+                  {(lui || qui) && <span className={`mt-1 block text-base ${lui ? '' : 'text-[#4a4843]'}`}>{quoi}</span>}
+                  {!qui && <a href="/#recherche" className="mt-2 inline-block text-base font-semibold underline decoration-1 underline-offset-4">Voir la recherche</a>}
                 </li>
               );
             })}
