@@ -22,7 +22,7 @@ const QUESTIONS: [string, string][] = [
   ['Que trouve-t-on dans un numéro ?', 'Chaque numéro a son thème : Béton ciré, le premier, est consacré aux biens atypiques à rénover. À chaque fois, nous poussons la porte d’un bien : la visite en vidéo, ce qu’on peut en faire, ce qu’il coûte vraiment, travaux et mensualité compris, et le point à vérifier avant de signer.'],
   ['Qui sont nos experts ?', 'Un architecte, un entrepreneur du bâtiment, un courtier en crédit et un notaire, les mêmes d’un numéro à l’autre. Seul le négociateur immobilier change chaque mois. Chacun intervient dans son domaine et s’engage sur ce qu’il avance.'],
   ['Quand paraît la newsletter ?', 'Une fois par mois, douze fois par an. Chaque mois a son thème : les biens à rénover, les lofts, les ateliers d’artistes, les derniers étages, les péniches… Le calendrier complet est sur cette page.'],
-  ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime n’est pas une agence. Chaque bien présenté est vendu en direct par son propriétaire ou par l’intermédiaire d’une agence.'],
+  ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime n’est pas une agence. Les biens présentés sont vendus, pour l’essentiel, par l’intermédiaire d’une agence, et parfois en direct par leur propriétaire.'],
   ['L’abonnement est-il payant ?', 'Non, la newsletter de Loftissime est gratuite.'],
   ['Que faites-vous de mon adresse e-mail ?', 'Elle sert à vous envoyer la newsletter, rien d’autre. Elle n’est ni vendue ni transmise, et chaque numéro contient un lien pour se désinscrire en un clic.'],
 ];
