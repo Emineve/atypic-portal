@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { getSupabase } from '../../lib/supabase';
 import DessinTirage from './Dessin';
 import { Matiere, pastilleFiltre } from '../Filtres';
@@ -151,7 +152,7 @@ export default function Lithos() {
         <div className="mx-auto max-w-6xl">
           <h1 className="text-[2.4rem] leading-[1.05] md:text-[3.6rem]" style={TITRE}>Les tirages d’art</h1>
           <p className="mt-5 max-w-2xl text-xl leading-snug md:text-[1.45rem]">
-            Chaque bien que nous mettons en avant a son dessin, tracé à sa mesure. Les voici en tirages numérotés, sous passe-partout, dans un cadre noir.
+            Dans notre rubrique <Link href="/#a-vendre" className="underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:text-[#4a4843]">Biens coup de cœur</Link>, chaque bien mis en avant a son dessin, tracé à sa mesure. Les voici en tirages numérotés, sous passe-partout, dans un cadre noir.
           </p>
 
           {/* les thèmes, en étiquettes : on en choisit un, ou tous */}
