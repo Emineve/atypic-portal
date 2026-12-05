@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { getSupabase } from '../../../lib/supabase';
 import Mesure, { KINDS } from '../../lettre/Mesure';
+import DessinTirage from '../../lithos/Dessin';
+import { TIRAGES } from '../../../lib/tirages';
 import { NEWSLETTERS } from '../../../lib/newsletters';
 import { sujetCourt } from '../../../lib/themeArticles';
 
@@ -64,6 +66,7 @@ export default function Dessins() {
   const [error, setError] = useState('');
   const [tirages, setTirages] = useState<Tirage[] | null>(null);
   const [busy, setBusy] = useState('');
+  const [voirEcartes, setVoirEcartes] = useState(false);
 
   async function chargerTirages(t: string) {
     const { data, error: e } = await getSupabase().rpc('admin_lithos_bo', { p_token: t });
@@ -143,19 +146,24 @@ export default function Dessins() {
               <>
                 <h2 className="mt-12 text-base font-semibold">Tirages d’art, par thème ({tirages.filter((t) => t.statut === 'en_ligne').length} en ligne, {tirages.filter((t) => t.statut === 'propose').length} proposés)</h2>
                 <p className="mt-1 max-w-3xl text-sm leading-relaxed text-stone-600">
-                  Six propositions par thème, tirées des biens en ligne. « Mettre en ligne » l’affiche sur la page <a href="/lithos" target="_blank" rel="noreferrer" className="underline underline-offset-2">/lithos</a>. Le nom écrit en bas à droite du dessin se corrige dans le champ, puis se valide en quittant le champ.
+                  Trois dessins par thème, tracés un par un d’après des biens repérés. « Mettre en ligne » l’affiche sur la page <a href="/lithos" target="_blank" rel="noreferrer" className="underline underline-offset-2">/lithos</a>. Le nom écrit en bas à droite du dessin se corrige dans le champ, puis se valide en quittant le champ.{' '}
+                  <button type="button" onClick={() => setVoirEcartes((v) => !v)} className="underline underline-offset-2">{voirEcartes ? 'Masquer les écartés' : `Voir les écartés (${tirages.filter((t) => t.statut === 'ecarte').length})`}</button>
                 </p>
-                {NEWSLETTERS.filter((n) => tirages.some((t) => t.theme === n.slug)).map((n) => (
+                {NEWSLETTERS.filter((n) => tirages.some((t) => t.theme === n.slug && (voirEcartes || t.statut !== 'ecarte'))).map((n) => (
                   <section key={n.slug} className="mt-8">
                     <h3 className="border-b border-stone-200 pb-2 text-sm font-semibold">{sujetCourt(n.slug) || n.slug}</h3>
                     <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                      {tirages.filter((t) => t.theme === n.slug).map((t) => (
+                      {tirages.filter((t) => t.theme === n.slug && (voirEcartes || t.statut !== 'ecarte')).map((t) => (
                         <li key={t.id} className={`flex flex-col border bg-white ${t.statut === 'en_ligne' ? 'border-stone-900' : 'border-stone-200'} ${t.statut === 'ecarte' ? 'opacity-50' : ''}`}>
-                          <Cadre kind={t.croquis} valeur={t.valeur} note={t.note} />
+                          <span className="flex aspect-square items-center justify-center border-b border-stone-200 bg-white p-[7%]" style={{ backgroundImage: GRILLE, containerType: 'inline-size' }}>
+                            <span className="block h-full w-full" style={{ filter: 'url(#main-levee)' }}>
+                              <DessinTirage croquis={t.croquis} valeur={t.valeur} titre={t.titre} className="block h-full w-full" />
+                            </span>
+                          </span>
                           <div className="p-4 text-sm">
                             <p className="flex items-center justify-between gap-3">
                               <span className={`px-2 py-0.5 text-xs font-semibold ${t.statut === 'en_ligne' ? 'bg-[#F6CF4E]' : 'bg-stone-100'}`}>{ETAT[t.statut]}</span>
-                              <span className="text-stone-500">{KINDS.find(([k]) => k === t.croquis)?.[1] || t.croquis}</span>
+                              <span className="text-stone-500">{TIRAGES.some((x) => x.cle === t.croquis) ? 'Dessin original' : KINDS.find(([k]) => k === t.croquis)?.[1] || t.croquis}</span>
                             </p>
                             <label className="mt-3 block">
                               <span className="sr-only">Nom écrit sur le tirage</span>
@@ -174,6 +182,7 @@ export default function Dessins() {
                               {t.statut !== 'en_ligne' && <button type="button" disabled={busy === t.id} onClick={() => maj(t, { statut: 'en_ligne' })} className="font-semibold underline underline-offset-2">Mettre en ligne</button>}
                               {t.statut === 'en_ligne' && <button type="button" disabled={busy === t.id} onClick={() => maj(t, { statut: 'propose' })} className="underline underline-offset-2">Retirer</button>}
                               {t.statut === 'propose' && <button type="button" disabled={busy === t.id} onClick={() => maj(t, { statut: 'ecarte' })} className="text-stone-500 underline underline-offset-2">Écarter</button>}
+                              {t.statut === 'ecarte' && <button type="button" disabled={busy === t.id} onClick={() => maj(t, { statut: 'propose' })} className="text-stone-500 underline underline-offset-2">Reprendre</button>}
                               {t.url && <a href={t.url} target="_blank" rel="noopener noreferrer" className="text-stone-500 underline underline-offset-2">Voir l’annonce</a>}
                             </p>
                           </div>
