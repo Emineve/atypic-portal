@@ -154,7 +154,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
                 <h2 id="a-vendre" className={`${H2} scroll-mt-28`} style={TITRE}>Nos coups de cœur du moment</h2>
                 <p className="mt-2 max-w-2xl text-base text-[#4a4843]">{maj ? `Mis à jour le ${maj}.` : 'Trois biens atypiques, parmi ceux que nous suivons.'}</p>
               </div>
-              <Link href="/annonces" className="border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Voir toutes les annonces</Link>
+              <Link href="/annonces" className="inline-flex min-h-11 items-center text-base font-medium text-[#1f1e1c] underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:text-[#4a4843]">Voir toutes les annonces</Link>
             </div>
             {/* les vignettes au croquis de l'ancienne lettre (choix d'Evrard) : le dessin sur papier quadrillé, la mesure en titre, puis le lieu et le prix */}
             <ul className="mt-10 grid gap-5 md:grid-cols-3">
