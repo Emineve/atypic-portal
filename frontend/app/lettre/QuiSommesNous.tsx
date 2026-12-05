@@ -84,16 +84,6 @@ export default function QuiSommesNous() {
           </ul>
         </div>
       </section>
-
-      {/* la conviction, seule et en grand : c'est la phrase qu'on retient */}
-      <section className="bg-[#F6CF4E] px-6 py-14 md:py-20">
-        <div className={LARGEUR}>
-          <p className="text-lg font-semibold">Notre conviction</p>
-          <p className="mt-4 max-w-4xl text-[1.8rem] font-semibold leading-[1.2] md:text-[2.6rem]">
-            Habiter un lieu qui ne ressemble à aucun autre n’est pas réservé à quelques-uns. Il faut oser, faire ses comptes et être bien accompagné. Alors on y arrive.
-          </p>
-        </div>
-      </section>
     </div>
   );
 }
