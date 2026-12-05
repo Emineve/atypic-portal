@@ -19,7 +19,8 @@ const prioritaire = { fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLIma
 const prioritaireLien = { fetchpriority: 'high' } as React.LinkHTMLAttributes<HTMLLinkElement>;
 
 // « voile » : la classe du voile posé sur la photo, quand celui par défaut (noir à 50 %) ne convient pas, par exemple sur une photo claire
-export default function Ouverture({ peau, photo, voile, children }: { peau: Peau; photo?: PhotoOuverture; voile?: string; children: React.ReactNode }) {
+// « clair » (aperçu « aéré », 5 décembre 2026) : pas de voile sombre ; le texte tient dans un carton blanc posé sur la photo
+export default function Ouverture({ peau, photo, voile, clair, children }: { peau: Peau; photo?: PhotoOuverture; voile?: string; clair?: boolean; children: React.ReactNode }) {
   if (!photo) {
     return (
       <header className="px-6 pb-14 pt-16 md:pb-20 md:pt-28" style={{ ...peau.mur, color: peau.surMur }}>
@@ -31,7 +32,7 @@ export default function Ouverture({ peau, photo, voile, children }: { peau: Peau
   return (
     <header>
       {srcSet && <link rel="preload" as="image" imageSrcSet={srcSet} imageSizes="100vw" {...(local ? { type: 'image/avif' } : {})} {...prioritaireLien} />}
-      <div className="relative flex min-h-[78vh] items-end bg-[#1f1e1c] text-white">
+      <div className={`relative flex items-end bg-[#1f1e1c] text-white ${clair ? 'min-h-[88vh]' : 'min-h-[78vh]'}`}>
         {local ? (
           <picture>
             <source type="image/avif" srcSet={srcSet} sizes="100vw" />
@@ -42,9 +43,9 @@ export default function Ouverture({ peau, photo, voile, children }: { peau: Peau
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo.src} srcSet={srcSet} sizes="100vw" alt={photo.alt} loading="eager" decoding="async" {...prioritaire} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: photo.position || 'center' }} />
         )}
-        <div aria-hidden className={`absolute inset-0 ${voile || 'bg-black/50'}`} />
-        <div className="relative w-full px-6 pb-12 pt-40 md:pb-16">
-          <div className="mx-auto max-w-6xl">{children}</div>
+        {!clair && <div aria-hidden className={`absolute inset-0 ${voile || 'bg-black/50'}`} />}
+        <div className={`relative w-full px-6 pt-40 ${clair ? 'pb-8 md:pb-12' : 'pb-12 md:pb-16'}`}>
+          <div className="mx-auto max-w-6xl">{clair ? <div className="max-w-3xl bg-white px-7 py-9 text-[#1f1e1c] md:px-14 md:py-14">{children}</div> : children}</div>
         </div>
       </div>
     </header>
