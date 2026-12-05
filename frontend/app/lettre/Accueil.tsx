@@ -45,7 +45,8 @@ const PARCOURS: { quoi: string; qui: string; apport: string; lien: string; href:
 ];
 
 // Les questions fréquentes, réécrites pour le nouveau positionnement
-const QUESTIONS: [string, string][] = [
+const LIEN_FAQ = 'underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:text-[#1f1e1c]';
+const QUESTIONS: [string, React.ReactNode][] = [
   ['Qu’est-ce que Loftissime ?', 'Loftissime accompagne ceux qui veulent acheter un bien atypique : un loft, un ancien atelier, une péniche, un bien à rénover. Nous vous aidons à le trouver, à l’imaginer, à chiffrer les travaux, à le financer et à lever les incertitudes avant de vous engager.'],
   ['Comment ça marche ?', 'Vous décrivez le bien que vous cherchez, par écrit ou à la voix. Nous vous envoyons les biens qui lui ressemblent. Et à tout moment, vous pouvez solliciter l’un de nos experts.'],
   ['Qui sont les experts ?', 'Un réseau d’architectes d’intérieur, d’entrepreneurs du bâtiment, de courtiers en crédit et de notaires, triés sur le volet. Tous connaissent l’immobilier atypique : ses volumes, ses contraintes, ses règles.'],
@@ -55,8 +56,8 @@ const QUESTIONS: [string, string][] = [
   ['Où cherchez-vous des biens ?', 'Partout en France. Une grande partie des biens se trouve aujourd’hui à Paris et en Île-de-France, et la sélection s’élargit chaque semaine.'],
   ['Je n’ai pas encore de projet précis, est-ce trop tôt ?', 'Non. Décrivez ce qui vous attire, même en quelques mots : les biens que nous vous envoyons vous aident à préciser votre recherche. Et la masterclass est faite pour prendre les bons réflexes avant de commencer.'],
   ['Qu’est-ce que la masterclass ?', 'Sept thèmes abordés par nos experts, dans l’ordre d’un achat : savoir ce que vous cherchez, trouver les biens, visiter, chiffrer les travaux, financer, vérifier avant de faire une offre, puis signer. Elle est en préparation : inscrivez-vous pour être prévenu de sa sortie.'],
-  ['Puis-je solliciter un expert si j’ai trouvé mon bien ailleurs ?', 'Oui. Que vous ayez trouvé votre bien ici ou ailleurs, vous pouvez solliciter un architecte d’intérieur, un entrepreneur, un courtier ou un notaire du réseau. Écrivez-nous par la page Contact.'],
-  ['Je vends un bien atypique, pouvez-vous m’aider ?', 'Loftissime s’adresse d’abord aux acheteurs et ne vend pas de biens. Écrivez-nous par la page Contact : nous vous orienterons vers une agence spécialisée.'],
+  ['Puis-je solliciter un expert si j’ai trouvé mon bien ailleurs ?', <>Oui. Que vous ayez trouvé votre bien ici ou ailleurs, vous pouvez solliciter un architecte d’intérieur, un entrepreneur, un courtier ou un notaire du réseau. <Link href="/contact" className={LIEN_FAQ}>Écrivez-nous</Link>.</>],
+  ['Je vends un bien atypique, pouvez-vous m’aider ?', <>Loftissime s’adresse aux acheteurs et ne vend pas de biens. Pour vendre, consultez <Link href="/agences" className={LIEN_FAQ}>la liste des agences spécialisées, région par région</Link>.</>],
   ['Que faites-vous de mon adresse e-mail ?', 'Elle sert à vous envoyer les biens qui correspondent à votre recherche et, si vous le souhaitez, la newsletter. Elle n’est ni vendue ni transmise sans votre accord, et vous pouvez tout arrêter en un clic.'],
 ];
 
