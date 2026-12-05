@@ -14,6 +14,7 @@ const ITEMS = [
   { href: '/admin/inspiration', label: 'Inspiration' },
   { href: '/admin/dessins', label: 'Dessins' },
   { href: '/admin/partenaires', label: 'Partenaires' },
+  { href: '/admin/avis', label: 'Avis' },
 ];
 
 export default function AdminNav() {

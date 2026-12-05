@@ -9,6 +9,8 @@ import { prixCourt, type AnnonceReperee } from '../../lib/themeAnnonces';
 import Ouverture from './Ouverture';
 import Recherche from './Recherche';
 import Mesure from './Mesure';
+import { getAvisPublics } from '../../lib/avis';
+import { Carte, Synthese } from '../avis/Liste';
 
 // L'accueil du site (en ligne depuis le 4 décembre 2026, à la demande d'Evrard ; il remplace l'accueil de la lettre, LetterHome).
 // Repensé le 4 décembre 2026 sur les demandes d'Evrard pour que la proposition
@@ -101,6 +103,8 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
     : undefined;
   const peau = peauDe(slug);
   const une = await getAnnoncesUne();
+  // les avis ne paraissent sur l'accueil que si Evrard l'a décidé dans le back-office, et s'il y en a au moins un en ligne
+  const avis = await getAvisPublics();
   // la date de la dernière annonce entrée sur le site, comme sur la page des annonces
   const maj = jourEnClair((await getToutesAnnonces()).map((a) => a.maj || '').sort().pop());
   return (
@@ -280,6 +284,24 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
           </details>
         </div>
       </section>
+
+      {/* les avis : la note moyenne et les trois derniers, puis le lien vers tous. Affichés seulement sur décision d'Evrard (back-office, onglet Avis) */}
+      {avis.accueil && avis.nombre > 0 && (
+        <section className="px-6 pb-14 pt-2 md:pb-20" aria-labelledby="avis">
+          <div className={LARGEUR}>
+            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+              <div>
+                <h2 id="avis" className={H2} style={TITRE}>Ils ont cherché avec nous</h2>
+                <div className="mt-6"><Synthese a={avis} /></div>
+              </div>
+              <Link href="/avis" className="text-lg font-medium underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:text-[#4a4843]">Lire tous les avis ({avis.nombre})</Link>
+            </div>
+            <ul className="mt-8 grid gap-6 md:grid-cols-3">
+              {avis.avis.slice(0, 3).map((v) => <li key={v.id}><Carte v={v} court /></li>)}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* les questions fréquentes, réécrites : ce qu'est Loftissime, comment ça marche, qui paie */}
       <section className="px-6 pb-20 pt-4 md:pb-28" aria-labelledby="questions">
