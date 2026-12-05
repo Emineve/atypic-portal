@@ -363,13 +363,12 @@ function Villa() {
   );
 }
 
-// `note` : une mesure à porter en cote sous le dessin, quand il n'en a pas déjà une (« 126 m² »)
-export default function Mesure({ kind, valeur, note, className }: { kind: string; valeur?: number | null; note?: string | null; className?: string }) {
+// `note` est accepté pour ne rien casser, mais n'est plus dessiné
+export default function Mesure({ kind, valeur, className }: { kind: string; valeur?: number | null; note?: string | null; className?: string }) {
   if (kind === 'aucun') return null;
   const v = typeof valeur === 'number' && valeur > 0 ? valeur : Number(valeur) > 0 ? Number(valeur) : null;
-  // La note ne s'écrit que si c'est une mesure (« 126 m² », « 6 m ») : elle devient alors une cote d'architecte, sous le dessin.
-  // Des mots seuls (« dernier étage ») ne sont pas écrits : mieux vaut rien qu'une légende (demande d'Evrard, 5 décembre 2026).
-  const cote = note && /^\d[\d\s.,]*\s?m²?$/.test(note.trim()) ? note.trim() : null;
+  // Un chiffre n'apparaît que là où il mesure ce qui est dessiné : la hauteur d'un volume, la surface d'un plan ou d'une terrasse,
+  // le numéro d'un étage. Une surface écrite sous une façade ne veut rien dire : la note n'est donc plus tracée (Evrard, 5 décembre 2026).
   let inner: React.ReactNode;
   if (kind === 'hauteur') inner = <Hauteur m={v ?? 4} cote={v != null} />;
   else if (kind === 'verriere') inner = <Hauteur m={v ?? 5} verriere cote={v != null} />;
@@ -384,9 +383,8 @@ export default function Mesure({ kind, valeur, note, className }: { kind: string
   else if (kind === 'villa') inner = <Villa />;
   else inner = <Vue />;
   return (
-    <svg viewBox={`0 0 ${W} ${cote ? H + 32 : H}`} className={className} role="img" aria-label="Dessin à l’échelle, avec une silhouette de 1,75 m">
+    <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label="Dessin à l’échelle, avec une silhouette de 1,75 m">
       {inner}
-      {cote && <CoteH x1={24} x2={W - 24} y={H + 4} label={cote} />}
     </svg>
   );
 }
