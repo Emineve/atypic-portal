@@ -24,7 +24,7 @@ function pct(n: number) {
 }
 
 // Le grand chiffre de la mensualité : la police étroite et très grasse des titres
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
 
 export default function Simulator() {
   const [price, setPrice] = useState('');

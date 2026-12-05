@@ -1,8 +1,8 @@
 export const metadata = { title: 'Aperçu : l’en-tête · loftissime.', robots: { index: false, follow: false } };
 
 // Page de travail, cachée : l'en-tête actuel (A) et deux versions harmonisées avec les titres et les boutons des pages (B, C).
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 const LIENS = ['Annonces', 'Ressources', 'Financement', 'Pourquoi Loftissime'];
 
 function Cadre({ lettre, titre, children }: { lettre: string; titre: string; children: React.ReactNode }) {

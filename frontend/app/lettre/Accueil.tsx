@@ -20,8 +20,8 @@ import Mesure from './Mesure';
 // 4. la masterclass, la newsletter et son calendrier, puis les questions fréquentes, réécrites.
 // Loftissime n'est plus présenté comme un média. Pas de mention « gratuit » dans les panneaux, pas de bouton « Commencer gratuitement » ; seule la phrase sous le parcours dit que les experts répondent gratuitement (texte d'Evrard, 4 décembre 2026).
 // Ce qui reste à construire : l'envoi des sélections (à la main au début), le numéro WhatsApp, la masterclass, les accords des partenaires.
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 const LARGEUR = 'mx-auto max-w-6xl';
 // des titres de section plus petits et moins serrés qu'ailleurs sur le site : Evrard trouvait la page dure (4 décembre 2026)
 const H2 = 'text-[1.76rem] leading-[1.06] md:text-[2.4rem] lg:text-[2.72rem]';

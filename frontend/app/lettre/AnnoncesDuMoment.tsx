@@ -5,8 +5,8 @@ import type { Peau } from '../../lib/peaux';
 // Jamais la photo d'une annonce (droits) : chaque carte porte un liseré de la matière du thème.
 // Pour l'acheteur, l'essentiel en un coup d'œil : où, quoi, combien, et le prix au mètre carré pour comparer.
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 
 const NOMBRES = ['Zéro', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze'];
 const enLettres = (n: number) => NOMBRES[n] || String(n);

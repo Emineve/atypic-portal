@@ -6,7 +6,7 @@ import { PEAUX } from '../lib/peaux';
 export const ENCRE_FILTRE = '#1f1e1c';
 export const JAUNE_FILTRE = '#F6CF4E';
 
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 
 // Le petit libellé en capitales posé au-dessus d'un filtre
 export const libelleFiltre = 'block text-base font-bold text-[#1f1e1c]';

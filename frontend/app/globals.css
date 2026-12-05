@@ -14,7 +14,7 @@ body {
   /* 5 décembre 2026, choix d'Evrard : un look plus posé. Les titres prennent la police du texte, en gras, largeur normale
      (avant : var(--font-titre) en 900, font-stretch 76 %). */
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
 }
 :is(h1, h2, h3).font-serif :is(.italic, em),
@@ -43,7 +43,7 @@ h1.font-serif {
    la même police étroite, un cran moins grasse (comme les sous-titres des pages thème). */
 .font-serif:not(:is(h1, h2, h3)):not(:is(h1, h2, h3) *) {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 .font-serif:not(:is(h1, h2, h3)):not(:is(h1, h2, h3) *) :is(.italic, em),

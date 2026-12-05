@@ -6,8 +6,8 @@ import Croquis, { type CroquisKind } from '../experts/Croquis';
 // pour un acheteur (trouver, se projeter, imaginer, s'entourer) et sont là pour ça. Dessin « matière », comme l'accueil.
 // Loftissime ne se présente plus comme un média. La liste des douze thèmes vit sur l'accueil et n'est plus répétée ici.
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 const LARGEUR = 'mx-auto max-w-6xl';
 
 // Ce qui est difficile pour un acheteur, dans les mots d'Evrard

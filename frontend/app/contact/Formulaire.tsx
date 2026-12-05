@@ -19,7 +19,7 @@ export const SUJETS: [string, string][] = [
   ['autre', 'Autre demande'],
 ];
 
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 
 export default function Formulaire({ sujet }: { sujet?: string }) {
   const [choix, setChoix] = useState(SUJETS.some(([k]) => k === sujet) ? (sujet as string) : '');

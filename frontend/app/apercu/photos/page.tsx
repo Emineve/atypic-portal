@@ -126,7 +126,7 @@ const CANDIDATES: { slug: string; nom: string; mois: string; vise: string; photo
   ] },
 ];
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
 
 export default function ApercuPhotos() {
   return (

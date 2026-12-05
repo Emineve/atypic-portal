@@ -32,8 +32,8 @@ const PROPOS: Record<string, { pour: string; nom: string }> = {
 };
 
 // Les grands titres : une police étroite et très grasse, la même sur les douze pages
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 const H2 = 'text-[2.08rem] leading-[1.06] md:text-6xl lg:text-7xl';
 const BLOC = 'px-6 py-16 md:py-24';
 const LARGEUR = 'mx-auto max-w-6xl';
