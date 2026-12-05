@@ -45,7 +45,7 @@ function Envie({ d }: { d: Dessin }) {
     e.preventDefault();
     setEtat('busy');
     try {
-      const modele = `Tirage : ${d.titre}`.slice(0, 60);
+      const modele = `Tirage : ${d.titre}`.slice(0, 160);
       const { data, error } = await getSupabase().rpc('submit_tee_request', { p_email: email.trim(), p_model: modele, p_color: 'cadre noir', p_size: null, p_consent: true });
       setEtat(!error && data === true ? 'done' : 'error');
     } catch {
