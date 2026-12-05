@@ -157,7 +157,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
           <div className={LARGEUR}>
             <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
               <div className="min-w-0 flex-[1_1_30rem]">
-                <h2 id="a-vendre" className={`${H2} scroll-mt-28`} style={TITRE}>Nos coups de cœur du moment</h2>
+                <h2 id="a-vendre" className={`${H2} scroll-mt-28`} style={TITRE}>Biens coup de cœur</h2>
                 <p className="mt-2 max-w-2xl text-base text-[#4a4843]">{maj ? `Mis à jour le ${maj}.` : 'Trois biens atypiques, parmi ceux que nous suivons.'}</p>
               </div>
               <Link href="/annonces" className="inline-flex min-h-11 items-center text-base font-medium text-[#1f1e1c] underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:text-[#4a4843]">Voir toutes les annonces</Link>

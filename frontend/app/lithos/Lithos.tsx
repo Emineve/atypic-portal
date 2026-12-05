@@ -87,15 +87,20 @@ function Encadre({ d, cadre }: { d: Dessin; cadre: Cadre }) {
       {/* le passe-partout : clair dans le cadre noir, noir dans le cadre blanc */}
       <div className="p-[14%] transition-colors duration-300" style={{ backgroundColor: noir ? '#fbfaf7' : ENCRE, boxShadow: 'inset 0 0 0 1px rgba(31,30,28,0.08)' }}>
         {/* le biseau : la tranche du carton, coupée à 45°, claire en haut et à gauche, plus sombre en bas et à droite */}
+        {/* Quatre pans coupés à 45°, qui se rejoignent en onglet aux angles (des bordures, pas un dégradé) : le pan du haut,
+            tourné vers le bas, est dans l'ombre ; celui du bas reçoit la lumière. L'âme du carton est blanc cassé. */}
         <div
-          className="p-[1.3%]"
           style={{
-            background: 'linear-gradient(135deg, #ffffff 0%, #f3f1ec 48%, #d9d5cc 52%, #c9c5bb 100%)',
-            boxShadow: noir ? '0 0 0 1px rgba(31,30,28,0.10)' : '0 0 0 1px rgba(0,0,0,0.5)',
+            borderStyle: 'solid',
+            borderWidth: 'clamp(2px, 0.55vw, 5px)',
+            borderTopColor: '#cfcbc2',
+            borderLeftColor: '#dedbd3',
+            borderRightColor: '#f1efe9',
+            borderBottomColor: '#fbfaf7',
           }}
         >
-          {/* la feuille, en retrait derrière le carton : papier millimétré fin, le dessin seul */}
-          <div className="relative bg-white p-[13%]" style={{ boxShadow: 'inset 2px 3px 5px rgba(31,30,28,0.22)', backgroundImage: MILLIMETRE, containerType: 'inline-size' }}>
+          {/* la feuille, en retrait derrière le carton, avec l'ombre portée du passe-partout en haut et à gauche */}
+          <div className="relative bg-white p-[13%]" style={{ boxShadow: 'inset 0 2px 3px -1px rgba(31,30,28,0.28), inset 2px 0 3px -2px rgba(31,30,28,0.18)', backgroundImage: MILLIMETRE, containerType: 'inline-size' }}>
             <span className="mx-auto block aspect-square w-full" style={{ filter: 'url(#main-levee-litho)' }}>
               <Mesure kind={d.croquis} valeur={d.valeur} note={d.note} className="block h-full w-full" />
             </span>

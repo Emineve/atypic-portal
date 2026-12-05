@@ -267,7 +267,7 @@ export default function Recherche({ whatsapp, preciser, repli }: { whatsapp?: st
         {/* la suite : ne pas laisser le visiteur sans rien à faire */}
         {repli && (
           <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
-            <a href="#a-vendre" className={petit}>Voir nos coups de cœur du moment</a>
+            <a href="#a-vendre" className={petit}>Voir les biens coup de cœur</a>
             <a href="#parcours" className={petit}>Découvrir nos experts</a>
           </p>
         )}
