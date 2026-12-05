@@ -90,7 +90,7 @@ export default function SiteHeaderClient({
           className={`${apparait ? `fixed inset-x-0 transition-transform duration-300 ${visible ? 'translate-y-0' : '-translate-y-full'}` : 'sticky'} top-0 z-50 border-b border-[#1F1E1C]/30 bg-[#F4F2EE]`}
         >
           <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[80px] flex items-center justify-between gap-6">
-            <Logo titre className="text-[2.2rem] md:text-[2.6rem]" />
+            <Logo titre className="text-[1.75rem] md:text-[2rem]" />
             <div className="flex items-center gap-8">
               {/* un seul bouton dans l'en-tête : le contact (demande d'Evrard, 4 décembre 2026) */}
               <a href="/contact" className="whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-base text-[#1F1E1C] md:px-6 md:py-3.5 md:text-[1.2rem] [@media(hover:hover)]:hover:bg-[#ffdf6b]" style={GRAS}>

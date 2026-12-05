@@ -43,7 +43,7 @@ export default function LetterAnswerPage() {
     <div className="min-h-screen bg-[#F4F2EE] text-[#1F1E1C] font-sans">
       <nav className="border-b border-stone-200 bg-white/90">
         <div className="max-w-6xl mx-auto px-6 h-[68px] md:h-20 flex items-center">
-          <Logo titre className="text-[2.2rem] md:text-[2.6rem]" />
+          <Logo titre className="text-[1.75rem] md:text-[2rem]" />
         </div>
       </nav>
       {status === 'done' && theme && (
