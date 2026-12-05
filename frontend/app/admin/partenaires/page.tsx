@@ -11,7 +11,7 @@ const KEY = 'singulier:admin-token';
 type Statut = 'a_contacter' | 'contacte' | 'partenaire' | 'ecarte';
 interface Partenaire {
   id: string;
-  metier: 'architecte' | 'courtier' | 'notaire' | 'entrepreneur';
+  metier: 'architecte' | 'courtier' | 'notaire' | 'entrepreneur' | 'negociateur';
   nom: string;
   ville: string | null;
   instagram: string | null;
@@ -21,7 +21,8 @@ interface Partenaire {
   source: string | null;
   statut: Statut;
 }
-const METIERS: [Partenaire['metier'], string][] = [['architecte', 'Architectes d’intérieur'], ['courtier', 'Courtiers'], ['notaire', 'Notaires'], ['entrepreneur', 'Entrepreneurs du bâtiment']];
+// dans l'ordre donné par Evrard (5 décembre 2026)
+const METIERS: [Partenaire['metier'], string][] = [['notaire', 'Notaires'], ['courtier', 'Courtiers'], ['entrepreneur', 'Entrepreneurs du bâtiment'], ['architecte', 'Architectes d’intérieur'], ['negociateur', 'Négociateurs immobiliers']];
 const ETATS: [Statut, string][] = [['a_contacter', 'À contacter'], ['contacte', 'Contacté'], ['partenaire', 'Partenaire'], ['ecarte', 'Écarté']];
 const lien = (v: string) => (/^https?:\/\//.test(v) ? v : /^(www\.)?(instagram|tiktok)\.com\//.test(v) ? `https://${v}` : null);
 
@@ -71,7 +72,7 @@ export default function Partenaires() {
         {liste && (
           <>
             <p className="max-w-3xl text-sm leading-relaxed text-stone-600">
-              Des professionnels repérés sur le web, à approcher. Rien n’est envoyé d’ici. Les comptes Instagram et TikTok marqués « à vérifier » n’ont pas pu être confirmés : corrigez-les dans le champ, la modification s’enregistre en quittant le champ.
+              Des professionnels repérés sur le web, à approcher. Une veille en ajoute de nouveaux le lundi et le jeudi. Rien n’est envoyé d’ici. Les comptes Instagram et TikTok marqués « à vérifier » n’ont pas pu être confirmés : corrigez-les dans le champ, la modification s’enregistre en quittant le champ.
             </p>
             {METIERS.map(([m, nom]) => {
               const du = liste.filter((p) => p.metier === m);
