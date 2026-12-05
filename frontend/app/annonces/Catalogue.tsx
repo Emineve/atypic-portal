@@ -4,11 +4,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { cle, dansLieux, estParticulier, type AnnonceDuCatalogue } from '../../lib/toutesAnnonces';
 import { peauDe } from '../../lib/peaux';
 import { sujetCourt } from '../../lib/themeArticles';
-import { Matiere, libelleFiltre, pastilleFiltre } from '../Filtres';
+import { Matiere, MenuFiltre, champFiltre, libelleFiltre, pastilleFiltre } from '../Filtres';
 import LocationPicker from '../LocationPicker';
 import { getSupabase } from '../../lib/supabase';
 
-// Le catalogue : deux filtres (le thème, le lieu), puis les biens en cartes.
+// Le catalogue : trois filtres (le lieu d'abord, le type de bien replié sur « Tous », le budget maximum), puis les biens en cartes
+// (demande d'Evrard, 5 décembre 2026).
 // Le filtrage se fait dans le navigateur, sans recharger la page ; l'adresse garde le choix (?theme=brique&loc=paris-11e),
 // pour qu'un lien partagé ouvre la même sélection.
 
@@ -21,6 +22,13 @@ export type ThemeOption = { slug: string; nom: string };
 
 // le prix arrive déjà raccourci (« 1 150 000 € (NV) », voir prixCourt) ; il ne se coupe pas en fin de ligne
 const prixAffiche = (p: string) => p.trim().replace(/\s/g, '\u00a0');
+// le prix en euros, lu dans le texte ; 0 quand il n'est pas précisé
+const prixNombre = (p: string | null | undefined) => {
+  const m = (p || '').replace(/[\s\u00a0\u202f]/g, '').match(/(\d{4,})€/);
+  return m ? Number(m[1]) : 0;
+};
+const BUDGETS = [300000, 500000, 750000, 1000000, 1500000, 2000000, 3000000];
+const euros = (v: number) => `${v.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}\u00a0€`;
 
 export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCatalogue[]; themes: ThemeOption[] }) {
   const [theme, setTheme] = useState('');
@@ -28,6 +36,10 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
   const [loc, setLoc] = useState<string[]>([]);
   // une agence, quand on arrive de la page des agences (?agence=Immopolis)
   const [agence, setAgence] = useState('');
+  // le budget maximum, en euros (0 : sans limite) ; un bien sans prix affiché sort de la liste dès qu'un budget est choisi
+  const [max, setMax] = useState(0);
+  // les types de bien restent repliés tant qu'on ne les demande pas
+  const [typesOuverts, setTypesOuverts] = useState(false);
 
   // le choix arrive par l'adresse (?theme=brique&loc=Paris 11e,Pantin), puis y retourne à chaque changement
   useEffect(() => {
@@ -35,44 +47,52 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
     setTheme(p.get('theme') || '');
     setLoc((p.get('loc') || '').split(',').map((x) => x.trim()).filter(Boolean));
     setAgence(p.get('agence') || '');
+    setMax(Number(p.get('max')) || 0);
   }, []);
-  const choisir = (t: string, l: string[], ag = agence) => {
+  const choisir = (t: string, l: string[], ag = agence, mx = max) => {
     setTheme(t);
     setLoc(l);
     setAgence(ag);
+    setMax(mx);
     const p = new URLSearchParams();
     if (t) p.set('theme', t);
     if (l.length) p.set('loc', l.join(','));
     if (ag) p.set('agence', ag);
+    if (mx) p.set('max', String(mx));
     const q = p.toString();
     window.history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
   };
 
   const dansLieu = dansLieux;
-  const chezAgence = (a: AnnonceDuCatalogue) => !agence || cle(a.agence) === cle(agence);
+  const dansBudget = (a: AnnonceDuCatalogue) => {
+    if (!max) return true;
+    const v = prixNombre(a.prix);
+    return v > 0 && v <= max;
+  };
+  const chezAgence = (a: AnnonceDuCatalogue) => (!agence || cle(a.agence) === cle(agence)) && dansBudget(a);
   // plusieurs sujets à la fois : « theme » les garde séparés par des virgules (?theme=brique,verriere)
   const choisis = theme.split(',').filter(Boolean);
   const dansTheme = (a: AnnonceDuCatalogue, t: string) => !t || t.split(',').includes(a.theme);
   const basculer = (slug: string) => (choisis.includes(slug) ? choisis.filter((x) => x !== slug) : [...choisis, slug]).join(',');
 
-  const visibles = useMemo(() => annonces.filter((a) => chezAgence(a) && dansTheme(a, theme) && dansLieu(a, loc)), [annonces, theme, loc, agence]);
+  const visibles = useMemo(() => annonces.filter((a) => chezAgence(a) && dansTheme(a, theme) && dansLieu(a, loc)), [annonces, theme, loc, agence, max]);
 
   // le compteur de chaque thème tient compte des lieux choisis
   const parTheme = useMemo(() => {
     const c: Record<string, number> = {};
     for (const a of annonces) if (chezAgence(a) && dansLieu(a, loc)) c[a.theme] = (c[a.theme] || 0) + 1;
     return c;
-  }, [annonces, loc, agence]);
+  }, [annonces, loc, agence, max]);
   // quelques lieux à proposer d'un clic : ceux qui ont le plus de biens, pour le thème choisi
   const suggestions = useMemo(() => {
     const c = new Map<string, number>();
-    for (const a of annonces) if (dansTheme(a, theme)) c.set(a.ville, (c.get(a.ville) || 0) + 1);
-    const paris = annonces.filter((a) => dansTheme(a, theme) && a.zone === 'paris').length;
+    for (const a of annonces) if (dansTheme(a, theme) && dansBudget(a)) c.set(a.ville, (c.get(a.ville) || 0) + 1);
+    const paris = annonces.filter((a) => dansTheme(a, theme) && dansBudget(a) && a.zone === 'paris').length;
     const liste = Array.from(c.entries()).filter(([v]) => v !== 'Paris' && !/^Paris \d/.test(v)).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], 'fr'));
     return [...(paris ? [['Paris', paris] as [string, number]] : []), ...liste]
       .filter(([v]) => !loc.some((l) => cle(l) === cle(v)))
       .slice(0, 5);
-  }, [annonces, theme, loc]);
+  }, [annonces, theme, loc, max]);
 
   const nomTheme = choisis.length ? choisis.map((c) => sujetCourt(c) || themes.find((t) => t.slug === c)?.nom || c).join(', ') : undefined;
   const nomLieu = loc.join(', ');
@@ -83,23 +103,10 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
       {/* les filtres */}
       <section aria-label="Filtrer les annonces" className="px-6 pb-2 pt-12 md:pt-16">
         <div className="mx-auto max-w-6xl">
-          <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
-            <fieldset>
-              <legend className={libelleFiltre}>Le type de bien (plusieurs choix possibles)</legend>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                <Pastille actif={!theme} onClick={() => choisir('', loc)} nombre={annonces.filter((a) => chezAgence(a) && dansLieu(a, loc)).length}>
-                  Tous
-                </Pastille>
-                {themes.map((t) => (
-                  <Pastille key={t.slug} actif={choisis.includes(t.slug)} onClick={() => choisir(basculer(t.slug), loc)} nombre={parTheme[t.slug] || 0} matiere={t.slug}>
-                    {sujetCourt(t.slug) || t.nom}
-                  </Pastille>
-                ))}
-              </div>
-            </fieldset>
-            <div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-8">
+            <div className="md:col-span-2 lg:col-span-1">
               <span className={libelleFiltre}>Où</span>
-              <div className="mt-4">
+              <div className="mt-3">
                 <LocationPicker look="filtre" value={loc} onChange={(l) => choisir(theme, l)} placeholder="Une ville, un arrondissement" />
                 {suggestions.length > 0 && (
                   <p className="mt-3 text-base" style={{ color: GRIS }}>
@@ -117,7 +124,47 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
                 )}
               </div>
             </div>
+            <div>
+              <span className={libelleFiltre}>Type de bien</span>
+              <button
+                type="button"
+                aria-expanded={typesOuverts}
+                aria-controls="types-de-bien"
+                onClick={() => setTypesOuverts((o) => !o)}
+                className={`${champFiltre} mt-3 flex items-center justify-between gap-3 py-2.5 pl-4 pr-4 text-left text-xl`}
+                style={{ ...GRAS, backgroundColor: theme ? '#F6CF4E' : '#fff' }}
+              >
+                <span className="truncate">{nomTheme || 'Tous'}</span>
+                <span aria-hidden>{typesOuverts ? '↑' : '↓'}</span>
+              </button>
+            </div>
+            <div>
+              <label htmlFor="budget-max" className={libelleFiltre}>Budget maximum</label>
+              <div className="mt-3">
+                <MenuFiltre id="budget-max" value={max ? String(max) : ''} onChange={(v) => choisir(theme, loc, agence, Number(v) || 0)}>
+                  <option value="">Sans limite</option>
+                  {BUDGETS.map((b) => (
+                    <option key={b} value={b}>{euros(b)}</option>
+                  ))}
+                </MenuFiltre>
+              </div>
+            </div>
           </div>
+          {typesOuverts && (
+            <fieldset id="types-de-bien" className="mt-6">
+              <legend className="text-base" style={{ color: GRIS }}>Plusieurs choix possibles</legend>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                <Pastille actif={!theme} onClick={() => choisir('', loc)} nombre={annonces.filter((a) => chezAgence(a) && dansLieu(a, loc)).length}>
+                  Tous
+                </Pastille>
+                {themes.map((t) => (
+                  <Pastille key={t.slug} actif={choisis.includes(t.slug)} onClick={() => choisir(basculer(t.slug), loc)} nombre={parTheme[t.slug] || 0} matiere={t.slug}>
+                    {sujetCourt(t.slug) || t.nom}
+                  </Pastille>
+                ))}
+              </div>
+            </fieldset>
+          )}
         </div>
       </section>
 
@@ -129,10 +176,11 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
               {n} {n > 1 ? 'biens' : 'bien'}
               {nomTheme ? ` · ${nomTheme}` : ''}
               {nomLieu ? ` · ${nomLieu}` : ''}
+              {max ? ` · jusqu’à ${euros(max)}` : ''}
               {agence ? ` · chez ${annonces.find((a) => cle(a.agence) === cle(agence))?.agence || agence}` : ''}
             </p>
-            {(theme || loc.length > 0 || agence) && (
-              <button type="button" onClick={() => choisir('', [], '')} className="text-base font-semibold underline decoration-2 underline-offset-4 hover:decoration-[#F6CF4E]">
+            {(theme || loc.length > 0 || agence || max > 0) && (
+              <button type="button" onClick={() => choisir('', [], '', 0)} className="text-base font-semibold underline decoration-2 underline-offset-4 hover:decoration-[#F6CF4E]">
                 Tout afficher
               </button>
             )}
