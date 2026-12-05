@@ -119,6 +119,8 @@ export default function Lithos() {
   const [liste, setListe] = useState<Dessin[] | null>(null);
   // le thème choisi parmi les étiquettes ; vide : tous
   const [theme, setTheme] = useState('');
+  // les étiquettes de thème sont repliées derrière un bouton (demande d'Evrard, 5 décembre 2026) : choisir un thème les referme
+  const [filtres, setFiltres] = useState(false);
   // la litho vue en grand ; Échap ou un clic à côté la referme
   const [zoom, setZoom] = useState<Dessin | null>(null);
   useEffect(() => {
@@ -155,19 +157,28 @@ export default function Lithos() {
             Dans notre rubrique <Link href="/#a-vendre" className="underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:text-[#4a4843]">Biens coup de cœur</Link>, chaque bien mis en avant a son dessin, tracé à sa mesure. Les voici en tirages numérotés, sous passe-partout, dans un cadre noir.
           </p>
 
-          {/* les thèmes, en étiquettes : on en choisit un, ou tous */}
-          <div className="mt-9 flex flex-wrap gap-2.5" role="group" aria-label="Filtrer par thème">
-            <button type="button" aria-pressed={!theme} onClick={() => setTheme('')} className={`${pastilleFiltre(!theme)} pl-2`}>
-              <Matiere />
-              <span>Tous</span>
+          {/* les thèmes : un bouton replié, « Tous » par défaut ; les étiquettes s'ouvrent dessous */}
+          <div className="mt-9">
+            <button type="button" aria-expanded={filtres} aria-controls="themes-tirages" onClick={() => setFiltres(!filtres)} className={`${pastilleFiltre(!!theme)} pl-2`}>
+              <Matiere slug={theme || undefined} />
+              <span>Thème : {theme ? sujetCourt(theme) || theme : 'Tous'}</span>
+              <span aria-hidden="true" className="ml-1 text-xl leading-none">{filtres ? '−' : '+'}</span>
             </button>
-            {NEWSLETTERS.filter((n) => (liste || []).some((d) => d.theme === n.slug)).map((n) => (
-              <button key={n.slug} type="button" aria-pressed={theme === n.slug} onClick={() => setTheme(theme === n.slug ? '' : n.slug)} className={`${pastilleFiltre(theme === n.slug)} pl-2`}>
-                <Matiere slug={n.slug} />
-                <span>{sujetCourt(n.slug) || n.slug}</span>
-              </button>
-            ))}
           </div>
+          {filtres && (
+            <div id="themes-tirages" className="mt-3 flex flex-wrap gap-2.5" role="group" aria-label="Filtrer par thème">
+              <button type="button" aria-pressed={!theme} onClick={() => { setTheme(''); setFiltres(false); }} className={`${pastilleFiltre(!theme)} pl-2`}>
+                <Matiere />
+                <span>Tous</span>
+              </button>
+              {NEWSLETTERS.filter((n) => (liste || []).some((d) => d.theme === n.slug)).map((n) => (
+                <button key={n.slug} type="button" aria-pressed={theme === n.slug} onClick={() => { setTheme(theme === n.slug ? '' : n.slug); setFiltres(false); }} className={`${pastilleFiltre(theme === n.slug)} pl-2`}>
+                  <Matiere slug={n.slug} />
+                  <span>{sujetCourt(n.slug) || n.slug}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
