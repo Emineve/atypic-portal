@@ -175,11 +175,14 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
                           <Mesure kind={a.croquis} valeur={a.croquisValeur} className="block h-full w-auto" />
                         </span>
                       ) : (
-                        <span className="px-6 text-center text-[1.6rem] leading-tight" style={GRAS}>{a.accroche || a.type}</span>
+                        <span className="block h-[82%] opacity-60" style={{ filter: 'url(#main-levee)' }}>
+                          <Mesure kind="vue" className="block h-full w-auto" />
+                        </span>
                       )}
                     </span>
                     <span className="flex flex-1 flex-col p-5">
-                      <span className="text-[1.9rem] leading-[1.05]" style={GRAS}>{a.accroche || a.type}</span>
+                      {/* sans accroche rédigée, le descriptif tient en trois lignes au plus, dans un corps plus petit */}
+                      <span className={a.accroche ? 'text-[1.9rem] leading-[1.05]' : 'line-clamp-3 text-[1.3rem] leading-tight'} style={GRAS}>{a.accroche || a.type}</span>
                       {a.accrocheDetail && <span className="mt-0.5 text-xl leading-tight text-[#4a4843]">{a.accrocheDetail}</span>}
                       <span className="mt-3 text-base text-[#4a4843]">{[a.lieu, a.surface].filter(Boolean).join(', ')}</span>
                       {a.agence && a.agence.trim().toLowerCase() !== 'particulier' && <span className="text-base text-[#4a4843]">Chez {a.agence}</span>}
