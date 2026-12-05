@@ -50,13 +50,15 @@ export function lireBudget(texte: string): [number | null, number | null] {
 
 export function lireSecteurs(texte: string): string[] {
   const vus = new Set<number>();
-  for (const m of texte.matchAll(/\b(\d{1,2})e\b/g)) {
+  const re = /\b(\d{1,2})e\b/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(texte))) {
     const n = Number(m[1]);
     if (n >= 2 && n <= 20) vus.add(n);
   }
   if (/\b1er\b/.test(texte)) vus.add(1);
-  if (!vus.size) for (const [re, n] of QUARTIERS) if (re.test(texte)) vus.add(n);
-  return [...vus].sort((a, b) => a - b).map((n) => (n === 1 ? '1er' : `${n}e`));
+  if (!vus.size) QUARTIERS.forEach(([q, n]) => { if (q.test(texte)) vus.add(n); });
+  return Array.from(vus).sort((a, b) => a - b).map((n) => (n === 1 ? '1er' : `${n}e`));
 }
 
 export function lireCriteres(r: { texte: string; note: string | null; cree: string; source: string | null }, maintenant: number): Criteres {

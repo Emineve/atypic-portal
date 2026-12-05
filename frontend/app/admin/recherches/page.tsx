@@ -135,17 +135,17 @@ export default function Recherches() {
   const criteres = useMemo(() => {
     const m = new Map<string, Criteres>();
     const now = Date.now();
-    for (const r of liste || []) m.set(r.id, lireCriteres(r, now));
+    (liste || []).forEach((r) => m.set(r.id, lireCriteres(r, now)));
     return m;
   }, [liste]);
   const delOnglet = (liste || []).filter((r) => r.statut === onglet);
   const compte = (lire: (c: Criteres) => string[]) => {
     const n = new Map<string, number>();
-    for (const r of delOnglet) for (const k of lire(criteres.get(r.id) as Criteres)) n.set(k, (n.get(k) || 0) + 1);
+    delOnglet.forEach((r) => lire(criteres.get(r.id) as Criteres).forEach((k) => n.set(k, (n.get(k) || 0) + 1)));
     return n;
   };
-  const secteurs = [...compte((c) => (c.secteurs.length ? c.secteurs : ['nc']))].sort((a, b) => (a[0] === 'nc' ? 1 : b[0] === 'nc' ? -1 : parseInt(a[0]) - parseInt(b[0])));
-  const origines = [...compte((c) => [c.origine])].sort((a, b) => b[1] - a[1]);
+  const secteurs = Array.from(compte((c) => (c.secteurs.length ? c.secteurs : ['nc']))).sort((a, b) => (a[0] === 'nc' ? 1 : b[0] === 'nc' ? -1 : parseInt(a[0]) - parseInt(b[0])));
+  const origines = Array.from(compte((c) => [c.origine])).sort((a, b) => b[1] - a[1]);
   const filtrable = delOnglet.length > 6;
   const actif = filtrable && (f.mot.trim() !== '' || f.budget !== '' || f.secteur !== '' || f.origine !== '' || f.date !== '' || f.tel);
   const visibles = !actif
