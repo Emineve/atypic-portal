@@ -171,7 +171,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
                       style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 23px, rgba(31,30,28,0.07) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(31,30,28,0.07) 23px 24px)' }}
                     >
                       {a.croquis && a.croquis !== 'aucun' ? (
-                        <span className="block h-[82%]" style={{ filter: 'url(#main-levee) grayscale(1) contrast(1.2)' }}>
+                        <span className="block h-[82%]" style={{ filter: 'url(#main-levee)' }}>
                           <Mesure kind={a.croquis} valeur={a.croquisValeur} className="block h-full w-auto" />
                         </span>
                       ) : (

@@ -7,10 +7,10 @@ export default function LetterFooter() {
         <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-10">
           <div>
             <a href="/" aria-label="Loftissime, retour à l'accueil" className="block text-4xl md:text-5xl leading-none text-[#F4F2EE]" style={{ fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.045em' }}>
-              loftissime.
+              loftissime<span className="text-[#F6CF4E]">.</span>
             </a>
             <p className="mt-5 font-serif text-xl md:text-2xl leading-none">
-              Acheter un bien <span className="italic text-stone-400">atypique</span>, simplement
+              Acheter un bien <span className="text-[#F6CF4E]">atypique</span>, simplement
             </p>
           </div>
         </div>

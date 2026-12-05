@@ -45,7 +45,7 @@ function BienCard({ b }: { b: LetterItem }) {
       <div className="flex aspect-[3/2] items-center justify-center border-b border-stone-900 bg-white sm:aspect-[4/3]" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 23px, rgba(33,28,21,.06) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(33,28,21,.06) 23px 24px)' }}>
         {b.kind !== 'aucun' ? (
           // le trait tremble un peu et le jaune devient gris : un croquis fait à la main, sur papier quadrillé
-          <span className="block h-[82%]" style={{ filter: 'url(#main-levee) grayscale(1) contrast(1.2)' }}>
+          <span className="block h-[82%]" style={{ filter: 'url(#main-levee)' }}>
             <Mesure kind={b.kind} valeur={b.valeur} className="block h-full w-auto" />
           </span>
         ) : (

@@ -7,7 +7,7 @@ const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, s
 export default function Logo({ className = 'text-2xl', tagline = false, titre = false }: { className?: string; tagline?: boolean; titre?: boolean }) {
   return (
     <Link href="/" aria-label="Loftissime : retour à l'accueil" className="inline-flex flex-col">
-      <span className={`${titre ? '' : 'font-logo font-semibold tracking-tight'} lowercase leading-none text-stone-900 whitespace-nowrap ${className}`} style={titre ? TITRE : undefined}>loftissime.</span>
+      <span className={`${titre ? '' : 'font-logo font-semibold tracking-tight'} lowercase leading-none text-stone-900 whitespace-nowrap ${className}`} style={titre ? TITRE : undefined}>loftissime<span className="text-[#F6CF4E]">.</span></span>
       {tagline && <span className="mt-1 text-xs leading-none text-stone-500 whitespace-nowrap">Curateur de biens atypiques</span>}
     </Link>
   );
