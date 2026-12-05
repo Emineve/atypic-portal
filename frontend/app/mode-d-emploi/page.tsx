@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import SmartAlert from '../SmartAlert';
 import Crumbs from '../Crumbs';
 import SiteHeader from '../SiteHeader';
@@ -5,6 +6,7 @@ import Link from 'next/link';
 import ModeEmploiSteps from './ModeEmploiSteps';
 
 export const metadata = {
+  ...apercu('Loftissime, mode d’emploi', 'Comment chercher, être accompagné et acheter un bien atypique avec Loftissime.'),
   title: 'Mode d’emploi · Loftissime',
   description:
     'Du premier clic à la visite : comment chercher, repérer et visiter un bien atypique sans passer à côté du vôtre.',

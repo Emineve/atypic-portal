@@ -1,9 +1,11 @@
+import { apercu } from '../../lib/partage';
 import SiteHeader from '../SiteHeader';
 
 // Le guide offert à l'inscription : dix questions à poser avant d'acheter un bien atypique.
 // Chaque question renvoie à l'article du guide qui la développe ; rien ici ne remplace l'avis d'un notaire.
 
 export const metadata = {
+  ...apercu('Dix questions à poser avant d’acheter un bien atypique', 'Logement ou local, surface réelle, travaux déclarés, charges : les vérifications à faire avant de s’engager.'),
   title: 'Dix questions à poser avant d’acheter un bien atypique',
   description: 'Logement ou local, surface réelle, travaux déclarés, terrasse, charges, financement : les dix vérifications à faire avant d’acheter un loft, un atelier ou un dernier étage.',
   alternates: { canonical: '/dix-questions' },

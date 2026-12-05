@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import SiteHeader from '../SiteHeader';
 import Fusain, { type FusainKind } from './Fusain';
 
@@ -5,6 +6,7 @@ import Fusain, { type FusainKind } from './Fusain';
 // en attendant, la page dit qui fait quoi. Personne n'y est nommé sans son accord.
 
 export const metadata = {
+  ...apercu('L’équipe de Loftissime', 'Celles et ceux qui visitent, chiffrent et vérifient pour chaque numéro de la newsletter.'),
   title: 'L’équipe · Loftissime',
   description: 'Ceux qui font chaque numéro de la newsletter de Loftissime : la visite, le projet, les travaux, le financement, le point de vigilance et la négociation.',
   alternates: { canonical: '/equipe' },

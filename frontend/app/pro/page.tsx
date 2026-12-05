@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import Crumbs from '../Crumbs';
 import SiteHeader from '../SiteHeader';
 import Link from 'next/link';
@@ -6,6 +7,7 @@ import ProForm from './ProForm';
 import { typo } from '../../lib/typo';
 import logiciels from './logiciels.png';
 export const metadata = {
+  ...apercu('Agences : présentez vos biens atypiques sur Loftissime', 'Vos lofts, ateliers et biens de caractère, présentés à des acheteurs qui les cherchent.'),
   title: 'Agences : présentez vos biens atypiques · Loftissime',
   description:
     'Plus de contacts qualifiés sur vos biens atypiques. Contacts directs, mise à jour automatique, gratuit pendant le lancement.',

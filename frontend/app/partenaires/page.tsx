@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import SiteHeader from '../SiteHeader';
 import Croquis from '../experts/Croquis';
 import { FICHES, GRAS, PARCOURS, TITRE, contact, type Role } from './Presentation';
@@ -5,6 +6,7 @@ import { FICHES, GRAS, PARCOURS, TITRE, contact, type Role } from './Presentatio
 // L'entrée des présentations aux partenaires, refaite le 4 décembre 2026 : ce que fait Loftissime pour l'acheteur,
 // le parcours en cinq étapes, puis une carte par métier (architecte d'intérieur, entrepreneur, courtier, notaire).
 export const metadata = {
+  ...apercu('Devenir expert Loftissime', 'Architecte d’intérieur, entrepreneur, courtier, notaire : accompagnez ceux qui achètent un bien atypique.'),
   title: 'Experts · Loftissime',
   description: 'Architecte d’intérieur, entrepreneur du bâtiment, courtier, notaire : accompagnez avec Loftissime ceux qui achètent un bien atypique.',
   alternates: { canonical: '/partenaires' },

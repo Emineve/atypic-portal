@@ -1,8 +1,10 @@
+import { apercu } from '../../lib/partage';
 import SiteHeader from '../SiteHeader';
 import Abonnement from './Abonnement';
 
 // La page d'abonnement à la newsletter : on y arrive par « Recevoir la newsletter » dans l'en-tête.
 export const metadata = {
+  ...apercu('Recevoir la newsletter de Loftissime', 'Chaque mois, un thème et un bien atypique visité avec nos experts.'),
   title: 'Recevoir la newsletter',
   description: 'Abonnez-vous à la newsletter de Loftissime : douze numéros par an, un thème par mois. Dites-nous les thèmes qui vous intéressent le plus.',
   alternates: { canonical: '/recevoir' },

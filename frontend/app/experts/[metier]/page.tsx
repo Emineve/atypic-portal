@@ -1,3 +1,4 @@
+import { apercu } from '../../../lib/partage';
 import { notFound } from 'next/navigation';
 import Expert, { EXPERTS, type Metier } from '../Expert';
 
@@ -8,9 +9,12 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { metier: string } }) {
   const f = EXPERTS[params.metier as Metier];
+  const titre = f ? `${f.nom} · Loftissime` : 'Nos experts · Loftissime';
+  const phrase = f ? f.reseau : 'Un réseau d’experts triés sur le volet, qui connaissent l’immobilier atypique.';
   return {
-    title: f ? `${f.nom} · Loftissime` : 'Nos experts · Loftissime',
-    description: f ? f.reseau : 'Un réseau d’experts triés sur le volet, qui connaissent l’immobilier atypique.',
+    ...apercu(titre, phrase),
+    title: titre,
+    description: phrase,
     robots: { index: false, follow: false },
   };
 }

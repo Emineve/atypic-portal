@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import Crumbs from '../Crumbs';
 import SiteHeader from '../SiteHeader';
 import Link from 'next/link';
@@ -6,6 +7,7 @@ import { getSupabase } from '../../lib/supabase';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
+  ...apercu('Architectes · Loftissime', 'Portraits d’architectes à la démarche singulière.'),
   title: 'Architectes · Loftissime',
   description: 'Portraits d\'architectes à la démarche singulière.',
   alternates: { canonical: '/architectes' },

@@ -1,7 +1,9 @@
+import { apercu } from '../../lib/partage';
 import LegalPage from '../LegalPage';
 import { EDITOR, LEGAL_READY } from '../../lib/legal';
 
 export const metadata = {
+  ...apercu('Politique de confidentialité · Loftissime', 'Ce que Loftissime fait de vos données, et vos droits.'),
   title: 'Politique de confidentialité · Loftissime',
   alternates: { canonical: '/confidentialite' },
   robots: LEGAL_READY ? undefined : { index: false, follow: true },

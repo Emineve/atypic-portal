@@ -1,3 +1,4 @@
+import { apercu } from '../../../lib/partage';
 import SiteHeader from '../../SiteHeader';
 import Recherche from '../../lettre/Recherche';
 
@@ -5,6 +6,7 @@ import Recherche from '../../lettre/Recherche';
 // On y arrive par un lien qui porte l'identifiant de la recherche (?r=…), par exemple depuis un e-mail.
 // Sans identifiant valable, on propose de décrire sa recherche depuis le début.
 export const metadata = {
+  ...apercu('Préciser ma recherche · Loftissime', 'Quelques précisions pour que nous cherchions mieux pour vous.'),
   title: 'Préciser ma recherche · Loftissime',
   robots: { index: false, follow: false },
 };

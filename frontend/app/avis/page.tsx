@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAvisPublics } from '../../lib/avis';
@@ -6,6 +7,7 @@ import { Carte, Synthese } from './Liste';
 // Tous les avis en ligne (demande d'Evrard, 5 décembre 2026). Chaque avis est validé un à un dans le back-office avant d'apparaître ici.
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
+  ...apercu('Les avis sur Loftissime', 'Ce que disent celles et ceux qui ont cherché un bien atypique avec nous.'),
   title: 'Les avis',
   description: 'Ce que disent celles et ceux qui ont cherché un bien atypique avec Loftissime.',
   robots: { index: false, follow: false },

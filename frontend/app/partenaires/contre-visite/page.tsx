@@ -1,9 +1,11 @@
+import { apercu } from '../../../lib/partage';
 import SiteHeader from '../../SiteHeader';
 import SpecialistVideoCard from '../../guide/SpecialistVideoCard';
 import type { SpecialistVideo } from '../../../lib/specialists';
 import { Phone, FeedPost, Channel, POINTS, TERMS } from './Mockups';
 
 export const metadata = {
+  ...apercu('Contre-visite, présentée aux experts', 'La série vidéo de Loftissime : une question d’acheteur, un spécialiste, une minute.'),
   title: 'Contre-visite · Présentation aux partenaires',
   description: 'Une question d’acheteur, un spécialiste, une minute : la série vidéo de Loftissime et la place qu’y tiennent ses partenaires.',
   robots: { index: false, follow: false },

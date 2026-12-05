@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import SiteHeader from '../SiteHeader';
 import Articles from './Articles';
 import SpecialistVideoCard from './SpecialistVideoCard';
@@ -9,6 +10,7 @@ import { NEWSLETTERS } from '../../lib/newsletters';
 export const revalidate = 3600;
 
 export const metadata = {
+  ...apercu('Ressources : tout savoir avant d’acheter un bien atypique', 'Lofts, ateliers, péniches, biens à rénover : nos articles pour acheter en connaissance de cause.'),
   title: 'Ressources : tout savoir avant d’acheter un bien atypique · Loftissime',
   description:
     'Souplex, loft, péniche, atelier d’artiste : les vérifications à faire avant d’acheter un bien atypique, et les conseils pour bien y vivre.',

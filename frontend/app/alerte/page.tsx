@@ -1,8 +1,10 @@
+import { apercu } from '../../lib/partage';
 import Crumbs from '../Crumbs';
 import SiteHeader from '../SiteHeader';
 import MyAlerts from './MyAlerts';
 
 export const metadata = {
+  ...apercu('Mes alertes Loftissime', 'Consultez vos alertes, arrêtez-en une ou créez-en une nouvelle.'),
   title: 'Mes alertes · Loftissime',
   description: 'Retrouvez vos alertes Loftissime : consultez-les, arrêtez-en une ou créez-en une nouvelle.',
   alternates: { canonical: '/alerte' },

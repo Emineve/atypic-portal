@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import ThemeVue from './ThemeVue';
 import { getIssues } from '../../lib/lettre';
 import { NEWSLETTERS } from '../../lib/newsletters';
@@ -6,6 +7,7 @@ import { getAnnonces } from '../../lib/themeAnnonces';
 export const revalidate = 60;
 
 export const metadata = {
+  ...apercu('La newsletter de Loftissime', 'Douze numéros par an, un thème par mois : un bien atypique visité, ce qu’on peut en faire, ce qu’il coûte vraiment.'),
   title: 'La newsletter de Loftissime',
   description: 'La newsletter de Loftissime : douze numéros par an, un thème par mois. À chaque fois un bien atypique visité, ce qu’on peut en faire et ce qu’il coûte vraiment.',
 };

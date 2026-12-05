@@ -1,9 +1,11 @@
+import { apercu } from '../../lib/partage';
 import SiteHeader from '../SiteHeader';
 import Formulaire from './Formulaire';
 
 // La page de contact : un seul formulaire pour tout le monde (acheteur, professionnel, agence). Le lien peut porter
 // le sujet (?sujet=courtier, ?sujet=partenaire…) pour que le bon choix soit déjà fait.
 export const metadata = {
+  ...apercu('Écrire à Loftissime', 'Une question, un projet d’achat, l’envie de rejoindre nos experts : nous vous répondons.'),
   title: 'Contactez-nous · Loftissime',
   description: 'Une question, un projet d’achat, l’envie de devenir partenaire : écrivez à Loftissime.',
   robots: { index: false, follow: false },

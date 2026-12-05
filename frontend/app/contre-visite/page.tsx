@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import Link from 'next/link';
 import { Play } from 'lucide-react';
 import SiteHeader from '../SiteHeader';
@@ -6,6 +7,7 @@ import SmartAlert from '../SmartAlert';
 import { Bust } from '../partenaires/contre-visite/Mockups';
 
 export const metadata = {
+  ...apercu('Contre-visite · Loftissime', 'Une question d’acheteur, un spécialiste, une minute.'),
   title: 'Contre-visite · Loftissime',
   description: 'Une question d’acheteur, un spécialiste, une minute : courtier, notaire, architecte, entreprise de travaux, diagnostiqueur.',
   robots: { index: false, follow: false },

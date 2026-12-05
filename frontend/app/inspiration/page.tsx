@@ -1,3 +1,4 @@
+import { apercu } from '../../lib/partage';
 import Crumbs from '../Crumbs';
 import SiteHeader from '../SiteHeader';
 import Link from 'next/link';
@@ -9,6 +10,7 @@ import PhotoMosaic from '../biens/[id]/PhotoMosaic';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
+  ...apercu('Inspiration · Loftissime', 'Des intérieurs à la vision singulière, pour imaginer ce qu’un lieu peut devenir.'),
   title: 'Inspiration · Loftissime',
   description: 'Un architecte à la une, et tous ceux déjà présentés : des intérieurs à la vision singulière, pour nourrir votre imagination.',
   alternates: { canonical: '/inspiration' },

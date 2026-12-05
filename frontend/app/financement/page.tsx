@@ -1,9 +1,11 @@
+import { apercu } from '../../lib/partage';
 import SiteHeader from '../SiteHeader';
 import BackLink from './BackLink';
 import Simulator from './Simulator';
 import { RATES } from '../../lib/rates';
 
 export const metadata = {
+  ...apercu('Financer un bien atypique', 'Simulez votre mensualité et consultez les taux du moment.'),
   title: 'Financement : simulateur de mensualité et taux du moment · Loftissime',
   description:
     'Estimez la mensualité de votre projet immobilier et consultez les taux de crédit du moment sur 15, 20 et 25 ans.',

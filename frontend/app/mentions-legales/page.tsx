@@ -1,7 +1,9 @@
+import { apercu } from '../../lib/partage';
 import LegalPage from '../LegalPage';
 import { EDITOR, LEGAL_READY } from '../../lib/legal';
 
 export const metadata = {
+  ...apercu('Mentions légales · Loftissime', 'Qui édite loftissime.fr et comment nous joindre.'),
   title: 'Mentions légales · Loftissime',
   alternates: { canonical: '/mentions-legales' },
   robots: LEGAL_READY ? undefined : { index: false, follow: true },

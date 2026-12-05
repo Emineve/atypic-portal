@@ -1,8 +1,10 @@
+import { apercu } from '../../../lib/partage';
 import type { Metadata } from 'next';
 import Donner from './Donner';
 
 // Le formulaire d'avis. Avec ?k=… (la clé du mail d'invitation), l'e-mail est déjà connu ; ?n=1 à 5 coche la note choisie dans le mail.
 export const metadata: Metadata = {
+  ...apercu('Votre avis sur Loftissime', 'Une note, quelques lignes : deux minutes pour nous dire comment s’est passée votre recherche.'),
   title: 'Donner mon avis',
   description: 'Votre avis sur Loftissime, en deux minutes.',
   robots: { index: false, follow: false },

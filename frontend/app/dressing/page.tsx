@@ -1,8 +1,10 @@
+import { apercu } from '../../lib/partage';
 import Crumbs from '../Crumbs';
 import SiteHeader from '../SiteHeader';
 import TeeCard from './TeeCard';
 
 export const metadata = {
+  ...apercu('Le dressing Loftissime', 'Le tee-shirt Loftissime, bientôt à porter.'),
   title: 'Le dressing · Loftissime',
   description: 'Le tee-shirt Loftissime, bientôt à porter : blanc, avec le logo du site.',
   alternates: { canonical: '/dressing' },
