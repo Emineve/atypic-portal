@@ -10,6 +10,8 @@ import Mesure from '../lettre/Mesure';
 const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 const ENCRE = '#1f1e1c';
+// Le format affiché sous chaque litho. Proposition du 5 décembre 2026, à confirmer par Evrard avant toute vente.
+const FORMAT = 'Encadrée : 30 × 30 cm · dessin : 20 × 20 cm';
 // papier millimétré : un trait fin tous les 6 px, un trait un peu plus marqué tous les 30 px
 const MILLIMETRE = [
   'repeating-linear-gradient(0deg, transparent 0 29px, rgba(31,30,28,0.09) 29px 30px)',
@@ -41,7 +43,8 @@ function Litho({ d, cadre }: { d: Dessin; cadre: Cadre }) {
           boxShadow: noir ? '0 18px 30px -18px rgba(31,30,28,0.55)' : '0 18px 30px -18px rgba(31,30,28,0.4), inset 0 0 0 1px rgba(31,30,28,0.14)',
         }}
       >
-        <div className="bg-[#fbfaf7] p-[14%]" style={{ boxShadow: 'inset 0 0 0 1px rgba(31,30,28,0.08)' }}>
+        {/* le passe-partout : clair dans le cadre noir, noir dans le cadre blanc */}
+        <div className="p-[14%] transition-colors duration-300" style={{ backgroundColor: noir ? '#fbfaf7' : ENCRE, boxShadow: 'inset 0 0 0 1px rgba(31,30,28,0.08)' }}>
           {/* la feuille : papier millimétré fin, le dessin seul, sans légende */}
           <div className="bg-white p-[13%]" style={{ boxShadow: 'inset 0 1px 2px rgba(31,30,28,0.22), 0 0 0 1px rgba(31,30,28,0.06)', backgroundImage: MILLIMETRE }}>
             <span className="mx-auto block aspect-square w-full" style={{ filter: 'url(#main-levee-litho)' }}>
@@ -53,6 +56,7 @@ function Litho({ d, cadre }: { d: Dessin; cadre: Cadre }) {
       <figcaption className="mt-5">
         <span className="block text-[1.5rem] leading-tight" style={GRAS}>{d.accroche}</span>
         {d.detail && <span className="mt-0.5 block text-lg leading-snug text-[#4a4843]">{d.detail}</span>}
+        <span className="mt-2 block text-base text-[#4a4843]">{FORMAT}</span>
       </figcaption>
     </figure>
   );
@@ -96,7 +100,7 @@ export default function Lithos() {
                   className={`inline-flex min-h-11 items-center gap-2.5 border border-[#1f1e1c]/50 px-4 text-base font-semibold transition-colors ${cadre === c ? 'bg-[#F6CF4E]' : 'bg-transparent [@media(hover:hover)]:hover:bg-white'}`}
                 >
                   <span aria-hidden className="inline-block h-5 w-5 border border-[#1f1e1c]/50" style={{ backgroundColor: c === 'noir' ? ENCRE : '#fff' }} />
-                  {c === 'noir' ? 'Noir' : 'Blanc'}
+                  {c === 'noir' ? 'Noir, passe-partout clair' : 'Blanc, passe-partout noir'}
                 </button>
               ))}
             </div>
@@ -121,7 +125,7 @@ export default function Lithos() {
         <div className="mx-auto max-w-6xl">
           <p className="max-w-2xl text-xl leading-snug md:text-[1.45rem]" style={GRAS}>Une litho vous plaît ?</p>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[#4a4843]">
-            Nous préparons les tirages : le format, le papier et le prix ne sont pas encore fixés. Dites-nous laquelle vous intéresse, avec quel cadre, et nous vous préviendrons en premier.
+            Nous préparons les tirages : le papier et le prix ne sont pas encore fixés. Dites-nous laquelle vous intéresse, avec quel cadre, et nous vous préviendrons en premier.
           </p>
           <p className="mt-6">
             <Link href="/contact" className="inline-block border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Écrivez-nous</Link>
