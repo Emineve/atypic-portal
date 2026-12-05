@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '../../../lib/supabase';
+import { BUDGETS, budgetCourt, dansTranche, lireCriteres, type Criteres } from './criteres';
 
 // Les recherches des acheteurs, et les biens à leur envoyer (demande d'Evrard, 4 décembre 2026).
 // Pour chaque recherche : ce que l'acheteur a écrit, les biens proposés (avec la raison du choix), ceux déjà envoyés.
@@ -39,6 +40,13 @@ interface Recherche {
   cree: string;
   propositions: Proposition[];
 }
+
+// Les filtres de la liste (demande d'Evrard, 5 décembre 2026) : budget, secteur, origine, ancienneté, téléphone, mot-clé.
+// Les critères sont lus dans le texte de chaque demande, voir criteres.ts.
+const VIDE = { mot: '', budget: '', secteur: '', origine: '', date: '', tel: false };
+const DATES: [string, string, number, number][] = [['d1', 'Moins de 3 mois', 0, 3], ['d2', '3 à 12 mois', 3, 12], ['d3', 'Plus d’un an', 12, Infinity]];
+const sansAccent = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const CHAMP = 'h-11 border border-stone-300 bg-white px-3 text-sm outline-none focus:border-stone-900';
 
 const jour = (s: string) => {
   const [a, m, j] = s.slice(0, 10).split('-');
@@ -123,7 +131,41 @@ export default function Recherches() {
     setBusy('');
   }
 
-  const visibles = (liste || []).filter((r) => r.statut === onglet);
+  const [f, setF] = useState(VIDE);
+  const criteres = useMemo(() => {
+    const m = new Map<string, Criteres>();
+    const now = Date.now();
+    for (const r of liste || []) m.set(r.id, lireCriteres(r, now));
+    return m;
+  }, [liste]);
+  const delOnglet = (liste || []).filter((r) => r.statut === onglet);
+  const compte = (lire: (c: Criteres) => string[]) => {
+    const n = new Map<string, number>();
+    for (const r of delOnglet) for (const k of lire(criteres.get(r.id) as Criteres)) n.set(k, (n.get(k) || 0) + 1);
+    return n;
+  };
+  const secteurs = [...compte((c) => (c.secteurs.length ? c.secteurs : ['nc']))].sort((a, b) => (a[0] === 'nc' ? 1 : b[0] === 'nc' ? -1 : parseInt(a[0]) - parseInt(b[0])));
+  const origines = [...compte((c) => [c.origine])].sort((a, b) => b[1] - a[1]);
+  const filtrable = delOnglet.length > 6;
+  const actif = filtrable && (f.mot.trim() !== '' || f.budget !== '' || f.secteur !== '' || f.origine !== '' || f.date !== '' || f.tel);
+  const visibles = !actif
+    ? delOnglet
+    : delOnglet.filter((r) => {
+        const c = criteres.get(r.id) as Criteres;
+        if (f.budget && !dansTranche(c, f.budget)) return false;
+        if (f.secteur && !(f.secteur === 'nc' ? c.secteurs.length === 0 : c.secteurs.includes(f.secteur))) return false;
+        if (f.origine && c.origine !== f.origine) return false;
+        if (f.date) {
+          const d = DATES.find((x) => x[0] === f.date);
+          if (d && !(c.mois >= d[2] && c.mois < d[3])) return false;
+        }
+        if (f.tel && !r.telephone) return false;
+        if (f.mot.trim()) {
+          const foin = sansAccent([r.nom, r.email, r.texte, r.note, r.precisions].filter(Boolean).join(' '));
+          if (!sansAccent(f.mot).split(/\s+/).filter(Boolean).every((m) => foin.includes(m))) return false;
+        }
+        return true;
+      });
   const nombre = (s: Statut) => (liste || []).filter((r) => r.statut === s).length;
 
   return (
@@ -151,7 +193,7 @@ export default function Recherches() {
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {ONGLETS.map(([o, nom]) => (
-                <button key={o} type="button" onClick={() => setOnglet(o)} aria-pressed={onglet === o} className={`h-11 rounded-full border px-4 text-sm ${onglet === o ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-stone-900'}`}>
+                <button key={o} type="button" onClick={() => { setOnglet(o); setF(VIDE); }} aria-pressed={onglet === o} className={`h-11 rounded-full border px-4 text-sm ${onglet === o ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-stone-900'}`}>
                   {nom} ({nombre(o)})
                 </button>
               ))}
@@ -162,7 +204,55 @@ export default function Recherches() {
                 Ces acheteurs viennent de votre boîte mail : ils se sont positionnés sur un de vos biens. Leur profil est déduit de cette demande, ils n’ont rien écrit à Loftissime. Aucun envoi n’est possible d’ici, et aucun bien ne leur est proposé.
               </p>
             )}
-            {visibles.length === 0 && <p className="mt-8 text-sm text-stone-600">{onglet === 'active' ? 'Aucune recherche en cours.' : onglet === 'a_qualifier' ? 'Aucun acheteur à qualifier.' : 'Aucune recherche rangée.'}</p>}
+            {filtrable && (
+              <div className="mt-6 border border-stone-200 bg-white p-4">
+                <div className="flex flex-wrap items-end gap-3">
+                  <label className="min-w-[14rem] flex-1 text-sm font-medium">
+                    Mot-clé
+                    <input type="search" value={f.mot} onChange={(e) => setF({ ...f, mot: e.target.value })} placeholder="Nom, loft, terrasse, Auteuil…" className={`${CHAMP} mt-1 block w-full font-normal`} />
+                  </label>
+                  <label className="text-sm font-medium">
+                    Budget
+                    <select value={f.budget} onChange={(e) => setF({ ...f, budget: e.target.value })} className={`${CHAMP} mt-1 block font-normal`}>
+                      <option value="">Tous</option>
+                      {BUDGETS.map((b) => <option key={b[0]} value={b[0]}>{b[1]}</option>)}
+                      <option value="nc">Non précisé</option>
+                    </select>
+                  </label>
+                  <label className="text-sm font-medium">
+                    Secteur
+                    <select value={f.secteur} onChange={(e) => setF({ ...f, secteur: e.target.value })} className={`${CHAMP} mt-1 block font-normal`}>
+                      <option value="">Tous</option>
+                      {secteurs.map(([k, n]) => <option key={k} value={k}>{k === 'nc' ? 'Non précisé' : `Paris ${k}`} ({n})</option>)}
+                    </select>
+                  </label>
+                  <label className="text-sm font-medium">
+                    Origine
+                    <select value={f.origine} onChange={(e) => setF({ ...f, origine: e.target.value })} className={`${CHAMP} mt-1 block font-normal`}>
+                      <option value="">Toutes</option>
+                      {origines.map(([k, n]) => <option key={k} value={k}>{k} ({n})</option>)}
+                    </select>
+                  </label>
+                  <label className="text-sm font-medium">
+                    Demande
+                    <select value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} className={`${CHAMP} mt-1 block font-normal`}>
+                      <option value="">Toutes dates</option>
+                      {DATES.map((d) => <option key={d[0]} value={d[0]}>{d[1]}</option>)}
+                    </select>
+                  </label>
+                  <label className="flex h-11 items-center gap-2 text-sm">
+                    <input type="checkbox" checked={f.tel} onChange={(e) => setF({ ...f, tel: e.target.checked })} className="h-5 w-5 accent-stone-900" />
+                    Avec téléphone
+                  </label>
+                </div>
+                <p role="status" className="mt-3 text-sm text-stone-600">
+                  {actif ? `${visibles.length} sur ${delOnglet.length}` : `${delOnglet.length} demandes`}
+                  {actif && <> · <button type="button" onClick={() => setF(VIDE)} className="underline underline-offset-2 hover:text-stone-900">Effacer les filtres</button></>}
+                </p>
+              </div>
+            )}
+            {visibles.length === 0 && actif && <p className="mt-8 text-sm text-stone-600">Aucune demande ne correspond à ces filtres.</p>}
+            {visibles.length === 0 && !actif && <p className="mt-8 text-sm text-stone-600">{onglet === 'active' ? 'Aucune recherche en cours.' : onglet === 'a_qualifier' ? 'Aucun acheteur à qualifier.' : 'Aucune recherche rangée.'}</p>}
 
             <ul className="mt-6 space-y-6">
               {visibles.map((r) => {
@@ -182,6 +272,10 @@ export default function Recherches() {
                         <p className="text-sm text-stone-500">{r.source === 'mail-ea' ? 'demande du' : 'reçue le'} {jour(r.cree)}</p>
                       </div>
                       <p className="mt-3 leading-relaxed">{r.texte}</p>
+                      {r.source === 'mail-ea' && (() => {
+                        const c = criteres.get(r.id);
+                        return c ? <p className="mt-2 text-sm font-medium text-stone-700">{[budgetCourt(c), c.secteurs.length ? `Paris ${c.secteurs.join(', ')}` : 'secteur non précisé', c.origine].join(' · ')}</p> : null;
+                      })()}
                       {r.note && <p className="mt-2 text-sm leading-relaxed text-stone-500">{r.note}</p>}
                       {r.precisions && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-600">{r.precisions}</p>}
                       <p className="mt-3 text-sm">
