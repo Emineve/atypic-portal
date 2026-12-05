@@ -13,6 +13,7 @@ const ITEMS = [
   { href: '/admin/agences', label: 'Agences' },
   { href: '/admin/inspiration', label: 'Inspiration' },
   { href: '/admin/dessins', label: 'Dessins' },
+  { href: '/admin/partenaires', label: 'Partenaires' },
 ];
 
 export default function AdminNav() {

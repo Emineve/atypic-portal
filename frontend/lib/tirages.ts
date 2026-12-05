@@ -1,6 +1,6 @@
 // Les tirages d'art : trois dessins par thème, chacun tracé d'après un bien repéré (demande d'Evrard, 5 décembre 2026).
 // Dessins originaux, au trait, sur une feuille carrée de 200 × 200. Un chiffre n'apparaît que s'il mesure ce qui est dessiné
-// et s'il vient de la fiche du bien. Le nom du bien s'écrit en tout petit sous la ligne de sol (voir Tirage.tsx).
+// et s'il vient de la fiche du bien. Un seul texte par dessin (règle d'Evrard). Le nom du bien s'écrit en tout petit sous la ligne de sol (voir Tirage.tsx).
 
 const INK = '#1F1E1C';
 const SUN = '#F6CF4E';
@@ -79,7 +79,7 @@ export const TIRAGES: Tirage[] = [
      <path d="M49 80v16M75 80v16M101 80v16M49 111v16M75 111v16M101 111v16M40 88h70M40 119h70" stroke-width="0.7"/>
      <rect x="42" y="142" width="26" height="23" fill="${SUN}"/><path d="M55 142v23" stroke-width="1"/>
      <path d="M30 72v-8h108v8M48 64v8M66 64v8M84 64v8M102 64v8M120 64v8" stroke-width="1"/>${P(100, 64, 0.5)}<path d="M112 64v-16M104 50l8 -5l8 5Z" fill="${SUN}" stroke-width="1"/>
-     ${T(84, 153, '1907')}${cH(30, 138, 24, '30 m²')}${SOL()}${P(178, 165, 0.8)}`),
+     ${T(84, 153, '1907')}${SOL()}${P(178, 165, 0.8)}`),
   t('brique-2', 'brique', '4ed13925-9178-4976-abf2-bae73498b0b6', 'Loft dans une ancienne papeterie, à Pantin',
     `<path d="M24 165V70l38 -24v24l38 -24v24l38 -24v24l38 -24V165" fill="#fff"/>
      <path d="M32 70l30 -19M70 70l30 -19M108 70l30 -19M146 70l30 -19" stroke-width="0.9"/>
@@ -175,7 +175,7 @@ export const TIRAGES: Tirage[] = [
      <path d="M118 165l8 -17.8l-8 0l8 -17.8l-8 0l8 -17.8l-8 0l8 -17.8l-8 0l8 -17.8l-8 0l8 -17.8" stroke-width="0.9"/>
      <path d="M150 165L160 118L164 86L166 58L168 86L172 118L182 165M157 136h18M160 118h12M154 165q12 -18 24 0" stroke-width="1"/>
      <path d="M90 48H160" stroke-dasharray="2 3" stroke-width="0.8"/>
-     ${T(26, 51, '6e')}${cH(40, 110, 14, '13,2 m²')}${SOL()}${P(134, 165, 0.7)}`),
+     ${T(26, 51, '6e')}${SOL()}${P(134, 165, 0.7)}`),
   t('parpaing-2', 'parpaing', '43eb262c-6d51-4e27-8722-b9329def2586', 'Vedette hollandaise aménagée, port de Nogent-sur-Marne',
     `<path d="M26 128H168q10 0 14 -8l-12 30H40Z" fill="#fff"/><path d="M58 128v-16h64l10 16" fill="#fff"/><rect x="74" y="98" width="30" height="14" fill="${SUN}"/><path d="M70 98h38"/>
      <g fill="${PAPER}" stroke-width="1"><circle cx="70" cy="120" r="3.5"/><circle cx="86" cy="120" r="3.5"/><circle cx="102" cy="120" r="3.5"/></g>
@@ -206,7 +206,7 @@ export const TIRAGES: Tirage[] = [
      <g stroke-width="0.8"><path d="M69 26v139M84 26v139M100 26v139M116 26v139M131 26v139"/></g>
      <path d="M50 86h100v-6M50 80h100" stroke-width="1"/>
      <path d="M88 165v-14h24v14" fill="${PAPER}" stroke-width="1"/>
-     ${T(158, 80, '5e', 'start')}${T(100, 20, '1934')}${SOL()}${P(30, 165, 0.7)}`),
+     ${T(158, 80, '5e', 'start')}${SOL()}${P(30, 165, 0.7)}`),
   t('pilotis-3', 'pilotis', '4cec114f-eff8-4659-bb79-6d0e8d343903', 'Maison d’architecte en bois, deux modules et une terrasse, à Crac’h',
     `<path d="M20 150V104H80V150" fill="#fff"/><path d="M120 150V92H180V150" fill="#fff"/><path d="M16 104H84M116 92H184"/>
      <g stroke-width="0.7"><path d="M28 104v46M36 104v46M44 104v46M52 104v46M60 104v46M68 104v46M128 92v58M136 92v58M144 92v58M152 92v58M160 92v58M168 92v58"/></g>
