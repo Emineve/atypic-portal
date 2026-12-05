@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { getSupabase } from '../../lib/supabase';
 import Mesure from '../lettre/Mesure';
 
@@ -12,6 +11,8 @@ const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sa
 const ENCRE = '#1f1e1c';
 // Le format affiché sous chaque litho. Proposition du 5 décembre 2026, à confirmer par Evrard avant toute vente.
 const FORMAT = 'Encadrée : 30 × 30 cm · dessin : 20 × 20 cm';
+// La série. Proposition du 5 décembre 2026 (30 exemplaires), à confirmer par Evrard avant toute vente.
+const SERIE = 'Série limitée à 30 exemplaires numérotés';
 // papier millimétré : un trait fin tous les 6 px, un trait un peu plus marqué tous les 30 px
 const MILLIMETRE = [
   'repeating-linear-gradient(0deg, transparent 0 29px, rgba(31,30,28,0.09) 29px 30px)',
@@ -30,6 +31,46 @@ interface Dessin {
   lieu: string | null;
 }
 type Cadre = 'noir' | 'blanc';
+
+// « Je la veux » : on laisse son e-mail, et l'on est prévenu quand le tirage est prêt. Rien n'est vendu ici.
+// La demande est rangée avec celles des tee-shirts (même table), sous un nom qui commence par « Litho : ».
+function Envie({ d, cadre }: { d: Dessin; cadre: Cadre }) {
+  const [ouvert, setOuvert] = useState(false);
+  const [email, setEmail] = useState('');
+  const [etat, setEtat] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
+
+  async function envoyer(e: React.FormEvent) {
+    e.preventDefault();
+    setEtat('busy');
+    try {
+      const modele = `Litho : ${d.accroche}${d.lieu ? `, ${d.lieu}` : ''}`.slice(0, 60);
+      const { data, error } = await getSupabase().rpc('submit_tee_request', { p_email: email.trim(), p_model: modele, p_color: `cadre ${cadre}`, p_size: null, p_consent: true });
+      setEtat(!error && data === true ? 'done' : 'error');
+    } catch {
+      setEtat('error');
+    }
+  }
+
+  if (etat === 'done') return <span role="status" className="mt-4 block bg-[#F6CF4E] px-4 py-3 text-base font-semibold">C’est noté. Nous vous écrirons dès que le tirage sera prêt.</span>;
+  if (!ouvert) {
+    return (
+      <span className="mt-4 block">
+        <button type="button" onClick={() => setOuvert(true)} className="min-h-11 bg-[#F6CF4E] px-5 text-base font-bold [@media(hover:hover)]:hover:bg-[#ffdf6b]">Je la veux</button>
+      </span>
+    );
+  }
+  return (
+    <form onSubmit={envoyer} className="mt-4">
+      <label className="block">
+        <span className="block text-base font-semibold">Votre e-mail</span>
+        <input type="email" required autoFocus autoComplete="email" inputMode="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1.5 h-12 w-full border border-[#1f1e1c]/50 bg-white px-3 text-base outline-none focus-visible:ring-4 focus-visible:ring-[#F6CF4E]" />
+      </label>
+      <button type="submit" disabled={etat === 'busy'} className="mt-3 min-h-11 bg-[#1f1e1c] px-5 text-base font-bold text-[#F6CF4E] disabled:opacity-60">{etat === 'busy' ? 'Un instant…' : 'Prévenez-moi'}</button>
+      <span className="mt-2 block text-sm leading-relaxed text-[#4a4843]">Cadre {cadre}. Votre adresse ne sert qu’à vous prévenir quand ce tirage sera prêt.</span>
+      {etat === 'error' && <span role="alert" className="mt-2 block text-sm text-red-700">La demande n’est pas partie. Vérifiez votre adresse et réessayez.</span>}
+    </form>
+  );
+}
 
 function Litho({ d, cadre }: { d: Dessin; cadre: Cadre }) {
   const noir = cadre === 'noir';
@@ -57,6 +98,8 @@ function Litho({ d, cadre }: { d: Dessin; cadre: Cadre }) {
         <span className="block text-[1.5rem] leading-tight" style={GRAS}>{d.accroche}</span>
         {d.detail && <span className="mt-0.5 block text-lg leading-snug text-[#4a4843]">{d.detail}</span>}
         <span className="mt-2 block text-base text-[#4a4843]">{FORMAT}</span>
+        <span className="mt-0.5 block text-base text-[#4a4843]">{SERIE}</span>
+        <Envie d={d} cadre={cadre} />
       </figcaption>
     </figure>
   );
@@ -123,12 +166,8 @@ export default function Lithos() {
 
       <section className="border-t border-[#1f1e1c]/20 px-6 py-12 md:py-16">
         <div className="mx-auto max-w-6xl">
-          <p className="max-w-2xl text-xl leading-snug md:text-[1.45rem]" style={GRAS}>Une litho vous plaît ?</p>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[#4a4843]">
-            Nous préparons les tirages : le papier et le prix ne sont pas encore fixés. Dites-nous laquelle vous intéresse, avec quel cadre, et nous vous préviendrons en premier.
-          </p>
-          <p className="mt-6">
-            <Link href="/contact" className="inline-block border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Écrivez-nous</Link>
+          <p className="max-w-2xl text-lg leading-relaxed text-[#4a4843]">
+            Les tirages sont en préparation ; le prix n’est pas encore fixé. « Je la veux » ne vous engage à rien : nous vous écrivons quand le vôtre est prêt.
           </p>
         </div>
       </section>
