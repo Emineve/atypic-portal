@@ -234,10 +234,11 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
           <span className="px-2.5 py-1.5 text-lg leading-none text-white" style={{ ...TITRE, backgroundColor: ENCRE }}>{nomTheme}</span>
         </span>
         <span className="flex flex-1 flex-col p-5 md:p-6">
-          <span className="block text-[1.6rem] leading-[1.05] md:text-[1.85rem]" style={GRAS}>{a.lieu}</span>
-          <span className="mt-3 block text-base leading-snug md:text-lg" style={{ color: GRIS }}>
+          <span className="block truncate text-[1.6rem] leading-[1.05] md:text-[1.85rem]" style={GRAS} title={a.lieu}>{a.lieu}</span>
+          {/* trois lignes au plus, puis « … » : toutes les cartes gardent la même hauteur ; l'état n'est pas répété s'il est déjà dans le descriptif */}
+          <span className="mt-3 line-clamp-3 text-base leading-snug md:text-lg" style={{ color: GRIS }}>
             {a.type}
-            {a.travaux ? `, ${a.travaux}` : ''}
+            {a.travaux && !a.type.toLowerCase().includes(a.travaux.toLowerCase()) ? `, ${a.travaux}` : ''}
           </span>
           <span className="mt-auto pt-7">
             <span className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">

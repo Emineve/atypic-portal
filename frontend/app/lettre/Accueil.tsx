@@ -206,10 +206,10 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
               <Link href="/recevoir" className="inline-block border-2 border-[#1f1e1c] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#1f1e1c] [@media(hover:hover)]:hover:text-[#F4F2EE]">Participer à la masterclass</Link>
             </div>
           </div>
-          {/* les cinq premiers thèmes sont visibles, les deux derniers se déplient et se replient (demande d'Evrard) */}
+          {/* les quatre premiers thèmes sont visibles, les trois derniers se déplient et se replient (demande d'Evrard) */}
           <div>
             <ol className="border-t-2 border-[#1f1e1c]">
-              {LECONS.slice(0, 5).map(([nom, texte], n) => (
+              {LECONS.slice(0, 4).map(([nom, texte], n) => (
               <li key={nom} className="grid grid-cols-[2rem_1fr] gap-x-2 border-b border-[#1f1e1c]/40 py-3.5">
                 <span className="text-[1.5rem] leading-none" style={GRAS}>{n + 1}</span>
                 <span>
@@ -226,10 +226,10 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
                 <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
                 <span aria-hidden="true" className="hidden text-2xl leading-none group-open:inline">−</span>
               </summary>
-              <ol start={6}>
-                {LECONS.slice(5).map(([nom, texte], n) => (
+              <ol start={5}>
+                {LECONS.slice(4).map(([nom, texte], n) => (
                 <li key={nom} className="grid grid-cols-[2rem_1fr] gap-x-2 border-b border-[#1f1e1c]/40 py-3.5">
-                <span className="text-[1.5rem] leading-none" style={GRAS}>{n + 6}</span>
+                <span className="text-[1.5rem] leading-none" style={GRAS}>{n + 5}</span>
                 <span>
                   <span className="block text-[1.35rem] leading-tight" style={GRAS}>{nom}</span>
                   <span className="mt-1 block text-lg leading-snug">{texte}</span>
@@ -277,8 +277,8 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
         <div className={LARGEUR}>
           <h2 id="questions" className={H2} style={TITRE}>Vos questions fréquentes</h2>
           <div className="mt-8 max-w-4xl border-t-2 border-[#1f1e1c]">
-            {QUESTIONS.map(([q, r]) => (
-              <details key={q} className="group border-b border-[#1f1e1c]">
+            {QUESTIONS.map(([q, r], i) => (
+              <details key={q} open={i === 0} className="group border-b border-[#1f1e1c]">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.4rem] leading-tight md:text-[1.7rem] [&::-webkit-details-marker]:hidden" style={GRAS}>
                   <span>{q}</span>
                   <span aria-hidden="true" className="text-2xl leading-none group-open:hidden">+</span>
