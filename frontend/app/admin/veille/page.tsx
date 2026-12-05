@@ -63,6 +63,10 @@ export default function Veille() {
   const [onglet, setOnglet] = useState('a_trier');
   const [theme, setTheme] = useState('');
   const [saisie, setSaisie] = useState<Record<string, { agence?: string; url?: string }>>({});
+  // Tri par lot : les annonces cochées, et ce que le dernier lot a donné
+  const [choix, setChoix] = useState<Set<string>>(new Set());
+  const [lot, setLot] = useState('');
+  const [bilan, setBilan] = useState('');
 
   useEffect(() => {
     try {
@@ -118,6 +122,61 @@ export default function Veille() {
     );
   }
 
+  // Tri par lot. « Publier » met en ligne les annonces prêtes ; celles dont l'agence manque sont retenues, comme sur la carte.
+  async function agirEnLot(action: 'publier' | 'ecarter', cibles: Ligne[]) {
+    if (!token || busy || lot || cibles.length === 0) return;
+    setError('');
+    setBilan('');
+    let publiees = 0;
+    let retenues = 0;
+    let ecartees = 0;
+    let ratees = 0;
+    let laissees = 0;
+    for (let i = 0; i < cibles.length; i++) {
+      const l = cibles[i];
+      setLot(`${i + 1} sur ${cibles.length}`);
+      const s = saisie[l.id] || {};
+      const agence = (s.agence ?? '').trim() || null;
+      const saisi = (s.url ?? '').trim();
+      const url = saisi.startsWith('https://') ? saisi : null;
+      let fait: Action = 'ecarter';
+      if (action === 'publier') {
+        if (publiable({ ...l, agence: agence || l.agence, url: url || l.url })) fait = 'publier';
+        else if (l.statut === 'a_trier') fait = 'retenir';
+        else {
+          laissees++;
+          continue;
+        }
+      }
+      const { error: e } = await getSupabase().rpc('admin_trier_theme_listing', { p_token: token, p_id: l.id, p_action: fait, p_agence: agence, p_url: url });
+      if (e) {
+        ratees++;
+        continue;
+      }
+      if (fait === 'publier') publiees++;
+      else if (fait === 'retenir') retenues++;
+      else ecartees++;
+      setLignes((prev) =>
+        (prev || []).map((x) =>
+          x.id === l.id
+            ? { ...x, statut: APRES[fait], agence: agence || x.agence, url: url || x.url || (fait === 'publier' && estParticulier(agence || x.agence) ? x.lienPortail : null) }
+            : x
+        )
+      );
+    }
+    setLot('');
+    setChoix(new Set());
+    const n = (k: number, un: string, plusieurs: string) => `${k} ${k > 1 ? plusieurs : un}`;
+    const morceaux = [
+      publiees ? n(publiees, 'annonce publiée', 'annonces publiées') : '',
+      retenues ? `${n(retenues, 'retenue', 'retenues')} (agence à trouver)` : '',
+      ecartees ? n(ecartees, 'annonce écartée', 'annonces écartées') : '',
+      laissees ? `${n(laissees, 'laissée', 'laissées')} en attente d’agence` : '',
+    ].filter(Boolean);
+    setBilan(morceaux.join(', ') + (morceaux.length ? '.' : ''));
+    if (ratees) setError(`${n(ratees, 'annonce n’a pas pu être enregistrée', 'annonces n’ont pas pu être enregistrées')}. Réessayez.`);
+  }
+
   // Mise en avant sur l'accueil : trois annonces y tournent, tirées parmi celles qui sont cochées ici
   async function mettreEnAvant(l: Ligne, une: boolean, accroche: string) {
     if (!token || busy) return;
@@ -138,6 +197,16 @@ export default function Veille() {
   const duTheme = toutes.filter((l) => !theme || l.theme === theme);
   const courant = ONGLETS.find((o) => o.cle === onglet) || ONGLETS[0];
   const vues = duTheme.filter((l) => courant.statuts.includes(l.statut));
+  // La sélection ne vaut que pour ce qui est à l'écran, dans les deux onglets où l'on trie
+  const lotPossible = courant.cle === 'a_trier' || courant.cle === 'retenu';
+  const cochees = lotPossible ? vues.filter((l) => choix.has(l.id)) : [];
+  const basculer = (id: string) =>
+    setChoix((p) => {
+      const q = new Set(p);
+      if (q.has(id)) q.delete(id);
+      else q.add(id);
+      return q;
+    });
   const themes = Array.from(new Set(toutes.map((l) => l.theme))).sort((a, b) => nomDuTheme(a).localeCompare(nomDuTheme(b)));
 
   const bouton = 'h-11 rounded-full px-5 text-sm font-medium disabled:opacity-50';
@@ -150,7 +219,12 @@ export default function Veille() {
     const lien = l.url || l.lienPortail;
     const occupe = busy === l.id;
     return (
-      <li key={l.id} className="flex flex-col overflow-hidden border border-stone-200 bg-white">
+      <li key={l.id} className={`relative flex flex-col overflow-hidden border bg-white ${choix.has(l.id) && lotPossible ? 'border-stone-900 ring-2 ring-stone-900' : 'border-stone-200'}`}>
+        {lotPossible && (
+          <label className="absolute left-2 top-2 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-[10px] bg-white/90 shadow">
+            <input type="checkbox" checked={choix.has(l.id)} onChange={() => basculer(l.id)} disabled={!!lot} aria-label={`Sélectionner : ${l.type}, ${l.lieu}`} className="h-6 w-6 accent-stone-900" />
+          </label>
+        )}
         {lien ? (
           <a href={lien} target="_blank" rel="noopener noreferrer" aria-label="Voir l’annonce">
             <Photo src={l.image} />
@@ -299,7 +373,11 @@ export default function Veille() {
                   <button
                     key={o.cle}
                     type="button"
-                    onClick={() => setOnglet(o.cle)}
+                    onClick={() => {
+                      setOnglet(o.cle);
+                      setChoix(new Set());
+                      setBilan('');
+                    }}
                     aria-pressed={actif}
                     className={`h-11 rounded-full border px-4 text-sm ${actif ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-stone-900'}`}
                   >
@@ -308,7 +386,10 @@ export default function Veille() {
                 );
               })}
               {themes.length > 1 && (
-                <select value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Thème" className="h-11 rounded-[10px] border border-stone-300 bg-white px-3 text-base sm:ml-auto">
+                <select value={theme} onChange={(e) => {
+                    setTheme(e.target.value);
+                    setChoix(new Set());
+                  }} aria-label="Thème" className="h-11 rounded-[10px] border border-stone-300 bg-white px-3 text-base sm:ml-auto">
                   <option value="">Tous les thèmes</option>
                   {themes.map((t) => (
                     <option key={t} value={t}>
@@ -319,6 +400,25 @@ export default function Veille() {
               )}
             </div>
 
+            {lotPossible && vues.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                <button
+                  type="button"
+                  disabled={!!lot}
+                  onClick={() => setChoix(cochees.length === vues.length ? new Set() : new Set(vues.map((l) => l.id)))}
+                  className="underline underline-offset-4 hover:text-stone-600 disabled:opacity-50"
+                >
+                  {cochees.length === vues.length ? 'Tout désélectionner' : `Tout sélectionner (${vues.length})`}
+                </button>
+                <span className="text-stone-500">Cochez les annonces sur leur photo pour les publier ou les écarter d’un coup.</span>
+              </div>
+            )}
+            {bilan && (
+              <p role="status" className="mt-3 text-sm font-medium text-stone-800">
+                {bilan}
+              </p>
+            )}
+
             {vues.length === 0 ? (
               <p className="mt-6 border border-stone-200 bg-white p-8 text-center text-sm text-stone-500">{courant.vide}</p>
             ) : (
@@ -327,6 +427,25 @@ export default function Veille() {
           </>
         )}
       </div>
+
+      {cochees.length > 0 && (
+        <div className="sticky bottom-0 z-20 border-t border-stone-300 bg-white shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-6 py-3">
+            <p className="mr-auto text-sm font-medium" aria-live="polite">
+              {lot ? `Enregistrement : ${lot}…` : `${cochees.length} ${cochees.length > 1 ? 'annonces sélectionnées' : 'annonce sélectionnée'}`}
+            </p>
+            <button type="button" onClick={() => agirEnLot('publier', cochees)} disabled={!!lot} className={plein}>
+              Publier la sélection
+            </button>
+            <button type="button" onClick={() => agirEnLot('ecarter', cochees)} disabled={!!lot} className={contour}>
+              Écarter la sélection
+            </button>
+            <button type="button" onClick={() => setChoix(new Set())} disabled={!!lot} className="h-11 px-3 text-sm text-stone-600 underline underline-offset-4 disabled:opacity-50">
+              Annuler
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

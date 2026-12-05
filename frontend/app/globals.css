@@ -15,6 +15,8 @@ body {
   font-weight: 900;
   font-stretch: 76%;
   letter-spacing: -0.012em;
+  /* la police étroite colle les mots entre eux : on rouvre l'espace */
+  word-spacing: 0.12em;
 }
 :is(h1, h2, h3).font-serif :is(.italic, em),
 :is(h1, h2, h3).font-serif.italic {
@@ -30,6 +32,12 @@ h1.font-serif {
   h1.font-serif {
     font-size: 4.5rem;
   }
+}
+
+/* L'administration garde de petits titres : sans cela, le grand titre déborde de la barre du haut */
+.admin-zone h1.font-serif {
+  font-size: 1.5rem;
+  line-height: 1.15;
 }
 
 /* Hors des titres, l'ancienne serif disparaît aussi : intertitres de cartes, chiffres, prix et accroches prennent
