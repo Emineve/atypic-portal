@@ -164,3 +164,9 @@ summary.underline:hover,
   text-decoration-color: currentColor !important;
   text-decoration-thickness: 2px;
 }
+
+/* 5 décembre 2026, choix d'Evrard : les boutons et mentions en gras étaient trop appuyés à côté des nouveaux titres.
+   Sur le site public, le gras descend d'un cran (600 au lieu de 700) ; le back-office garde le sien. */
+.font-bold:not(.admin-zone *) {
+  font-weight: 600;
+}
