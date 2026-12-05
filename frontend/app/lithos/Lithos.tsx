@@ -72,33 +72,53 @@ function Envie({ d, cadre }: { d: Dessin; cadre: Cadre }) {
   );
 }
 
-function Litho({ d, cadre }: { d: Dessin; cadre: Cadre }) {
+// Le tableau lui-même : le cadre, le passe-partout et son biseau, puis la feuille. Sert à la vignette et à la vue agrandie.
+function Encadre({ d, cadre }: { d: Dessin; cadre: Cadre }) {
   const noir = cadre === 'noir';
   return (
-    <figure className="m-0">
-      {/* le cadre, puis le passe-partout et son biseau, puis la feuille */}
-      <div
-        className="p-[1.7%] transition-colors duration-300"
-        style={{
-          backgroundColor: noir ? ENCRE : '#ffffff',
-          boxShadow: noir ? '0 18px 30px -18px rgba(31,30,28,0.55)' : '0 18px 30px -18px rgba(31,30,28,0.4), inset 0 0 0 1px rgba(31,30,28,0.14)',
-        }}
-      >
-        {/* le passe-partout : clair dans le cadre noir, noir dans le cadre blanc */}
-        <div className="p-[14%] transition-colors duration-300" style={{ backgroundColor: noir ? '#fbfaf7' : ENCRE, boxShadow: 'inset 0 0 0 1px rgba(31,30,28,0.08)' }}>
-          {/* la feuille : papier millimétré fin, le dessin seul, sans légende */}
-          <div className="bg-white p-[13%]" style={{ boxShadow: 'inset 0 1px 2px rgba(31,30,28,0.22), 0 0 0 1px rgba(31,30,28,0.06)', backgroundImage: MILLIMETRE }}>
+    <div
+      className="p-[1.7%] transition-colors duration-300"
+      style={{
+        backgroundColor: noir ? ENCRE : '#ffffff',
+        boxShadow: noir ? '0 18px 30px -18px rgba(31,30,28,0.55)' : '0 18px 30px -18px rgba(31,30,28,0.4), inset 0 0 0 1px rgba(31,30,28,0.14)',
+      }}
+    >
+      {/* le passe-partout : clair dans le cadre noir, noir dans le cadre blanc */}
+      <div className="p-[14%] transition-colors duration-300" style={{ backgroundColor: noir ? '#fbfaf7' : ENCRE, boxShadow: 'inset 0 0 0 1px rgba(31,30,28,0.08)' }}>
+        {/* le biseau : la tranche du carton, coupée à 45°, claire en haut et à gauche, plus sombre en bas et à droite */}
+        <div
+          className="p-[1.3%]"
+          style={{
+            background: 'linear-gradient(135deg, #ffffff 0%, #f3f1ec 48%, #d9d5cc 52%, #c9c5bb 100%)',
+            boxShadow: noir ? '0 0 0 1px rgba(31,30,28,0.10)' : '0 0 0 1px rgba(0,0,0,0.5)',
+          }}
+        >
+          {/* la feuille, en retrait derrière le carton : papier millimétré fin, le dessin seul */}
+          <div className="bg-white p-[13%]" style={{ boxShadow: 'inset 2px 3px 5px rgba(31,30,28,0.22)', backgroundImage: MILLIMETRE }}>
             <span className="mx-auto block aspect-square w-full" style={{ filter: 'url(#main-levee-litho)' }}>
               <Mesure kind={d.croquis} valeur={d.valeur} className="block h-full w-full" />
             </span>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Litho({ d, cadre, onZoom }: { d: Dessin; cadre: Cadre; onZoom: () => void }) {
+  return (
+    <figure className="m-0">
+      <button type="button" onClick={onZoom} aria-label={`Agrandir : ${d.accroche}`} className="block w-full cursor-zoom-in text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F6CF4E]">
+        <Encadre d={d} cadre={cadre} />
+      </button>
       <figcaption className="mt-5">
         <span className="block text-[1.5rem] leading-tight" style={GRAS}>{d.accroche}</span>
         {d.detail && <span className="mt-0.5 block text-lg leading-snug text-[#4a4843]">{d.detail}</span>}
         <span className="mt-2 block text-base text-[#4a4843]">{FORMAT}</span>
         <span className="mt-0.5 block text-base text-[#4a4843]">{SERIE}</span>
+        <span className="mt-3 block">
+          <button type="button" onClick={onZoom} className="text-base font-medium underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:text-[#4a4843]">Agrandir</button>
+        </span>
         <Envie d={d} cadre={cadre} />
       </figcaption>
     </figure>
@@ -108,6 +128,19 @@ function Litho({ d, cadre }: { d: Dessin; cadre: Cadre }) {
 export default function Lithos() {
   const [liste, setListe] = useState<Dessin[] | null>(null);
   const [cadre, setCadre] = useState<Cadre>('noir');
+  // la litho vue en grand ; Échap ou un clic à côté la referme
+  const [zoom, setZoom] = useState<Dessin | null>(null);
+  useEffect(() => {
+    if (!zoom) return;
+    const fermer = (e: KeyboardEvent) => e.key === 'Escape' && setZoom(null);
+    window.addEventListener('keydown', fermer);
+    const avant = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', fermer);
+      document.body.style.overflow = avant;
+    };
+  }, [zoom]);
 
   useEffect(() => {
     getSupabase()
@@ -157,12 +190,21 @@ export default function Lithos() {
           <ul className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {(liste || []).map((d) => (
               <li key={d.id}>
-                <Litho d={d} cadre={cadre} />
+                <Litho d={d} cadre={cadre} onZoom={() => setZoom(d)} />
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      {zoom && (
+        <div role="dialog" aria-modal="true" aria-label={zoom.accroche} onClick={() => setZoom(null)} className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-[#F4F2EE]/95 p-4 md:p-8">
+          <div className="w-[min(92vw,calc(100vh-7rem))]" onClick={(e) => e.stopPropagation()}>
+            <Encadre d={zoom} cadre={cadre} />
+          </div>
+          <button type="button" autoFocus onClick={() => setZoom(null)} className="absolute right-4 top-4 min-h-11 border border-[#1f1e1c]/50 bg-white px-4 text-base font-semibold md:right-8 md:top-8">Fermer</button>
+        </div>
+      )}
 
       <section className="border-t border-[#1f1e1c]/20 px-6 py-12 md:py-16">
         <div className="mx-auto max-w-6xl">
