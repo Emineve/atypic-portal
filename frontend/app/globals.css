@@ -225,3 +225,52 @@ summary.underline:hover,
 .aere [class*='border-[#1f1e1c]'] {
   border-color: rgba(31, 30, 28, 0.2) !important;
 }
+
+/* Aperçu « aéré », deuxième passe (5 décembre 2026, Evrard : « plus lisible », « enlever ces traits jaunes », « approfondis »). */
+/* l'en-tête : blanc, sans trait */
+.aere [class*='bg-[#F4F2EE]'] {
+  background-color: #ffffff !important;
+  border-bottom-color: transparent !important;
+}
+/* plus de surlignage jaune sous le nom des experts : le nom tient seul, en demi-gras */
+.aere [style*='linear-gradient(transparent'] {
+  background-image: none !important;
+}
+/* le parcours : plus de cases ; cinq colonnes séparées par de l'air, un trait fin au-dessus de chacune */
+.aere section[aria-labelledby='parcours'] ol {
+  border: 0 !important;
+  column-gap: 2.75rem;
+  row-gap: 0.5rem;
+}
+.aere section[aria-labelledby='parcours'] ol > li {
+  border: 0 !important;
+  border-top: 1px solid rgba(31, 30, 28, 0.25) !important;
+}
+.aere section[aria-labelledby='parcours'] ol > li > a {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  background-color: transparent !important;
+}
+/* les textes courants : un gris plus doux, des lignes plus hautes */
+.aere p,
+.aere li {
+  line-height: 1.55;
+}
+.aere h1 + p,
+.aere h2 + p {
+  margin-top: 1.25rem !important;
+}
+/* les questions fréquentes : des questions fines, des traits pâles */
+.aere details {
+  border-color: rgba(31, 30, 28, 0.15) !important;
+}
+.aere details > summary {
+  font-size: 1.3rem !important;
+  padding-top: 1.4rem !important;
+  padding-bottom: 1.4rem !important;
+}
+/* les cartes des biens : sans cadre, posées sur le blanc, un trait fin en tête */
+.aere section[aria-labelledby='a-vendre'] li > a,
+.aere section[aria-labelledby='a-vendre'] li > div {
+  border-color: rgba(31, 30, 28, 0.15) !important;
+}

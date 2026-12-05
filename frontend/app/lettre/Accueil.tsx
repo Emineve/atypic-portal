@@ -94,6 +94,9 @@ async function getAnnoncesUne(): Promise<AnnonceUne[]> {
 
 // La photo d'ouverture ne dépend plus du thème du mois : c'est celle de l'accueil (lib/peaux.ts, préparée en AVIF avant chaque build)
 const PHOTO_ACCUEIL = PHOTOS_ACCUEIL['accueil'];
+// La photo de l'aperçu « aéré » : un loft clair, grandes fenêtres d'atelier et parquet (Christian Lendl / Unsplash). Choisie le 5 décembre 2026
+// parce que la photo de l'accueil, plus sombre, pèse sous le carton blanc. À valider par Evrard.
+const PHOTO_AERE = { src: 'https://images.unsplash.com/photo-1664261421791-c25c5760f577?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft clair aux grandes fenêtres d’atelier, parquet et murs de brique peints' };
 
 // « aere » : l'habillage d'essai de la page /apercu/aere (titres fins, fond blanc, plus d'espace), sans toucher au contenu
 export default async function Accueil({ searchParams, aere }: { searchParams?: { photo?: string }; aere?: boolean }) {
@@ -120,7 +123,7 @@ export default async function Accueil({ searchParams, aere }: { searchParams?: {
       </svg>
 
       {/* la promesse, puis le geste principal : décrire sa recherche, au clavier ou à la voix */}
-      <Ouverture peau={peau} photo={essai || PHOTO_ACCUEIL} clair={aere} voile="bg-gradient-to-r from-black/70 via-black/50 to-black/35 md:to-black/15">
+      <Ouverture peau={peau} photo={essai || (aere ? PHOTO_AERE : PHOTO_ACCUEIL)} clair={aere} voile="bg-gradient-to-r from-black/70 via-black/50 to-black/35 md:to-black/15">
         <h1 className="max-w-5xl text-[2.48rem] leading-[1.06] md:text-[4rem] lg:text-[5.2rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Décrivez le bien dont vous rêvez, nos experts vous accompagnent étape par étape.</p>
         <div className="mt-8 max-w-2xl md:mt-10">
