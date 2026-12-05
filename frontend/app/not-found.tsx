@@ -17,12 +17,12 @@ export default function NotFound() {
           <>
             <p className="text-sm text-stone-500">Page introuvable</p>
             <h1 className="mt-6 text-4xl md:text-6xl font-serif tracking-tight text-stone-900 leading-[1.05]">
-              Cette page n&apos;existe pas, <span className="italic text-stone-500">ou n&apos;existe plus.</span>
+              Vous avez poussé une porte <span className="text-stone-500">qui ne mène nulle part.</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone-700">Le plus simple est de repartir de l&apos;accueil.</p>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone-700">Ça arrive dans les lieux atypiques. Cette pièce n’est pas sur le plan, ou elle n’y est plus : l’entrée est par ici.</p>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/" className="inline-flex h-12 items-center px-8 rounded-full bg-stone-900 text-[#F4F2EE] text-[15px] font-medium hover:bg-stone-800 transition">Revenir à l&apos;accueil</Link>
-              <Link href="/guide" className={link}>Lire nos articles</Link>
+              <Link href="/annonces" className={link}>Voir les annonces</Link>
             </div>
           </>
           }

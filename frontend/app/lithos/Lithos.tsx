@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { getSupabase } from '../../lib/supabase';
 import Mesure from '../lettre/Mesure';
+import { NEWSLETTERS } from '../../lib/newsletters';
+import { sujetCourt } from '../../lib/themeArticles';
 
 // Les lithos : chaque dessin fait pour un bien, sous passe-partout, dans un cadre noir ou blanc au choix.
 // Page de test : ni prix ni format tant qu'Evrard ne les a pas fixés ; l'intérêt passe par la page Contact.
@@ -23,17 +25,16 @@ const MILLIMETRE = [
 
 interface Dessin {
   id: string;
+  theme: string;
   croquis: string;
   valeur: number | null;
   note: string | null;
-  accroche: string;
-  detail: string | null;
-  lieu: string | null;
+  titre: string;
 }
 type Cadre = 'noir' | 'blanc';
 
-// « Je la veux » : on laisse son e-mail, et l'on est prévenu quand le tirage est prêt. Rien n'est vendu ici.
-// La demande est rangée avec celles des tee-shirts (même table), sous un nom qui commence par « Litho : ».
+// « Je le veux » : on laisse son e-mail, et l'on est prévenu quand le tirage est prêt. Rien n'est vendu ici.
+// La demande est rangée avec celles des tee-shirts (même table), sous un nom qui commence par « Tirage : ».
 function Envie({ d, cadre }: { d: Dessin; cadre: Cadre }) {
   const [ouvert, setOuvert] = useState(false);
   const [email, setEmail] = useState('');
@@ -43,7 +44,7 @@ function Envie({ d, cadre }: { d: Dessin; cadre: Cadre }) {
     e.preventDefault();
     setEtat('busy');
     try {
-      const modele = `Litho : ${d.accroche}${d.lieu ? `, ${d.lieu}` : ''}`.slice(0, 60);
+      const modele = `Tirage : ${d.titre}`.slice(0, 60);
       const { data, error } = await getSupabase().rpc('submit_tee_request', { p_email: email.trim(), p_model: modele, p_color: `cadre ${cadre}`, p_size: null, p_consent: true });
       setEtat(!error && data === true ? 'done' : 'error');
     } catch {
@@ -55,7 +56,7 @@ function Envie({ d, cadre }: { d: Dessin; cadre: Cadre }) {
   if (!ouvert) {
     return (
       <span className="mt-4 block">
-        <button type="button" onClick={() => setOuvert(true)} className="min-h-11 bg-[#F6CF4E] px-5 text-base font-bold [@media(hover:hover)]:hover:bg-[#ffdf6b]">Je la veux</button>
+        <button type="button" onClick={() => setOuvert(true)} className="min-h-11 bg-[#F6CF4E] px-5 text-base font-bold [@media(hover:hover)]:hover:bg-[#ffdf6b]">Je le veux</button>
       </span>
     );
   }
@@ -94,10 +95,12 @@ function Encadre({ d, cadre }: { d: Dessin; cadre: Cadre }) {
           }}
         >
           {/* la feuille, en retrait derrière le carton : papier millimétré fin, le dessin seul */}
-          <div className="bg-white p-[13%]" style={{ boxShadow: 'inset 2px 3px 5px rgba(31,30,28,0.22)', backgroundImage: MILLIMETRE }}>
+          <div className="relative bg-white p-[13%]" style={{ boxShadow: 'inset 2px 3px 5px rgba(31,30,28,0.22)', backgroundImage: MILLIMETRE, containerType: 'inline-size' }}>
             <span className="mx-auto block aspect-square w-full" style={{ filter: 'url(#main-levee-litho)' }}>
-              <Mesure kind={d.croquis} valeur={d.valeur} className="block h-full w-full" />
+              <Mesure kind={d.croquis} valeur={d.valeur} note={d.note} className="block h-full w-full" />
             </span>
+            {/* le nom du bien, en petit, en bas à droite de la feuille ; il grandit avec elle */}
+            <span className="absolute bottom-[3.5%] right-[4%] max-w-[88%] text-right italic leading-tight text-[#4a4843]" style={{ fontFamily: 'Georgia, serif', fontSize: '2.9cqw' }}>{d.titre}</span>
           </div>
         </div>
       </div>
@@ -108,12 +111,11 @@ function Encadre({ d, cadre }: { d: Dessin; cadre: Cadre }) {
 function Litho({ d, cadre, onZoom }: { d: Dessin; cadre: Cadre; onZoom: () => void }) {
   return (
     <figure className="m-0">
-      <button type="button" onClick={onZoom} aria-label={`Agrandir : ${d.accroche}`} className="block w-full cursor-zoom-in text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F6CF4E]">
+      <button type="button" onClick={onZoom} aria-label={`Agrandir : ${d.titre}`} className="block w-full cursor-zoom-in text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#F6CF4E]">
         <Encadre d={d} cadre={cadre} />
       </button>
       <figcaption className="mt-5">
-        <span className="block text-[1.5rem] leading-tight" style={GRAS}>{d.accroche}</span>
-        {d.detail && <span className="mt-0.5 block text-lg leading-snug text-[#4a4843]">{d.detail}</span>}
+        <span className="block text-[1.3rem] leading-tight" style={GRAS}>{d.titre}</span>
         <span className="mt-2 block text-base text-[#4a4843]">{FORMAT}</span>
         <span className="mt-0.5 block text-base text-[#4a4843]">{SERIE}</span>
         <span className="mt-3 block">
@@ -144,7 +146,7 @@ export default function Lithos() {
 
   useEffect(() => {
     getSupabase()
-      .rpc('croquis_public')
+      .rpc('lithos_public')
       .then(({ data }) => setListe(Array.isArray(data) ? (data as Dessin[]) : []));
   }, []);
 
@@ -159,9 +161,9 @@ export default function Lithos() {
 
       <section className="px-6 pb-6 pt-14 md:pt-20">
         <div className="mx-auto max-w-6xl">
-          <h1 className="text-[2.4rem] leading-[1.05] md:text-[3.6rem]" style={TITRE}>Les lithos</h1>
+          <h1 className="text-[2.4rem] leading-[1.05] md:text-[3.6rem]" style={TITRE}>Les tirages d’art</h1>
           <p className="mt-5 max-w-2xl text-xl leading-snug md:text-[1.45rem]">
-            Chaque bien que nous mettons en avant a son dessin, tracé à sa mesure. Les voici encadrés, sous passe-partout.
+            Chaque bien que nous mettons en avant a son dessin, tracé à sa mesure. Les voici en tirages numérotés, encadrés sous passe-partout.
           </p>
 
           <fieldset className="mt-9">
@@ -187,18 +189,24 @@ export default function Lithos() {
       <section className="px-6 pb-16 pt-8 md:pb-24" aria-live="polite">
         <div className="mx-auto max-w-6xl">
           {liste && liste.length === 0 && <p className="text-lg text-[#4a4843]">Les premiers dessins arrivent.</p>}
-          <ul className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {(liste || []).map((d) => (
-              <li key={d.id}>
-                <Litho d={d} cadre={cadre} onZoom={() => setZoom(d)} />
-              </li>
-            ))}
-          </ul>
+          {/* rangés par thème, dans l'ordre des thèmes du site */}
+          {NEWSLETTERS.filter((n) => (liste || []).some((d) => d.theme === n.slug)).map((n) => (
+            <div key={n.slug} className="mb-16 last:mb-0">
+              <h2 className="border-b border-[#1f1e1c]/30 pb-3 text-[1.6rem] leading-tight md:text-[2rem]" style={TITRE}>{sujetCourt(n.slug) || n.slug}</h2>
+              <ul className="mt-8 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+                {(liste || []).filter((d) => d.theme === n.slug).map((d) => (
+                  <li key={d.id}>
+                    <Litho d={d} cadre={cadre} onZoom={() => setZoom(d)} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
       {zoom && (
-        <div role="dialog" aria-modal="true" aria-label={zoom.accroche} onClick={() => setZoom(null)} className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-[#F4F2EE]/95 p-4 md:p-8">
+        <div role="dialog" aria-modal="true" aria-label={zoom.titre} onClick={() => setZoom(null)} className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-[#F4F2EE]/95 p-4 md:p-8">
           <div className="w-[min(92vw,calc(100vh-7rem))]" onClick={(e) => e.stopPropagation()}>
             <Encadre d={zoom} cadre={cadre} />
           </div>
@@ -209,7 +217,7 @@ export default function Lithos() {
       <section className="border-t border-[#1f1e1c]/20 px-6 py-12 md:py-16">
         <div className="mx-auto max-w-6xl">
           <p className="max-w-2xl text-lg leading-relaxed text-[#4a4843]">
-            Les tirages sont en préparation ; le prix n’est pas encore fixé. « Je la veux » ne vous engage à rien : nous vous écrivons quand le vôtre est prêt.
+            Les tirages sont en préparation ; le prix n’est pas encore fixé. « Je le veux » ne vous engage à rien : nous vous écrivons quand le vôtre est prêt.
           </p>
         </div>
       </section>

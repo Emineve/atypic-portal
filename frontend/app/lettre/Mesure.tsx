@@ -17,6 +17,8 @@ export const KINDS: [string, string][] = [
   ['maison', 'Maison sur plusieurs niveaux, dans une cour'],
   ['terrasse', 'Terrasse d’un ancien lieu de travail'],
   ['triplex', 'Duplex ou triplex avec terrasses, en haut d’un immeuble'],
+  ['peniche', 'Péniche'],
+  ['villa', 'Maison d’architecte'],
   ['aucun', 'Sans dessin'],
 ];
 
@@ -323,6 +325,44 @@ function Terrasse({ m2, cote = true }: { m2: number; cote?: boolean }) {
   );
 }
 
+// Une péniche à quai : la coque, le logement, la timonerie
+function Peniche() {
+  const y0 = H - 22;
+  return (
+    <>
+      <rect x={62} y={y0 - 40} width={76} height={22} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <g fill={PAPER} stroke={INK} strokeWidth={1.2}>
+        <rect x={70} y={y0 - 34} width={12} height={10} />
+        <rect x={90} y={y0 - 34} width={12} height={10} />
+        <rect x={110} y={y0 - 34} width={12} height={10} />
+      </g>
+      <rect x={138} y={y0 - 54} width={24} height={36} fill={SUN} stroke={INK} strokeWidth={1.4} />
+      <path d={`M134 ${y0 - 54}h32`} stroke={INK} strokeWidth={1.6} />
+      <path d={`M14 ${y0 - 18}H186l-14 18H30Z`} fill="#fff" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <path d={`M24 ${y0 - 18}v-10h30v10`} fill="none" stroke={INK} strokeWidth={1.2} />
+      <path d={`M4 ${y0 + 2}q8 -6 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0`} fill="none" stroke={INK} strokeWidth={1.4} strokeLinecap="round" />
+      <Person x={46} y={y0 - 18} k={11} />
+    </>
+  );
+}
+
+// Une maison d'architecte : un volume en porte-à-faux sur pilotis, toit plat, grande baie
+function Villa() {
+  const y0 = H - 22;
+  return (
+    <>
+      <rect x={74} y={y0 - 52} width={92} height={52} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <rect x={132} y={y0 - 34} width={18} height={34} fill={PAPER} stroke={INK} strokeWidth={1.3} />
+      <rect x={24} y={y0 - 96} width={118} height={44} fill="#fff" stroke={INK} strokeWidth={1.6} />
+      <rect x={36} y={y0 - 86} width={64} height={24} fill={SUN} stroke={INK} strokeWidth={1.4} />
+      <path d={`M68 ${y0 - 86}v24`} stroke={INK} strokeWidth={1.1} />
+      <path d={`M34 ${y0 - 52}V${y0}M54 ${y0 - 52}V${y0}`} stroke={INK} strokeWidth={1.6} />
+      <path d={`M6 ${y0}H${W - 6}`} stroke={INK} strokeWidth={1.6} />
+      <Person x={182} y={y0} k={15} />
+    </>
+  );
+}
+
 // `note` : quelques mots écrits sous le dessin, quand il ne porte pas de cote (« 3 niveaux », « dernier étage »)
 export default function Mesure({ kind, valeur, note, className }: { kind: string; valeur?: number | null; note?: string | null; className?: string }) {
   if (kind === 'aucun') return null;
@@ -337,6 +377,8 @@ export default function Mesure({ kind, valeur, note, className }: { kind: string
   else if (kind === 'terrasse') inner = <Terrasse m2={v ?? 20} cote={v != null} />;
   else if (kind === 'maison') inner = <Maison n={v ?? 3} />;
   else if (kind === 'triplex') inner = <Triplex n={v ?? 3} />;
+  else if (kind === 'peniche') inner = <Peniche />;
+  else if (kind === 'villa') inner = <Villa />;
   else inner = <Vue />;
   return (
     <svg viewBox={`0 0 ${W} ${note ? H + 20 : H}`} className={className} role="img" aria-label="Dessin à l’échelle, avec une silhouette de 1,75 m">
