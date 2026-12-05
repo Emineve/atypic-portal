@@ -210,7 +210,7 @@ export default function Recherches() {
 
             {onglet === 'a_qualifier' && (
               <p className="mt-5 max-w-3xl border-l-4 border-[#F6CF4E] bg-white px-4 py-3 text-sm leading-relaxed">
-                Ces acheteurs viennent de votre boîte mail : ils se sont positionnés sur un de vos biens. Leur profil est déduit de cette demande, ils n’ont rien écrit à Loftissime. Aucun envoi n’est possible d’ici, et aucun bien ne leur est proposé.
+                Ces acheteurs viennent de votre boîte mail : ils se sont positionnés sur un de vos biens. Leur profil est déduit de cette demande, ils n’ont rien écrit à Loftissime. Tant qu’une fiche reste ici, aucun envoi n’est possible et aucun bien n’est proposé. « Passer en cours » la bascule, une fois l’accord de l’acheteur obtenu.
               </p>
             )}
             {filtrable && (
@@ -306,7 +306,19 @@ export default function Recherches() {
                       })()}
                       {r.note && <p className="mt-2 text-sm leading-relaxed text-stone-500">{r.note}</p>}
                       {r.precisions && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-600">{r.precisions}</p>}
-                      <p className="mt-3 text-sm">
+                      <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                        {r.statut === 'a_qualifier' && (
+                          <button
+                            type="button"
+                            disabled={busy === r.id}
+                            onClick={() => {
+                              if (window.confirm(`Passer ${r.nom || r.email} en cours ? Des biens lui seront proposés chaque soir, et rien ne part sans votre validation. À faire une fois son accord obtenu.`)) ranger(r, 'active');
+                            }}
+                            className="font-semibold underline underline-offset-2 hover:text-stone-600"
+                          >
+                            Passer en cours
+                          </button>
+                        )}
                         <button type="button" disabled={busy === r.id} onClick={() => ranger(r, r.statut !== 'archivee' ? 'archivee' : r.source === 'mail-ea' ? 'a_qualifier' : 'active')} className="text-stone-500 underline underline-offset-2 hover:text-stone-900">
                           {r.statut !== 'archivee' ? 'Ranger cette recherche' : r.source === 'mail-ea' ? 'Remettre à qualifier' : 'Remettre en cours'}
                         </button>

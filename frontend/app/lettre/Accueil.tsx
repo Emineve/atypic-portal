@@ -75,7 +75,7 @@ const LECONS: [string, string][] = [
 const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 
 // accroche : la mesure qui présente le bien (« 6 m ») ; accrocheDetail : son complément (« sous plafond ») ; croquis : le dessin qui l'illustre
-type AnnonceUne = AnnonceReperee & { theme: string; accroche?: string | null; accrocheDetail?: string | null; croquis?: string | null; croquisValeur?: number | null };
+type AnnonceUne = AnnonceReperee & { theme: string; accroche?: string | null; accrocheDetail?: string | null; croquis?: string | null; croquisValeur?: number | null; croquisNote?: string | null };
 
 // Trois biens pour l'accueil : ceux mis en avant depuis le back-office, tirés au hasard à chaque visite ; si la base ne répond pas, le bloc disparaît
 async function getAnnoncesUne(): Promise<AnnonceUne[]> {
@@ -173,7 +173,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
                     >
                       {a.croquis && a.croquis !== 'aucun' ? (
                         <span className="block h-[82%]" style={{ filter: 'url(#main-levee)' }}>
-                          <Mesure kind={a.croquis} valeur={a.croquisValeur} className="block h-full w-auto" />
+                          <Mesure kind={a.croquis} valeur={a.croquisValeur} note={a.croquisNote} className="block h-full w-auto" />
                         </span>
                       ) : (
                         <span className="block h-[82%] opacity-60" style={{ filter: 'url(#main-levee)' }}>

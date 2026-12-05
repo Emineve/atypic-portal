@@ -15,6 +15,7 @@ interface Dessin {
   id: string;
   croquis: string;
   valeur: number | null;
+  note: string | null;
   accroche: string | null;
   detail: string | null;
   type: string;
@@ -30,11 +31,11 @@ interface Dessin {
 const jour = (s: string) => s.split('-').reverse().join('/');
 const nomModele = (k: string) => KINDS.find(([c]) => c === k)?.[1] || k;
 
-function Cadre({ kind, valeur }: { kind: string; valeur?: number | null }) {
+function Cadre({ kind, valeur, note }: { kind: string; valeur?: number | null; note?: string | null }) {
   return (
     <span className="flex aspect-[3/2] items-center justify-center border-b border-stone-200 bg-white" style={{ backgroundImage: GRILLE }}>
       <span className="block h-[82%]" style={{ filter: 'url(#main-levee)' }}>
-        <Mesure kind={kind} valeur={valeur} className="block h-full w-auto" />
+        <Mesure kind={kind} valeur={valeur} note={note} className="block h-full w-auto" />
       </span>
     </span>
   );
@@ -93,7 +94,7 @@ export default function Dessins() {
             <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {liste.map((d) => (
                 <li key={d.id} className="flex flex-col border border-stone-200 bg-white">
-                  <Cadre kind={d.croquis} valeur={d.valeur} />
+                  <Cadre kind={d.croquis} valeur={d.valeur} note={d.note} />
                   <div className="p-4 text-sm">
                     <p className="font-semibold">{d.accroche || d.type}{d.detail ? ` ${d.detail}` : ''}</p>
                     <p className="mt-1 text-stone-600">{[d.lieu, d.prix, d.agence].filter(Boolean).join(' · ')}</p>

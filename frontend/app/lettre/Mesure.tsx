@@ -323,7 +323,8 @@ function Terrasse({ m2, cote = true }: { m2: number; cote?: boolean }) {
   );
 }
 
-export default function Mesure({ kind, valeur, className }: { kind: string; valeur?: number | null; className?: string }) {
+// `note` : quelques mots écrits sous le dessin, quand il ne porte pas de cote (« 3 niveaux », « dernier étage »)
+export default function Mesure({ kind, valeur, note, className }: { kind: string; valeur?: number | null; note?: string | null; className?: string }) {
   if (kind === 'aucun') return null;
   const v = typeof valeur === 'number' && valeur > 0 ? valeur : Number(valeur) > 0 ? Number(valeur) : null;
   let inner: React.ReactNode;
@@ -338,8 +339,9 @@ export default function Mesure({ kind, valeur, className }: { kind: string; vale
   else if (kind === 'triplex') inner = <Triplex n={v ?? 3} />;
   else inner = <Vue />;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className={className} role="img" aria-label="Dessin à l’échelle, avec une silhouette de 1,75 m">
+    <svg viewBox={`0 0 ${W} ${note ? H + 20 : H}`} className={className} role="img" aria-label="Dessin à l’échelle, avec une silhouette de 1,75 m">
       {inner}
+      {note && <text x={W / 2} y={H + 13} textAnchor="middle" fontFamily="Georgia, serif" fontSize={15} fill={INK}>{note}</text>}
     </svg>
   );
 }
