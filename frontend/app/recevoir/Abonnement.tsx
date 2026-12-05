@@ -11,7 +11,7 @@ import { sujetCourt } from '../../lib/themeArticles';
 // les thèmes cochés nous disent quoi creuser. Un seul envoi, un seul bouton.
 
 // même dessin que le reste du site : titres étroits, angles droits, filets fins (harmonisation du 4 décembre 2026)
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 
 export default function Abonnement() {
   const [email, setEmail] = useState('');

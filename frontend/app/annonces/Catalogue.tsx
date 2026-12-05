@@ -12,8 +12,8 @@ import { getSupabase } from '../../lib/supabase';
 // Le filtrage se fait dans le navigateur, sans recharger la page ; l'adresse garde le choix (?theme=brique&loc=paris-11e),
 // pour qu'un lien partagé ouvre la même sélection.
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const ENCRE = '#1f1e1c';
 const GRIS = '#4a4843';
 
@@ -193,7 +193,7 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
           </span>
           <span className="mt-auto pt-7">
             <span className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-              <span className="text-[1.9rem] leading-none md:text-[2.2rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>
+              <span className="text-[1.52rem] leading-none md:text-[1.76rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>
                 {a.prix ? prixAffiche(a.prix) : 'Prix sur demande'}
               </span>
               {a.surface && <span className="text-base font-semibold" style={{ color: GRIS }}>{a.surface}</span>}

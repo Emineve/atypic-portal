@@ -9,8 +9,8 @@ export const metadata = { title: 'Aperçu : qui sommes-nous · loftissime.', ro
 // pour un acheteur (trouver, se projeter, imaginer, s'entourer) et sont là pour ça.
 // Maquette seulement, dans le dessin « matière » du nouvel accueil (/apercu/nouvel-accueil).
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const LARGEUR = 'mx-auto max-w-6xl';
 
 // Ce qui est difficile pour un acheteur, dans les mots d'Evrard
@@ -38,7 +38,7 @@ export default function ApercuQuiSommesNous() {
       <section className="px-6 pb-14 pt-12 md:pb-20 md:pt-20">
         <div className={LARGEUR}>
           <p className="text-xl font-semibold md:text-2xl">Qui sommes-nous ?</p>
-          <h1 className="mt-4 max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Spécialistes de l’immobilier atypique depuis quinze ans.</h1>
+          <h1 className="mt-4 max-w-5xl text-[2.48rem] leading-[1.06] md:text-[4rem] lg:text-[5.2rem]" style={TITRE}>Spécialistes de l’immobilier atypique depuis quinze ans.</h1>
           <p className="mt-8 max-w-3xl text-2xl font-semibold leading-tight md:mt-10 md:text-3xl">
             Nous aimons les lieux de vie qui ne ressemblent à aucun autre : pour leurs volumes, qui donnent des idées, et pour leur histoire, qui n’appartient qu’à eux.
           </p>
@@ -55,7 +55,7 @@ export default function ApercuQuiSommesNous() {
             ))}
           </ul>
           <p className="mt-10 md:mt-12">
-            <span className="inline-block whitespace-nowrap bg-[#F6CF4E] px-3 py-2 text-[2.5rem] leading-none text-[#1f1e1c] md:px-4 md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Nous sommes là.</span>
+            <span className="inline-block whitespace-nowrap bg-[#F6CF4E] px-3 py-2 text-[2rem] leading-[1.06] text-[#1f1e1c] md:px-4 md:text-[3.6rem] lg:text-[4.4rem]" style={TITRE}>Nous sommes là.</span>
           </p>
           <div className="mt-10">
             <Link href="/apercu/nouvel-accueil#trouver" className="inline-block border-2 border-[#f4f2ee] px-6 py-4 text-lg font-extrabold md:text-xl [@media(hover:hover)]:hover:bg-[#F6CF4E] [@media(hover:hover)]:hover:text-[#1f1e1c]">Voir comment nous vous accompagnons</Link>
@@ -66,7 +66,7 @@ export default function ApercuQuiSommesNous() {
       {/* les gens de métier */}
       <section className="px-6 py-14 md:py-20" aria-labelledby="equipe">
         <div className={LARGEUR}>
-          <h2 id="equipe" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Avec des gens de métier</h2>
+          <h2 id="equipe" className="text-[2.4rem] leading-[1.06] md:text-[3.6rem] lg:text-[4.4rem]" style={TITRE}>Avec des gens de métier</h2>
           <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-5 md:gap-x-5">
             {METIERS.map(([nom, kind]) => (
               <li key={kind}>

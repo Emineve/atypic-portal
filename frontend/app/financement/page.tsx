@@ -10,8 +10,8 @@ export const metadata = {
   alternates: { canonical: '/financement' },
 };
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em', wordSpacing: '0.12em' };
-const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const H2 = 'text-[1.76rem] leading-[1.06] md:text-[2.4rem] lg:text-[2.72rem]';
 
 function pct(n: number) {
   return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -28,7 +28,7 @@ export default function FinancementPage() {
         <div className="mx-auto max-w-6xl">
           <BackLink className="mb-8 flex sm:hidden" />
           <p className="text-xl font-semibold md:text-2xl">Financement</p>
-          <h1 className="mt-4 text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>Combien par mois ?</h1>
+          <h1 className="mt-4 text-[2.16rem] leading-[1.06] md:text-[3.04rem] lg:text-[3.68rem]" style={TITRE}>Combien par mois ?</h1>
           <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">
             Estimez la mensualité d’un bien atypique, puis faites étudier votre projet par un courtier.
           </p>

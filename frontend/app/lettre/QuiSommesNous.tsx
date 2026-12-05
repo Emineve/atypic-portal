@@ -6,8 +6,8 @@ import Croquis, { type CroquisKind } from '../experts/Croquis';
 // pour un acheteur (trouver, se projeter, imaginer, s'entourer) et sont là pour ça. Dessin « matière », comme l'accueil.
 // Loftissime ne se présente plus comme un média. La liste des douze thèmes vit sur l'accueil et n'est plus répétée ici.
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const LARGEUR = 'mx-auto max-w-6xl';
 
 // Ce qui est difficile pour un acheteur, dans les mots d'Evrard
@@ -35,7 +35,7 @@ export default function QuiSommesNous() {
       <section className="px-6 pb-14 pt-12 md:pb-20 md:pt-20">
         <div className={LARGEUR}>
           <p className="text-xl font-semibold md:text-2xl">Qui sommes-nous ?</p>
-          <h1 className="mt-4 max-w-5xl text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>Spécialistes de l’immobilier atypique depuis quinze ans.</h1>
+          <h1 className="mt-4 max-w-5xl text-[2.16rem] leading-[1.06] md:text-[3.04rem] lg:text-[3.68rem]" style={TITRE}>Spécialistes de l’immobilier atypique depuis quinze ans.</h1>
           {/* le texte d'ouverture : ce que nous aimons, pourquoi c'est difficile, ce que nous avons choisi de faire */}
           <div className="mt-8 max-w-4xl space-y-6 text-xl leading-relaxed md:mt-12 md:text-2xl md:leading-relaxed">
             <p>
@@ -69,7 +69,7 @@ export default function QuiSommesNous() {
       {/* les experts, et ce que chacun apporte */}
       <section className="px-6 py-14 md:py-20" aria-labelledby="equipe">
         <div className={LARGEUR}>
-          <h2 id="equipe" className="max-w-4xl text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]" style={TITRE}>Des experts pour vous accompagner, étape par étape</h2>
+          <h2 id="equipe" className="max-w-4xl text-[1.76rem] leading-[1.06] md:text-[2.4rem] lg:text-[2.72rem]" style={TITRE}>Des experts pour vous accompagner, étape par étape</h2>
           <p className="mt-5 max-w-3xl text-2xl font-semibold leading-tight md:text-3xl">Un réseau trié sur le volet, qui connaît l’immobilier atypique.</p>
           <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">
             {METIERS.map(([nom, apport, kind]) => (

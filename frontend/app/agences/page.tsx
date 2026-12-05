@@ -9,7 +9,7 @@ import { partage } from '../../lib/partage';
 // Les annonces viennent de la base : la page se rafraîchit toutes les dix minutes
 export const revalidate = 600;
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
 
 export const metadata = {
   title: 'Toutes les agences de l’immobilier atypique · Loftissime',
@@ -50,7 +50,7 @@ export default async function ToutesLesAgences() {
         <div className="relative w-full px-6 pb-12 pt-36 md:pb-16">
           <div className="mx-auto max-w-6xl">
             {/* le titre choisi par Evrard (1er décembre) ; le nombre d'agences passe dans la phrase dessous */}
-            <h1 className="text-[3.6rem] leading-[0.86] sm:text-7xl md:text-8xl lg:text-[9.5rem]" style={TITRE}>
+            <h1 className="text-[2.88rem] leading-[1.06] sm:text-7xl md:text-8xl lg:text-[7.6rem]" style={TITRE}>
               Les agences qui ont du <span className="text-[#F6CF4E]">caractère</span>&nbsp;!
             </h1>
             <p className="mt-7 max-w-xl text-lg font-semibold leading-snug md:text-xl">

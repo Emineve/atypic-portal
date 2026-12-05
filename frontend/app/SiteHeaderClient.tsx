@@ -13,7 +13,7 @@ import { useSiteMode } from './SiteMode';
 
 // Le menu du mode lettre : quatre entrées, à droite du logo sur ordinateur, sur une seconde ligne sur téléphone.
 // Menu et bouton dans la police des titres, aux proportions des boutons des pages
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 
 const FAVORITES_KEY = 'singulier:favorites';
 

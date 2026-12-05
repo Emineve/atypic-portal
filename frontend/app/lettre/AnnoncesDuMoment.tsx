@@ -5,8 +5,8 @@ import type { Peau } from '../../lib/peaux';
 // Jamais la photo d'une annonce (droits) : chaque carte porte un liseré de la matière du thème.
 // Pour l'acheteur, l'essentiel en un coup d'œil : où, quoi, combien, et le prix au mètre carré pour comparer.
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 
 const NOMBRES = ['Zéro', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix', 'Onze', 'Douze'];
 const enLettres = (n: number) => NOMBRES[n] || String(n);
@@ -20,7 +20,7 @@ export default function AnnoncesDuMoment({ annonces, peau, sujet, maj }: { annon
     <section id="annonces" className="scroll-mt-20 px-6 py-16 md:py-24" aria-labelledby="titre-annonces">
       <div className="mx-auto max-w-6xl">
         <p className="text-lg font-semibold md:text-xl" style={{ color: peau.gris }}>{enLettres(n)} {n > 1 ? 'biens repérés' : 'bien repéré'} ce mois-ci</p>
-        <h2 id="titre-annonces" className="mt-3 text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl" style={TITRE}>
+        <h2 id="titre-annonces" className="mt-3 text-[2.08rem] leading-[1.06] md:text-6xl lg:text-7xl" style={TITRE}>
           À vendre en ce moment
         </h2>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: peau.gris }}>
@@ -46,7 +46,7 @@ export default function AnnoncesDuMoment({ annonces, peau, sujet, maj }: { annon
                     </span>
                     <span className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-7">
                       <span>
-                        <span className="block text-[2rem] leading-none md:text-[2.4rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, ' ') : 'Prix sur demande'}</span>
+                        <span className="block text-[1.6rem] leading-none md:text-[1.92rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, ' ') : 'Prix sur demande'}</span>
                         <span className="mt-2 block text-base font-semibold" style={{ color: peau.gris }}>
                           {[a.surface, parM2 && `${parM2} le m²`].filter(Boolean).join(' · ')}
                         </span>

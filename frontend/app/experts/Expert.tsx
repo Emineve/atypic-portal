@@ -105,10 +105,10 @@ export const EXPERTS: Record<Metier, Fiche> = {
   },
 };
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const LARGEUR = 'mx-auto max-w-6xl';
-const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
+const H2 = 'text-[1.76rem] leading-[1.06] md:text-[2.4rem] lg:text-[2.72rem]';
 
 const ORDRE: Metier[] = ['architecte', 'entrepreneur', 'courtier', 'notaire'];
 
@@ -125,7 +125,7 @@ export default function Expert({ metier }: { metier: Metier }) {
         <div className={`${LARGEUR} grid items-end gap-x-12 gap-y-8 md:grid-cols-[1fr_15rem]`}>
           <div>
             <p className="text-xl font-semibold md:text-2xl">{f.nom}</p>
-            <h1 className="mt-4 text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>{f.titre}</h1>
+            <h1 className="mt-4 text-[2.16rem] leading-[1.06] md:text-[3.04rem] lg:text-[3.68rem]" style={TITRE}>{f.titre}</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">{f.moment}</p>
             <div className="mt-9">
               <a href={ecrire} className="inline-block bg-[#F6CF4E] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">{f.bouton}</a>
@@ -160,7 +160,7 @@ export default function Expert({ metier }: { metier: Metier }) {
             <ol className="mt-8 border-t-2 border-[#1f1e1c]">
               {f.etapes.map(([quoi, texte], i) => (
                 <li key={quoi} className="grid grid-cols-[2.4rem_1fr] gap-x-2 border-b border-[#c8c5be] py-5">
-                  <span className="text-[1.7rem] leading-none" style={TITRE}>{i + 1}</span>
+                  <span className="text-[1.7rem] leading-[1.06]" style={TITRE}>{i + 1}</span>
                   <span>
                     <span className="block text-[1.5rem] leading-tight md:text-[1.7rem]" style={GRAS}>{quoi}</span>
                     <span className="mt-1.5 block text-lg leading-snug text-[#4a4843]">{texte}</span>

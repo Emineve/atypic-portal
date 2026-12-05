@@ -15,7 +15,7 @@ const EXEMPLES = [
   'Nous sommes une famille avec trois enfants en bas âge et nous cherchons une maison d’architecte avec jardin, à l’ouest de Paris.',
 ];
 
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 
 // L'e-mail d'abord (pour ne perdre personne en route, demande d'Evrard) : la recherche est enregistrée dès qu'il est donné.
 // Ensuite seulement, quatre questions de relance, une à la fois. On répond en écrivant ou en dictant, et on peut passer

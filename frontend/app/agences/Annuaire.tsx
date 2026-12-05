@@ -9,8 +9,8 @@ import LocationPicker from '../LocationPicker';
 // Une agence apparaît dès qu'un de ses biens est publié ; ses chiffres sont ceux des biens repérés en ce moment.
 // Toutes les agences sont traitées de la même façon : ordre alphabétique, même carte pour toutes.
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const ENCRE = '#1f1e1c';
 const GRIS = '#4a4843';
 
@@ -171,7 +171,7 @@ function Carte({ g, filtre }: { g: Agence; filtre: { theme: string; loc: string[
 
           <div className="mt-auto pt-4">
             <p className="flex items-baseline gap-2.5">
-              <span className="text-[2rem] leading-none" style={TITRE}>{nb}</span>
+              <span className="text-[1.6rem] leading-[1.06]" style={TITRE}>{nb}</span>
               <span className="text-base font-semibold" style={{ color: GRIS }}>{nb > 1 ? 'biens repérés en ce moment' : 'bien repéré en ce moment'}</span>
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#1f1e1c]/30 pt-3">

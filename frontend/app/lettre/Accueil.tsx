@@ -20,11 +20,11 @@ import Mesure from './Mesure';
 // 4. la masterclass, la newsletter et son calendrier, puis les questions fréquentes, réécrites.
 // Loftissime n'est plus présenté comme un média. Pas de mention « gratuit » dans les panneaux, pas de bouton « Commencer gratuitement » ; seule la phrase sous le parcours dit que les experts répondent gratuitement (texte d'Evrard, 4 décembre 2026).
 // Ce qui reste à construire : l'envoi des sélections (à la main au début), le numéro WhatsApp, la masterclass, les accords des partenaires.
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const LARGEUR = 'mx-auto max-w-6xl';
 // des titres de section plus petits et moins serrés qu'ailleurs sur le site : Evrard trouvait la page dure (4 décembre 2026)
-const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
+const H2 = 'text-[1.76rem] leading-[1.06] md:text-[2.4rem] lg:text-[2.72rem]';
 
 const ENCRE = '#1f1e1c';
 const JAUNE = '#F6CF4E';
@@ -110,7 +110,7 @@ export default async function Accueil({ searchParams }: { searchParams?: { photo
 
       {/* la promesse, puis le geste principal : décrire sa recherche, au clavier ou à la voix */}
       <Ouverture peau={peau} photo={essai || PHOTO_ACCUEIL} voile="bg-gradient-to-r from-black/70 via-black/50 to-black/35 md:to-black/15">
-        <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
+        <h1 className="max-w-5xl text-[2.48rem] leading-[1.06] md:text-[4rem] lg:text-[5.2rem]" style={TITRE}>Acheter un bien atypique, simplement.</h1>
         <p className="mt-6 max-w-3xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Décrivez le bien dont vous rêvez, nos experts vous accompagnent étape par étape.</p>
         <div className="mt-8 max-w-2xl md:mt-10">
           <Recherche repli />

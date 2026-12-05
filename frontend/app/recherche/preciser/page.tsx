@@ -9,7 +9,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
 
 export default function PreciserMaRecherche({ searchParams }: { searchParams?: { r?: string } }) {
   const r = typeof searchParams?.r === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(searchParams.r) ? searchParams.r : undefined;
@@ -18,7 +18,7 @@ export default function PreciserMaRecherche({ searchParams }: { searchParams?: {
       <SiteHeader apparait />
       <main className="px-6 pb-20 pt-12 md:pt-20">
         <div className="mx-auto max-w-2xl">
-          <h1 className="text-[2.6rem] leading-[0.95] md:text-[4rem]" style={TITRE}>{r ? 'Précisez votre recherche' : 'Décrivez votre recherche'}</h1>
+          <h1 className="text-[2.08rem] leading-[1.06] md:text-[3.2rem]" style={TITRE}>{r ? 'Précisez votre recherche' : 'Décrivez votre recherche'}</h1>
           <p className="mt-5 text-xl leading-snug">
             {r
               ? 'Quatre questions pour nous aider à mieux chercher. Vous pouvez écrire ou dicter, et passer celles qui ne vous parlent pas.'

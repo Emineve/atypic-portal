@@ -122,10 +122,10 @@ const APPORTS: [string, string][] = [
   ['Votre place sur le site', 'Votre nom et votre métier, là où l’acheteur cherche de l’aide. Si vous le souhaitez.'],
 ];
 
-export const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-export const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+export const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+export const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const LARGEUR = 'mx-auto max-w-6xl';
-const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
+const H2 = 'text-[1.76rem] leading-[1.06] md:text-[2.4rem] lg:text-[2.72rem]';
 
 // tout passe par le formulaire de contact, avec « devenir partenaire » déjà choisi
 export const contact = (_metier: string) => '/contact?sujet=partenaire';
@@ -143,7 +143,7 @@ export default function Presentation({ role }: { role: Role }) {
             <p className="text-xl font-semibold md:text-2xl">
               <Link href="/partenaires" className="underline decoration-2 underline-offset-4">Experts</Link>, {f.metier}
             </p>
-            <h1 className="mt-4 text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>{f.titre}</h1>
+            <h1 className="mt-4 text-[2.16rem] leading-[1.06] md:text-[3.04rem] lg:text-[3.68rem]" style={TITRE}>{f.titre}</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">{f.accroche}</p>
             <div className="mt-9">
               <a href={contact(f.metier)} className="inline-block bg-[#F6CF4E] px-6 py-3.5 text-lg font-bold text-[#1f1e1c] [@media(hover:hover)]:hover:bg-[#ffdf6b]">Parlons-en</a>
@@ -169,7 +169,7 @@ export default function Presentation({ role }: { role: Role }) {
                   aria-current={lui ? 'step' : undefined}
                   className={`border-b border-[#1f1e1c]/40 px-4 py-4 last:border-b-0 md:border-b-0 md:border-r md:px-5 md:py-6 md:last:border-r-0 ${lui ? 'bg-[#F6CF4E] text-[#1f1e1c]' : ''}`}
                 >
-                  <span className="block text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
+                  <span className="block text-[1.6rem] leading-[1.06] md:text-[2.08rem]" style={TITRE}>{i + 1}</span>
                   {/* sur les pages des partenaires, l'expert passe en titre et l'étape dessous */}
                   <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{lui ? 'Vous' : qui || quoi}</span>
                   {(lui || qui) && <span className={`mt-1 block text-base ${lui ? '' : 'text-[#4a4843]'}`}>{quoi}</span>}

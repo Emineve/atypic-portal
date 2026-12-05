@@ -16,9 +16,9 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
-const H2 = 'text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl';
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const H2 = 'text-[2.08rem] leading-[1.06] md:text-6xl lg:text-7xl';
 const BLOC = 'px-6 py-16 md:py-24';
 const LARGEUR = 'mx-auto max-w-6xl';
 
@@ -61,7 +61,7 @@ export default function ApercuPositionnement({ searchParams }: { searchParams?: 
         {b ? (
           <>
             <p className="text-lg font-semibold md:text-xl">Loftissime accompagne les acheteurs de biens atypiques</p>
-            <h1 className="mt-4 max-w-5xl text-[3.3rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien qui sort de l’ordinaire, bien accompagné.</h1>
+            <h1 className="mt-4 max-w-5xl text-[2.64rem] leading-[1.06] md:text-[4rem] lg:text-[5.2rem]" style={TITRE}>Acheter un bien qui sort de l’ordinaire, bien accompagné.</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">
               Loft, atelier, péniche, bien à rénover : le plan, étape par étape, de l’envie à la signature.
             </p>
@@ -69,7 +69,7 @@ export default function ApercuPositionnement({ searchParams }: { searchParams?: 
         ) : (
           <>
             <p className="text-lg font-semibold md:text-xl">Loftissime accompagne les acheteurs de biens atypiques</p>
-            <h1 className="mt-3 text-[19vw] leading-[0.84] md:text-[10.5rem] lg:text-[14.5rem]" style={{ ...TITRE, fontStretch: '68%', letterSpacing: '-0.03em' }}>loftissime.</h1>
+            <h1 className="mt-3 text-[13.68vw] leading-[1] md:text-[8.4rem] lg:text-[11.6rem]" style={{ ...TITRE, letterSpacing: '-0.03em' }}>loftissime.</h1>
             <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">
               Pour acheter un bien qui sort de l’ordinaire, bien accompagné.
             </p>
@@ -133,7 +133,7 @@ export default function ApercuPositionnement({ searchParams }: { searchParams?: 
           <ol className="mt-10 border-t-[3px] border-[#F6CF4E] md:mt-14">
             {LECONS.map(([nom, texte], i) => (
               <li key={nom} className="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 gap-y-1 border-b py-6 md:grid-cols-[5rem_1fr_1.1fr] md:gap-x-10 md:py-7" style={{ borderColor: peau.gris }}>
-                <span className="text-[2.2rem] leading-none text-[#F6CF4E] md:text-[3.2rem]" style={TITRE}>{i + 1}</span>
+                <span className="text-[1.76rem] leading-[1.06] text-[#F6CF4E] md:text-[2.56rem]" style={TITRE}>{i + 1}</span>
                 <span className="text-[1.6rem] leading-[1.1] md:text-[2.1rem]" style={GRAS}>{nom}</span>
                 <span className="col-start-2 text-lg leading-snug md:col-start-3" style={{ color: peau.moyen }}>{texte}</span>
               </li>
@@ -157,7 +157,7 @@ export default function ApercuPositionnement({ searchParams }: { searchParams?: 
               <li key={n.slug} className="flex">
                 <Link href={`/theme/${n.slug}`} className="group flex h-48 w-full flex-col items-start justify-end gap-1.5 p-3 sm:h-64 sm:gap-2 sm:p-6 md:h-80" style={p.mur}>
                   <span className="border-2 border-[#1f1e1c] bg-[#F4F2EE] px-2 py-1 text-sm leading-none text-[#1f1e1c] sm:px-3 sm:py-1.5 sm:text-lg" style={GRAS}>n° {n.mois} · {n.nom}</span>
-                  <span className="text-[1.45rem] leading-[1.42] sm:text-[2.2rem] md:text-[2.6rem]" style={TITRE}>
+                  <span className="text-[1.45rem] leading-[1.42] sm:text-[1.76rem] md:text-[2.08rem]" style={TITRE}>
                     <span className="box-decoration-clone bg-[#1f1e1c] px-2.5 py-1 text-white sm:px-4 sm:py-1.5 [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{sujetCourt(n.slug)}</span>
                   </span>
                 </Link>

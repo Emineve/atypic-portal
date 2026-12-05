@@ -9,7 +9,7 @@ import { partage } from '../../lib/partage';
 // Les annonces viennent de la base : la page se rafraîchit toutes les dix minutes
 export const revalidate = 600;
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
 
 export const metadata = {
   title: 'Toutes les annonces de biens atypiques · Loftissime',
@@ -48,7 +48,7 @@ export default async function ToutesLesAnnonces() {
         <div className="relative w-full px-6 pb-12 pt-36 md:pb-16">
           <div className="mx-auto max-w-6xl">
             {/* le nombre de biens fait le titre : c'est l'information, et elle se met à jour toute seule */}
-            <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>
+            <h1 className="max-w-5xl text-[2.48rem] leading-[1.06] md:text-[4rem] lg:text-[5.2rem]" style={TITRE}>
               {annonces.length} biens atypiques à vendre
             </h1>
             <p className="mt-7 max-w-xl text-lg font-semibold leading-snug md:text-xl">

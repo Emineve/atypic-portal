@@ -9,7 +9,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
 
 export default function Contact({ searchParams }: { searchParams?: { sujet?: string } }) {
   return (
@@ -17,7 +17,7 @@ export default function Contact({ searchParams }: { searchParams?: { sujet?: str
       <SiteHeader apparait />
       <main className="px-6 pb-20 pt-12 md:pt-20">
         <div className="mx-auto max-w-3xl">
-          <h1 className="text-[2.8rem] leading-[0.95] md:text-[4.2rem]" style={TITRE}>Contactez-nous</h1>
+          <h1 className="text-[2.24rem] leading-[1.06] md:text-[3.36rem]" style={TITRE}>Contactez-nous</h1>
           <p className="mt-5 max-w-2xl text-xl leading-snug">Dites-nous qui vous êtes et ce que vous cherchez. Nous vous répondons par e-mail.</p>
           <div className="mt-10">
             <Formulaire sujet={typeof searchParams?.sujet === 'string' ? searchParams.sujet : undefined} />

@@ -32,9 +32,9 @@ const PROPOS: Record<string, { pour: string; nom: string }> = {
 };
 
 // Les grands titres : une police étroite et très grasse, la même sur les douze pages
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
-const H2 = 'text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl';
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const H2 = 'text-[2.08rem] leading-[1.06] md:text-6xl lg:text-7xl';
 const BLOC = 'px-6 py-16 md:py-24';
 const LARGEUR = 'mx-auto max-w-6xl';
 
@@ -74,7 +74,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
           {/* dans l'ordre : le numéro et le nom du thème sur une ligne (sans le mois, à la demande d'Evrard), puis en très grand ce qu'on y trouve */}
           <h1>
             <span className="block text-2xl leading-none md:text-4xl" style={GRAS}>n° {theme.mois} · {theme.nom}</span>
-            <span className="mt-4 block text-[15vw] leading-[0.88] md:text-[7.5rem] lg:text-[9.5rem]" style={TITRE}>{sujetCourt(theme.slug)}</span>
+            <span className="mt-4 block text-[15vw] leading-[1.06] md:text-[6rem] lg:text-[7.6rem]" style={TITRE}>{sujetCourt(theme.slug)}</span>
           </h1>
           <p className="mt-7 max-w-2xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2rem]">{theme.sujet}</p>
           <div className="mt-10 flex flex-wrap gap-3 md:mt-14">
@@ -113,7 +113,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
                       </span>
                     </span>
                     <span className="flex flex-col items-start gap-3 md:items-end">
-                      <span className="text-[1.75rem] leading-none md:text-[2.5rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, '\u00a0') : 'Prix sur demande'}</span>
+                      <span className="text-[1.75rem] leading-none md:text-[2rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, '\u00a0') : 'Prix sur demande'}</span>
                       <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
                         Voir l’annonce <span aria-hidden>↗</span>
                       </span>
@@ -228,7 +228,7 @@ export default function ThemeVue({ theme, parus = [], annonces = [], source }: {
       <section className="bg-[#F6CF4E] px-6 py-20 text-[#1f1e1c] md:py-28" aria-labelledby="recevoir-numero">
         <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-10`}>
           <div className="min-w-0 flex-[1_1_30rem]">
-            <h2 id="recevoir-numero" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Recevez ce numéro</h2>
+            <h2 id="recevoir-numero" className="text-[2.56rem] leading-[1.06] md:text-[4.4rem] lg:text-[5.6rem]" style={TITRE}>Recevez ce numéro</h2>
             <p className="mt-6 max-w-xl text-xl leading-snug">Une newsletter, douze thèmes, un par mois. Vous choisissez ceux qui vous intéressent.</p>
           </div>
           <div className="flex flex-col items-start gap-4">

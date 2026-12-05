@@ -11,8 +11,8 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 
 // Tout ce qui est compris, dans l'ordre d'un achat : le geste, puis une précision courte
 const COMPRIS: [string, string][] = [
@@ -34,7 +34,7 @@ export default function ApercuDemarrer() {
         <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-10 md:grid-cols-[1fr_1.1fr]">
           <div>
             <Link href="/apercu/nouvel-accueil" className="text-lg font-semibold underline decoration-2 underline-offset-4">Retour</Link>
-            <h1 className="mt-8 text-[3.1rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>Tout Loftissime, sans rien payer.</h1>
+            <h1 className="mt-8 text-[2.48rem] leading-[1.06] md:text-[3.6rem] lg:text-[4.4rem]" style={TITRE}>Tout Loftissime, sans rien payer.</h1>
             <p className="mt-6 max-w-xl text-2xl font-semibold leading-tight md:text-3xl">Vous cherchez un bien atypique : voici tout ce que nous faisons pour vous, de la recherche à la signature.</p>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#4a4843]">Loftissime est financé par ses partenaires, toujours nommés. Aucun ne paie pour être mieux placé ni pour obtenir vos coordonnées.</p>
           </div>
@@ -42,7 +42,7 @@ export default function ApercuDemarrer() {
           <div className="border-[3px] border-[#1f1e1c] bg-white">
             <div className="flex items-end justify-between gap-6 border-b-[3px] border-[#1f1e1c] px-5 py-5 md:px-7">
               <h2 className="text-[1.7rem] leading-none md:text-[2rem]" style={GRAS}>Compris pour vous</h2>
-              <p className="whitespace-nowrap text-[3rem] leading-[0.8] md:text-[4rem]" style={TITRE}>0 €</p>
+              <p className="whitespace-nowrap text-[2.4rem] leading-[1.06] md:text-[3.2rem]" style={TITRE}>0 €</p>
             </div>
             <ul>
               {COMPRIS.map(([geste, detail]) => (

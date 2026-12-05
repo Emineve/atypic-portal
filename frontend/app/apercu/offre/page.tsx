@@ -13,8 +13,8 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const LARGEUR = 'mx-auto max-w-6xl';
 
 const ENCRE = '#1f1e1c';
@@ -89,7 +89,7 @@ export default function ApercuOffre() {
       {/* la promesse, puis le sommaire des trois rendez-vous : trois liens qui descendent au bon panneau */}
       <section className="px-6 pb-10 pt-12 md:pb-14 md:pt-20">
         <div className={LARGEUR}>
-          <h1 className="max-w-5xl text-[3.1rem] leading-[0.92] md:text-[5rem] lg:text-[6.5rem]" style={TITRE}>Acheter un bien qui sort de l’ordinaire, bien accompagné.</h1>
+          <h1 className="max-w-5xl text-[2.48rem] leading-[1.06] md:text-[4rem] lg:text-[5.2rem]" style={TITRE}>Acheter un bien qui sort de l’ordinaire, bien accompagné.</h1>
           <p className="mt-6 max-w-2xl text-2xl font-semibold leading-tight md:mt-8 md:text-3xl">Trois rendez-vous, un pour chaque moment de votre achat. Gratuits pour vous.</p>
           <nav aria-label="Les trois rendez-vous" className="mt-8 md:mt-10">
             <ol className="grid border-[3px] border-[#1f1e1c] sm:grid-cols-3">
@@ -111,7 +111,7 @@ export default function ApercuOffre() {
         <section key={r.ancre} id={r.ancre} className="scroll-mt-20 px-6 py-14 md:py-20" aria-labelledby={`rdv-${i + 1}`} style={{ backgroundColor: r.fond, color: r.texte }}>
           <div className={`${LARGEUR} grid gap-x-16 gap-y-8 md:grid-cols-[1fr_1fr]`}>
             <div>
-              <h2 id={`rdv-${i + 1}`} className="flex items-baseline gap-4 text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>
+              <h2 id={`rdv-${i + 1}`} className="flex items-baseline gap-4 text-[2.4rem] leading-[1.06] md:text-[3.6rem] lg:text-[4.4rem]" style={TITRE}>
                 <span style={{ color: i === 2 ? JAUNE : undefined }}>{i + 1}</span>
                 <span>{r.verbe}</span>
               </h2>
@@ -157,7 +157,7 @@ export default function ApercuOffre() {
       <section className="px-6 py-14 md:py-20" aria-labelledby="masterclass" style={{ backgroundColor: JAUNE, color: ENCRE }}>
         <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-x-12 gap-y-8`}>
           <div className="min-w-0 flex-[1_1_32rem]">
-            <h2 id="masterclass" className="text-[3rem] leading-[0.92] md:text-[4.5rem] lg:text-[5.5rem]" style={TITRE}>La masterclass</h2>
+            <h2 id="masterclass" className="text-[2.4rem] leading-[1.06] md:text-[3.6rem] lg:text-[4.4rem]" style={TITRE}>La masterclass</h2>
             <p className="mt-5 max-w-2xl text-[1.5rem] leading-[1.14] md:text-[1.9rem]" style={GRAS}>Prenez tout de suite les bons réflexes.</p>
             <p className="mt-4 text-lg md:text-xl">Sept leçons gratuites, par e-mail, de la première visite à la signature.</p>
           </div>

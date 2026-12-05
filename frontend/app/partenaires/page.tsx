@@ -12,7 +12,7 @@ export const metadata = {
 
 const ORDRE: Role[] = ['architecte', 'entrepreneur', 'courtier', 'notaire'];
 const LARGEUR = 'mx-auto max-w-6xl';
-const H2 = 'text-[2.2rem] leading-[1] md:text-[3rem] lg:text-[3.4rem]';
+const H2 = 'text-[1.76rem] leading-[1.06] md:text-[2.4rem] lg:text-[2.72rem]';
 
 export default function Partenaires() {
   return (
@@ -22,7 +22,7 @@ export default function Partenaires() {
       <section className="px-6 pb-14 pt-12 md:pb-20 md:pt-20">
         <div className={LARGEUR}>
           <p className="text-xl font-semibold md:text-2xl">Experts</p>
-          <h1 className="mt-4 max-w-5xl text-[2.7rem] leading-[0.96] md:text-[3.8rem] lg:text-[4.6rem]" style={TITRE}>Accompagnez avec nous ceux qui achètent un bien atypique.</h1>
+          <h1 className="mt-4 max-w-5xl text-[2.16rem] leading-[1.06] md:text-[3.04rem] lg:text-[3.68rem]" style={TITRE}>Accompagnez avec nous ceux qui achètent un bien atypique.</h1>
           <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-3xl">
             Un loft, un ancien atelier, une péniche, un bien à rénover : l’acheteur a besoin d’un expert à chaque étape. Loftissime les réunit en un réseau trié sur le volet, et vous présente au moment où il a besoin de vous.
           </p>
@@ -36,7 +36,7 @@ export default function Partenaires() {
           <ol className="mt-10 grid border border-[#1f1e1c]/40 md:grid-cols-5">
             {PARCOURS.map(([quoi, qui], i) => (
               <li key={quoi} className="border-b border-[#1f1e1c]/40 px-4 py-4 last:border-b-0 md:border-b-0 md:border-r md:px-5 md:py-6 md:last:border-r-0">
-                <span className="block text-[2rem] leading-none md:text-[2.6rem]" style={TITRE}>{i + 1}</span>
+                <span className="block text-[1.6rem] leading-[1.06] md:text-[2.08rem]" style={TITRE}>{i + 1}</span>
                 {/* l'expert en titre, l'étape dessous ; à la première étape, pas d'expert : un lien vers la recherche (demande d'Evrard) */}
                 <span className="mt-2 block text-[1.35rem] leading-tight md:text-[1.5rem]" style={GRAS}>{qui || quoi}</span>
                 {qui ? <span className="mt-1 block text-base text-[#4a4843]">{quoi}</span> : <a href="/#recherche" className="mt-2 inline-block text-base font-semibold underline decoration-1 underline-offset-4">Voir la recherche</a>}

@@ -1,8 +1,8 @@
 export const metadata = { title: 'Aperçu : l’en-tête · loftissime.', robots: { index: false, follow: false } };
 
 // Page de travail, cachée : l'en-tête actuel (A) et deux versions harmonisées avec les titres et les boutons des pages (B, C).
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
 const LIENS = ['Annonces', 'Ressources', 'Financement', 'Pourquoi Loftissime'];
 
 function Cadre({ lettre, titre, children }: { lettre: string; titre: string; children: React.ReactNode }) {
@@ -57,7 +57,7 @@ export default function ApercuEntete() {
       <Cadre lettre="C" titre="Tout dans la police des titres, logo compris (comme le grand « loftissime. » de l’accueil)">
         <nav className="border-b-[3px] border-[#1F1E1C] bg-[#F4F2EE]">
           <div className="mx-auto flex h-[80px] max-w-6xl items-center justify-between gap-6 px-6">
-            <span className="text-[2.6rem] leading-none" style={{ ...TITRE, fontStretch: '68%', letterSpacing: '-0.03em' }}>loftissime.</span>
+            <span className="text-[2.08rem] leading-none" style={{ ...TITRE, letterSpacing: '-0.03em' }}>loftissime.</span>
             <div className="flex items-center gap-8">
               <div className="hidden items-center gap-8 lg:flex">{LIENS.map((l) => <span key={l} className="whitespace-nowrap text-[1.2rem]" style={GRAS}>{l}</span>)}</div>
               <span className="whitespace-nowrap bg-[#F6CF4E] px-6 py-3.5 text-[1.2rem]" style={GRAS}>Recevoir la newsletter</span>

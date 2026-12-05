@@ -24,7 +24,7 @@ function pct(n: number) {
 }
 
 // Le grand chiffre de la mensualité : la police étroite et très grasse des titres
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.01em', wordSpacing: '0.12em' };
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
 
 export default function Simulator() {
   const [price, setPrice] = useState('');
@@ -136,7 +136,7 @@ export default function Simulator() {
         ) : (
           <>
             <p className="text-lg font-semibold text-stone-900">Votre mensualité</p>
-            <p className="mt-2 whitespace-nowrap text-[4rem] leading-none text-stone-900 sm:text-[5.5rem] lg:text-[6.5rem]" style={{ ...TITRE, wordSpacing: '0.12em' }}>{eur(monthlyAll)}</p>
+            <p className="mt-2 whitespace-nowrap text-[3.2rem] leading-none text-stone-900 sm:text-[4.4rem] lg:text-[5.2rem]" style={{ ...TITRE, wordSpacing: '0.12em' }}>{eur(monthlyAll)}</p>
             <p className="mt-4 text-lg text-stone-900">
               par mois sur {years} ans, à {pct(num(rate))}&nbsp;%, assurance comprise
             </p>

@@ -28,9 +28,9 @@ const QUESTIONS: [string, string][] = [
 ];
 
 // Les grands titres : la même police étroite et très grasse que sur les pages thème
-const TITRE: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 900, fontStretch: '72%', letterSpacing: '-0.015em', wordSpacing: '0.12em' };
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-titre), var(--font-sans), system-ui, sans-serif', fontWeight: 800, fontStretch: '82%' };
-const H2 = 'text-[2.6rem] leading-[0.95] md:text-6xl lg:text-7xl';
+const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.025em' };
+const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 700, letterSpacing: '-0.01em' };
+const H2 = 'text-[2.08rem] leading-[1.06] md:text-6xl lg:text-7xl';
 const BLOC = 'px-6 py-16 md:py-24';
 const LARGEUR = 'mx-auto max-w-6xl';
 const Maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -125,7 +125,7 @@ export default async function LetterHome() {
 
       <Ouverture peau={peau} photo={photoAccueilDe(slug)}>
         <p className="text-lg font-semibold md:text-xl">Acheter un bien atypique, simplement</p>
-        <h1 className="mt-3 text-[19vw] leading-[0.84] md:text-[10.5rem] lg:text-[14.5rem]" style={{ ...TITRE, fontStretch: '68%', letterSpacing: '-0.03em' }}>loftissime.</h1>
+        <h1 className="mt-3 text-[13.68vw] leading-[1] md:text-[8.4rem] lg:text-[11.6rem]" style={{ ...TITRE, letterSpacing: '-0.03em' }}>loftissime.</h1>
         <p className="mt-7 max-w-3xl text-2xl font-semibold leading-tight md:mt-9 md:text-[2.2rem]">
           Une newsletter, douze thèmes, un par mois. En {mois} : {theme.nom}, {sujetCourt(slug).toLowerCase()}.
         </p>
@@ -156,7 +156,7 @@ export default async function LetterHome() {
                 <Link href={`/theme/${n.slug}`} className="group flex h-48 w-full flex-col items-start justify-end gap-1.5 p-3 sm:h-64 sm:gap-2 sm:p-6 md:h-80" style={p.mur}>
                   <span className="border-2 border-[#1f1e1c] bg-[#F4F2EE] px-2 py-1 text-sm leading-none text-[#1f1e1c] sm:px-3 sm:py-1.5 sm:text-lg" style={GRAS}>n° {n.mois} · {n.nom}</span>
                   {/* le sujet : chaque ligne porte son propre fond noir, ajusté au texte, même quand il passe sur deux lignes */}
-                  <span className="text-[1.45rem] leading-[1.42] sm:text-[2.2rem] md:text-[2.6rem]" style={TITRE}>
+                  <span className="text-[1.45rem] leading-[1.42] sm:text-[1.76rem] md:text-[2.08rem]" style={TITRE}>
                     <span className="box-decoration-clone bg-[#1f1e1c] px-2.5 py-1 text-white sm:px-4 sm:py-1.5 [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{sujetCourt(n.slug)}</span>
                   </span>
                 </Link>
@@ -185,7 +185,7 @@ export default async function LetterHome() {
                       </span>
                     </span>
                     <span className="flex flex-col items-start gap-3 md:items-end">
-                      <span className="text-[1.75rem] leading-none md:text-[2.4rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, '\u00a0') : 'Prix sur demande'}</span>
+                      <span className="text-[1.75rem] leading-none md:text-[1.92rem]" style={{ ...TITRE, wordSpacing: '0.16em', letterSpacing: '0' }}>{a.prix ? a.prix.replace(/\s/g, '\u00a0') : 'Prix sur demande'}</span>
                       <span className="border-2 px-4 py-2.5 text-base font-bold [@media(hover:hover)]:group-hover:bg-[#F6CF4E] [@media(hover:hover)]:group-hover:text-[#1f1e1c]" style={filet}>
                         Voir l’annonce <span aria-hidden>↗</span>
                       </span>
@@ -256,7 +256,7 @@ export default async function LetterHome() {
       <section className="bg-[#F6CF4E] px-6 py-20 text-[#1f1e1c] md:py-28" aria-labelledby="choisir">
         <div className={`${LARGEUR} flex flex-wrap items-end justify-between gap-10`}>
           <div className="min-w-0 flex-[1_1_30rem]">
-            <h2 id="choisir" className="text-[3.2rem] leading-[0.9] md:text-[5.5rem] lg:text-[7rem]" style={TITRE}>Choisissez vos thèmes</h2>
+            <h2 id="choisir" className="text-[2.56rem] leading-[1.06] md:text-[4.4rem] lg:text-[5.6rem]" style={TITRE}>Choisissez vos thèmes</h2>
             <p className="mt-6 max-w-xl text-xl leading-snug">Vous recevez les numéros qui vous intéressent. Un numéro par mois, gratuit.</p>
           </div>
           <div className="flex flex-col items-start gap-4">
