@@ -13,7 +13,6 @@ import { useSiteMode } from './SiteMode';
 
 // Le menu du mode lettre : quatre entrées, à droite du logo sur ordinateur, sur une seconde ligne sur téléphone.
 // Menu et bouton dans la police des titres, aux proportions des boutons des pages
-const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 
 const FAVORITES_KEY = 'singulier:favorites';
 
@@ -93,7 +92,7 @@ export default function SiteHeaderClient({
             <Logo titre className="text-[1.75rem] md:text-[2rem]" />
             <div className="flex items-center gap-8">
               {/* un seul bouton dans l'en-tête : le contact (demande d'Evrard, 4 décembre 2026) */}
-              <a href="/contact" className="whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-base text-[#1F1E1C] md:px-6 md:py-3.5 md:text-[1.2rem] [@media(hover:hover)]:hover:bg-[#ffdf6b]" style={GRAS}>
+              <a href="/contact" className="whitespace-nowrap bg-[#F6CF4E] px-4 py-2.5 text-base font-bold text-[#1F1E1C] md:px-6 md:py-3.5 md:text-lg [@media(hover:hover)]:hover:bg-[#ffdf6b]">
                 Contactez-nous
               </a>
             </div>

@@ -68,6 +68,22 @@ export function lireCriteres(r: { texte: string; note: string | null; cree: stri
   return { min, max, secteurs: lireSecteurs(r.texte), origine, mois };
 }
 
+// Un bien en ligne correspond-il à ces critères ? Terrain préparé le 5 décembre 2026 : l'affichage seulement, aucun envoi.
+// Budget : jusqu'à 5 % au-dessus du plafond, et pas en dessous des trois quarts du plancher. Secteur : mêmes arrondissements ;
+// sans secteur connu, il faut au moins un budget et le bien doit être à Paris. Sans budget ni secteur, rien n'est proposé.
+export function correspond(c: Criteres, bien: { prix: number; ville: string; zone: string }): boolean {
+  const budget = c.min !== null || c.max !== null;
+  if (!budget && !c.secteurs.length) return false;
+  if (budget) {
+    if (!bien.prix) return false;
+    const hi = (c.max ?? c.min ?? 0) * 1.05;
+    const lo = (c.min ?? 0) * 0.75;
+    if (bien.prix > hi || bien.prix < lo) return false;
+  }
+  if (c.secteurs.length) return c.secteurs.some((s) => bien.ville === `Paris ${s}`);
+  return bien.zone === 'paris';
+}
+
 export const BUDGETS: [string, string, number, number][] = [
   ['b1', 'Moins de 500 000 €', 0, 5e5],
   ['b2', '500 000 à 800 000 €', 5e5, 8e5],

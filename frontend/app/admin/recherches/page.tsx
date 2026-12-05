@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '../../../lib/supabase';
-import { BUDGETS, budgetCourt, dansTranche, lireCriteres, type Criteres } from './criteres';
+import { BUDGETS, budgetCourt, correspond, dansTranche, lireCriteres, type Criteres } from './criteres';
+import { getToutesAnnonces, type AnnonceDuCatalogue } from '../../../lib/toutesAnnonces';
 
 // Les recherches des acheteurs, et les biens à leur envoyer (demande d'Evrard, 4 décembre 2026).
 // Pour chaque recherche : ce que l'acheteur a écrit, les biens proposés (avec la raison du choix), ceux déjà envoyés.
@@ -132,6 +133,14 @@ export default function Recherches() {
   }
 
   const [f, setF] = useState(VIDE);
+  // les biens en ligne, pour montrer sur chaque fiche « À qualifier » ceux qui correspondent (affichage seul, aucun envoi)
+  const [biens, setBiens] = useState<(AnnonceDuCatalogue & { euros: number })[]>([]);
+  useEffect(() => {
+    if (!token) return;
+    getToutesAnnonces()
+      .then((l) => setBiens(l.map((a) => ({ ...a, euros: Number(((a.prix || '').replace(/[\s\u00a0\u202f]/g, '').match(/(\d{4,})€/) || [])[1]) || 0 }))))
+      .catch(() => setBiens([]));
+  }, [token]);
   const criteres = useMemo(() => {
     const m = new Map<string, Criteres>();
     const now = Date.now();
@@ -274,7 +283,26 @@ export default function Recherches() {
                       <p className="mt-3 leading-relaxed">{r.texte}</p>
                       {r.source === 'mail-ea' && (() => {
                         const c = criteres.get(r.id);
-                        return c ? <p className="mt-2 text-sm font-medium text-stone-700">{[budgetCourt(c), c.secteurs.length ? `Paris ${c.secteurs.join(', ')}` : 'secteur non précisé', c.origine].join(' · ')}</p> : null;
+                        if (!c) return null;
+                        const ok = biens.filter((b) => correspond(c, { prix: b.euros, ville: b.ville, zone: b.zone }));
+                        return (
+                          <>
+                            <p className="mt-2 text-sm font-medium text-stone-700">{[budgetCourt(c), c.secteurs.length ? `Paris ${c.secteurs.join(', ')}` : 'secteur non précisé', c.origine].join(' · ')}</p>
+                            {ok.length > 0 && (
+                              <details className="mt-2 text-sm">
+                                <summary className="cursor-pointer font-semibold">Biens en ligne qui correspondent ({ok.length})</summary>
+                                <ul className="mt-2 space-y-1 text-stone-600">
+                                  {ok.slice(0, 8).map((b) => (
+                                    <li key={b.url}>
+                                      <a href={b.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{b.lieu}</a> · {b.type}{b.surface ? ` · ${b.surface}` : ''}{b.prix ? ` · ${b.prix}` : ''}
+                                    </li>
+                                  ))}
+                                  {ok.length > 8 && <li>et {ok.length - 8} autres.</li>}
+                                </ul>
+                              </details>
+                            )}
+                          </>
+                        );
                       })()}
                       {r.note && <p className="mt-2 text-sm leading-relaxed text-stone-500">{r.note}</p>}
                       {r.precisions && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone-600">{r.precisions}</p>}

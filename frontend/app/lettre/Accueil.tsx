@@ -52,6 +52,11 @@ const QUESTIONS: [string, string][] = [
   ['D’où viennent les annonces ?', 'Nous suivons chaque jour les sites de dizaines d’agences, pour ne passer à côté d’aucun bien atypique à vendre. Nos relations avec elles nous permettent en outre de vous proposer des biens en avant-première.'],
   ['Est-ce que Loftissime vend les biens ?', 'Non. Loftissime n’est pas une agence. Les biens présentés sont vendus, pour l’essentiel, par l’intermédiaire d’une agence, et parfois en direct par leur propriétaire.'],
   ['Est-ce payant ?', 'Non. Loftissime est rémunéré par ses partenaires, pas par vous.'],
+  ['Où cherchez-vous des biens ?', 'Partout en France. Une grande partie des biens se trouve aujourd’hui à Paris et en Île-de-France, et la sélection s’élargit chaque semaine.'],
+  ['Je n’ai pas encore de projet précis, est-ce trop tôt ?', 'Non. Décrivez ce qui vous attire, même en quelques mots : les biens que nous vous envoyons vous aident à préciser votre recherche. Et la masterclass est faite pour prendre les bons réflexes avant de commencer.'],
+  ['Qu’est-ce que la masterclass ?', 'Sept thèmes abordés par nos experts, dans l’ordre d’un achat : savoir ce que vous cherchez, trouver les biens, visiter, chiffrer les travaux, financer, vérifier avant de faire une offre, puis signer. Elle est en préparation : inscrivez-vous pour être prévenu de sa sortie.'],
+  ['Puis-je solliciter un expert si j’ai trouvé mon bien ailleurs ?', 'Oui. Que vous ayez trouvé votre bien ici ou ailleurs, vous pouvez solliciter un architecte d’intérieur, un entrepreneur, un courtier ou un notaire du réseau. Écrivez-nous par la page Contact.'],
+  ['Je vends un bien atypique, pouvez-vous m’aider ?', 'Loftissime s’adresse d’abord aux acheteurs et ne vend pas de biens. Écrivez-nous par la page Contact : nous vous orienterons vers une agence spécialisée.'],
   ['Que faites-vous de mon adresse e-mail ?', 'Elle sert à vous envoyer les biens qui correspondent à votre recherche et, si vous le souhaitez, la newsletter. Elle n’est ni vendue ni transmise sans votre accord, et vous pouvez tout arrêter en un clic.'],
 ];
 
