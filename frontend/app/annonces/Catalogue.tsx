@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { cle, dansLieux, estParticulier, type AnnonceDuCatalogue } from '../../lib/toutesAnnonces';
 import { peauDe } from '../../lib/peaux';
 import { sujetCourt } from '../../lib/themeArticles';
-import { Matiere, MenuFiltre, champFiltre, libelleFiltre, pastilleFiltre } from '../Filtres';
+import { Matiere, champFiltre, libelleFiltre, pastilleFiltre } from '../Filtres';
 import LocationPicker from '../LocationPicker';
 import { getSupabase } from '../../lib/supabase';
 
@@ -27,7 +27,6 @@ const prixNombre = (p: string | null | undefined) => {
   const m = (p || '').replace(/[\s\u00a0\u202f]/g, '').match(/(\d{4,})€/);
   return m ? Number(m[1]) : 0;
 };
-const BUDGETS = [300000, 500000, 750000, 1000000, 1500000, 2000000, 3000000];
 const euros = (v: number) => `${v.toLocaleString('fr-FR').replace(/\s/g, '\u00a0')}\u00a0€`;
 
 export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCatalogue[]; themes: ThemeOption[] }) {
@@ -141,12 +140,17 @@ export default function Catalogue({ annonces, themes }: { annonces: AnnonceDuCat
             <div>
               <label htmlFor="budget-max" className={libelleFiltre}>Budget maximum</label>
               <div className="mt-3">
-                <MenuFiltre id="budget-max" value={max ? String(max) : ''} onChange={(v) => choisir(theme, loc, agence, Number(v) || 0)}>
-                  <option value="">Sans limite</option>
-                  {BUDGETS.map((b) => (
-                    <option key={b} value={b}>{euros(b)}</option>
-                  ))}
-                </MenuFiltre>
+                <input
+                  id="budget-max"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="Par exemple 800 000 €"
+                  value={max ? euros(max) : ''}
+                  onChange={(e) => choisir(theme, loc, agence, Math.min(Number(e.target.value.replace(/\D/g, '')) || 0, 99999999))}
+                  className={`${champFiltre} py-2.5 pl-4 pr-4 text-xl tabular-nums placeholder:font-normal placeholder:text-stone-500`}
+                  style={{ ...GRAS, backgroundColor: max ? '#F6CF4E' : '#fff' }}
+                />
               </div>
             </div>
           </div>

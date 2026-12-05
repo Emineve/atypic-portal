@@ -154,12 +154,12 @@ export default function LocationPicker({
           placeholder={value.length > 0 ? 'Ajouter une localisation' : placeholder}
           className={
             filtre
-              ? 'w-full h-[3.25rem] border-[3px] border-[#1f1e1c] bg-white pl-12 pr-3 text-lg font-semibold text-[#1f1e1c] placeholder:font-normal placeholder:text-stone-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F6CF4E]'
+              ? 'w-full h-[3.25rem] border border-[#1f1e1c]/50 bg-white pl-12 pr-3 text-xl font-medium text-[#1f1e1c] placeholder:font-normal placeholder:text-stone-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F6CF4E]'
               : 'w-full h-12 rounded-[10px] border border-stone-300 bg-white pl-9 pr-3 text-base placeholder:text-stone-400 focus:outline-none focus:border-stone-900'
           }
         />
         {open && (
-          <ul id="lieux-proposes" role="listbox" className={filtre ? 'absolute left-0 right-0 top-full z-20 -mt-[3px] overflow-hidden border-[3px] border-[#1f1e1c] bg-white' : 'absolute left-0 right-0 top-full z-20 mt-1 rounded-[10px] overflow-hidden border border-stone-300 bg-white shadow-lg'}>
+          <ul id="lieux-proposes" role="listbox" className={filtre ? 'absolute left-0 right-0 top-full z-20 -mt-px overflow-hidden border border-[#1f1e1c]/50 bg-white' : 'absolute left-0 right-0 top-full z-20 mt-1 rounded-[10px] overflow-hidden border border-stone-300 bg-white shadow-lg'}>
             {dropdown.map((p, i) => (
               <li key={p.value} role="option" aria-selected={i === 0}>
                 <button
@@ -183,7 +183,7 @@ export default function LocationPicker({
       {value.length > 0 && (
         <div className={filtre ? 'mt-3 flex flex-wrap gap-2.5' : 'mt-2 flex flex-wrap gap-2'}>
           {value.map((l) => (
-            <span key={l} className={filtre ? 'inline-flex items-center h-10 pl-3.5 border-[3px] border-[#1f1e1c] bg-[#F6CF4E] text-[#1f1e1c] text-base font-bold' : 'inline-flex items-center h-8 pl-3 rounded-full bg-[#F6CF4E] text-stone-800 text-[13px]'}>
+            <span key={l} className={filtre ? 'inline-flex items-center h-10 pl-3.5 border border-[#1f1e1c]/50 bg-[#F6CF4E] text-[#1f1e1c] text-base font-bold' : 'inline-flex items-center h-8 pl-3 rounded-full bg-[#F6CF4E] text-stone-800 text-[13px]'}>
               {l}
               <button
                 type="button"
