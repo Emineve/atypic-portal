@@ -225,19 +225,19 @@ function Carte({ a, nomTheme }: { a: AnnonceDuCatalogue; nomTheme: string }) {
   const peau = peauDe(a.theme);
   const particulier = estParticulier(a);
   return (
-    <li className="flex">
+    <li className="flex min-w-0">
       <a
         href={a.url}
         target="_blank"
         rel="noopener noreferrer nofollow"
-        className="group flex w-full flex-col border bg-white transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1"
+        className="group flex w-full min-w-0 flex-col border bg-white transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1"
         style={{ borderColor: ENCRE, color: ENCRE }}
       >
         {/* la bande reprend la matière du thème ; le sujet est écrit en clair sur une étiquette pleine, lisible sur toutes les matières */}
         <span className="flex min-h-12 items-center border-b px-3 py-2" style={{ ...peau.mur, borderColor: ENCRE }}>
           <span className="px-2.5 py-1.5 text-lg leading-none text-white" style={{ ...TITRE, backgroundColor: ENCRE }}>{nomTheme}</span>
         </span>
-        <span className="flex flex-1 flex-col p-5 md:p-6">
+        <span className="flex min-w-0 flex-1 flex-col p-5 md:p-6">
           <span className="block truncate text-[1.6rem] leading-[1.05] md:text-[1.85rem]" style={GRAS} title={a.lieu}>{a.lieu}</span>
           {/* trois lignes au plus, puis « … » : toutes les cartes gardent la même hauteur ; l'état n'est pas répété s'il est déjà dans le descriptif */}
           <span className="mt-3 line-clamp-3 text-base leading-snug md:text-lg" style={{ color: GRIS }}>
