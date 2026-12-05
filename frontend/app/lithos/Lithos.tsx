@@ -10,6 +10,13 @@ import Mesure from '../lettre/Mesure';
 const TITRE: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 600, letterSpacing: '-0.025em' };
 const GRAS: React.CSSProperties = { fontFamily: 'var(--font-sans), system-ui, sans-serif', fontWeight: 500, letterSpacing: '-0.01em' };
 const ENCRE = '#1f1e1c';
+// papier millimétré : un trait fin tous les 6 px, un trait un peu plus marqué tous les 30 px
+const MILLIMETRE = [
+  'repeating-linear-gradient(0deg, transparent 0 29px, rgba(31,30,28,0.09) 29px 30px)',
+  'repeating-linear-gradient(90deg, transparent 0 29px, rgba(31,30,28,0.09) 29px 30px)',
+  'repeating-linear-gradient(0deg, transparent 0 5px, rgba(31,30,28,0.045) 5px 6px)',
+  'repeating-linear-gradient(90deg, transparent 0 5px, rgba(31,30,28,0.045) 5px 6px)',
+].join(', ');
 
 interface Dessin {
   id: string;
@@ -28,20 +35,17 @@ function Litho({ d, cadre }: { d: Dessin; cadre: Cadre }) {
     <figure className="m-0">
       {/* le cadre, puis le passe-partout et son biseau, puis la feuille */}
       <div
-        className="p-[4.5%] transition-colors duration-300"
+        className="p-[1.7%] transition-colors duration-300"
         style={{
           backgroundColor: noir ? ENCRE : '#ffffff',
           boxShadow: noir ? '0 18px 30px -18px rgba(31,30,28,0.55)' : '0 18px 30px -18px rgba(31,30,28,0.4), inset 0 0 0 1px rgba(31,30,28,0.14)',
         }}
       >
-        <div className="bg-[#fbfaf7] px-[13%] pb-[17%] pt-[13%]" style={{ boxShadow: 'inset 0 0 0 1px rgba(31,30,28,0.08)' }}>
-          <div className="bg-white px-[8%] pb-[7%] pt-[9%]" style={{ boxShadow: 'inset 0 1px 2px rgba(31,30,28,0.22), 0 0 0 1px rgba(31,30,28,0.06)' }}>
+        <div className="bg-[#fbfaf7] p-[14%]" style={{ boxShadow: 'inset 0 0 0 1px rgba(31,30,28,0.08)' }}>
+          {/* la feuille : papier millimétré fin, le dessin seul, sans légende */}
+          <div className="bg-white p-[13%]" style={{ boxShadow: 'inset 0 1px 2px rgba(31,30,28,0.22), 0 0 0 1px rgba(31,30,28,0.06)', backgroundImage: MILLIMETRE }}>
             <span className="mx-auto block aspect-square w-full" style={{ filter: 'url(#main-levee-litho)' }}>
-              <Mesure kind={d.croquis} valeur={d.valeur} note={d.note} className="block h-full w-full" />
-            </span>
-            <span className="mt-[6%] flex items-baseline justify-between gap-3 text-[0.7rem] leading-none text-[#4a4843]" style={{ fontFamily: 'Georgia, serif' }}>
-              <span className="italic">{d.lieu || ''}</span>
-              <span style={{ ...TITRE, fontSize: '0.75rem', color: ENCRE }}>loftissime<span className="text-[#F6CF4E]">.</span></span>
+              <Mesure kind={d.croquis} valeur={d.valeur} className="block h-full w-full" />
             </span>
           </div>
         </div>
