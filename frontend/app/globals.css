@@ -171,106 +171,170 @@ summary.underline:hover,
   font-weight: 600;
 }
 
-/* Aperçu « aéré » de l'accueil (/apercu/aere, 5 décembre 2026) : même contenu, habillage plus léger.
-   Fond blanc partout, titres fins et plus grands, gras réservé aux boutons, traits fins et pâles, deux fois plus d'air entre les sections.
-   Rien ici ne touche l'accueil en ligne : tout est sous « .aere ». */
-.aere,
-.aere section {
+/* Habillage « aéré », à l'essai sur tout le site (6 décembre 2026, Evrard : « essai partout »).
+   Il ne s'applique que si la classe « aere » est posée sur <html> : on l'allume avec ?aere=1 au bout de n'importe quelle adresse,
+   on l'éteint avec ?aere=0 ou le bouton « Revenir » (voir app/Habillage.tsx). Sans cela, le site garde son habillage actuel.
+   Principe : fond blanc, titres fins, gras réservé au strict nécessaire, traits fins et pâles, photo sans voile avec le texte dans un carton blanc.
+   Les sections sombres ou aux couleurs d'un thème gardent leur fond : seuls le beige et les grands aplats jaunes passent au blanc. */
+
+/* les fonds : le beige devient blanc partout ; les grands aplats jaunes (sections) aussi */
+.aere [class*='bg-[#F4F2EE]' i],
+.aere [style*='f4f2ee' i],
+.aere [style*='244, 242, 238'],
+.aere section[class*='bg-[#F6CF4E]' i],
+.aere section[style*='f6cf4e' i],
+.aere section[style*='246, 207, 78'] {
   background-color: #ffffff !important;
 }
+.aere body {
+  background-color: #ffffff;
+}
+
+/* les titres : fins ; le gras : allégé */
 .aere h1,
 .aere h2 {
   font-weight: 300 !important;
   letter-spacing: -0.035em !important;
 }
-.aere h2 {
-  font-size: clamp(2.1rem, 4.6vw, 3.7rem) !important;
-  line-height: 1.04 !important;
-}
-.aere header h1 {
-  font-size: clamp(2.2rem, 4.6vw, 3.6rem) !important;
-  line-height: 1.04 !important;
-}
-.aere header p {
-  font-size: 1.25rem !important;
+.aere h3 {
   font-weight: 400 !important;
-  line-height: 1.4 !important;
 }
-.aere [style*='font-weight:500'] {
+.aere [style*='font-weight:500'],
+.aere [style*='font-weight: 500'],
+.aere [style*='font-weight:600'],
+.aere [style*='font-weight: 600'] {
   font-weight: 400 !important;
+}
+.aere h1[style],
+.aere h2[style] {
+  font-weight: 300 !important;
 }
 .aere .font-bold,
 .aere .font-semibold {
   font-weight: 500 !important;
 }
-.aere section {
-  padding-top: 5.5rem !important;
-  padding-bottom: 5.5rem !important;
-}
-@media (min-width: 768px) {
-  .aere section {
-    padding-top: 9rem !important;
-    padding-bottom: 9rem !important;
-  }
-}
-.aere section + section {
-  border-top: 1px solid rgba(31, 30, 28, 0.1);
-}
+
+/* les traits : fins et pâles */
 .aere .border-2 {
   border-width: 1px !important;
 }
 .aere .border-t-2 {
   border-top-width: 1px !important;
 }
-.aere [class*='border-[#1f1e1c]'] {
-  border-color: rgba(31, 30, 28, 0.2) !important;
+.aere .border-b-2 {
+  border-bottom-width: 1px !important;
 }
-
-/* Aperçu « aéré », deuxième passe (5 décembre 2026, Evrard : « plus lisible », « enlever ces traits jaunes », « approfondis »). */
-/* l'en-tête : blanc, sans trait */
-.aere [class*='bg-[#F4F2EE]'] {
-  background-color: #ffffff !important;
-  border-bottom-color: transparent !important;
+.aere [class*='border-[#1f1e1c]' i],
+.aere [style*='border-color:#1f1e1c' i],
+.aere [style*='border-color: rgb(31, 30, 28)'] {
+  border-color: rgba(31, 30, 28, 0.28) !important;
 }
-/* plus de surlignage jaune sous le nom des experts : le nom tient seul, en demi-gras */
+/* plus de surlignage jaune sous les mots */
 .aere [style*='linear-gradient(transparent'] {
   background-image: none !important;
 }
-/* le parcours : plus de cases ; cinq colonnes séparées par de l'air, un trait fin au-dessus de chacune */
-.aere section[aria-labelledby='parcours'] ol {
+.aere details {
+  border-color: rgba(31, 30, 28, 0.15) !important;
+}
+
+/* l'en-tête : blanc, sans trait (le beige est déjà blanchi plus haut) */
+.aere [class*='bg-[#F4F2EE]' i][class*='top-0'] {
+  border-bottom-color: transparent !important;
+}
+
+/* l'ouverture en photo : pas de voile ; le texte dans un carton blanc posé sur la photo ; la photo claire quand il y en a une */
+.aere .ouv-voile {
+  display: none !important;
+}
+.aere .ouv-carton {
+  max-width: 48rem;
+  background: #ffffff;
+  color: #1f1e1c;
+  padding: 2.25rem 1.75rem;
+}
+@media (min-width: 768px) {
+  .aere .ouv-carton {
+    padding: 3.5rem;
+  }
+}
+.aere .ouv-carton [class*='text-white'],
+.aere .ouv-carton [class*='text-[#f4f2ee]' i] {
+  color: #1f1e1c !important;
+}
+.aere .ouv-carton h1 {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem) !important;
+  line-height: 1.04 !important;
+}
+.aere .ouv-carton p {
+  font-weight: 400 !important;
+}
+.ouv-photo-claire {
+  display: none;
+}
+.aere .ouv-photo-claire {
+  display: block;
+}
+.aere .ouv-a-claire .ouv-photo {
+  display: none;
+}
+
+/* le pied de page : clair lui aussi */
+.aere footer[data-dark-footer] {
+  background-color: #ffffff !important;
+  color: #1f1e1c !important;
+  border-top: 1px solid rgba(31, 30, 28, 0.12);
+}
+.aere footer[data-dark-footer] a,
+.aere footer[data-dark-footer] p {
+  color: #1f1e1c !important;
+}
+.aere footer[data-dark-footer] nav[aria-label='Informations légales'],
+.aere footer[data-dark-footer] nav[aria-label='Informations légales'] a,
+.aere footer[data-dark-footer] nav[aria-label='Informations légales'] span {
+  color: #6b6862 !important;
+  border-color: rgba(31, 30, 28, 0.12) !important;
+}
+.aere footer[data-dark-footer] a > span[class*='F6CF4E'] {
+  color: #f6cf4e !important;
+}
+
+/* l'accueil seulement : beaucoup plus d'air entre les sections, des titres de section plus grands, le parcours sans cases */
+.aere .accueil section {
+  padding-top: 5.5rem !important;
+  padding-bottom: 5.5rem !important;
+}
+@media (min-width: 768px) {
+  .aere .accueil section {
+    padding-top: 9rem !important;
+    padding-bottom: 9rem !important;
+  }
+}
+.aere .accueil section + section {
+  border-top: 1px solid rgba(31, 30, 28, 0.1);
+}
+.aere .accueil h2 {
+  font-size: clamp(2.1rem, 4.6vw, 3.7rem) !important;
+  line-height: 1.04 !important;
+}
+.aere .accueil h2 + p {
+  margin-top: 1.25rem !important;
+}
+.aere .accueil section[aria-labelledby='parcours'] ol {
   border: 0 !important;
   column-gap: 2.75rem;
   row-gap: 0.5rem;
 }
-.aere section[aria-labelledby='parcours'] ol > li {
+.aere .accueil section[aria-labelledby='parcours'] ol > li {
   border: 0 !important;
   border-top: 1px solid rgba(31, 30, 28, 0.25) !important;
 }
-.aere section[aria-labelledby='parcours'] ol > li > a {
+.aere .accueil section[aria-labelledby='parcours'] ol > li > a {
   padding-left: 0 !important;
   padding-right: 0 !important;
   background-color: transparent !important;
 }
-/* les textes courants : un gris plus doux, des lignes plus hautes */
-.aere p,
-.aere li {
-  line-height: 1.55;
-}
-.aere h1 + p,
-.aere h2 + p {
-  margin-top: 1.25rem !important;
-}
-/* les questions fréquentes : des questions fines, des traits pâles */
-.aere details {
-  border-color: rgba(31, 30, 28, 0.15) !important;
-}
-.aere details > summary {
+.aere .accueil details > summary {
   font-size: 1.3rem !important;
   padding-top: 1.4rem !important;
   padding-bottom: 1.4rem !important;
-}
-/* les cartes des biens : sans cadre, posées sur le blanc, un trait fin en tête */
-.aere section[aria-labelledby='a-vendre'] li > a,
-.aere section[aria-labelledby='a-vendre'] li > div {
-  border-color: rgba(31, 30, 28, 0.15) !important;
 }

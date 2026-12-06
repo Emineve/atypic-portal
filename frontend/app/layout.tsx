@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Poppins, DM_Sans, Newsreader, Archivo } from 'next/font/google';
 import SiteFooter from './SiteFooter';
 import BackToTop from './BackToTop';
+import Habillage from './Habillage';
 import './globals.css';
 import { SITE_URL, SITE_NAME } from '../lib/site';
 import { getSiteMode } from '../lib/siteMode';
@@ -81,8 +82,11 @@ const siteLd = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const mode = await getSiteMode();
   return (
-    <html lang="fr" className={`${logoFont.variable} ${sansFont.variable} ${serifFont.variable} ${titreFont.variable}`}>
+    <html lang="fr" suppressHydrationWarning className={`${logoFont.variable} ${sansFont.variable} ${serifFont.variable} ${titreFont.variable}`}>
       <body className="antialiased">
+        {/* habillage « aéré » à l'essai : posé avant le premier affichage pour éviter tout clignotement (voir Habillage.tsx) */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var k='loftissime:aere',p=new URLSearchParams(location.search).get('aere');if(p==='1')localStorage.setItem(k,'1');if(p==='0')localStorage.removeItem(k);if(localStorage.getItem(k)==='1'&&location.pathname.indexOf('/admin')!==0)document.documentElement.classList.add('aere')}catch(e){}" }} />
+        <Habillage />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd).replace(/</g, '\\u003c') }} />
         <SiteModeProvider mode={mode}>
           {children}
