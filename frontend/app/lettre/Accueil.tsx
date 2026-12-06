@@ -9,6 +9,7 @@ import { prixCourt, type AnnonceReperee } from '../../lib/themeAnnonces';
 import Ouverture from './Ouverture';
 import Recherche from './Recherche';
 import Mesure from './Mesure';
+import Croquis, { type CroquisKind } from '../experts/Croquis';
 import { getAvisPublics } from '../../lib/avis';
 import { Carte, Synthese } from '../avis/Liste';
 
@@ -38,12 +39,14 @@ const CONTACT = 'mailto:contact@loftissime.fr';
 // Quand le visiteur a envoyé sa recherche (attribut posé sur <html> par le bloc Recherche), l'étape 1 se grise
 const FAITE = "[html[data-recherche=faite]_&]:pointer-events-none [html[data-recherche=faite]_&]:opacity-40";
 
-const PARCOURS: { quoi: string; qui: string; apport: string; lien: string; href: string }[] = [
-  { quoi: 'de trouver un bien qui vous correspond', qui: 'Loftissime', apport: 'Vous décrivez votre recherche, nous vous envoyons les biens qui correspondent.', lien: 'Décrire ma recherche', href: '#recherche' },
-  { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir', qui: 'L’architecte d’intérieur', apport: 'Il vous aide à voir ce que le bien peut devenir.', lien: 'Voir', href: '/experts/architecte' },
-  { quoi: 'de chiffrer les travaux', qui: 'L’entrepreneur', apport: 'Un ordre de prix et une durée de travaux.', lien: 'Voir', href: '/experts/entrepreneur' },
-  { quoi: 'de savoir comment le financer', qui: 'Le courtier', apport: 'Ce qu’une banque peut vous prêter, travaux compris.', lien: 'Voir', href: '/experts/courtier' },
-  { quoi: 'de lever les incertitudes avant de vous engager', qui: 'Le notaire', apport: 'Le tour des points de vigilance, avant votre offre.', lien: 'Voir', href: '/experts/notaire' },
+// Le parcours (retravaillé le 6 décembre 2026, demande d'Evrard) : l'expert est mis en avant, par son dessin et son nom en grand ;
+// plus de lien « Voir » : toute la colonne mène à la page de l'expert.
+const PARCOURS: { quoi: string; qui: string; apport: string; href: string; croquis?: CroquisKind }[] = [
+  { quoi: 'de trouver un bien qui vous correspond', qui: 'Loftissime', apport: 'Vous décrivez votre recherche, nous vous envoyons les biens qui correspondent.', href: '#recherche' },
+  { quoi: 'de vous y projeter, d’imaginer ce qu’il peut devenir', qui: 'L’architecte d’intérieur', apport: 'Il vous aide à voir ce que le bien peut devenir.', href: '/experts/architecte', croquis: 'architecte' },
+  { quoi: 'de chiffrer les travaux', qui: 'L’entrepreneur', apport: 'Un ordre de prix et une durée de travaux.', href: '/experts/entrepreneur', croquis: 'entrepreneur' },
+  { quoi: 'de savoir comment le financer', qui: 'Le courtier', apport: 'Ce qu’une banque peut vous prêter, travaux compris.', href: '/experts/courtier', croquis: 'courtier' },
+  { quoi: 'de lever les incertitudes avant de vous engager', qui: 'Le notaire', apport: 'Le tour des points de vigilance, avant votre offre.', href: '/experts/notaire', croquis: 'notaire' },
 ];
 
 // Les questions fréquentes, réécrites pour le nouveau positionnement
@@ -138,16 +141,28 @@ export default async function Accueil({ searchParams, aere }: { searchParams?: {
         <div className={LARGEUR}>
           {/* la phrase d'Evrard ouvre la section, et chaque case la termine : la difficulté, puis l'expert qui y répond */}
           <h2 id="parcours" className={`${H2} max-w-5xl scroll-mt-28`} style={TITRE}>Vous accompagner, parce que nous savons qu’il est parfois difficile…</h2>
-          <ol className="mt-8 grid border border-[#1f1e1c]/40 md:mt-10 md:grid-cols-5">
+          <ol className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-5">
             {PARCOURS.map((e, i) => (
-              <li key={e.quoi} className={`border-b border-[#1f1e1c]/40 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0 ${i === 0 ? FAITE : ''}`}>
-                <a href={e.href} className="group flex h-full flex-col px-5 py-5 md:px-5 md:py-6 [@media(hover:hover)]:hover:bg-[#F6CF4E]">
-                  <span className="text-[1.35rem] leading-[1.12] md:min-h-[5.6rem] md:text-[1.4rem]" style={GRAS}>…{e.quoi}</span>
-                  <span className="mt-2 self-start text-base font-bold" style={{ backgroundImage: 'linear-gradient(transparent 55%, #F6CF4E 55%)' }}>{e.qui}</span>
-                  <span className="mt-3 text-base leading-snug text-[#4a4843] [@media(hover:hover)]:group-hover:text-[#1f1e1c]">{e.apport}</span>
-                  <span className={`mt-auto pt-4 text-base font-semibold underline decoration-1 underline-offset-4 ${i === 0 ? "[html[data-recherche=faite]_&]:hidden" : ''}`}>{e.lien}</span>
+              <li key={e.quoi} className={`border-t border-[#1f1e1c]/40 ${i === 0 ? FAITE : ''}`}>
+                <a href={e.href} className="group flex h-full flex-col pt-4">
+                  {/* la difficulté termine la phrase du titre, en petit ; puis l'expert qui y répond, en grand */}
+                  <span className="text-lg leading-snug text-[#4a4843] md:min-h-[5.2rem]">…{e.quoi}</span>
+                  <span
+                    className="mt-3 flex aspect-[200/190] items-center justify-center overflow-hidden"
+                    style={e.croquis ? undefined : { backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 11px, rgba(31,30,28,0.07) 11px 12px), repeating-linear-gradient(90deg, transparent 0 11px, rgba(31,30,28,0.07) 11px 12px)' }}
+                  >
+                    {e.croquis ? (
+                      <Croquis kind={e.croquis} className="block w-full" />
+                    ) : (
+                      <span className="block h-[80%]" style={{ filter: 'url(#main-levee)' }}>
+                        <Mesure kind="maison" className="block h-full w-auto" />
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-4 text-[1.7rem] font-medium leading-[1.05] tracking-[-0.02em] underline-offset-4 md:text-[1.6rem] lg:text-[1.9rem] [@media(hover:hover)]:group-hover:underline">{e.qui}</span>
+                  <span className="mt-2 text-base leading-snug text-[#4a4843]">{e.apport}</span>
                   {i === 0 && (
-                    <span className="mt-auto hidden items-center gap-2 pt-4 text-base font-semibold [html[data-recherche=faite]_&]:flex">
+                    <span className="mt-3 hidden items-center gap-2 text-base font-semibold [html[data-recherche=faite]_&]:flex">
                       <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5l3.2 3.2L13 5" /></svg>
                       Recherche envoyée
                     </span>
