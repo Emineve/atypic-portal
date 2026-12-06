@@ -90,12 +90,7 @@ export default function SiteHeaderClient({
         >
           <div className="max-w-6xl mx-auto px-6 h-[64px] md:h-[80px] flex items-center justify-between gap-6">
             <Logo titre className="text-[1.75rem] md:text-[2rem]" />
-            <div className="flex items-center gap-8">
-              {/* un seul bouton dans l'en-tête : le contact (demande d'Evrard, 4 décembre 2026) */}
-              <a href="/contact" className="inline-flex min-h-11 items-center whitespace-nowrap text-base font-medium text-[#1F1E1C] underline decoration-1 underline-offset-4 [@media(hover:hover)]:hover:text-[#4a4843]">
-                Contactez-nous
-              </a>
-            </div>
+            {/* plus de lien « Contactez-nous » dans l'en-tête (demande d'Evrard, 6 décembre 2026) : le contact est dans le pied de page */}
           </div>
         </nav>
       </>
