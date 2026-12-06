@@ -338,3 +338,42 @@ summary.underline:hover,
   padding-top: 1.4rem !important;
   padding-bottom: 1.4rem !important;
 }
+
+/* Le lien entre les rubriques de l'accueil (6 décembre 2026, Evrard : « trouver un lien entre toutes les rubriques ») :
+   la ligne de cote des dessins d'architecte. Chaque rubrique s'ouvre sur un trait fin fermé par deux petits traits verticaux,
+   avec le carré jaune des dessins posé au départ. C'est le même trait que sous les dessins des biens coup de cœur. */
+.aere .accueil section {
+  position: relative;
+}
+.aere .accueil section + section {
+  border-top: 0 !important;
+}
+.aere .accueil section + section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: max(1.5rem, calc(50% - 34.5rem));
+  right: max(1.5rem, calc(50% - 34.5rem));
+  height: 11px;
+  transform: translateY(-50%);
+  opacity: 0.6;
+  background:
+    linear-gradient(#1f1e1c, #1f1e1c) left center / 1px 11px no-repeat,
+    linear-gradient(#1f1e1c, #1f1e1c) right center / 1px 11px no-repeat,
+    linear-gradient(#1f1e1c, #1f1e1c) center / 100% 1px no-repeat;
+}
+.aere .accueil section + section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(max(1.5rem, calc(50% - 34.5rem)) + 14px);
+  width: 11px;
+  height: 11px;
+  transform: translateY(-50%);
+  background: #f6cf4e;
+  border: 1px solid #1f1e1c;
+}
+/* pied de page clair : « atypique » en encre (le jaune ne se lit pas sur blanc) ; le point du logo reste jaune */
+.aere footer[data-dark-footer] p span[class*='F6CF4E'] {
+  color: #1f1e1c !important;
+}

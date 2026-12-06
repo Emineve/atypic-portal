@@ -95,8 +95,9 @@ async function getAnnoncesUne(): Promise<AnnonceUne[]> {
 // La photo d'ouverture ne dépend plus du thème du mois : c'est celle de l'accueil (lib/peaux.ts, préparée en AVIF avant chaque build)
 const PHOTO_ACCUEIL = PHOTOS_ACCUEIL['accueil'];
 // La photo de l'aperçu « aéré » : un loft clair, grandes fenêtres d'atelier et parquet (Christian Lendl / Unsplash). Choisie le 5 décembre 2026
-// parce que la photo de l'accueil, plus sombre, pèse sous le carton blanc. À valider par Evrard.
-const PHOTO_AERE = { src: 'https://images.unsplash.com/photo-1664261421791-c25c5760f577?w=2400&q=80&auto=format&fit=crop', alt: 'Un loft clair aux grandes fenêtres d’atelier, parquet et murs de brique peints' };
+// parce que la photo de l'accueil, plus sombre, pèse sous le carton blanc. Recadrée le 6 décembre (demande d'Evrard) pour sortir du champ
+// le château d'eau sur un toit, qui faisait penser à New York. À valider par Evrard.
+const PHOTO_AERE = { src: 'https://images.unsplash.com/photo-1664261421791-c25c5760f577?w=1920&h=1080&fit=crop&crop=focalpoint&fp-x=0.75&fp-y=0.62&fp-z=1.7&q=70&auto=format', alt: 'Un loft clair : canapé sous de grandes fenêtres d’atelier, parquet et murs de brique peints' };
 
 // « aere » : l'habillage d'essai de la page /apercu/aere (titres fins, fond blanc, plus d'espace), sans toucher au contenu
 export default async function Accueil({ searchParams, aere }: { searchParams?: { photo?: string }; aere?: boolean }) {
