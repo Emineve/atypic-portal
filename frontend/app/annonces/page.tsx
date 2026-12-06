@@ -33,7 +33,8 @@ export default async function ToutesLesAnnonces() {
     <div className="min-h-screen overflow-x-clip bg-[#f4f2ee] font-sans text-[#1f1e1c]">
       <SiteHeader />
 
-      <header className="relative flex min-h-[64vh] items-end bg-[#1f1e1c] text-white md:min-h-[72vh]">
+      {/* « couv-photo » : dans l'habillage aéré à l'essai, la photo disparaît et le titre se pose sur le blanc (voir globals.css) */}
+      <header className="couv-photo relative flex min-h-[64vh] items-end bg-[#1f1e1c] text-white md:min-h-[72vh]">
         <link rel="preconnect" href="https://images.unsplash.com" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

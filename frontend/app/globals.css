@@ -378,3 +378,52 @@ summary.underline:hover,
 .aere footer[data-dark-footer] p span[class*='F6CF4E'] {
   color: #1f1e1c !important;
 }
+
+/* Habillage aéré, page des annonces (6 décembre 2026, Evrard : « allège aussi les boîtes, pas de couleur comme ça »,
+   « vire la photo derrière le nombre de biens ») : plus de bande de couleur en tête des cartes, le thème en petit texte gris ;
+   plus de photo en ouverture, le nombre de biens se pose sur le blanc. */
+.aere .carte-bande {
+  background: none !important;
+  border-bottom: 0 !important;
+  min-height: 0 !important;
+  padding: 1.4rem 1.25rem 0 !important;
+}
+@media (min-width: 768px) {
+  .aere .carte-bande {
+    padding: 1.6rem 1.5rem 0 !important;
+  }
+}
+.aere .carte-theme {
+  background: transparent !important;
+  color: #6b6862 !important;
+  padding: 0 !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+.aere .carte-bande + span {
+  padding-top: 0.6rem !important;
+}
+.aere .couv-photo {
+  min-height: 0 !important;
+  background: #ffffff !important;
+  color: #1f1e1c !important;
+}
+.aere .couv-photo > img,
+.aere .couv-photo > [aria-hidden] {
+  display: none !important;
+}
+.aere .couv-photo > div {
+  padding-top: 4rem !important;
+  padding-bottom: 0.5rem !important;
+}
+@media (min-width: 768px) {
+  .aere .couv-photo > div {
+    padding-top: 6.5rem !important;
+  }
+}
+.aere .couv-photo p {
+  font-weight: 400 !important;
+  color: #4a4843;
+  margin-top: 1rem !important;
+}
