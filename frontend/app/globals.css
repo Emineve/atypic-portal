@@ -338,8 +338,8 @@ summary.underline:hover,
   content: '';
   position: absolute;
   top: 0;
-  left: max(1.5rem, calc(50% - 34.5rem));
-  right: max(1.5rem, calc(50% - 34.5rem));
+  left: max(1.5rem, calc(50% - 36rem));
+  width: 64px;
   height: 11px;
   transform: translateY(-50%);
   opacity: 0.6;
@@ -352,12 +352,27 @@ summary.underline:hover,
   content: '';
   position: absolute;
   top: 0;
-  left: calc(max(1.5rem, calc(50% - 34.5rem)) + 14px);
+  left: calc(max(1.5rem, calc(50% - 36rem)) + 14px);
   width: 11px;
   height: 11px;
   transform: translateY(-50%);
   background: #f6cf4e;
   border: 1px solid #1f1e1c;
+}
+/* « ça fait beaucoup de traits » (Evrard, 6 décembre) : la cote entre deux rubriques est réduite à un court repère, à gauche ;
+   les traits intérieurs qui n'aident pas à lire sont retirés (au-dessus des colonnes du parcours, du calendrier, de la première question). */
+.aere .accueil section[aria-labelledby='parcours'] ol > li {
+  border-top: 0 !important;
+}
+.aere .accueil section[aria-labelledby='newsletter'] > div {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.aere .accueil section[aria-labelledby='newsletter'] [class*='border-t'] {
+  border-top: 0 !important;
+}
+.aere .accueil section[aria-labelledby='questions'] .border-t-2 {
+  border-top: 0 !important;
 }
 /* pied de page clair : « atypique » en encre (le jaune ne se lit pas sur blanc) ; le point du logo reste jaune */
 .aere footer[data-dark-footer] p span[class*='F6CF4E'] {
