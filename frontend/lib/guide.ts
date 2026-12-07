@@ -50,6 +50,70 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'taux-credit-debut-decembre-2026',
+    art: 'credit',
+    title: 'Crédit immobilier : début décembre 2026, les taux montent encore, par petites touches',
+    description: 'Début décembre 2026, deux courtiers relèvent autour de 3,8 % sur vingt ans et près de 3,9 % sur vingt-cinq ans. Les chiffres, les raisons, et l’achat atypique.',
+    category: 'Marché',
+    published: '2026-12-07',
+    updated: '2026-12-07',
+    readMinutes: 4,
+    intro: 'Les taux des crédits immobiliers poursuivent leur hausse à l’entrée de l’hiver, mais à petits pas. Voici ce que relèvent deux courtiers, Pretto dans son analyse de décembre mise à jour fin novembre, et CAFPI dans son baromètre arrêté au 6 décembre 2026. Ce sont des moyennes constatées sur leurs dossiers, pas des offres : le taux d’un emprunteur dépend de son profil et de sa banque.',
+    takeaways: [
+      'Sur vingt ans, la moyenne est de 3,80 % chez Pretto et de 3,78 % chez CAFPI.',
+      'Sur vingt-cinq ans, elle atteint 3,91 % chez Pretto et 3,88 % chez CAFPI.',
+      'Les deux courtiers ne mesurent pas la hausse de la même façon : quelques centièmes en un mois chez Pretto, 13 à 19 centièmes chez CAFPI.',
+      'La Banque centrale européenne se réunit le 17 décembre ; l’issue du budget 2027 reste incertaine.',
+    ],
+    sections: [
+      {
+        title: 'Où en sont les taux début décembre ?',
+        paragraphs: [
+          'Pretto relève, tous profils confondus, 3,59 % sur quinze ans, 3,80 % sur vingt ans et 3,91 % sur vingt-cinq ans. Le courtier précise que ses taux sont tirés des réponses des banques à ses dossiers, actualisées chaque semaine.',
+          'CAFPI donne des chiffres très proches : 3,59 % sur quinze ans, 3,78 % sur vingt ans et 3,88 % sur vingt-cinq ans, en moyenne sur les dossiers acceptés de ses clients. Ses meilleurs dossiers obtiennent 3,45 % sur vingt ans et 3,55 % sur vingt-cinq ans.',
+        ],
+      },
+      {
+        title: 'Pourquoi les deux courtiers ne donnent-ils pas la même hausse ?',
+        paragraphs: [
+          'Parce qu’ils ne comparent pas les mêmes périodes. Pretto compare son relevé de décembre à celui de novembre, déjà en hausse, et trouve quelques centièmes de point de plus. CAFPI compare les taux obtenus en novembre à ceux d’octobre et trouve 13 à 19 centièmes de plus.',
+          'La page de Pretto affiche aussi, en tête, un taux moyen de 3,74 % sur vingt ans pour un couple gagnant de 80 000 à 120 000 euros par an, alors que son propre tableau donne 3,84 % pour cette tranche de revenus. Nous retenons ici la moyenne tous profils.',
+          'Sur vingt-cinq ans, les deux courtiers placent la Bretagne parmi les régions les plus chères et l’Occitanie parmi les moins chères. Leurs chiffres régionaux ne se comparent pas directement : les profils de référence ne sont pas les mêmes.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce qui pousse les taux vers le haut ?',
+        paragraphs: [
+          'Les deux courtiers citent les mêmes causes. L’inflation de la zone euro a atteint 4 % en octobre. Le taux de dépôt de la Banque centrale européenne est à 2,50 % depuis septembre, et l’institution se réunit les 16 et 17 décembre. Le taux auquel l’État français emprunte à dix ans est resté entre 4,7 et 4,9 % en novembre. Le budget 2027, rejeté par l’Assemblée nationale début novembre, doit encore passer au Sénat.',
+          'Pretto signale enfin que plusieurs banques relèvent leurs grilles chacune à leur rythme, et qu’au moins une caisse régionale les a baissées fin novembre.',
+        ],
+      },
+      {
+        title: 'Notre lecture pour un bien atypique',
+        paragraphs: [
+          'Ce qui suit est notre lecture, pas une statistique.',
+          'Quand les banques bougent en ordre dispersé, l’écart entre deux propositions grandit. Pour un bien atypique, que certaines banques connaissent mieux que d’autres, il vaut la peine de présenter le dossier à plusieurs établissements.',
+          'Le délai reste l’autre sujet. Entre la visite d’un loft, d’une grange ou d’un ancien atelier et l’offre de prêt, il faut souvent vérifier la surface, les autorisations et chiffrer les travaux. Prévoyez une marge dans vos calculs, et demandez combien de temps la proposition de la banque reste valable.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Quel est le taux moyen sur vingt ans début décembre 2026 ?',
+        a: 'Autour de 3,8 % : 3,80 % selon Pretto et 3,78 % selon CAFPI. Ce sont des moyennes relevées par des courtiers, pas des offres.',
+      },
+      {
+        q: 'Les taux vont-ils dépasser 4 % ?',
+        a: 'Personne ne peut le dire. Les causes de la hausse sont toujours là, et la réunion de la Banque centrale européenne du 17 décembre sera suivie de près.',
+      },
+    ],
+    sources: [
+      { label: 'CAFPI, baromètre des taux de décembre 2026, mis à jour le 6 décembre', url: 'https://www.cafpi.fr/credit-immobilier/barometre-taux/actualites-taux/analyse-taux-credit-immobilier-decembre-2026' },
+      { label: 'Pretto, analyse des taux de décembre 2026, mise à jour le 29 novembre', url: 'https://www.pretto.fr/taux-immobilier/historique-taux-immobilier/2026/analyse-taux-immobilier-decembre-2026/' },
+    ],
+    listingsLink: { label: 'Estimer ma mensualité', href: '/financement' },
+  },
+  {
     slug: 'los-angeles-bureaux-de-hancock-park-convertis-en-64-logements-ateliers',
     art: 'bureau',
     title: 'Los Angeles : des bureaux de 1970 à Hancock Park deviendront 64 logements-ateliers',
