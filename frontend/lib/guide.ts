@@ -50,6 +50,62 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'budget-2027-senat-eco-ptz-confort-d-ete-et-prolongation-2030',
+    art: 'credit',
+    title: 'Budget 2027 : le Sénat étend l’éco-prêt à taux zéro au confort d’été, rien n’est encore acquis',
+    description: 'Le Sénat a adopté le budget 2027 le 9 décembre, avec un éco-PTZ ouvert au confort d’été et prolongé jusqu’en 2030. La commission mixte paritaire a échoué.',
+    category: 'Financement',
+    tags: ['Béton ciré'],
+    published: '2026-12-10',
+    updated: '2026-12-10',
+    readMinutes: 3,
+    intro: 'Le Sénat a adopté le projet de loi de finances pour 2027 le mercredi 9 décembre 2026, par 188 voix contre 123. Le texte voté contient deux mesures qui intéressent les propriétaires qui rénovent : l’éco-prêt à taux zéro serait prolongé jusqu’en 2030 et pourrait financer des équipements contre la chaleur. Mais le budget n’est pas définitif : la commission mixte paritaire réunie le soir même n’a pas trouvé d’accord.',
+    takeaways: [
+      'Le Sénat a adopté le budget 2027 le 9 décembre ; la commission mixte paritaire a échoué le même soir.',
+      'Le texte du Sénat prolonge l’éco-prêt à taux zéro jusqu’en 2030, au lieu d’une fin prévue en 2027.',
+      'Un amendement adopté ajoute le confort d’été aux travaux finançables : brasseurs d’air fixés au plafond, protections solaires mobiles.',
+      'Le gouvernement avait donné un avis défavorable à cet amendement ; sa survie dans la loi finale n’est pas assurée.',
+    ],
+    sections: [
+      {
+        title: 'Qu’a voté le Sénat ?',
+        paragraphs: [
+          'Selon la page du Sénat consacrée au budget 2027, le texte adopté prolonge l’éco-prêt à taux zéro jusqu’en 2030. Ce prêt sans intérêts permet aux propriétaires occupants et aux bailleurs de financer des travaux de rénovation énergétique. Sa fin était prévue en 2027.',
+          'Un amendement adopté en première partie du budget ajoute une catégorie de travaux au dispositif : l’adaptation des logements au confort d’été, notamment par des brasseurs d’air fixés au plafond et des protections solaires mobiles. Un décret devrait ensuite préciser les caractéristiques techniques des équipements concernés.',
+        ],
+      },
+      {
+        title: 'Pourquoi rien n’est-il encore acquis ?',
+        paragraphs: [
+          'Le budget avait été rejeté par l’Assemblée nationale le 4 novembre. Après le vote du Sénat, la commission mixte paritaire, composée de sept députés et sept sénateurs, n’est pas parvenue à un accord le 9 décembre au soir.',
+          'Le gouvernement avait émis un avis défavorable sur l’amendement consacré au confort d’été. MoneyVox rappelait le 25 novembre qu’il peut faire adopter le budget sans vote, par l’article 49.3 ou par ordonnances, et choisir les amendements qu’il conserve. Les sources lues ne disent pas lesquels seront gardés.',
+        ],
+      },
+      {
+        title: 'Notre lecture pour un bien atypique',
+        paragraphs: [
+          'Ce qui suit est notre lecture, pas une règle.',
+          'Un dernier étage sous zinc, un atelier sous verrière ou un loft largement vitré chauffe vite en été. Si la mesure survit, des brasseurs d’air et des stores extérieurs pourraient entrer dans un prêt sans intérêts, sans attendre une rénovation complète. En attendant le texte définitif et son décret, gardez ces travaux dans votre budget sans compter sur ce financement.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Peut-on déjà financer des brasseurs d’air avec l’éco-PTZ ?',
+        a: 'Non. La mesure figure dans le budget voté par le Sénat, qui n’est pas définitif. Il faudra la loi de finances adoptée, puis un décret d’application.',
+      },
+      {
+        q: 'L’éco-PTZ s’arrête-t-il en 2027 ?',
+        a: 'C’est la règle actuelle. Le Sénat a voté sa prolongation jusqu’en 2030, mais ce vote doit encore être confirmé dans la loi de finances définitive.',
+      },
+    ],
+    sources: [
+      { label: 'Sénat, « Projet de loi de finances pour 2027 », la loi en clair, consulté le 10 décembre 2026', url: 'https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-de-finances-pour-2027.html' },
+      { label: 'Sénat, amendement n° I-1475 rect. ter au projet de loi de finances pour 2027, 24 novembre 2026', url: 'https://www.senat.fr/amendements/2026-2027/155/Amdt_I-1475.html' },
+      { label: 'MoneyVox, 25 novembre 2026, sur l’extension de l’éco-PTZ au confort d’été', url: 'https://www.moneyvox.fr/credit/actualites/111404/budget-2027-le-senat-vote-pour-extension-de-eco-ptz-aux-equipements-de-protection-contre-les-fortes-chaleurs' },
+    ],
+  },
+  {
     slug: 'taux-credit-debut-decembre-2026',
     art: 'credit',
     title: 'Crédit immobilier : début décembre 2026, les taux montent encore, par petites touches',
