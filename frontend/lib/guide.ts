@@ -50,6 +50,55 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'l-adresse-de-prestige-premier-bilan-decembre-2026',
+    art: 'atypique',
+    title: 'L’Adresse de Prestige : la moitié des agences du réseau ont rejoint son service haut de gamme',
+    description: 'Le réseau coopératif L’Adresse publie un premier bilan de son service prestige : 180 agences adhérentes et plus de 270 biens en vente, surtout des maisons.',
+    category: 'Actu réseau',
+    tags: ['Laiton'],
+    published: '2026-12-14',
+    updated: '2026-12-14',
+    readMinutes: 4,
+    intro: 'Le réseau coopératif L’Adresse a présenté le premier bilan de son service consacré aux biens haut de gamme, L’Adresse de Prestige. L’information vient de MySweetImmo, le 11 décembre 2026. Les chiffres ci-dessous sont ceux que le réseau annonce : ils n’ont pas été vérifiés par ailleurs.',
+    takeaways: [
+      'Selon le réseau, 180 agences ont adhéré au service, soit la moitié des 360 agences de L’Adresse.',
+      'Plus de 270 biens seraient en vente sur le site dédié, dans 160 communes et 42 départements.',
+      'Les maisons, demeures et longères représentent plus des trois quarts de l’offre annoncée.',
+      'La date de lancement diffère selon les articles : juin 2025 pour l’annonce, début 2026 pour le déploiement.',
+    ],
+    sections: [
+      {
+        title: 'Qu’est-ce que L’Adresse de Prestige ?',
+        paragraphs: [
+          'C’est un service proposé aux agences du réseau L’Adresse qui souhaitent vendre des biens haut de gamme. Il n’est pas réservé à des agences spécialisées : chaque agence du réseau peut y adhérer. Le réseau dit ne pas viser l’ultra-luxe.',
+          'D’après MySweetImmo, le service retient les biens à partir de 490 000 euros en région, 790 000 euros en Île-de-France et 890 000 euros à Paris. Les agences adhérentes reçoivent une formation, une identité visuelle propre et une place sur un site dédié, dont une nouvelle version est annoncée pour début 2027. Trois agences du réseau ne vendent que des biens de ce type.',
+        ],
+      },
+      {
+        title: 'Quels biens y trouve-t-on ?',
+        paragraphs: [
+          'Le réseau annonce plus de 270 biens en vente, à des prix demandés compris entre 490 000 euros et 3,95 millions d’euros, avec un prix médian de 800 000 euros. Près de trois biens sur quatre sont proposés à moins d’un million d’euros.',
+          'Les maisons, villas, demeures, longères et maisons de caractère forment 77 % de l’offre ; les appartements, environ un cinquième. La plupart des biens se trouvent en région : l’Occitanie et la Provence-Alpes-Côte d’Azur arrivent en tête, devant la Nouvelle-Aquitaine. Paris intra-muros compte une douzaine d’annonces.',
+        ],
+      },
+      {
+        title: 'Depuis quand le service existe-t-il ?',
+        paragraphs: [
+          'Les articles ne donnent pas la même date. MySweetImmo annonçait le lancement du service le 30 juin 2025. Son article du 11 décembre 2026 parle d’un lancement début 2026 et d’un déploiement lors de la convention du réseau en mars. Le réseau indique qu’une quarantaine d’agences ont rejoint le service depuis octobre.',
+          'Pour un acheteur, ce mouvement confirme une tendance déjà relevée dans notre guide : les grands réseaux généralistes créent des services ou des marques pour les biens de caractère et de prestige, à côté des agences spécialisées.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Faut-il passer par une agence L’Adresse de Prestige pour acheter un de ces biens ?', a: 'Les biens sont proposés par les agences adhérentes du réseau. Les sources lues ne disent pas si ces biens sont confiés en exclusivité.' },
+      { q: 'Ces chiffres sont-ils vérifiés ?', a: 'Non. Ils viennent du bilan publié par le réseau et repris par MySweetImmo. Nous n’en avons pas trouvé d’autre source.' },
+    ],
+    sources: [
+      { label: 'MySweetImmo, L’Adresse de Prestige, premier bilan, 11 décembre 2026', url: 'https://www.mysweetimmo.com/2026/12/11/immobilier-de-prestige-une-agence-ladresse-sur-deux-a-adopte-le-service-haut-de-gamme-du-reseau/' },
+      { label: 'MySweetImmo, lancement de L’Adresse de Prestige, 30 juin 2025', url: 'https://www.mysweetimmo.com/2025/06/30/immobilier-ladresse-lance-un-nouveau-service-exclusivement-dedie-au-prestige/' },
+    ],
+  },
+  {
     slug: 'budget-2027-senat-eco-ptz-confort-d-ete-et-prolongation-2030',
     art: 'credit',
     title: 'Budget 2027 : le Sénat étend l’éco-prêt à taux zéro au confort d’été, rien n’est encore acquis',
