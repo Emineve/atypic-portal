@@ -50,6 +50,68 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'loi-logement-nouvelle-lecture-16-decembre-2026-dpe-patrimoine',
+    art: 'dpe',
+    title: 'Loi logement : le texte adopté en nouvelle lecture le 16 décembre, ce qu’il prévoit pour un bien ancien',
+    description: 'L’Assemblée a adopté la loi logement en nouvelle lecture le 16 décembre. DPE, location, travaux, patrimoine : ce que prévoit ce texte non encore en vigueur.',
+    category: 'Surfaces et travaux',
+    tags: ['Béton ciré', 'Pierre sèche'],
+    published: '2026-12-18',
+    updated: '2026-12-18',
+    readMinutes: 5,
+    intro: 'Après l’échec de la commission mixte paritaire du 2 décembre, le projet de loi visant la relance et la décentralisation du logement est revenu devant les députés. Ils l’ont adopté en nouvelle lecture le 16 décembre 2026, par 239 voix contre 54 et 122 abstentions, selon MySweetImmo avec l’AFP. Le texte adopté est publié sur le site de l’Assemblée nationale dans une version provisoire. Rien n’est encore applicable : le projet repart au Sénat. Voici ce qu’il prévoit pour les propriétaires de biens anciens ou protégés.',
+    takeaways: [
+      'Le texte a été adopté en nouvelle lecture le 16 décembre 2026 ; il doit encore repasser au Sénat et n’est pas en vigueur.',
+      'Le calendrier d’interdiction de louer les logements mal classés au DPE est maintenu, avec des cas où l’obligation serait réputée remplie.',
+      'Un bailleur qui signe un contrat de travaux avant 2030 pourrait continuer à louer pendant trois ans au plus, cinq ans pour des travaux votés en copropriété.',
+      'Le texte prévoit aussi des règles nouvelles pour les protections solaires et certaines pompes à chaleur dans les sites patrimoniaux remarquables.',
+    ],
+    sections: [
+      {
+        title: 'Où en est la loi logement ?',
+        paragraphs: [
+          'Le Sénat puis l’Assemblée nationale avaient voté le texte en première lecture. Députés et sénateurs ne se sont pas accordés en commission mixte paritaire le 2 décembre. Le texte a donc été réexaminé par l’Assemblée, qui l’a adopté le 16 décembre 2026. Selon MySweetImmo avec l’AFP, la disposition qui avait bloqué l’accord, sur l’attribution des logements sociaux, a été retirée.',
+          'Le projet doit maintenant retourner au Sénat. D’après la même source, son examen y serait prévu à partir du 13 janvier 2027, sous réserve du calendrier parlementaire. En cas de désaccord persistant, le gouvernement peut demander à l’Assemblée de statuer définitivement. La version mise en ligne par l’Assemblée est provisoire : le site précise que seule la « petite loi » fait foi.',
+        ],
+      },
+      {
+        title: 'Que prévoit le texte pour louer un logement mal classé au DPE ?',
+        paragraphs: [
+          'Les étapes de l’interdiction de louer les logements les moins performants restent celles de la loi actuelle. Le texte adopté précise qu’elles visent les baux conclus, renouvelés ou tacitement reconduits, puis qu’elles s’étendent à tous les baux en cours à partir du 1er janvier 2028, du 1er janvier 2031 et du 1er janvier 2037 selon l’étape.',
+          'Il crée surtout une liste de cas où le bailleur serait réputé avoir rempli son obligation de performance, même si le logement n’atteint pas le niveau requis. Les conditions précises seraient fixées par décret.',
+        ],
+        list: [
+          'Les travaux sont impossibles pour des raisons techniques, architecturales ou patrimoniales, ou refusés par une décision administrative, et le propriétaire a fait tous les travaux possibles.',
+          'Le coût des travaux, aides publiques déduites, dépasse la moitié de la valeur vénale du logement, et le propriétaire a fait les travaux jusqu’à ce seuil.',
+          'En copropriété, l’assemblée générale a refusé les travaux sur les parties communes, et le propriétaire a fait les travaux possibles dans son logement dans les dix-huit mois.',
+          'Le DPE collectif de l’immeuble atteint le niveau exigé.',
+        ],
+      },
+      {
+        title: 'Peut-on continuer à louer pendant des travaux ?',
+        paragraphs: [
+          'Le texte prévoit un délai lorsque les travaux sont engagés. Si le propriétaire signe un contrat de travaux avant le 1er janvier 2030, le niveau requis serait réputé atteint pendant trois ans au plus, à partir du démarrage du chantier ou de la preuve du versement d’un acompte de 30 %. Si c’est le syndicat de copropriétaires qui signe le contrat avant la même date, le délai serait de cinq ans au plus.',
+          'Ces deux possibilités ne seraient pas permanentes : le texte les supprime au 1er janvier 2033 pour les travaux individuels et au 1er janvier 2035 pour les travaux de copropriété. Selon MySweetImmo avec l’AFP, les règles de location actuelles continuent de s’appliquer tant que le texte n’est pas en vigueur.',
+        ],
+      },
+      {
+        title: 'Qu’est-ce qui change pour un meublé de tourisme ou un bien protégé ?',
+        paragraphs: [
+          'Le texte adopté applique les mêmes cas dérogatoires aux meublés de tourisme soumis à une exigence de performance énergétique, dans le code du tourisme.',
+          'Il modifie aussi le code du patrimoine. Pour les sites patrimoniaux remarquables, l’avis de l’architecte des Bâtiments de France devrait concilier la protection du patrimoine avec les énergies renouvelables, la performance énergétique et le confort thermique. Deux types de travaux seraient ajoutés à la liste de l’article L. 632-2-1, qui prévoit des règles particulières pour cet avis : les protections solaires extérieures des fenêtres et les équipements de pompe à chaleur visibles ni depuis un lieu accessible au public ni depuis un monument historique. En copropriété, la pose de protections solaires deviendrait un travail d’intérêt collectif. Le texte ajoute une définition des travaux d’amélioration du confort thermique dans le code de la construction et de l’habitation.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Ces règles s’appliquent-elles déjà à un achat signé aujourd’hui ?', a: 'Non. Le texte adopté le 16 décembre 2026 doit encore être examiné par le Sénat. Tant que la loi n’est pas promulguée, ce sont les règles actuelles du DPE et de la location qui s’appliquent.' },
+      { q: 'Le texte peut-il encore changer ?', a: 'Oui. Le Sénat peut le modifier. Si les deux assemblées restent en désaccord, l’Assemblée nationale peut avoir le dernier mot, à la demande du gouvernement. La version publiée en ligne est provisoire.' },
+    ],
+    sources: [
+      { label: 'Assemblée nationale, texte adopté n° 411 en nouvelle lecture, 16 décembre 2026 (version provisoire)', url: 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0411_texte-adopte-provisoire' },
+      { label: 'MySweetImmo avec AFP, « Projet de loi logement : Les députés adoptent le texte en nouvelle lecture », 15 décembre 2026, mis à jour le 17 décembre', url: 'https://www.mysweetimmo.com/2026/12/15/loi-logement-nouvelle-lecture-assemblee-decembre-2026/' },
+    ],
+  },
+  {
     slug: 'l-adresse-de-prestige-premier-bilan-decembre-2026',
     art: 'atypique',
     title: 'L’Adresse de Prestige : la moitié des agences du réseau ont rejoint son service haut de gamme',
