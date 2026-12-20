@@ -50,6 +50,57 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    slug: 'guernesey-ancien-bunker-allemand-a-vendre-permis-maison',
+    art: 'bunker',
+    title: 'Guernesey : un ancien bunker allemand à vendre, avec un permis pour en faire une maison',
+    description: 'À Guernesey, un bunker de communication allemand est en vente, avec un permis pour en faire une maison d’une chambre. Le bien, la vente et qui pourra y habiter.',
+    category: 'À l’étranger',
+    tags: ['Seconde vie'],
+    published: '2026-12-20',
+    updated: '2026-12-20',
+    readMinutes: 4,
+    intro: 'Sur l’île de Guernesey, dans les îles Anglo-Normandes, un ancien bunker construit pendant l’occupation allemande est mis en vente avec un permis de construire pour le transformer en maison. L’information a été publiée par Bailiwick Express le 16 décembre 2026, puis par TF1info le 19 décembre. L’agence chargée de la vente l’avait annoncée le 16 décembre. Voici ce que disent ces sources, et la règle locale qui limite qui pourra y habiter.',
+    takeaways: [
+      'Le bien est un ancien nœud de raccordement téléphonique de l’armée allemande, dans la paroisse de St Andrew’s.',
+      'Il a un permis pour devenir un logement d’une chambre, avec jardin et stationnement ; une grande partie du terrain resterait agricole.',
+      'Le prix demandé est de 250 000 livres, pour le bunker dans son état actuel, non transformé.',
+      'Le bien relève du « Local Market » : tout le monde peut l’acheter, mais seules certaines personnes pourront y habiter.',
+    ],
+    sections: [
+      {
+        title: 'Quel est ce bien ?',
+        paragraphs: [
+          'C’est une construction en béton armé que les forces allemandes appelaient Netzknotenpunkt : un point de jonction du réseau téléphonique, utilisé pendant l’occupation de l’île au cours de la Seconde Guerre mondiale. Selon TF1info, il faisait partie d’un ensemble de quatre ouvrages. Il est en grande partie caché dans le paysage, sous un talus, et ne reçoit que peu de lumière naturelle.',
+          'Il se trouve sur sa propre parcelle, dans la paroisse de St Andrew’s, au centre de l’île.',
+        ],
+      },
+      {
+        title: 'Que permet le permis obtenu ?',
+        paragraphs: [
+          'Le permis accordé autorise la transformation du bunker en logement d’une chambre, avec des espaces de jardin privés et du stationnement. Une part importante du terrain resterait en usage agricole. Le projet prévoit de conserver la structure existante en y ajoutant isolation, étanchéité, ventilation et apports de lumière, selon l’agence et le cabinet qui a dessiné les plans.',
+          'TF1info indique une surface de 70 m² ; les autres sources lues ne donnent pas de surface. L’agence évoque aussi d’autres usages possibles, comme un espace de stockage ou un atelier, sous réserve des autorisations nécessaires.',
+        ],
+      },
+      {
+        title: 'Qui peut l’acheter et y habiter ?',
+        paragraphs: [
+          'Le prix demandé est de 250 000 livres, pour le bien en l’état. Un prix demandé n’est pas un prix de vente.',
+          'Guernesey a deux marchés du logement. Selon le site du gouvernement de l’île, le « Local Market » est réservé aux personnes qui y ont acquis un droit de résidence, aux titulaires d’un permis de travail et à certains membres de la famille du titulaire du logement. L’« Open Market » est ouvert à tous, mais les biens y sont en général nettement plus chers. Le bunker est vendu sur le Local Market : d’après l’agence, n’importe qui peut l’acheter, mais seules les personnes autorisées à vivre sur ce marché pourront l’occuper une fois les travaux faits.',
+        ],
+      },
+    ],
+    faq: [
+      { q: 'Un étranger peut-il acheter ce bunker ?', a: 'Selon l’agence, l’achat est ouvert à tous. En revanche, pour y habiter, il faut remplir les conditions du Local Market fixées par le gouvernement de Guernesey : droit de résidence, permis de travail ou lien familial avec le titulaire du logement.' },
+      { q: 'Le prix comprend-il les travaux ?', a: 'Non. Le prix demandé de 250 000 livres porte sur le bunker dans son état actuel. Les sources lues ne donnent pas le coût de la transformation.' },
+    ],
+    sources: [
+      { label: 'Bailiwick Express, « Going underground: Former German military bunker on sale for £250k », 16 décembre 2026', url: 'https://www.bailiwickexpress.com/news-ge/going-underground-former-german-military-bunker-on-sale-for-250k/' },
+      { label: 'TF1info, « Prix de vente 300.000 euros : un blockhaus allemand de la Seconde Guerre mondiale à vendre sur l’île de Guernesey », 19 décembre 2026', url: 'https://www.tf1info.fr/immobilier/prix-de-vente-300-000-euros-un-blockhaus-allemand-de-la-seconde-guerre-mondiale-a-vendre-sur-l-ile-de-guernesey-2483400.html' },
+      { label: 'Savills, communiqué de l’agence chargée de la vente, 16 décembre 2026', url: 'https://www.savills.co.uk/insight-and-opinion/savills-news/397617/savills-guernsey-instructed-to-sell-former-second-world-war-communications-bunker' },
+      { label: 'States of Guernsey, Population Management, questions fréquentes (Local Market et Open Market)', url: 'https://www.gov.gg/pmfaq' },
+    ],
+  },
+  {
     slug: 'loi-logement-nouvelle-lecture-16-decembre-2026-dpe-patrimoine',
     art: 'dpe',
     title: 'Loi logement : le texte adopté en nouvelle lecture le 16 décembre, ce qu’il prévoit pour un bien ancien',
